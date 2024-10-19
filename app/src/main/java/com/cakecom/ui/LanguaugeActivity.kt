@@ -1,0 +1,51 @@
+package com.cakecom.ui
+
+import android.content.Intent
+import android.graphics.Color
+import android.os.Bundle
+import androidx.activity.enableEdgeToEdge
+import androidx.appcompat.app.AppCompatActivity
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
+import com.cakecom.MainActivity
+import com.cakecom.R
+import com.cakecom.databinding.ActivityLanguaugeBinding
+import com.cakecom.utils.SharedPreference
+import com.cakecom.utils.setStatusBarBlack
+import com.cakecom.utils.statusBarTransparent
+
+class LanguaugeActivity : AppCompatActivity() {
+
+    lateinit var binding:ActivityLanguaugeBinding
+    var languageType=1
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        binding=ActivityLanguaugeBinding.inflate(layoutInflater)
+        setContentView(binding.root)
+        statusBarTransparent()
+        initControll()
+
+    }
+
+    private fun initControll() {
+        binding.constLanguageArabic.setOnClickListener {
+            languageType=2
+            binding.constLanguageArabic.setBackgroundResource(R.drawable.bg_outline_red)
+            binding.constLanguageEnglish.setBackgroundResource(R.drawable.bg_outline_grey)
+            binding.tvArabic.setTextColor(Color.parseColor("#000000"))
+            binding.tvEnglish.setTextColor(Color.parseColor("#6D6D6D"))
+        }
+        binding.constLanguageEnglish.setOnClickListener {
+            languageType=1
+            binding.constLanguageArabic.setBackgroundResource(R.drawable.bg_outline_grey)
+            binding.constLanguageEnglish.setBackgroundResource(R.drawable.bg_outline_red)
+
+            binding.tvArabic.setTextColor(Color.parseColor("#6D6D6D"))
+            binding.tvEnglish.setTextColor(Color.parseColor("#000000"))
+        }
+        binding.btnLanguage.setOnClickListener{
+            SharedPreference.get(this).laguageSelected="true"
+            startActivity(Intent(this,MainActivity::class.java))
+        }
+    }
+}

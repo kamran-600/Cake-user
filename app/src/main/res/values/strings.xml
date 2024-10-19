@@ -1,0 +1,8 @@
+<resources>
+    <string name="app_name">CakeCom</string>
+    <!-- TODO: Remove or change this placeholder text -->
+    <string name="hello_blank_fragment">Hello blank fragment</string>
+    <string name="titleone">Borem ipsum dolor sit \namet consectutor</string>
+    <string name="resend_otp_in_90s">Resend OTP<font color='#2A2A2A'> in: </font></string>
+    <string name="titletwo">Worem ipsum dolor sit amet, consectetur adipiscing elit. Etiam eu turpis molestie, dictum est a, mattis tellus. Sed dignissim, metus nec fringilla accumsan, risus sem sollicitudin lacus, ut interdum tellus elit sed risus.</string>
+</resources>
