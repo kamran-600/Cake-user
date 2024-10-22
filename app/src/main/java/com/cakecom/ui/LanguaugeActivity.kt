@@ -7,12 +7,18 @@ import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import com.bumptech.glide.Glide
+import com.bumptech.glide.load.resource.gif.GifDrawable
 import com.cakecom.MainActivity
 import com.cakecom.R
 import com.cakecom.databinding.ActivityLanguaugeBinding
 import com.cakecom.utils.SharedPreference
 import com.cakecom.utils.setStatusBarBlack
 import com.cakecom.utils.statusBarTransparent
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
 
 class LanguaugeActivity : AppCompatActivity() {
 
@@ -23,8 +29,33 @@ class LanguaugeActivity : AppCompatActivity() {
         binding=ActivityLanguaugeBinding.inflate(layoutInflater)
         setContentView(binding.root)
         statusBarTransparent()
+        initViews()
         initControll()
 
+
+    }
+
+    private fun initViews() {
+
+        CoroutineScope(Dispatchers.Main).launch {
+            delay(1000L)
+            binding.ivGif.alpha=0.8F
+        }
+
+        Glide.with(this)
+            .asGif()
+            .load(R.drawable.animated_cc) // URL of your GIF
+            .into(binding.ivLogo)
+        Glide.with(this)
+            .asGif()
+            .load(R.drawable.animated_bg) // Your GIF URL or file path
+            .into(object : com.bumptech.glide.request.target.ImageViewTarget<GifDrawable>( binding.ivGif) {
+                override fun setResource(resource: GifDrawable?) {
+                    binding.ivGif.setImageDrawable(resource)
+                    resource?.setLoopCount(1)  // Play the GIF only once
+                    resource?.start()          // Start playing the GIF
+                }
+            })
     }
 
     private fun initControll() {

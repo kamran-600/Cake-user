@@ -187,7 +187,7 @@
         android:textColor="#1A1D26"
         android:textSize="14sp"
         android:fontFamily="@font/nunitosansregular"
-        android:text="I've read &amp; accept the Doctient Terms &amp;\nConiditons &amp;Policies"
+        android:text="I've read &amp; accept the Doctient Terms &amp;\nConditions &amp;Policies"
         app:layout_constraintStart_toEndOf="@id/ivCheckBox"
         app:layout_constraintTop_toTopOf="@id/ivCheckBox" />
 

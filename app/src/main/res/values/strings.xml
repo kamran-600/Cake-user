@@ -2,7 +2,13 @@
     <string name="app_name">CakeCom</string>
     <!-- TODO: Remove or change this placeholder text -->
     <string name="hello_blank_fragment">Hello blank fragment</string>
-    <string name="titleone">Borem ipsum dolor sit \namet consectutor</string>
+    <string name="titleone">Borem ipsum dolor sit \namet consectetur</string>
     <string name="resend_otp_in_90s">Resend OTP<font color='#2A2A2A'> in: </font></string>
     <string name="titletwo">Worem ipsum dolor sit amet, consectetur adipiscing elit. Etiam eu turpis molestie, dictum est a, mattis tellus. Sed dignissim, metus nec fringilla accumsan, risus sem sollicitudin lacus, ut interdum tellus elit sed risus.</string>
+    <string name="network_error_please_try_later">No Internet Connection</string>
+    <string name="connection_lost_please_try_later">connection lost please try later</string>
+    <string name="server_error_please_try_later">server error please try later</string>
+    <string name="something_went_wrong">something went wrong</string>
+
+
 </resources>

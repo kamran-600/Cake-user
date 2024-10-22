@@ -7,25 +7,64 @@ import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import androidx.lifecycle.ViewModelProvider
 import com.cakecom.R
 import com.cakecom.databinding.ActivityLoginBinding
+import com.cakecom.request.LoginRequest
+import com.cakecom.utils.checkInternet
 import com.cakecom.utils.showToast
 import com.cakecom.utils.statusBarTransparent
+import com.cakecom.viewModels.LoginViewModel
+import com.user.busbooking.utils.ErrorUtil
+import com.user.chor.utils.NetworkUtil
+import com.user.chor.utils.ProgressDialogUtils
+import com.user.nuzul.base.BaseActivity
 
-class LoginActivity : AppCompatActivity(), View.OnClickListener {
+class LoginActivity : BaseActivity(), View.OnClickListener {
     lateinit var binding: ActivityLoginBinding
+    lateinit var viewModel: LoginViewModel
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         statusBarTransparent()
         binding = ActivityLoginBinding.inflate(layoutInflater)
         setContentView(binding.root)
-        initControll()
+        initView()
+        initControl()
+        observer()
 
     }
 
-    private fun initControll() {
+    private fun observer() {
+        viewModel.loginResponse.observe(this) {
+            it.data?.let {
+                startActivity(Intent(this, OtpActivity::class.java).apply {
+                    putExtra("accessToken", it.accessToken)
+                })
+            }
+        }
+
+        viewModel.progress.observe(this) {
+            if (it) {
+                ProgressDialogUtils.getInstance().hideProgress()
+                ProgressDialogUtils.getInstance().showProgress(this, false)
+            } else {
+                ProgressDialogUtils.getInstance().hideProgress()
+            }
+        }
+        viewModel.error.observe(this) {
+            ErrorUtil.showError(this, it)
+        }
+    }
+
+    override fun initView() {
+        viewModel = ViewModelProvider(this).get(LoginViewModel::class.java)
+
+    }
+
+    override fun initControl() {
         binding.btnLogin.setOnClickListener(this)
     }
+
 
     override fun onClick(p0: View?) {
         when (p0?.id) {
@@ -33,7 +72,8 @@ class LoginActivity : AppCompatActivity(), View.OnClickListener {
                 if (binding.etAcMobileNumber.text.toString().isNullOrEmpty()) {
                     showToast("Enter mobile number")
                 } else if (isValidMobileNumber(binding.etAcMobileNumber.text.toString().trim())) {
-                    startActivity(Intent(this, OtpActivity::class.java))
+                    hitLoginApi()
+
                 } else {
                     showToast("Enter valid mobile number")
                 }
@@ -41,9 +81,22 @@ class LoginActivity : AppCompatActivity(), View.OnClickListener {
         }
     }
 
+    private fun hitLoginApi() {
+        if (NetworkUtil.isConnectionAvailable(this)) {
+            viewModel.login(
+                request = LoginRequest(
+                    countryCode = binding.etCode.selectedCountryCodeWithPlus,
+                    phoneNumber = binding.etAcMobileNumber.text.toString().trim()
+                )
+            )
+        } else {
+            checkInternet()
+        }
+    }
+
     fun isValidMobileNumber(mobileNumber: String): Boolean {
         // Check if the mobile number is 10 digits long and starts with valid digits
-        val mobileNumberPattern = "^[6-9]\\d{9}\$".toRegex()
+        val mobileNumberPattern = "^[0-9]\\d{9}\$".toRegex()
 
         return mobileNumber.matches(mobileNumberPattern)
     }

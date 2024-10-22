@@ -9,15 +9,24 @@ import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import androidx.lifecycle.ViewModelProvider
 import com.cakecom.R
 import com.cakecom.databinding.ActivityProfileBinding
+import com.cakecom.request.completeProfileRequest
 import com.cakecom.utils.SharedPreference
+import com.cakecom.utils.checkInternet
 import com.cakecom.utils.showToast
 import com.cakecom.utils.statusBarTransparent
+import com.cakecom.viewModels.LoginViewModel
+import com.user.busbooking.utils.ErrorUtil
+import com.user.chor.utils.NetworkUtil
+import com.user.chor.utils.ProgressDialogUtils
 
 class ProfileActivity : AppCompatActivity(), View.OnClickListener {
+    lateinit var viewModel:LoginViewModel
     lateinit var binding: ActivityProfileBinding
     var isCheckBoxChecked = false
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         binding = ActivityProfileBinding.inflate(layoutInflater)
@@ -25,6 +34,26 @@ class ProfileActivity : AppCompatActivity(), View.OnClickListener {
         statusBarTransparent()
         initViews()
         initControll()
+        observer()
+    }
+
+    private fun observer() {
+        viewModel.completeProfileResponse.observe(this){
+            startActivity(Intent(this@ProfileActivity, HomeActivity::class.java))
+            finishAffinity()
+        }
+
+        viewModel.progress.observe(this) {
+            if (it) {
+                ProgressDialogUtils.getInstance().hideProgress()
+                ProgressDialogUtils.getInstance().showProgress(this, false)
+            } else {
+                ProgressDialogUtils.getInstance().hideProgress()
+            }
+        }
+        viewModel.error.observe(this) {
+            ErrorUtil.showError(this, it)
+        }
     }
 
     private fun initControll() {
@@ -34,7 +63,7 @@ class ProfileActivity : AppCompatActivity(), View.OnClickListener {
     }
 
     private fun initViews() {
-
+        viewModel=ViewModelProvider(this).get(LoginViewModel::class.java)
     }
 
     override fun onClick(p0: View?) {
@@ -50,12 +79,26 @@ class ProfileActivity : AppCompatActivity(), View.OnClickListener {
 
             R.id.tvSubmit -> {
                 if (validateForm()) {
-                    SharedPreference.get(this).profileComplete = "true"
-                    startActivity(Intent(this@ProfileActivity, HomeActivity::class.java))
+                    hitProfileApi()
+
                 }
             }
         }
 
+    }
+
+    private fun hitProfileApi() {
+        if (NetworkUtil.isConnectionAvailable(this)){
+            viewModel.completeProfile(
+                request = completeProfileRequest(
+                    email = binding.etvEmail.text.toString().trim(),
+                    firstName = binding.etvFirstName.text.toString(),
+                    lastName = binding.etvLastName.text.toString()
+                ), accesstoken = SharedPreference.get(this).accessToken?:""
+            )
+        }else{
+            checkInternet()
+        }
     }
 
     // Validation function

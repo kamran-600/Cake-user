@@ -271,7 +271,7 @@ class MainActivity : AppCompatActivity() {
                 dialog = CustomDialogFragment(
                     R.drawable.notification_access,
                     "Notification Permission Required",
-                    "We will need your Notification to give you better experience",
+                    "We will need your Notification access to give you better experience",
                     object : CustomDialogFragment.OnPermissionCheck {
                         override fun notAllowPermission(isPermissonAllow: String) {
                           //  showToast(isPermissonAllow)

@@ -79,10 +79,11 @@
         app:ccp_defaultLanguage="ENGLISH"
         app:ccp_defaultPhoneCode="968"
         app:ccp_excludedCountries="IL"
-        app:ccp_showArrow="false"
+        app:ccp_showArrow="true"
         app:ccp_showFlag="false"
         app:ccp_showNameCode="false"
         app:ccp_showPhoneCode="true"
+
         app:ccp_textSize="16sp"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintStart_toStartOf="parent"
@@ -90,10 +91,10 @@
 
         />
 
-    <androidx.appcompat.widget.AppCompatImageView
+   <!-- <androidx.appcompat.widget.AppCompatImageView
         android:id="@+id/etDropArrow"
         android:layout_width="13dp"
-        android:layout_height="7dp"
+        android:layout_height="10dp"
         android:layout_marginStart="20dp"
         android:layout_marginTop="1.5dp"
         android:layout_marginEnd="1dp"
@@ -103,7 +104,7 @@
         app:layout_constraintStart_toEndOf="@+id/etCode"
         app:layout_constraintTop_toTopOf="@+id/etCode"
         app:srcCompat="@drawable/ccp_ic_arrow_drop_down"
-        app:tint="#6C7278" />
+        app:tint="#6C7278" />-->
 
     <androidx.appcompat.widget.AppCompatEditText
         android:id="@+id/etAcMobileNumber"

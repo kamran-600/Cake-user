@@ -39,25 +39,6 @@ fun AppCompatActivity.showToast(msg: String) {
     Toast.makeText(this, msg, Toast.LENGTH_SHORT).show()
 }
 
-
-/*
- fun AppCompatActivity.showPermissionPopup(activity: Activity, imageResId: Int) {
-    // Create and show the dialog
-    val dialog = Dialog(activity)
-    dialog.setContentView(R.layout.popup_layout)
-
-    // Find the ImageView in the popup layout
-    val popupImageView: ImageView = dialog.findViewById(R.id.popupImageView)
-
-    // Set the image dynamically
-    popupImageView.setImageResource(imageResId)
-
-    // Show the dialog
-    dialog.show()
-
-    // You can change the image at runtime based on some event or condition
-    popupImageView.setOnClickListener {
-        // Change image dynamically (example: switching to another image)
-        popupImageView.setImageResource(R.drawable.image_two)
-    }
-}*/
+fun AppCompatActivity.checkInternet(){
+    Toast.makeText(this, "Check Internet Connection", Toast.LENGTH_SHORT).show()
+}

@@ -69,6 +69,9 @@ class SharedPreference(context: Context) {
     var profileComplete: String
         get() = preference["profileComplete", ""]!!
         set(value) = preference.set("profileComplete", value)
+    var accessToken: String
+        get() = preference["accessToken", ""]!!
+        set(value) = preference.set("accessToken", value)
 
 
     fun removePreferences() {
