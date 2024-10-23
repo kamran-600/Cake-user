@@ -157,7 +157,7 @@
             android:layout_marginHorizontal="15dp"
             android:background="@null"
             android:fontFamily="@font/nunitosansregular"
-            android:digits="qwertyuiopasdfghjklzxcvbnmQWERTYUIOPASDFGHJKLZXCVBNM~!@#$%^*()_+=|\}]{[:;?/,"
+            android:digits="qwertyuiopasdfghjklzxcvbnmQWERTYUIOPASDFGHJKLZXCVBNM~!@#$%^*()_+=|\}]{[:;?./,1234567890"
             android:hint="Email Address"
             android:inputType="text"
             android:lineHeight="21dp"

@@ -2,7 +2,9 @@ package com.cakecom.utils
 
 import android.app.Activity
 import android.app.Dialog
+import android.content.Context
 import android.graphics.Color
+import android.location.LocationManager
 import android.os.Build
 import android.view.View
 import android.view.Window
@@ -23,7 +25,10 @@ fun AppCompatActivity.statusBarTransparent() {
     }
 }
 
-
+fun isGPSEnabled(context: Context): Boolean {
+    val locationManager = context.getSystemService(Context.LOCATION_SERVICE) as LocationManager
+    return locationManager.isProviderEnabled(LocationManager.GPS_PROVIDER)
+}
 fun AppCompatActivity.setStatusBarBlack() {
     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
         window.apply {

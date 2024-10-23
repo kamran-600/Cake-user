@@ -74,9 +74,9 @@ class LoginActivity : BaseActivity(), View.OnClickListener {
                 } else if (isValidMobileNumber(binding.etAcMobileNumber.text.toString().trim())) {
                     hitLoginApi()
 
-                } else {
+                } /*else {
                     showToast("Enter valid mobile number")
-                }
+                }*/
             }
         }
     }
@@ -97,21 +97,23 @@ class LoginActivity : BaseActivity(), View.OnClickListener {
     fun isValidMobileNumber(mobileNumber: String): Boolean {
         return when {
             mobileNumber.length < 7 -> {
-                showToast("Mobile number should be greater than 7 digits")
+                showToast("Mobile number should be of  minimum  7 digits long")
                 false
             }
+           /*
             mobileNumber.length > 15 -> {
                 showToast("Mobile number should not exceed 15 digits")
                 false
-            }
+            }*/
             else -> {
-                val mobileNumberPattern = "^[0-9]{7,15}\$".toRegex()
+                return true
+               /* val mobileNumberPattern = "^[0-9]{7,15}\$".toRegex()
                 if (!mobileNumber.matches(mobileNumberPattern)) {
                     showToast("Please enter a valid mobile number")
                     false
                 } else {
                     true
-                }
+                }*/
             }
         }
     }

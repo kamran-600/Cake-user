@@ -1,10 +1,13 @@
 package com.cakecom
 
+import BundleUtils.TAG
 import CustomDialogFragment
 import android.content.Intent
+import android.content.IntentSender.SendIntentException
 import android.content.pm.PackageManager
 import android.os.Build
 import android.os.Bundle
+import android.util.Log
 import android.widget.Toast
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
@@ -16,8 +19,16 @@ import com.cakecom.ui.LoginActivity
 import com.cakecom.ui.fragment.OnboardingFragment
 import com.cakecom.ui.fragment.ViewPagerAdapter
 import com.cakecom.utils.SharedPreference
-import com.cakecom.utils.showToast
 import com.cakecom.utils.statusBarTransparent
+import com.google.android.gms.common.api.ResolvableApiException
+import com.google.android.gms.location.LocationRequest
+import com.google.android.gms.location.LocationServices
+import com.google.android.gms.location.LocationSettingsRequest
+import com.google.android.gms.location.LocationSettingsResponse
+import com.google.android.gms.tasks.OnFailureListener
+import com.google.android.gms.tasks.OnSuccessListener
+import com.google.android.gms.tasks.Task
+
 
 class MainActivity : AppCompatActivity() {
     lateinit var binding: ActivityMainBinding
@@ -69,7 +80,9 @@ class MainActivity : AppCompatActivity() {
                         override fun tAllowPermission(isPermissonAllow: String) {
                           //  showToast(isPermissonAllow)
 
-                            checkLocationPermission()
+                            checkWhetherLocationSettingsAreSatisfied()
+
+                        //    checkLocationPermission()
 
 
                         }
@@ -120,10 +133,13 @@ class MainActivity : AppCompatActivity() {
 
     private fun checkLocationPermission() {
         when {
+
             ContextCompat.checkSelfPermission(this,android. Manifest.permission.ACCESS_FINE_LOCATION) == PackageManager.PERMISSION_GRANTED -> {
                 // Permission granted, show granted toast
               //  Toast.makeText(this, "Location Permission granted", Toast.LENGTH_SHORT).show()
                 //custom dialgoue for contacts
+
+
 
                 dialog = CustomDialogFragment(
                     R.drawable.contact_access,
@@ -330,4 +346,61 @@ class MainActivity : AppCompatActivity() {
             Toast.makeText(this, "Notification Permission Not Granted", Toast.LENGTH_SHORT).show()
         }
     }
+
+
+    private fun checkWhetherLocationSettingsAreSatisfied() {
+        val mLocationRequest: LocationRequest = LocationRequest.create()
+            .setPriority(LocationRequest.PRIORITY_HIGH_ACCURACY)
+            .setInterval(1000)
+            .setNumUpdates(2)
+
+        val builder = LocationSettingsRequest.Builder().addLocationRequest(mLocationRequest)
+        builder.setAlwaysShow(true)
+        builder.setNeedBle(true)
+        val client = LocationServices.getSettingsClient(this)
+        val task: Task<LocationSettingsResponse> = client.checkLocationSettings(builder.build())
+        task.addOnSuccessListener(
+            this,
+            OnSuccessListener<LocationSettingsResponse> { locationSettingsResponse ->
+                Log.d(
+                    TAG,
+                    "onSuccess() called with: locationSettingsResponse = [$locationSettingsResponse]"
+                )
+                //hasLocationPermission()
+            })
+        task.addOnFailureListener(this, OnFailureListener { e ->
+            Log.d(TAG, "onSuccess --> onFailure() called with: e = [$e]")
+            if (e is ResolvableApiException) {
+                // Location settings are not satisfied, but this can be fixed
+                // by showing the user a dialog.
+                try {
+                    // Show the dialog by calling startResolutionForResult(),
+                    // and check the result in onActivityResult().
+                    val resolvable = e as ResolvableApiException
+                    resolvable.startResolutionForResult(
+                        this@MainActivity,
+                        1111
+                    )
+                } catch (e: SendIntentException) {
+                    e.printStackTrace()
+                }
+            }
+        })
+    }
+
+    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+        super.onActivityResult(requestCode, resultCode, data)
+        if (requestCode ==1111) {
+
+            // Make sure the request was successful
+            if (resultCode == RESULT_OK) {
+
+                checkLocationPermission();
+
+            } else {
+                //User clicks No
+            }
+        }
+    }
+
 }

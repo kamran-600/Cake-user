@@ -62,7 +62,7 @@ class OtpActivity : BaseActivity() {
                 startActivity(Intent(this,ProfileActivity::class.java))
                 finishAffinity()
             }else{
-                showToast("Login Successfully")
+                showToast("Login Successfully!")
                 startActivity(Intent(this,HomeActivity::class.java))
                 finishAffinity()
             }
