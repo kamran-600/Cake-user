@@ -91,7 +91,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginHorizontal="20dp"
-            android:layout_marginTop="-16dp"
+
             android:background="@drawable/bg_outline_red33"
             android:drawableEnd="@drawable/search"
             android:drawablePadding="10dp"

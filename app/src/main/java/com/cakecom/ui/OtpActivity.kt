@@ -53,14 +53,16 @@ class OtpActivity : BaseActivity() {
         viewModel.otpResponse.observe(this){
 
             // SharedPreference.get(this).profileComplete =   it.data?.isProfileCompleted.toString()
-            showToast("Login Successfully")
+
             sharedPreference.accessToken=it.data?.accessToken?:""
             SharedPreference.get(this).loginIN="true"
 
             if (it.data?.isProfileCompleted==false){
+               // showToast("Registration  Successfully")
                 startActivity(Intent(this,ProfileActivity::class.java))
                 finishAffinity()
             }else{
+                showToast("Login Successfully")
                 startActivity(Intent(this,HomeActivity::class.java))
                 finishAffinity()
             }

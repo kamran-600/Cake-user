@@ -113,6 +113,12 @@ class ProfileActivity : AppCompatActivity(), View.OnClickListener {
             // binding.etvFirstName.requestFocus()
             return false
         }
+        if (binding.etvFirstName.text.toString().length<2) {
+            showToast("First Name should be more than 2 digit")
+            //binding.etvFirstName.error = "First Name is required"
+            // binding.etvFirstName.requestFocus()
+            return false
+        }
 
         if (binding.etvLastName.text.toString().isEmpty()) {
             showToast("Last Name is required")
@@ -120,6 +126,13 @@ class ProfileActivity : AppCompatActivity(), View.OnClickListener {
             /*binding.etvLastName.error = "Last Name is required"
             binding.etvLastName.requestFocus()
             */
+            return false
+        }
+
+        if (binding.etvLastName.text.toString().length<2) {
+            showToast("Last Name should be more than 2 digit")
+            //binding.etvFirstName.error = "First Name is required"
+            // binding.etvFirstName.requestFocus()
             return false
         }
 
