@@ -95,9 +95,24 @@ class LoginActivity : BaseActivity(), View.OnClickListener {
     }
 
     fun isValidMobileNumber(mobileNumber: String): Boolean {
-        // Check if the mobile number is 10 digits long and starts with valid digits
-        val mobileNumberPattern = "^[0-9]\\d{9}\$".toRegex()
-
-        return mobileNumber.matches(mobileNumberPattern)
+        return when {
+            mobileNumber.length < 7 -> {
+                showToast("Mobile number should be greater than 7 digits")
+                false
+            }
+            mobileNumber.length > 15 -> {
+                showToast("Mobile number should not exceed 15 digits")
+                false
+            }
+            else -> {
+                val mobileNumberPattern = "^[0-9]{7,15}\$".toRegex()
+                if (!mobileNumber.matches(mobileNumberPattern)) {
+                    showToast("Please enter a valid mobile number")
+                    false
+                } else {
+                    true
+                }
+            }
+        }
     }
 }

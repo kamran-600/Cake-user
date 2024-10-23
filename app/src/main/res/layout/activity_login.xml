@@ -77,7 +77,7 @@
         app:ccpDialog_showFlag="true"
         app:ccp_contentColor="#2A2A2A"
         app:ccp_defaultLanguage="ENGLISH"
-        app:ccp_defaultPhoneCode="968"
+        app:ccp_defaultPhoneCode="965"
         app:ccp_excludedCountries="IL"
         app:ccp_showArrow="true"
         app:ccp_showFlag="false"

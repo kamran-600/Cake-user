@@ -63,11 +63,11 @@ class MainActivity : AppCompatActivity() {
                     "We will need your location to give you better experience",
                     object : CustomDialogFragment.OnPermissionCheck {
                         override fun notAllowPermission(isPermissonAllow: String) {
-                            showToast(isPermissonAllow)
+                           // showToast(isPermissonAllow)
                         }
 
                         override fun tAllowPermission(isPermissonAllow: String) {
-                            showToast(isPermissonAllow)
+                          //  showToast(isPermissonAllow)
 
                             checkLocationPermission()
 

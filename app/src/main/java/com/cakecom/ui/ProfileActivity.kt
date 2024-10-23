@@ -103,6 +103,9 @@ class ProfileActivity : AppCompatActivity(), View.OnClickListener {
 
     // Validation function
     fun validateForm(): Boolean {
+        val emailRegex = Regex("^[A-Za-z0-9+_.-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,6}$")
+       // val emailRegex = Regex("^[_A-Za-z0-9-\\\\+]+(\\\\.[_A-Za-z0-9-]+)*@\" + \"[A-Za-z0-9-]+(\\\\.[A-Za-z0-9]+)*(\\\\.[A-Za-z]{2,})\$")
+
         if (binding.etvFirstName.text.toString().isEmpty()) {
             showToast("First Name is required")
             //binding.etvFirstName.error = "First Name is required"
@@ -125,9 +128,7 @@ class ProfileActivity : AppCompatActivity(), View.OnClickListener {
                   binding.etvEmail.requestFocus()
             */
             return false
-        } else if (!Patterns.EMAIL_ADDRESS.matcher(binding.etvEmail.text.toString().trim())
-                .matches()
-        ) {
+        }  else if (!emailRegex.matches(binding.etvEmail.text.toString().trim())) {
             showToast("Please enter a valid email address")
             return false
         }

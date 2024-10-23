@@ -43,7 +43,7 @@ class OtpActivity : BaseActivity() {
 
     private fun observer() {
         viewModel.resendOtpResponse.observe(this){
-            showToast(it.message.toString())
+
             accessToken=it.data?.accessToken?:""
         }
         viewModel.otpResponse.observe(this){
@@ -52,7 +52,7 @@ class OtpActivity : BaseActivity() {
 
             sharedPreference.accessToken=it.data?.accessToken?:""
 
-            //SharedPreference.get(this).loginIN="true"
+            SharedPreference.get(this).loginIN="true"
 
             if (it.data?.isProfileCompleted==false){
                 startActivity(Intent(this,ProfileActivity::class.java))
@@ -93,7 +93,7 @@ class OtpActivity : BaseActivity() {
                   accessToken = SharedPreference.get(this).accessToken
 
               )*/
-            binding.timeValue.text="Resend"
+            binding.timeValue.text="Resend OTP"
             //   binding.tvTimeClock.isVisible=true
             startTimer()
 
@@ -134,7 +134,7 @@ class OtpActivity : BaseActivity() {
     private fun startTimer() {
         binding.tvResendOTP.isClickable = false
 
-        timer = object : CountDownTimer(5000, 1000) {
+        timer = object : CountDownTimer(30000, 1000) {
 
             override fun onTick(millisUntilFinished: Long) {
                 // time--
@@ -148,7 +148,7 @@ class OtpActivity : BaseActivity() {
             override fun onFinish() {
                 // binding.tvTimeClock.visibility = View.GONE
                 //   binding.tvTimeClock.isVisible=false
-                binding.timeValue.text="Resend "
+                binding.timeValue.text="Resend OTP "
                 binding.timeValue.isClickable = true
 
             }
