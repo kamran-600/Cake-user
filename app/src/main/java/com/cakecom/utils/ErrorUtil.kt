@@ -53,21 +53,21 @@ object ErrorUtil {
                     when (throwable.code()) {
 
                         400 -> {
-                            //displayErrorMessage(context, throwable)
+                            displayError(context, throwable)
                         }
 
                         401 -> {
                          //   showDialogBy(context)
-                            Toast.makeText(context, throwable.message, Toast.LENGTH_SHORT).show()
+                            displayError(context, throwable)
 
                         }
 
                         in 402..499 -> {
-                            Toast.makeText(context, throwable.message, Toast.LENGTH_SHORT).show()
+                            displayError(context, throwable)
                         }
 
                         in 500..599 -> {
-                            Toast.makeText(context, throwable.message, Toast.LENGTH_SHORT).show()
+                            displayError(context, throwable)
 
                         }
 
@@ -87,26 +87,7 @@ object ErrorUtil {
     }
 
 
-    fun displayError(context: Context, exception: HttpException) {
-        Log.i(TAG, "displayError()")
-        try {
-            val errorBody = getGsonInstance().fromJson(
-                exception.response()!!.errorBody()?.charStream(),
-                ErrorBean::class.java
-            )
-            /*   context.startActivity(Intent(context, LoginActivity::class.java))
-               (context as AppCompatActivity).finishAffinity()*/
 
-            //   Toast.makeText(context, errorBody.message, Toast.LENGTH_SHORT).show()
-
-        } catch (e: Exception) {
-            Log.e("MyExceptions", e.message!!)
-            Toast.makeText(
-                context, "error_exception",
-                Toast.LENGTH_SHORT
-            ).show()
-        }
-    }
 
 
   /*  private fun showDialogBy(context: Context) {
@@ -138,5 +119,22 @@ object ErrorUtil {
         }
 
     }*/
+
+    fun displayError(context: Context, exception: HttpException) {
+        Log.i(TAG, "displayError()")
+        try {
+            val errorBody = getGsonInstance().fromJson(
+                exception.response()?.errorBody()?.charStream(),
+                ErrorBean::class.java // Make sure you have this data class
+            )
+
+            // Show the error message in a Toast
+            Toast.makeText(context, errorBody.message, Toast.LENGTH_SHORT).show()
+
+        } catch (e: Exception) {
+            Log.e("MyExceptions", e.message!!)
+            Toast.makeText(context, context.getString(R.string.something_went_wrong), Toast.LENGTH_SHORT).show()
+        }
+    }
 }
 

@@ -33,7 +33,7 @@ class SplashActivity : AppCompatActivity() {
         }else if (SharedPreference.get(this).introScreen==""){
             triggerAfter3000MiliSeconds(MainActivity())
         }else if (SharedPreference.get(this).loginIN=="true"){
-            triggerAfter3000MiliSeconds(HomeActivity())
+            triggerAfter3000MiliSeconds(LoginActivity())
         }
         else{
             triggerAfter3000MiliSeconds(LoginActivity())

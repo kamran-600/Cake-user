@@ -108,6 +108,7 @@
         android:gravity="center"
         android:text="@string/resend_otp_in_90s"
         android:textColor="@color/black"
+
         android:textSize="12sp"
         app:layout_constraintStart_toStartOf="@+id/pinview"
         app:layout_constraintTop_toBottomOf="@id/pinview" />
@@ -117,11 +118,11 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:textColor="@color/red"
-        app:layout_constraintTop_toTopOf="@+id/tvResendOTP"
-        app:layout_constraintStart_toEndOf="@+id/tvResendOTP"
-        app:layout_constraintBottom_toBottomOf="@+id/tvResendOTP"
+        android:layout_marginTop="20dp"
 
-        />
+        app:layout_constraintStart_toEndOf="@+id/tvResendOTP"
+
+        app:layout_constraintTop_toBottomOf="@+id/pinview" />
 
 
     <androidx.appcompat.widget.AppCompatTextView

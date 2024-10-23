@@ -7,6 +7,7 @@ import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import androidx.core.view.isVisible
 import androidx.lifecycle.ViewModelProvider
 import com.cakecom.R
 import com.cakecom.databinding.ActivityOtpBinding
@@ -16,10 +17,12 @@ import com.cakecom.utils.checkInternet
 import com.cakecom.utils.showToast
 import com.cakecom.utils.statusBarTransparent
 import com.cakecom.viewModels.LoginViewModel
+import com.google.gson.Gson
 import com.user.busbooking.utils.ErrorUtil
 import com.user.chor.utils.NetworkUtil
 import com.user.chor.utils.ProgressDialogUtils
 import com.user.nuzul.base.BaseActivity
+import retrofit2.adapter.rxjava2.HttpException
 
 class OtpActivity : BaseActivity() {
     lateinit var binding:ActivityOtpBinding
@@ -44,14 +47,14 @@ class OtpActivity : BaseActivity() {
     private fun observer() {
         viewModel.resendOtpResponse.observe(this){
 
+
             accessToken=it.data?.accessToken?:""
         }
         viewModel.otpResponse.observe(this){
 
             // SharedPreference.get(this).profileComplete =   it.data?.isProfileCompleted.toString()
-
+            showToast("Login Successfully")
             sharedPreference.accessToken=it.data?.accessToken?:""
-
             SharedPreference.get(this).loginIN="true"
 
             if (it.data?.isProfileCompleted==false){
@@ -72,7 +75,23 @@ class OtpActivity : BaseActivity() {
             }
         }
         viewModel.error.observe(this) {
-            ErrorUtil.showError(this, it)
+
+            (it as HttpException).response()?.code()
+            if ((it as HttpException).response()?.code() == 401) {
+                showToast(it.message.toString())
+            } else {
+                //  showToast(it.message.toString())
+            }
+            (it as HttpException).response()?.code()
+            if ( (it as HttpException).response()?.code()==400){
+                showToast("Invalid OTP")
+                // ErrorUtil.DailogueSessionExpire(this)
+            }else{
+                showToast(it.message.toString())
+            }
+
+
+
         }
     }
 
@@ -85,6 +104,7 @@ class OtpActivity : BaseActivity() {
     override fun initControl() {
         binding.ivBack.setOnClickListener { finish() }
         binding.timeValue.setOnClickListener{
+            binding.tvResendOTP.isVisible=true
             hitresendOtp()
             startTimer()
         }
@@ -94,7 +114,7 @@ class OtpActivity : BaseActivity() {
 
               )*/
             binding.timeValue.text="Resend OTP"
-            //   binding.tvTimeClock.isVisible=true
+             binding.tvResendOTP.isVisible=false
             startTimer()
 
         }
@@ -150,6 +170,7 @@ class OtpActivity : BaseActivity() {
                 //   binding.tvTimeClock.isVisible=false
                 binding.timeValue.text="Resend OTP "
                 binding.timeValue.isClickable = true
+                binding.tvResendOTP.isVisible=false
 
             }
         }.start()
