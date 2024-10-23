@@ -1,12 +1,15 @@
 package com.cakecom.ui.fragment
 
+import android.content.Intent
 import android.os.Bundle
+import android.util.Log
 import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import com.cakecom.R
 import com.cakecom.databinding.FragmentHomeBinding
+import com.cakecom.ui.LoginActivity
 import com.cakecom.ui.adapters.AnniversaryCollectionAdapter
 import com.cakecom.ui.adapters.TrendingCollectionAdapter
 import com.cakecom.ui.adapters.ValentineCollectionAdapter
@@ -27,6 +30,12 @@ class HomeFragment : Fragment() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
+
+        binding.ivNotification.setOnClickListener {
+            startActivity(Intent(requireContext(),LoginActivity::class.java))
+            requireActivity().finishAffinity()
+
+        }
         //View Pager setup
         binding.viewPager.adapter = ViewPagerAdapterHomeScreen()
         binding.dotIndicator.attachTo(binding.viewPager)
@@ -55,5 +64,7 @@ class HomeFragment : Fragment() {
         binding.ivCake.performClick()
 
     }
+
+
 
 }

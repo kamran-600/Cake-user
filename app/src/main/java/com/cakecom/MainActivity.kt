@@ -68,6 +68,8 @@ class MainActivity : AppCompatActivity() {
                 binding.viewPager.currentItem += 1
             } else {
 //Location permission dialgoue
+
+
                 dialog = CustomDialogFragment(
                     R.drawable.location_access,
                     "Location Permission Required",
@@ -82,7 +84,7 @@ class MainActivity : AppCompatActivity() {
 
                             checkWhetherLocationSettingsAreSatisfied()
 
-                        //    checkLocationPermission()
+                           checkLocationPermission()
 
 
                         }

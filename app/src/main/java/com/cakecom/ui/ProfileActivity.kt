@@ -39,7 +39,8 @@ class ProfileActivity : AppCompatActivity(), View.OnClickListener {
 
     private fun observer() {
         viewModel.completeProfileResponse.observe(this){
-            showToast("Registration Successfully!")
+            SharedPreference.get(this).profileComplete="true"
+            showToast("Registered Successfully!")
             startActivity(Intent(this@ProfileActivity, HomeActivity::class.java))
             finishAffinity()
         }
