@@ -3,8 +3,10 @@ import com.cakecom.request.OtpResquest
 import com.cakecom.request.completeProfileRequest
 import com.cakecom.response.LoginResponse
 import com.cakecom.response.OtpResponse
+import com.cakecom.response.ProductBySubCategory
 import com.cakecom.response.ResponseGroupByCategory
 import com.cakecom.response.completeProfileResponse
+import com.cakecom.response.getSubCategoryByCategoryResponse
 import com.cakecom.response.resendOtpResponse
 import io.reactivex.Observable
 import okhttp3.MultipartBody
@@ -44,8 +46,25 @@ interface ApiInterface {
     fun resendOtp(
         @Header ("accesstoken") accesstoken:String,
     ):Observable<resendOtpResponse>
+
     @GET(ConstantsUtil.groupByCategory)
-    fun groupByCategory():Observable<ResponseGroupByCategory>
+    fun groupByCategory(
+        @Header ("accesstoken") accesstoken:String,
+        @Query ("type") type:String
+    ):Observable<ResponseGroupByCategory>
+
+    @GET(ConstantsUtil.getSubCategoryByCategory)
+    fun getSubCategoryByCategory(
+        @Header ("accesstoken") accesstoken:String,
+        @Path ("id") id:String
+    ):Observable<getSubCategoryByCategoryResponse>
+
+    @GET(ConstantsUtil.getProductBySubCategory)
+    fun getProductBySubCategory(
+        @Header ("accesstoken") accesstoken:String,
+        @Path ("id") id:String,
+        @Query ("subcategory") subcategory:String
+    ):Observable<ProductBySubCategory>
 
 
 

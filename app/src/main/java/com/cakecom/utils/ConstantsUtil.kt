@@ -9,8 +9,10 @@ object ConstantsUtil {
     const val login="api/v1/user/auth/login"
     const val otp="api/v1/user/auth/validate/login/otp"
     const val completeProfile="api/v1/user/auth/complete/profile"
-    const val groupByCategory="api/v1/user/products/group-by-category"
     const val resendOtp="api/v1/user/auth/resendOtp"
+    const val groupByCategory="api/v1/user/products/groupByCategory"
+    const val getSubCategoryByCategory="api/v1/user/products/getSubCategoryByCategory/{id}"
+    const val getProductBySubCategory="api/v1/user/products/getByCategory/{id}"
 
 
     const val PASSWORD_PATTERN =

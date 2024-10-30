@@ -12,6 +12,7 @@ import android.view.WindowManager
 import android.widget.ImageView
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
+import androidx.fragment.app.Fragment
 import com.cakecom.R
 
 fun AppCompatActivity.statusBarTransparent() {
@@ -43,7 +44,13 @@ fun AppCompatActivity.setStatusBarBlack() {
 fun AppCompatActivity.showToast(msg: String) {
     Toast.makeText(this, msg, Toast.LENGTH_SHORT).show()
 }
+fun Fragment.showToast(msg: String) {
+    Toast.makeText(requireContext(), msg, Toast.LENGTH_SHORT).show()
+}
 
 fun AppCompatActivity.checkInternet(){
     Toast.makeText(this, "Check Internet Connection", Toast.LENGTH_SHORT).show()
+}
+fun Fragment.checkInternet(){
+    Toast.makeText(context, "Check Internet Connection", Toast.LENGTH_SHORT).show()
 }

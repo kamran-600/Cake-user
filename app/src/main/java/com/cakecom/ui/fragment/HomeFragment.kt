@@ -1,24 +1,65 @@
 package com.cakecom.ui.fragment
 
+import android.Manifest
 import android.content.Intent
+import android.content.pm.PackageManager
+import android.location.Address
+import android.location.Geocoder
+import android.location.Location
 import android.os.Bundle
 import android.util.Log
 import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import androidx.appcompat.app.AppCompatActivity.RESULT_OK
+import androidx.core.app.ActivityCompat
+import androidx.core.content.ContextCompat
+import androidx.core.view.isVisible
+import androidx.lifecycle.ViewModelProvider
 import com.cakecom.R
 import com.cakecom.databinding.FragmentHomeBinding
+import com.cakecom.ui.AllCatgoryActivity
+import com.cakecom.ui.LocationActivity
 import com.cakecom.ui.LoginActivity
-import com.cakecom.ui.adapters.AnniversaryCollectionAdapter
-import com.cakecom.ui.adapters.TrendingCollectionAdapter
-import com.cakecom.ui.adapters.ValentineCollectionAdapter
+import com.cakecom.ui.adapters.CategoryAdapter
 import com.cakecom.ui.adapters.ViewPagerAdapterHomeScreen
+import com.cakecom.utils.SharedPreference
+import com.cakecom.utils.checkInternet
+import com.cakecom.utils.showToast
+import com.cakecom.viewModels.HomeViewModel
+import com.google.android.gms.location.FusedLocationProviderClient
+import com.google.android.gms.location.LocationServices
+import com.google.android.gms.maps.model.LatLng
+import com.user.busbooking.utils.ErrorUtil
+import com.user.chor.utils.NetworkUtil
+import com.user.chor.utils.ProgressDialogUtils
+import java.io.IOException
 
 
-class HomeFragment : Fragment() {
+class HomeFragment : Fragment(), View.OnClickListener {
 
     private lateinit var binding: FragmentHomeBinding
+    lateinit var viewModel: HomeViewModel
+    var countryName: String? = null
+    var fullAddress: String? = null
+    var postalCode: String? = null
+    var locale: String? = null
+    var state: String? = null
+    var district: String? = null
+    var locality: String? = null
+    var latitude: Double?= 0.0
+    var longitude: Double?= 0.0
+
+    var city: String = ""
+    var pinCode: String = ""
+    var categoryAdapter: CategoryAdapter? = null
+    private var selectedLatitute: Double? = 0.0
+    private var selectedLongitute: Double? = 0.0
+    private lateinit var fusedLocationClient: FusedLocationProviderClient
+    private val locationPermissionCode = 1000
+
+    private var type = "cake"
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
         savedInstanceState: Bundle?
@@ -30,41 +71,243 @@ class HomeFragment : Fragment() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
+        initViews()
+        initControll()
+        observer()
 
-        binding.ivNotification.setOnClickListener {
-            startActivity(Intent(requireContext(),LoginActivity::class.java))
-            requireActivity().finishAffinity()
 
+    }
+
+    private fun observer() {
+        viewModel.responseGroupByCategory.observe(viewLifecycleOwner) {
+            it.data?.let {
+                if (it.size == 0) {
+                    binding.nodata.isVisible = true
+                    binding.rvCategory.isVisible = false
+                } else {
+                    binding.nodata.isVisible = false
+                    binding.rvCategory.isVisible = true
+                    categoryAdapter = CategoryAdapter(it, object : CategoryAdapter.Click {
+                        override fun onClickSeeAll(position: Int, id: String) {
+                            startActivity(
+                                Intent(
+                                    requireContext(),
+                                    AllCatgoryActivity::class.java
+                                ).apply {
+                                    putExtra("idForSubCategory", id)
+                                })
+                        }
+                    })
+
+                    binding.rvCategory.adapter = categoryAdapter
+                }
+
+
+            }
         }
-        //View Pager setup
+        viewModel.progress.observe(viewLifecycleOwner) {
+            if (it) {
+                ProgressDialogUtils.getInstance().hideProgress()
+                ProgressDialogUtils.getInstance().showProgress(requireContext(), false)
+            } else {
+                ProgressDialogUtils.getInstance().hideProgress()
+            }
+        }
+        viewModel.error.observe(viewLifecycleOwner) {
+            ErrorUtil.showError(requireContext(), it)
+        }
+    }
+
+    private fun initViews() {
+        viewModel = ViewModelProvider(this).get(HomeViewModel::class.java)
+        fusedLocationClient = LocationServices.getFusedLocationProviderClient(requireContext())
+
+        // Check for location permission
+        if (ContextCompat.checkSelfPermission(
+                requireContext(),
+                android.Manifest.permission.ACCESS_FINE_LOCATION
+            ) == PackageManager.PERMISSION_GRANTED
+        ) {
+            getLastLocation()
+        } else {
+            ActivityCompat.requestPermissions(
+                requireActivity(),
+                arrayOf(android.Manifest.permission.ACCESS_FINE_LOCATION),
+                locationPermissionCode
+            )
+        }
+
+        hitCategoryApi(type)
         binding.viewPager.adapter = ViewPagerAdapterHomeScreen()
         binding.dotIndicator.attachTo(binding.viewPager)
-
-        //Selector setup
-        binding.ivCake.setOnClickListener {
-            binding.tvValentineCollection.text="Birthday Collection"
-            binding.tvAnniversaryCollection.text="Cartoon Collection"
-            binding.tvTrendingCollection.text="Retor Collection"
-            binding.rvValentineCollection.adapter = ValentineCollectionAdapter(R.drawable.birthday_cake)
-            binding.rvAnniversaryCollection.adapter = AnniversaryCollectionAdapter(R.drawable.image_two)
-            binding.rvTrendingCollection.adapter = TrendingCollectionAdapter(R.drawable.image_two)
-            binding.ivFlower.isSelected = false
-            it.isSelected = true
-        }
-        binding.ivFlower.setOnClickListener {
-            binding.tvValentineCollection.text="Valentine Collection"
-            binding.tvAnniversaryCollection.text="Anniversary Collection"
-            binding.tvTrendingCollection.text="Trending Collection"
-            binding.rvValentineCollection.adapter = ValentineCollectionAdapter(R.drawable.image_two)
-            binding.rvAnniversaryCollection.adapter = AnniversaryCollectionAdapter(R.drawable.image_two)
-            binding.rvTrendingCollection.adapter = TrendingCollectionAdapter(R.drawable.image_two)
-            binding.ivCake.isSelected = false
-            it.isSelected = true
-        }
-        binding.ivCake.performClick()
 
     }
 
 
+    private fun initControll() {
+
+        binding.ivCake.setOnClickListener(this)
+        binding.ivFlower.setOnClickListener(this)
+        binding.ivNotification.setOnClickListener(this)
+        binding.ivYourLocation.setOnClickListener(this)
+    }
+
+    override fun onClick(p0: View?) {
+        when (p0?.id) {
+            R.id.ivYourLocation -> {
+                val intent = Intent(requireContext(), LocationActivity::class.java).apply {
+                    putExtra("ChangeLocation", "ChangeLocation")
+                    putExtra("latitude", selectedLatitute)
+                    putExtra("longitute", selectedLongitute)
+                    putExtra("selectedAddress",binding.tvSectorNoida.text.toString())
+                }
+                startActivityForResult(intent, 786)
+
+            }
+
+            R.id.ivCake -> {
+                type = "cake"
+
+                hitCategoryApi(type)
+
+            }
+
+            R.id.ivFlower -> {
+                type = "flower"
+
+                hitCategoryApi(type)
+
+            }
+
+            R.id.ivNotification -> {
+                startActivity(Intent(requireContext(), LoginActivity::class.java))
+                requireActivity().finishAffinity()
+            }
+        }
+
+    }
+
+    private fun hitCategoryApi(type: String) {
+        if (NetworkUtil.isConnectionAvailable(requireContext())) {
+            viewModel.groupByCategory(
+                type = type,
+                accesstoken = SharedPreference.get(requireContext()).accessToken
+            )
+        } else {
+            checkInternet()
+        }
+    }
+
+    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+        super.onActivityResult(requestCode, resultCode, data)
+        if (requestCode == 786) {
+            if (resultCode == RESULT_OK) {
+
+                if (data != null) {
+                    Log.d("data->", "onActivityResult: $data")
+                }
+                if (data != null) {
+
+                    binding.tvSectorNoida.text = data.getStringExtra("fullAddress") ?: ""
+
+                    selectedLatitute =
+                        data.getStringExtra("latitude")?.toString()?.toDouble() ?: 0.0
+                    selectedLongitute =
+                        data.getStringExtra("longitude")?.toString()?.toDouble() ?: 0.0
+                    /*    binding.etStreetNo.setText(data.getStringExtra("fullAddress") ?: "")
+                        binding.etVillage.setText(data.getStringExtra("city") ?: "")
+                        binding.etDistrict.setText(data.getStringExtra("district") ?: "")
+                        binding.etState.setText(data.getStringExtra("state") ?: ""*/
+
+                }
+            }
+        }
+    }
+
+    private fun getLastLocation() {
+        if (ActivityCompat.checkSelfPermission(
+                requireContext(),
+                Manifest.permission.ACCESS_FINE_LOCATION
+            ) != PackageManager.PERMISSION_GRANTED && ActivityCompat.checkSelfPermission(
+                requireActivity(),
+                Manifest.permission.ACCESS_COARSE_LOCATION
+            ) != PackageManager.PERMISSION_GRANTED
+        ) {
+            return
+        }
+        fusedLocationClient.lastLocation
+            .addOnSuccessListener { location: Location? ->
+                if (location != null) {
+                    selectedLatitute = location.latitude
+                    selectedLongitute = location.longitude
+                    // Use the latitude and longitude as needed
+                    println("Current location: Latitude: $selectedLatitute, Longitude: $selectedLongitute")
+                    getAddress(LatLng(selectedLatitute ?: 0.0, selectedLongitute ?: 0.0))
+
+                } else {
+                    // Handle null location
+                    println("Location not available")
+                }
+            }
+    }
+
+    override fun onRequestPermissionsResult(
+        requestCode: Int,
+        permissions: Array<out String>,
+        grantResults: IntArray
+    ) {
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults)
+        if (requestCode == locationPermissionCode && grantResults.isNotEmpty() && grantResults[0] == PackageManager.PERMISSION_GRANTED) {
+            getLastLocation()
+        }
+    }
+
+    private fun getAddress(latLng: LatLng): String {
+        // 1
+        val geocoder = Geocoder(requireContext())
+        val addresses: List<Address>?
+        val address: Address?
+        var addressText = ""
+
+        try {
+            // 2
+            addresses = geocoder.getFromLocation(latLng.latitude, latLng.longitude, 1)
+            // 3
+            if (!addresses.isNullOrEmpty()) {
+                address = addresses[0]
+                binding.tvSectorNoida.text = address.getAddressLine(0)
+
+                for (i in 0 until address.maxAddressLineIndex) {
+                    addressText += if (i == 0) address.getAddressLine(i) else "\n" + address.getAddressLine(
+                        i
+                    )
+                }
+
+                selectedLatitute = addresses[0].latitude
+                selectedLongitute = addresses[0].longitude
+                /* state = addresses[0].adminArea.toString()
+                 locale = addresses[0].locale.toString()
+                 locality = addresses[0].subLocality
+                 latitude = addresses[0].latitude.toString()
+                 longitude = addresses[0].longitude.toString()
+                 fullAddress = address.getAddressLine(0)
+                 countryName = addresses[0].countryName
+                 district = addresses[0].subAdminArea
+                 city = addresses[0].locality*/
+
+
+                Log.i("TAG", "Manishlocale: " + locale)
+
+                if (address.postalCode != null) {
+                    pinCode = address.postalCode
+                }
+
+            }
+        } catch (e: IOException) {
+            Log.e("MapsActivity", e.localizedMessage)
+        }
+
+        return addressText
+    }
 
 }

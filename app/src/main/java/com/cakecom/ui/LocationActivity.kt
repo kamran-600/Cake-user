@@ -1,0 +1,238 @@
+package com.cakecom.ui
+
+import android.app.Activity
+import android.content.Intent
+import android.content.pm.PackageManager
+import android.location.Address
+import android.location.Geocoder
+import android.location.Location
+import android.os.Bundle
+import android.util.Log
+import androidx.core.app.ActivityCompat
+import com.cakecom.R
+import com.cakecom.databinding.ActivityLocationBinding
+import com.cakecom.utils.GPSTracker1
+import com.google.android.gms.location.FusedLocationProviderClient
+import com.google.android.gms.location.LocationServices
+import com.google.android.gms.maps.CameraUpdateFactory
+import com.google.android.gms.maps.GoogleMap
+import com.google.android.gms.maps.OnMapReadyCallback
+import com.google.android.gms.maps.SupportMapFragment
+import com.google.android.gms.maps.model.LatLng
+import com.google.android.gms.maps.model.Marker
+import com.google.android.gms.maps.model.MarkerOptions
+import com.google.android.libraries.places.api.Places
+import com.user.nuzul.base.BaseActivity
+import java.io.IOException
+
+class LocationActivity : BaseActivity(), OnMapReadyCallback,
+    GoogleMap.OnMarkerClickListener {
+
+    lateinit var binding: ActivityLocationBinding
+    private var mFusedLocationClient: FusedLocationProviderClient? = null
+    private lateinit var fusedLocationClient: FusedLocationProviderClient
+    private lateinit var lastLocation: Location
+    private var mMap: GoogleMap? = null
+    var liveLocation: GPSTracker1? = null
+
+    var countryName: String? = null
+    var fullAddress: String? = null
+    var postalCode: String? = null
+    var locale: String? = null
+    var state: String? = null
+    var district: String? = null
+    var locality: String? = null
+    var latitude: Double? =0.0
+    var longitude: Double? = 0.0
+    var city: String = ""
+    var pinCode: String = ""
+
+    companion object {
+        private const val LOCATION_PERMISSION_REQUEST_CODE = 1
+    }
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        binding = ActivityLocationBinding.inflate(layoutInflater)
+        setContentView(binding.root)
+        initView()
+        initControl()
+
+    }
+
+    override fun initView() {
+        Places.initialize(getApplicationContext(), "AIzaSyBjxmWZmWFgU3yusr7_WZQBQFP9Sw0eFMQ")
+        liveLocation = GPSTracker1(this, this)
+        latitude=intent.getDoubleExtra("latitude",0.0)
+        longitude=intent.getDoubleExtra("longitute",0.0)
+        binding.tvSectorCBlock.text=intent.getStringExtra("selectedAddress")
+        fusedLocationClient = LocationServices.getFusedLocationProviderClient(this)
+        mFusedLocationClient = LocationServices.getFusedLocationProviderClient(this)
+
+        val mapFragment = supportFragmentManager.findFragmentById(R.id.map) as SupportMapFragment
+        mapFragment.getMapAsync(this)
+
+    }
+
+    override fun initControl() {
+        binding.mConfirmLocation.setOnClickListener {
+            mMap!!.setOnMarkerClickListener(this)
+            setUpMapOnCurrentLocation()
+        }
+        binding.btnConfirmLocation.setOnClickListener {
+            val mIntent = Intent().apply {
+                putExtra("countryName", countryName)
+                putExtra("state", state)
+                putExtra("fullAddress", fullAddress)
+                putExtra("postalCode", postalCode)
+                putExtra("locale", locale)
+                putExtra("locality", locality)
+                putExtra("latitude", latitude.toString())
+                putExtra("longitude", longitude.toString())
+                putExtra("district", district)
+                putExtra("pinCode", pinCode)
+                putExtra("city", city)
+
+            }
+            setResult(Activity.RESULT_OK, mIntent)
+            onBackPressed()
+        }
+    }
+
+
+    private fun setUpMapOnCurrentLocation() {
+        if (ActivityCompat.checkSelfPermission(
+                this,
+                android.Manifest.permission.ACCESS_FINE_LOCATION
+            ) != PackageManager.PERMISSION_GRANTED
+        ) {
+            ActivityCompat.requestPermissions(
+                this,
+                arrayOf(android.Manifest.permission.ACCESS_FINE_LOCATION),
+                LOCATION_PERMISSION_REQUEST_CODE
+            )
+            return
+        }
+
+        mMap?.isMyLocationEnabled = true
+        fusedLocationClient.lastLocation.addOnSuccessListener(this) { location ->
+            // Got last known location. In some rare situations this can be null.
+            if (location != null) {
+                lastLocation = location
+                //  latitude = location.latitude
+                // longitude = location.longitude
+
+                val currentLatLng = LatLng(location.latitude,location.longitude)
+
+                placeMarkerOnMap(currentLatLng)
+                mMap?.animateCamera(CameraUpdateFactory.newLatLngZoom(currentLatLng, 19f))
+
+                mMap?.setOnCameraChangeListener {
+                    it.target.latitude
+                    placeMarkerOnMap(it.target)
+                }
+            }
+        }
+    }
+
+    override fun onMapReady(googleMap: GoogleMap) {
+        mMap = googleMap
+        mMap!!.uiSettings.isZoomControlsEnabled = false
+        mMap!!.getUiSettings().setMyLocationButtonEnabled(false);
+
+        mMap!!.setOnMarkerClickListener(this)
+
+        setUpMap()
+    }
+
+    private fun getAddress(latLng: LatLng): String {
+        // 1
+        val geocoder = Geocoder(this)
+        val addresses: List<Address>?
+        val address: Address?
+        var addressText = ""
+
+        try {
+            // 2
+            addresses = geocoder.getFromLocation(latLng.latitude, latLng.longitude, 1)
+            // 3
+            if (null != addresses && !addresses.isEmpty()) {
+                address = addresses[0]
+                binding.tvSectorCBlock.text = address.getAddressLine(0)
+
+                for (i in 0 until address.maxAddressLineIndex) {
+                    addressText += if (i == 0) address.getAddressLine(i) else "\n" + address.getAddressLine(
+                        i
+                    )
+                }
+                state = addresses[0].adminArea.toString()
+                locale = addresses[0].locale.toString()
+                locality = addresses[0].subLocality
+                latitude = addresses[0].latitude
+                longitude = addresses[0].longitude
+                fullAddress = address.getAddressLine(0)
+                countryName = addresses[0].countryName
+                district = addresses[0].subAdminArea
+                city = addresses[0].locality
+
+
+                Log.i("TAG", "Manishlocale: " + locale)
+
+                if (address.postalCode != null) {
+                    pinCode = address.postalCode
+                }
+
+            }
+        } catch (e: IOException) {
+            Log.e("MapsActivity", e.localizedMessage)
+        }
+
+        return addressText
+    }
+
+    private fun setUpMap() {
+        if (ActivityCompat.checkSelfPermission(
+                this,
+                android.Manifest.permission.ACCESS_FINE_LOCATION
+            ) != PackageManager.PERMISSION_GRANTED
+        ) {
+            ActivityCompat.requestPermissions(
+                this,
+                arrayOf(android.Manifest.permission.ACCESS_FINE_LOCATION),
+                LOCATION_PERMISSION_REQUEST_CODE
+            )
+            return
+        }
+
+        mMap?.isMyLocationEnabled = true
+        fusedLocationClient.lastLocation.addOnSuccessListener(this) { location ->
+            // Got last known location. In some rare situations this can be null.
+            if (location != null) {
+                lastLocation = location
+             //  latitude = location.latitude
+               // longitude = location.longitude
+
+                val currentLatLng = LatLng(latitude?:0.0,longitude?:0.0)
+
+                placeMarkerOnMap(currentLatLng)
+                mMap?.animateCamera(CameraUpdateFactory.newLatLngZoom(currentLatLng, 19f))
+
+                mMap?.setOnCameraChangeListener {
+                    it.target.latitude
+                    placeMarkerOnMap(it.target)
+                }
+            }
+        }
+    }
+
+    override fun onMarkerClick(p0: Marker): Boolean {
+        return true
+    }
+
+    private fun placeMarkerOnMap(location: LatLng) {
+        val markerOptions = MarkerOptions().position(location).draggable(true)
+        val titleStr = getAddress(location)  // add these two lines
+        markerOptions.title(titleStr)
+
+    }
+}

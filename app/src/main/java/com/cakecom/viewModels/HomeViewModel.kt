@@ -24,8 +24,8 @@ class HomeViewModel : BaseViewModel() {
 
     //Group By Category Data
     val responseGroupByCategory = MutableLiveData<ResponseGroupByCategory>()
-    fun groupByCategory() {
-        disposable = api.groupByCategory()
+    fun groupByCategory(type:String,accesstoken:String) {
+        disposable = api.groupByCategory(type = type, accesstoken = accesstoken)
             .subscribeOn(Schedulers.io())
             .observeOn(AndroidSchedulers.mainThread())
             .doOnSubscribe {

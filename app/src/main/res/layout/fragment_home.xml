@@ -4,14 +4,17 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:fillViewport="true"
     android:background="@color/white"
     >
 
     <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:layout_marginBottom="20dp"
+
         android:background="@color/white">
+
+
 
         <androidx.constraintlayout.widget.ConstraintLayout
             android:id="@+id/constTop"
@@ -48,15 +51,20 @@
 
             <TextView
                 android:id="@+id/tvSectorNoida"
-                android:layout_width="wrap_content"
+                android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:drawableEnd="@drawable/location_dd"
                 android:fontFamily="@font/nunitosansbold"
                 android:gravity="start"
-                android:text="Sector 63, Noida"
+                android:layout_marginEnd="5dp"
+                android:maxLines="2"
+                android:layout_marginTop="3dp"
+                android:ellipsize="end"
+                android:text=""
                 android:textColor="@color/black"
-                android:textSize="16sp"
-                app:layout_constraintBottom_toBottomOf="@+id/ivYourLocation"
+                android:textSize="15sp"
+              app:layout_constraintTop_toBottomOf="@+id/tvYourLocation"
+                app:layout_constraintEnd_toStartOf="@+id/ivAddToWishList"
                 app:layout_constraintStart_toStartOf="@id/tvYourLocation" />
 
 
@@ -84,6 +92,7 @@
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintTop_toTopOf="parent" />
         </androidx.constraintlayout.widget.ConstraintLayout>
+
 
 
         <androidx.appcompat.widget.AppCompatEditText
@@ -174,120 +183,31 @@
             app:layout_constraintStart_toStartOf="@id/ivFlower"
             app:layout_constraintTop_toTopOf="@id/ivFlower" />
 
-        <androidx.appcompat.widget.AppCompatTextView
-            android:id="@+id/tvValentineCollection"
+
+<androidx.recyclerview.widget.RecyclerView
+    android:id="@+id/rvCategory"
+    android:layout_width="match_parent"
+    android:layout_height="500dp"
+    android:layout_marginTop="10dp"
+    android:visibility="gone"
+    android:layout_marginHorizontal="10dp"
+    app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+    app:layout_constraintTop_toBottomOf="@+id/ivFlower"
+    app:layout_constraintBottom_toBottomOf="parent"
+    tools:listitem="@layout/item_category"
+    />
+
+        <TextView
+            android:id="@+id/nodata"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="20dp"
-            android:fontFamily="@font/nunitosansbold"
-            android:text="Valentine Collection"
-            android:textColor="#1A1D26"
-            android:textSize="16sp"
-            app:layout_constraintStart_toStartOf="@id/ivCake"
-            app:layout_constraintTop_toBottomOf="@id/ivCake" />
-
-
-        <androidx.appcompat.widget.AppCompatTextView
-            android:id="@+id/tvSeeAllVC"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="20dp"
-            android:layout_marginEnd="20dp"
-            android:fontFamily="@font/nunitosansbold"
-            android:text="See All"
-            android:textColor="#D30000"
-            android:textSize="16sp"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/ivCake" />
-
-        <androidx.recyclerview.widget.RecyclerView
-            android:id="@+id/rvValentineCollection"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="10dp"
-            android:orientation="horizontal"
-            android:paddingHorizontal="10dp"
-            app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
-            app:layout_constraintTop_toBottomOf="@id/tvValentineCollection"
-            tools:listitem="@layout/cake_flower_item" />
-
-
-        <androidx.appcompat.widget.AppCompatTextView
-            android:id="@+id/tvAnniversaryCollection"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginHorizontal="20dp"
-            android:layout_marginTop="20dp"
-            android:fontFamily="@font/nunitosansbold"
-            android:text="Anniversary Collection"
-            android:textColor="#1A1D26"
-            android:textSize="16sp"
+            android:text="No Product Available"
+            app:layout_constraintTop_toBottomOf="@+id/ivFlower"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/rvValentineCollection" />
-
-
-        <androidx.appcompat.widget.AppCompatTextView
-            android:id="@+id/tvSeeAllAC"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="20dp"
-            android:layout_marginEnd="20dp"
-            android:fontFamily="@font/nunitosansbold"
-            android:text="See All"
-            android:textColor="#D30000"
-            android:textSize="16sp"
             app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/rvValentineCollection" />
 
-        <androidx.recyclerview.widget.RecyclerView
-            android:id="@+id/rvAnniversaryCollection"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="10dp"
-            android:orientation="horizontal"
-            android:paddingHorizontal="10dp"
-            app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
-            app:layout_constraintTop_toBottomOf="@id/tvAnniversaryCollection"
-            tools:listitem="@layout/cake_flower_item" />
-
-
-        <androidx.appcompat.widget.AppCompatTextView
-            android:id="@+id/tvTrendingCollection"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginHorizontal="20dp"
-            android:layout_marginTop="20dp"
-            android:fontFamily="@font/nunitosansbold"
-            android:text="Trending Collection"
-            android:textColor="#1A1D26"
-            android:textSize="16sp"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/rvAnniversaryCollection" />
-
-
-        <androidx.appcompat.widget.AppCompatTextView
-            android:id="@+id/tvSeeAllTC"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="20dp"
-            android:layout_marginEnd="20dp"
-            android:fontFamily="@font/nunitosansbold"
-            android:text="See All"
-            android:textColor="#D30000"
-            android:textSize="16sp"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/rvAnniversaryCollection" />
-
-        <androidx.recyclerview.widget.RecyclerView
-            android:id="@+id/rvTrendingCollection"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="10dp"
-            android:nestedScrollingEnabled="false"
-            app:layoutManager="androidx.recyclerview.widget.GridLayoutManager"
-            app:layout_constraintTop_toBottomOf="@id/tvTrendingCollection"
-            app:spanCount="2"
-            tools:listitem="@layout/cake_flower_trading_item" />
-
+            app:layout_constraintBottom_toBottomOf="parent"
+            />
     </androidx.constraintlayout.widget.ConstraintLayout>
+
 </ScrollView>

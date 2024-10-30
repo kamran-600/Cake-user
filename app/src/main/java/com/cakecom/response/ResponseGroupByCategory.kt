@@ -5,9 +5,41 @@ import com.google.gson.annotations.SerializedName
 
 data class ResponseGroupByCategory(
     @SerializedName("data")
-    val `data`: List<Any?>?,
+    val `data`: ArrayList<Data?>?,
     @SerializedName("message")
     val message: String?,
     @SerializedName("success")
     val success: Boolean?
-)
+) {
+    data class Data(
+        @SerializedName("categoryId")
+        val categoryId: String?,
+        @SerializedName("categoryName")
+        val categoryName: String?,
+        @SerializedName("products")
+        val products: ArrayList<Product?>?
+    ) {
+        data class Product(
+            @SerializedName("averageRating")
+            val averageRating: Int?,
+            @SerializedName("descriptionAr")
+            val descriptionAr: String?,
+            @SerializedName("descriptionEn")
+            val descriptionEn: String?,
+            @SerializedName("discount")
+            val discount: Int?,
+            @SerializedName("_id")
+            val id: String?,
+            @SerializedName("images")
+            val images: List<String?>?,
+            @SerializedName("inStock")
+            val inStock: Boolean?,
+            @SerializedName("price")
+            val price: Double?,
+            @SerializedName("titleAr")
+            val titleAr: String?,
+            @SerializedName("titleEn")
+            val titleEn: String?
+        )
+    }
+}
