@@ -2,11 +2,7 @@ package com.cakecom.ui
 
 import android.os.Bundle
 import android.view.View
-import androidx.activity.enableEdgeToEdge
-import androidx.appcompat.app.AppCompatActivity
-import androidx.core.view.ViewCompat
-import androidx.core.view.WindowInsetsCompat
-import androidx.lifecycle.ViewModel
+import androidx.core.view.isVisible
 import androidx.lifecycle.ViewModelProvider
 import com.cakecom.R
 import com.cakecom.databinding.ActivityFavouriteBinding
@@ -21,8 +17,8 @@ import com.user.nuzul.base.BaseActivity
 
 class FavouriteActivity : BaseActivity(), View.OnClickListener {
     lateinit var binding: ActivityFavouriteBinding
-    lateinit var viewModel:CategoryViewModel
-    var adapter: FavouriteAdapter?=null
+    lateinit var viewModel: CategoryViewModel
+    var adapter: FavouriteAdapter? = null
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         binding = ActivityFavouriteBinding.inflate(layoutInflater)
@@ -34,7 +30,32 @@ class FavouriteActivity : BaseActivity(), View.OnClickListener {
     }
 
     private fun observer() {
+        viewModel.makeFavouriteResponse.observe(this) {
 
+
+            viewModel.wishlistData(accesstoken = sharedPreference.accessToken)
+        }
+        viewModel.wishListDataResponse.observe(this) {
+            if (it.data?.size==0){
+                binding.nodata.isVisible=true
+                binding.rvFavourite.isVisible=false
+            }else{
+                binding.nodata.isVisible=false
+                binding.rvFavourite.isVisible=true
+                it.data?.let {
+                    adapter = FavouriteAdapter(it, object : FavouriteAdapter.Click {
+                        override fun clickFav(position: Int, productID: String) {
+                            hitfavouriteApi(productID)
+                        }
+
+                    })
+                    binding.rvFavourite.adapter = adapter
+
+                }
+            }
+
+
+        }
         viewModel.progress.observe(this) {
             if (it) {
                 ProgressDialogUtils.getInstance().hideProgress()
@@ -48,18 +69,29 @@ class FavouriteActivity : BaseActivity(), View.OnClickListener {
         }
     }
 
+    private fun hitfavouriteApi(productID: String) {
+        if (NetworkUtil.isConnectionAvailable(this)) {
+            viewModel.makefavouriteUnfavourite(
+                accesstoken = sharedPreference.accessToken,
+                id = productID
+            )
+        } else {
+            checkInternet()
+        }
+
+    }
+
     override fun initView() {
-        viewModel=ViewModelProvider(this).get(CategoryViewModel::class.java)
+        viewModel = ViewModelProvider(this).get(CategoryViewModel::class.java)
         hitFavouriteApi()
-    //    adapter=FavouriteAdapter()
-        binding.rvFavourite.adapter =adapter
+
 
     }
 
     private fun hitFavouriteApi() {
-        if (NetworkUtil.isConnectionAvailable(this)){
-            //viewModel.hitFavourit()
-        }else{
+        if (NetworkUtil.isConnectionAvailable(this)) {
+            viewModel.wishlistData(accesstoken = sharedPreference.accessToken)
+        } else {
             checkInternet()
         }
     }

@@ -1,25 +1,20 @@
 import com.cakecom.request.LoginRequest
 import com.cakecom.request.OtpResquest
 import com.cakecom.request.completeProfileRequest
+import com.cakecom.response.FavouriteResponse
 import com.cakecom.response.LoginResponse
 import com.cakecom.response.OtpResponse
 import com.cakecom.response.ProductBySubCategory
 import com.cakecom.response.ResponseGroupByCategory
+import com.cakecom.response.WishListDataResponse
 import com.cakecom.response.completeProfileResponse
 import com.cakecom.response.getSubCategoryByCategoryResponse
 import com.cakecom.response.resendOtpResponse
 import io.reactivex.Observable
-import okhttp3.MultipartBody
 import retrofit2.http.Body
-import retrofit2.http.DELETE
-import retrofit2.http.Field
-import retrofit2.http.FormUrlEncoded
 import retrofit2.http.GET
 import retrofit2.http.Header
-import retrofit2.http.Multipart
-import retrofit2.http.PATCH
 import retrofit2.http.POST
-import retrofit2.http.Part
 import retrofit2.http.Path
 import retrofit2.http.Query
 
@@ -65,6 +60,18 @@ interface ApiInterface {
         @Path ("id") id:String,
         @Query ("subcategory") subcategory:String
     ):Observable<ProductBySubCategory>
+
+    @POST(ConstantsUtil.favourite)
+    fun makefavouriteUnfavourite(
+        @Header ("accesstoken") accesstoken:String,
+        @Path ("id") id:String,
+    ):Observable<FavouriteResponse>
+
+    @GET(ConstantsUtil.wishlistData)
+    fun wishlistData(
+        @Header ("accesstoken") accesstoken:String,
+    ):Observable<WishListDataResponse>
+
 
 
 

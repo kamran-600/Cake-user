@@ -7,10 +7,10 @@ import android.view.ViewGroup
 import androidx.recyclerview.widget.RecyclerView
 import com.bumptech.glide.Glide
 import com.cakecom.databinding.ProductSubcategoryBinding
-import com.cakecom.response.ProductBySubCategory
+import com.cakecom.response.WishListDataResponse
 
 
-class FavouriteAdapter(private val favouriteList: ArrayList<ProductBySubCategory.Data.Product?>?) :
+class FavouriteAdapter(private val favouriteList: List<WishListDataResponse.Data?>,var click:Click) :
     RecyclerView.Adapter<FavouriteAdapter.ViewHolder>() {
 
     inner class ViewHolder(val binding: ProductSubcategoryBinding) :
@@ -38,7 +38,13 @@ class FavouriteAdapter(private val favouriteList: ArrayList<ProductBySubCategory
             tvTitle.text=favouriteList?.get(position)?.descriptionEn
             price.text=favouriteList?.get(position)?.price.toString()+" KWD"
 
+            ivFav.setOnClickListener {
+                click.clickFav(position,favouriteList?.get(position)?.id?:"")
+            }
+
         }
     }
-
+interface  Click{
+    fun clickFav(position: Int,productID:String)
+}
 }

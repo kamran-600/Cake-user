@@ -22,12 +22,12 @@
             app:layout_constraintTop_toTopOf="parent" />
 
         <ImageView
+            android:id="@+id/ivFav"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             app:layout_constraintTop_toTopOf="@+id/img"
             app:layout_constraintEnd_toEndOf="parent"
-            android:src="@drawable/heart"
-            android:tint="@color/red"
+            android:src="@drawable/liked"
             android:padding="10dp"
             />
 

@@ -2,8 +2,10 @@ package com.cakecom.viewModels
 
 import androidx.lifecycle.MutableLiveData
 import com.cakecom.request.LoginRequest
+import com.cakecom.response.FavouriteResponse
 import com.cakecom.response.LoginResponse
 import com.cakecom.response.ProductBySubCategory
+import com.cakecom.response.WishListDataResponse
 import com.cakecom.response.getSubCategoryByCategoryResponse
 import com.user.chor.base.BaseViewModel
 import io.reactivex.android.schedulers.AndroidSchedulers
@@ -53,5 +55,43 @@ class CategoryViewModel : BaseViewModel() {
                 })
     }
 
+    // get WishList Data
+    val wishListDataResponse = MutableLiveData<WishListDataResponse>()
+        fun wishlistData(accesstoken:String) {
+        disposable = api.wishlistData(accesstoken = accesstoken)
+            .subscribeOn(Schedulers.io())
+            .observeOn(AndroidSchedulers.mainThread())
+            .doOnSubscribe {
+                progress.value = true
+            }.doOnTerminate {
+                progress.value = false
+            }
+            .subscribe({
+                wishListDataResponse.value = it
+            },
+                {
+                    error.value = it
+                })
+    }
+
+
+    // get WishList Data
+    val makeFavouriteResponse = MutableLiveData<FavouriteResponse>()
+    fun makefavouriteUnfavourite(accesstoken:String,id:String) {
+        disposable = api.makefavouriteUnfavourite(accesstoken = accesstoken, id = id)
+            .subscribeOn(Schedulers.io())
+            .observeOn(AndroidSchedulers.mainThread())
+            .doOnSubscribe {
+                progress.value = true
+            }.doOnTerminate {
+                progress.value = false
+            }
+            .subscribe({
+                makeFavouriteResponse.value = it
+            },
+                {
+                    error.value = it
+                })
+    }
 
 }

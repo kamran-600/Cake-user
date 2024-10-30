@@ -5,7 +5,7 @@ object ConstantsUtil {
 
 
 
-    const val urlBase="http://103.140.142.221:3000/"
+    const val urlBase="http://16.24.13.64:3000/"
     const val login="api/v1/user/auth/login"
     const val otp="api/v1/user/auth/validate/login/otp"
     const val completeProfile="api/v1/user/auth/complete/profile"
@@ -13,6 +13,8 @@ object ConstantsUtil {
     const val groupByCategory="api/v1/user/products/groupByCategory"
     const val getSubCategoryByCategory="api/v1/user/products/getSubCategoryByCategory/{id}"
     const val getProductBySubCategory="api/v1/user/products/getByCategory/{id}"
+    const val favourite="api/v1/user/products/toggleProductInWishlist/{id}"
+    const val wishlistData="api/v1/user/products/wishlist"
 
 
     const val PASSWORD_PATTERN =
