@@ -29,7 +29,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="10dp"
-                android:layout_marginTop="10dp"
+                android:layout_marginTop="0dp"
                 android:layout_marginBottom="10dp"
                 android:padding="10dp"
                 android:src="@drawable/your_location"
@@ -144,17 +144,35 @@
             android:layout_marginTop="20dp"
             android:foreground="@drawable/bg_selector"
             android:scaleType="centerCrop"
+
             android:src="@drawable/birthday_cake"
             app:layout_constraintEnd_toStartOf="@id/ivFlower"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@id/dotIndicator"
             app:riv_corner_radius="10dp" />
 
+        <TextView
+            android:id="@+id/tvCakes"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Cakes"
+            android:textColor="@color/white"
+            android:elevation="2dp"
+            android:textSize="20sp"
+            android:fontFamily="@font/nunitosanssemibold"
+            app:layout_constraintTop_toTopOf="@+id/ivCake"
+            app:layout_constraintBottom_toBottomOf="@+id/ivCake"
+            app:layout_constraintStart_toStartOf="@+id/ivCake"
+            app:layout_constraintEnd_toEndOf="@+id/ivCake"
+            />
+
         <View
+            android:id="@+id/viewCake"
             android:layout_width="0dp"
             android:layout_height="0dp"
             android:background="@drawable/dark_bg"
             android:alpha="0.4"
+
             app:layout_constraintBottom_toBottomOf="@id/ivCake"
             app:layout_constraintEnd_toEndOf="@id/ivCake"
             app:layout_constraintStart_toStartOf="@id/ivCake"
@@ -173,11 +191,27 @@
             app:layout_constraintStart_toEndOf="@id/ivCake"
             app:layout_constraintTop_toBottomOf="@id/dotIndicator"
             app:riv_corner_radius="10dp" />
+        <TextView
+            android:id="@+id/tvFlower"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Flowers"
+            android:textColor="@color/white"
+            android:elevation="2dp"
+            android:textSize="20sp"
+            android:fontFamily="@font/nunitosanssemibold"
+            app:layout_constraintTop_toTopOf="@+id/ivFlower"
+            app:layout_constraintBottom_toBottomOf="@+id/ivFlower"
+            app:layout_constraintStart_toStartOf="@+id/ivFlower"
+            app:layout_constraintEnd_toEndOf="@+id/ivFlower"
+            />
         <View
+            android:id="@+id/viewFlower"
             android:layout_width="0dp"
             android:layout_height="0dp"
             android:background="@drawable/dark_bg"
             android:alpha="0.4"
+
             app:layout_constraintBottom_toBottomOf="@id/ivFlower"
             app:layout_constraintEnd_toEndOf="@id/ivFlower"
             app:layout_constraintStart_toStartOf="@id/ivFlower"
@@ -187,7 +221,7 @@
 <androidx.recyclerview.widget.RecyclerView
     android:id="@+id/rvCategory"
     android:layout_width="match_parent"
-    android:layout_height="500dp"
+    android:layout_height="0dp"
     android:layout_marginTop="10dp"
     android:visibility="gone"
     android:layout_marginHorizontal="10dp"

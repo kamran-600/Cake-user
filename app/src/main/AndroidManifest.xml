@@ -36,6 +36,9 @@
         android:usesCleartextTraffic="true"
         tools:targetApi="31">
         <activity
+            android:name=".ui.FavouriteActivity"
+            android:exported="false" />
+        <activity
             android:name=".ui.AllCatgoryActivity"
             android:exported="false" />
         <activity

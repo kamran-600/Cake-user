@@ -20,6 +20,7 @@ import androidx.lifecycle.ViewModelProvider
 import com.cakecom.R
 import com.cakecom.databinding.FragmentHomeBinding
 import com.cakecom.ui.AllCatgoryActivity
+import com.cakecom.ui.FavouriteActivity
 import com.cakecom.ui.LocationActivity
 import com.cakecom.ui.LoginActivity
 import com.cakecom.ui.adapters.CategoryAdapter
@@ -120,6 +121,8 @@ class HomeFragment : Fragment(), View.OnClickListener {
 
     private fun initViews() {
         viewModel = ViewModelProvider(this).get(HomeViewModel::class.java)
+        binding.viewFlower.setBackgroundResource(R.drawable.dark_bg)
+        binding.viewCake.setBackgroundResource(R.drawable.bg_outline_red)
         fusedLocationClient = LocationServices.getFusedLocationProviderClient(requireContext())
 
         // Check for location permission
@@ -150,11 +153,17 @@ class HomeFragment : Fragment(), View.OnClickListener {
         binding.ivFlower.setOnClickListener(this)
         binding.ivNotification.setOnClickListener(this)
         binding.ivYourLocation.setOnClickListener(this)
+        binding.tvSectorNoida.setOnClickListener(this)
+        binding.tvSectorNoida.setOnClickListener(this)
+        binding.ivAddToWishList.setOnClickListener(this)
     }
 
     override fun onClick(p0: View?) {
         when (p0?.id) {
-            R.id.ivYourLocation -> {
+            R.id.ivAddToWishList->{
+                startActivity(Intent(requireContext(),FavouriteActivity::class.java))
+            }
+           R.id.tvSectorNoida, R.id.ivYourLocation -> {
                 val intent = Intent(requireContext(), LocationActivity::class.java).apply {
                     putExtra("ChangeLocation", "ChangeLocation")
                     putExtra("latitude", selectedLatitute)
@@ -167,15 +176,20 @@ class HomeFragment : Fragment(), View.OnClickListener {
 
             R.id.ivCake -> {
                 type = "cake"
-
                 hitCategoryApi(type)
+                binding.viewFlower.setBackgroundResource(R.drawable.dark_bg)
+                binding.viewCake.setBackgroundResource(R.drawable.bg_outline_red)
+
 
             }
 
             R.id.ivFlower -> {
                 type = "flower"
-
                 hitCategoryApi(type)
+                binding.viewFlower.setBackgroundResource(R.drawable.bg_outline_red)
+                binding.viewCake.setBackgroundResource(R.drawable.dark_bg)
+
+
 
             }
 

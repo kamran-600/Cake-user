@@ -12,6 +12,7 @@ import androidx.core.app.ActivityCompat
 import com.cakecom.R
 import com.cakecom.databinding.ActivityLocationBinding
 import com.cakecom.utils.GPSTracker1
+import com.cakecom.utils.statusBarTransparent
 import com.google.android.gms.location.FusedLocationProviderClient
 import com.google.android.gms.location.LocationServices
 import com.google.android.gms.maps.CameraUpdateFactory
@@ -55,6 +56,7 @@ class LocationActivity : BaseActivity(), OnMapReadyCallback,
         super.onCreate(savedInstanceState)
         binding = ActivityLocationBinding.inflate(layoutInflater)
         setContentView(binding.root)
+        statusBarTransparent()
         initView()
         initControl()
 
@@ -75,6 +77,9 @@ class LocationActivity : BaseActivity(), OnMapReadyCallback,
     }
 
     override fun initControl() {
+        binding.mBackButton.setOnClickListener {
+            finish()
+        }
         binding.mConfirmLocation.setOnClickListener {
             mMap!!.setOnMarkerClickListener(this)
             setUpMapOnCurrentLocation()

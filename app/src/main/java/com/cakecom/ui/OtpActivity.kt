@@ -46,8 +46,6 @@ class OtpActivity : BaseActivity() {
 
     private fun observer() {
         viewModel.resendOtpResponse.observe(this){
-
-
             accessToken=it.data?.accessToken?:""
         }
         viewModel.otpResponse.observe(this){

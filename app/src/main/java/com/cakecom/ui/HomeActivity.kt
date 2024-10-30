@@ -9,24 +9,17 @@ import com.cakecom.R
 import com.cakecom.databinding.ActivityHomeBinding
 import com.cakecom.ui.fragment.HomeFragment
 import com.cakecom.utils.SharedPreference
+import com.cakecom.utils.setStatusBarBlack
 
 
 class HomeActivity : AppCompatActivity() {
     private lateinit var binding: ActivityHomeBinding
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        enableEdgeToEdge()
-
-        SharedPreference.get(this).loggedIn="true"
+        setStatusBarBlack()
         binding = ActivityHomeBinding.inflate(layoutInflater)
         setContentView(binding.root)
-        ViewCompat.setOnApplyWindowInsetsListener(binding.root) { view, windowInsets ->
-            val insets = windowInsets.getInsets(WindowInsetsCompat.Type.navigationBars())
-            view.setPadding(insets.left, insets.top, insets.right, insets.bottom)
-            windowInsets
-        }
-
-
+        SharedPreference.get(this).loggedIn="true"
         supportFragmentManager.beginTransaction().add(R.id.fragmentFontainer, HomeFragment())
             .commit()
     }
