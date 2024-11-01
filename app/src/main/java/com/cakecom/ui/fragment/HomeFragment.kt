@@ -7,6 +7,8 @@ import android.location.Address
 import android.location.Geocoder
 import android.location.Location
 import android.os.Bundle
+import android.text.Editable
+import android.text.TextWatcher
 import android.util.Log
 import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
@@ -35,6 +37,11 @@ import com.google.android.gms.maps.model.LatLng
 import com.user.busbooking.utils.ErrorUtil
 import com.user.chor.utils.NetworkUtil
 import com.user.chor.utils.ProgressDialogUtils
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
 import java.io.IOException
 
 
@@ -59,6 +66,7 @@ class HomeFragment : Fragment(), View.OnClickListener {
     private var selectedLongitute: Double? = 0.0
     private lateinit var fusedLocationClient: FusedLocationProviderClient
     private val locationPermissionCode = 1000
+    private var searchJob: Job? = null
 
     private var type = "cake"
     override fun onCreateView(
@@ -125,6 +133,32 @@ class HomeFragment : Fragment(), View.OnClickListener {
         binding.viewCake.setBackgroundResource(R.drawable.bg_outline_red)
         fusedLocationClient = LocationServices.getFusedLocationProviderClient(requireContext())
 
+
+
+        binding.etvSearch.addTextChangedListener(object : TextWatcher {
+            override fun afterTextChanged(s: Editable?) {
+                // Cancel any previous job if still active
+                searchJob?.cancel()
+
+                // Start a new coroutine job with a 2-second delay
+                searchJob = CoroutineScope(Dispatchers.Main).launch {
+                    delay(2000) // Wait for 2 seconds
+                    s?.let {
+                        if (it.isNotEmpty()) {
+                            hitCategoryApi(type,it.toString())
+                        }else{
+                            hitCategoryApi(type,"")
+                        }
+                    }
+                }
+            }
+
+            override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {}
+
+            override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {}
+        })
+
+
         // Check for location permission
         if (ContextCompat.checkSelfPermission(
                 requireContext(),
@@ -140,7 +174,7 @@ class HomeFragment : Fragment(), View.OnClickListener {
             )
         }
 
-        hitCategoryApi(type)
+        hitCategoryApi(type,"")
         binding.viewPager.adapter = ViewPagerAdapterHomeScreen()
         binding.dotIndicator.attachTo(binding.viewPager)
 
@@ -176,7 +210,7 @@ class HomeFragment : Fragment(), View.OnClickListener {
 
             R.id.ivCake -> {
                 type = "cake"
-                hitCategoryApi(type)
+                hitCategoryApi(type,"")
                 binding.viewFlower.setBackgroundResource(R.drawable.dark_bg)
                 binding.viewCake.setBackgroundResource(R.drawable.bg_outline_red)
 
@@ -185,7 +219,7 @@ class HomeFragment : Fragment(), View.OnClickListener {
 
             R.id.ivFlower -> {
                 type = "flower"
-                hitCategoryApi(type)
+                hitCategoryApi(type,"")
                 binding.viewFlower.setBackgroundResource(R.drawable.bg_outline_red)
                 binding.viewCake.setBackgroundResource(R.drawable.dark_bg)
 
@@ -201,11 +235,11 @@ class HomeFragment : Fragment(), View.OnClickListener {
 
     }
 
-    private fun hitCategoryApi(type: String) {
+    private fun hitCategoryApi(type: String,search:String) {
         if (NetworkUtil.isConnectionAvailable(requireContext())) {
             viewModel.groupByCategory(
                 type = type,
-                accesstoken = SharedPreference.get(requireContext()).accessToken
+                accesstoken = SharedPreference.get(requireContext()).accessToken, search = search
             )
         } else {
             checkInternet()

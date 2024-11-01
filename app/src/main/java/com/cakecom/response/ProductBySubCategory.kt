@@ -13,11 +13,12 @@ data class ProductBySubCategory(
 ) {
     data class Data(
         @SerializedName("products")
-        val products: ArrayList<Product?>?,
+        val products: ArrayList<Product>?,
         @SerializedName("subcategories")
         val subcategories: ArrayList<Subcategory?>?
     ) {
         data class Product(
+            var wishlisted: Boolean?,
             @SerializedName("averageRating")
             val averageRating: Int?,
             @SerializedName("category")

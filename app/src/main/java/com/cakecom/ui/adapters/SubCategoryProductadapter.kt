@@ -4,15 +4,15 @@ import android.view.LayoutInflater
 import android.view.ViewGroup
 import androidx.recyclerview.widget.RecyclerView
 import com.bumptech.glide.Glide
+import com.cakecom.R
 import com.cakecom.databinding.ProductSubcategoryBinding
 import com.cakecom.response.ProductBySubCategory
+class SubCategoryProductAdapter(
+    private val productList: ArrayList<ProductBySubCategory.Data.Product>,
+    private var click: Click
+) : RecyclerView.Adapter<SubCategoryProductAdapter.ViewHolder>() {
 
-
-class SubCategoryProductadapter(private val productList: ArrayList<ProductBySubCategory.Data.Product?>?) :
-    RecyclerView.Adapter<SubCategoryProductadapter.ViewHolder>() {
-
-    inner class ViewHolder(val binding: ProductSubcategoryBinding) :
-        RecyclerView.ViewHolder(binding.root)
+    inner class ViewHolder(val binding: ProductSubcategoryBinding) : RecyclerView.ViewHolder(binding.root)
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ViewHolder {
         return ViewHolder(
@@ -25,18 +25,35 @@ class SubCategoryProductadapter(private val productList: ArrayList<ProductBySubC
     }
 
     override fun getItemCount(): Int {
-        return productList?.size?:0
+        return productList.size
     }
 
     override fun onBindViewHolder(holder: ViewHolder, position: Int) {
-
+        val product = productList[position]
         holder.binding.apply {
-            Glide.with(img).load(productList?.get(position)?.images?.get(0)).into(img)
-            tvName.text=productList?.get(position)?.titleEn
-            tvTitle.text=productList?.get(position)?.descriptionEn
-            price.text=productList?.get(position)?.price.toString()+" KWD"
+            // Display the correct icon based on wishlisted status
+            ivFav.setImageResource(if (product.wishlisted == true) R.drawable.liked else R.drawable.unlike)
 
+            Glide.with(img).load(product.images?.get(0)).into(img)
+            tvName.text = product.titleEn
+            tvTitle.text = product.descriptionEn
+            price.text = "${product.price} KWD"
+
+            ivFav.setOnClickListener {
+                click.onClickProduct(position, product.id ?: "")
+            }
         }
     }
 
+    // Function to update the liked status of all products based on the response
+    fun updateAllProductsWishlistedStatus(wishlistedIds: List<String?>?) {
+        productList.forEach { product ->
+            product.wishlisted = wishlistedIds?.contains(product.id)
+        }
+        notifyDataSetChanged() // Refresh the entire list
+    }
+
+    interface Click {
+        fun onClickProduct(position: Int, productId: String)
+    }
 }

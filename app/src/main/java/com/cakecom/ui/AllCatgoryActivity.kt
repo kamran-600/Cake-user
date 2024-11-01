@@ -7,7 +7,8 @@ import androidx.lifecycle.ViewModelProvider
 import com.cakecom.R
 import com.cakecom.databinding.ActivityAllCatgoryBinding
 import com.cakecom.ui.adapters.NameCategoryAdapter
-import com.cakecom.ui.adapters.SubCategoryProductadapter
+import com.cakecom.ui.adapters.SubCategoryProductAdapter
+import com.cakecom.utils.SharedPreference
 import com.cakecom.utils.checkInternet
 import com.cakecom.utils.statusBarTransparent
 import com.cakecom.viewModels.CategoryViewModel
@@ -21,7 +22,7 @@ class AllCatgoryActivity : BaseActivity(), View.OnClickListener {
     var nameCategoryAdapter: NameCategoryAdapter? = null
     var idForSubCategory: String? = null
     lateinit var viewModel: CategoryViewModel
-    var subCategoryProductadapter: SubCategoryProductadapter? = null
+    var subCategoryProductadapter: SubCategoryProductAdapter? = null
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         binding = ActivityAllCatgoryBinding.inflate(layoutInflater)
@@ -34,9 +35,42 @@ class AllCatgoryActivity : BaseActivity(), View.OnClickListener {
     }
 
     private fun observer() {
-        viewModel.getSubCategoryByCategory.observe(this) {
+        viewModel.makeFavouriteResponse.observe(this) { response ->
+            if (response.success == true) {
+                val wishlistedIds = response.data // This is an array of product IDs in the wishlist
 
+                // Iterate through the products in the adapter and update their wishlisted status
+                subCategoryProductadapter?.updateAllProductsWishlistedStatus(wishlistedIds)
+            }
+        }
+
+        viewModel.productBySubCategory.observe(this) { response ->
+            binding.constFilter.isVisible = false
+            response.data?.let { data ->
+                if (data.products.isNullOrEmpty()) {
+                    binding.nodata.isVisible = true
+                    binding.rvSubCategoryProduct.isVisible = false
+                } else {
+                    binding.nodata.isVisible = false
+                    binding.rvSubCategoryProduct.isVisible = true
+
+                    // Initialize the adapter with the product list
+                    subCategoryProductadapter = SubCategoryProductAdapter(
+                        ArrayList(data.products),
+                        object : SubCategoryProductAdapter.Click {
+                            override fun onClickProduct(position: Int, productId: String) {
+                                hitfavouriteApi(productId)
+                            }
+                        }
+                    )
+                    binding.rvSubCategoryProduct.adapter = subCategoryProductadapter
+                }
+            }
+        }
+
+        viewModel.getSubCategoryByCategory.observe(this) {
             it.data?.let {
+
                 idForSubCategory = it.get(0)?.id
                 hitSubCategoryProduct(
                     intent.getStringExtra("idForSubCategory") ?: "",
@@ -55,19 +89,7 @@ class AllCatgoryActivity : BaseActivity(), View.OnClickListener {
                 binding.rvNameCategory.adapter = nameCategoryAdapter
             }
         }
-        viewModel.productBySubCategory.observe(this) {
-            it.data?.let {
-                if (it.products?.size == 0) {
-                    binding.nodata.isVisible = true
-                    binding.rvSubCategoryProduct.isVisible = false
-                } else {
-                    binding.nodata.isVisible = false
-                    binding.rvSubCategoryProduct.isVisible = true
-                    subCategoryProductadapter = SubCategoryProductadapter(it.products)
-                    binding.rvSubCategoryProduct.adapter = subCategoryProductadapter
-                }
-            }
-        }
+
 
         viewModel.progress.observe(this) {
             if (it) {
@@ -114,15 +136,64 @@ class AllCatgoryActivity : BaseActivity(), View.OnClickListener {
 
     override fun initControl() {
         binding.ivBack.setOnClickListener(this)
+        binding.ivfilter.setOnClickListener(this)
+        binding.PriceHightoLow.setOnClickListener(this)
+        binding.PriceLowtoHigh.setOnClickListener(this)
+        binding.RationgHightoLow.setOnClickListener(this)
+        binding.RationgLowtoHigh.setOnClickListener(this)
+        binding.tvNewest.setOnClickListener(this)
 
     }
 
     override fun onClick(p0: View?) {
         when (p0?.id) {
+            R.id.tvNewest->{
+                hitFilterApi("createdAt","desc")
+            }
+            R.id.PriceHightoLow->{
+                hitFilterApi("price","desc")
+            }
+            R.id.PriceLowtoHigh->{
+                hitFilterApi("price","asc")
+            }
+            R.id.RationgHightoLow->{
+                hitFilterApi("rating","desc")
+            }
+            R.id.RationgLowtoHigh->{
+                hitFilterApi("rating","asc")
+            }
+            R.id.ivfilter->{
+                if(binding.constFilter.isVisible==true){
+                    binding.constFilter.isVisible=false
+                }else{
+                    binding.constFilter.isVisible=true
+                }
+            }
             R.id.ivBack -> {
                 finish()
             }
         }
 
     }
+
+    private fun hitFilterApi(sortBy: String, order: String) {
+            if (NetworkUtil.isConnectionAvailable(this)){
+                viewModel.filter(accesstoken =SharedPreference.get(this).accessToken, id = intent.getStringExtra("idForSubCategory") ?: "", sortBy = sortBy, order = order)
+            }else{
+                checkInternet()
+            }
+    }
+    private fun hitfavouriteApi(productID: String) {
+        if (NetworkUtil.isConnectionAvailable(this)) {
+            viewModel.makefavouriteUnfavourite(
+                accesstoken = sharedPreference.accessToken,
+                id = productID
+            )
+        } else {
+            checkInternet()
+        }
+
+    }
+
+
 }

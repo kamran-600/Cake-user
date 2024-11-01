@@ -45,7 +45,8 @@ interface ApiInterface {
     @GET(ConstantsUtil.groupByCategory)
     fun groupByCategory(
         @Header ("accesstoken") accesstoken:String,
-        @Query ("type") type:String
+        @Query ("type") type:String,
+        @Query ("search") search:String
     ):Observable<ResponseGroupByCategory>
 
     @GET(ConstantsUtil.getSubCategoryByCategory)
@@ -74,6 +75,12 @@ interface ApiInterface {
 
 
 
-
+    @GET(ConstantsUtil.filter)
+    fun filter(
+        @Header ("accesstoken") accesstoken:String,
+        @Path ("id") id:String,
+        @Query ("sortBy") sortBy:String,
+        @Query ("order") order:String
+    ):Observable<ProductBySubCategory>
 
 }

@@ -57,6 +57,87 @@
             app:layout_constraintTop_toTopOf="@+id/ivBack" />
 
     </androidx.constraintlayout.widget.ConstraintLayout>
+    
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/constFilter"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="-10dp"
+        android:layout_marginEnd="20dp"
+        android:elevation="3dp"
+        android:visibility="gone"
+        android:background="@drawable/bg_round_white"
+
+        app:layout_constraintTop_toBottomOf="@+id/constHeader"
+        app:layout_constraintEnd_toEndOf="@+id/constHeader"
+        >
+       <TextView
+           android:id="@+id/PriceHightoLow"
+           android:layout_width="wrap_content"
+           android:layout_height="wrap_content"
+           android:text="Price:High to Low"
+           android:layout_marginEnd="40dp"
+           app:layout_constraintEnd_toEndOf="parent"
+           android:fontFamily="sans-serif-medium"
+           android:layout_marginTop="10dp"
+           app:layout_constraintTop_toTopOf="parent"
+           android:textColor="@color/black"
+           app:layout_constraintStart_toStartOf="parent"
+           android:layout_marginStart="10dp"
+           />
+        <TextView
+           android:id="@+id/PriceLowtoHigh"
+           android:layout_width="wrap_content"
+           android:layout_height="wrap_content"
+           android:text="Price:Low to High"
+           android:fontFamily="sans-serif-medium"
+           android:layout_marginTop="10dp"
+         app:layout_constraintTop_toBottomOf="@+id/PriceHightoLow"
+           android:textColor="@color/black"
+           app:layout_constraintStart_toStartOf="parent"
+           android:layout_marginStart="10dp"
+           />
+        <TextView
+            android:id="@+id/RationgHightoLow"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Rating:High to Low"
+            android:fontFamily="sans-serif-medium"
+            android:layout_marginTop="10dp"
+          app:layout_constraintTop_toBottomOf="@+id/PriceLowtoHigh"
+            android:textColor="@color/black"
+            app:layout_constraintStart_toStartOf="parent"
+            android:layout_marginStart="10dp"
+            />
+
+        <TextView
+            android:id="@+id/RationgLowtoHigh"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Rating:Low to High"
+            android:fontFamily="sans-serif-medium"
+            android:layout_marginTop="10dp"
+            app:layout_constraintTop_toBottomOf="@+id/RationgHightoLow"
+            android:textColor="@color/black"
+            app:layout_constraintStart_toStartOf="parent"
+            android:layout_marginStart="10dp"
+            />
+        <TextView
+            android:id="@+id/tvNewest"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Newest"
+            android:fontFamily="sans-serif-medium"
+            android:layout_marginTop="10dp"
+            app:layout_constraintTop_toBottomOf="@+id/RationgLowtoHigh"
+            android:textColor="@color/black"
+            app:layout_constraintStart_toStartOf="parent"
+            android:layout_marginStart="10dp"
+            app:layout_constraintBottom_toBottomOf="parent"
+            android:layout_marginBottom="20dp"
+            />
+        
+    </androidx.constraintlayout.widget.ConstraintLayout>
 
     <androidx.constraintlayout.widget.ConstraintLayout
         android:id="@+id/toprecycler"

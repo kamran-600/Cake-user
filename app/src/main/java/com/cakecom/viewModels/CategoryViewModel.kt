@@ -94,4 +94,24 @@ class CategoryViewModel : BaseViewModel() {
                 })
     }
 
+    //filter
+
+
+    fun filter(accesstoken:String,id:String,sortBy:String,order:String) {
+        disposable = api.filter(accesstoken = accesstoken, id = id, sortBy = sortBy, order = order)
+            .subscribeOn(Schedulers.io())
+            .observeOn(AndroidSchedulers.mainThread())
+            .doOnSubscribe {
+                progress.value = true
+            }.doOnTerminate {
+                progress.value = false
+            }
+            .subscribe({
+                productBySubCategory.value = it
+            },
+                {
+                    error.value = it
+                })
+    }
+
 }

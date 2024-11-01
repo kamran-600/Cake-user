@@ -12,7 +12,8 @@ object ConstantsUtil {
     const val resendOtp="api/v1/user/auth/resendOtp"
     const val groupByCategory="api/v1/user/products/groupByCategory"
     const val getSubCategoryByCategory="api/v1/user/products/getSubCategoryByCategory/{id}"
-    const val getProductBySubCategory="api/v1/user/products/getByCategory/{id}"
+        const val getProductBySubCategory="api/v1/user/products/getByCategory/{id}"
+        const val filter="api/v1/user/products/getByCategory/{id}"
     const val favourite="api/v1/user/products/toggleProductInWishlist/{id}"
     const val wishlistData="api/v1/user/products/wishlist"
 
