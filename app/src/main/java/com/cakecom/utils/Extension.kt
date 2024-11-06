@@ -6,6 +6,7 @@ import android.content.Context
 import android.graphics.Color
 import android.location.LocationManager
 import android.os.Build
+import android.view.LayoutInflater
 import android.view.View
 import android.view.Window
 import android.view.WindowManager
@@ -14,6 +15,7 @@ import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import androidx.fragment.app.Fragment
 import com.cakecom.R
+import com.cakecom.databinding.CustomDialogBinding
 
 fun AppCompatActivity.statusBarTransparent() {
     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
@@ -53,4 +55,30 @@ fun AppCompatActivity.checkInternet(){
 }
 fun Fragment.checkInternet(){
     Toast.makeText(context, "Check Internet Connection", Toast.LENGTH_SHORT).show()
+}
+
+
+
+fun showCustomDialog(context: Context, message: String) {
+    // Create a Dialog instance
+    val dialog = Dialog(context)
+
+    // Inflate the custom layout using view binding
+    val binding = CustomDialogBinding.inflate(LayoutInflater.from(context))
+
+    // Set the custom layout as the dialog's content view
+    dialog.requestWindowFeature(Window.FEATURE_NO_TITLE)
+    dialog.setContentView(binding.root)
+
+    // Set the message text using the binding
+    binding.messageId.text=message
+    binding.btnOk.setOnClickListener {
+        dialog.dismiss()
+    }
+
+    // Optionally, set other dialog properties if needed
+    dialog.setCancelable(true)
+
+    // Show the dialog
+    dialog.show()
 }

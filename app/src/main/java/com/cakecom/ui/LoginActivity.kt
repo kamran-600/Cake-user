@@ -12,6 +12,7 @@ import com.cakecom.R
 import com.cakecom.databinding.ActivityLoginBinding
 import com.cakecom.request.LoginRequest
 import com.cakecom.utils.checkInternet
+import com.cakecom.utils.showCustomDialog
 import com.cakecom.utils.showToast
 import com.cakecom.utils.statusBarTransparent
 import com.cakecom.viewModels.LoginViewModel
@@ -70,7 +71,9 @@ class LoginActivity : BaseActivity(), View.OnClickListener {
         when (p0?.id) {
             R.id.btnLogin -> {
                 if (binding.etAcMobileNumber.text.toString().isNullOrEmpty()) {
-                    showToast("Enter mobile number")
+                    //showToast("Enter mobile number")
+
+                    showCustomDialog(this,"Enter mobile number")
                 } else if (isValidMobileNumber(binding.etAcMobileNumber.text.toString().trim())) {
                     hitLoginApi()
 
@@ -98,6 +101,7 @@ class LoginActivity : BaseActivity(), View.OnClickListener {
         return when {
             mobileNumber.length < 7 -> {
                 showToast("Mobile number should be of  minimum  7 digits long")
+
                 false
             }
            /*

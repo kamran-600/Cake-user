@@ -1,22 +1,32 @@
 package com.cakecom.ui.fragment
 
 import android.Manifest
+import android.app.Activity
+import android.app.AlertDialog
+import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.location.Address
 import android.location.Geocoder
 import android.location.Location
+import android.location.LocationManager
 import android.os.Bundle
+import android.os.Looper
+import android.provider.Settings
 import android.text.Editable
 import android.text.TextWatcher
 import android.util.Log
 import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
+
 import android.view.ViewGroup
+import android.widget.TextView
+import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity.RESULT_OK
 import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
+import androidx.core.content.ContextCompat.getSystemService
 import androidx.core.view.isVisible
 import androidx.lifecycle.ViewModelProvider
 import com.cakecom.R
@@ -30,11 +40,16 @@ import com.cakecom.ui.adapters.CategoryAdapter
 import com.cakecom.ui.adapters.ViewPagerAdapterHomeScreen
 import com.cakecom.utils.SharedPreference
 import com.cakecom.utils.checkInternet
+import com.cakecom.utils.isGPSEnabled
 import com.cakecom.utils.showToast
 import com.cakecom.utils.statusBarTransparent
 import com.cakecom.viewModels.HomeViewModel
 import com.google.android.gms.location.FusedLocationProviderClient
+import com.google.android.gms.location.LocationCallback
+import com.google.android.gms.location.LocationRequest
+import com.google.android.gms.location.LocationResult
 import com.google.android.gms.location.LocationServices
+import com.google.android.gms.location.Priority
 import com.google.android.gms.maps.model.LatLng
 import com.user.busbooking.utils.ErrorUtil
 import com.user.chor.utils.NetworkUtil
@@ -45,6 +60,7 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import java.io.IOException
+import java.util.Locale
 
 
 class HomeFragment : Fragment(), View.OnClickListener {
@@ -69,8 +85,12 @@ class HomeFragment : Fragment(), View.OnClickListener {
     private lateinit var fusedLocationClient: FusedLocationProviderClient
     private val locationPermissionCode = 1000
     private var searchJob: Job? = null
-
     private var type = "cake"
+    private lateinit var locationManager: LocationManager
+
+
+    private lateinit var locationRequest: LocationRequest
+    private lateinit var locationCallback: LocationCallback
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
         savedInstanceState: Bundle?
@@ -78,7 +98,6 @@ class HomeFragment : Fragment(), View.OnClickListener {
         binding = FragmentHomeBinding.inflate(layoutInflater, container, false)
         return binding.root
     }
-
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
@@ -130,13 +149,64 @@ class HomeFragment : Fragment(), View.OnClickListener {
         }
     }
 
+
+
     private fun initViews() {
         viewModel = ViewModelProvider(this).get(HomeViewModel::class.java)
         binding.viewFlower.setBackgroundResource(R.drawable.dark_bg)
         binding.viewCake.setBackgroundResource(R.drawable.bg_outline_red)
         fusedLocationClient = LocationServices.getFusedLocationProviderClient(requireContext())
+       // locationManager = getSystemService(Context.LOCATION_SERVICE) as LocationManager
 
+        locationManager = requireContext().getSystemService(Context.LOCATION_SERVICE) as LocationManager
 
+        // Check for location permission
+        if (ContextCompat.checkSelfPermission(
+                requireContext(),
+                android.Manifest.permission.ACCESS_FINE_LOCATION
+            ) == PackageManager.PERMISSION_GRANTED
+        ) {
+            getLastLocation()
+        } else {
+            ActivityCompat.requestPermissions(
+                requireActivity(),
+                arrayOf(android.Manifest.permission.ACCESS_FINE_LOCATION),
+                locationPermissionCode
+            )
+        }
+
+        // Create location request
+        locationRequest = LocationRequest.Builder(
+            Priority.PRIORITY_HIGH_ACCURACY,
+            5000 // 5 seconds interval
+        ).setMinUpdateIntervalMillis(5000) // Min update interval
+            .build()
+        locationCallback = object : LocationCallback() {
+            override fun onLocationResult(locationResult: LocationResult) {
+                locationResult.lastLocation?.let { location ->
+                    if ((selectedLatitute == 0.0 ) && (selectedLongitute == 0.0)) {
+
+                        // Get latitude and longitude
+                        selectedLatitute = location.latitude
+                        selectedLongitute = location.longitude
+
+                        binding.tvSectorNoida.text = getCurrentAddressFromLatLong(
+                            context = requireContext(),
+                            latitude = selectedLatitute ?: 0.0,
+                            longitude = selectedLongitute ?: 0.0
+                        )
+
+                    }
+                    else{
+
+                        fusedLocationClient.removeLocationUpdates(locationCallback)
+                    }
+
+                // Use the location data
+                 //   println("Latitude: $latitude, Longitude: $longitude")
+                }
+            }
+        }
 
         binding.etvSearch.addTextChangedListener(object : TextWatcher {
             override fun afterTextChanged(s: Editable?) {
@@ -145,7 +215,7 @@ class HomeFragment : Fragment(), View.OnClickListener {
 
                 // Start a new coroutine job with a 2-second delay
                 searchJob = CoroutineScope(Dispatchers.Main).launch {
-                    delay(2000) // Wait for 2 seconds
+                    delay(200) // Wait for 2 seconds
                     s?.let {
                         if (it.isNotEmpty()) {
                             hitCategoryApi(type,it.toString())
@@ -261,10 +331,8 @@ class HomeFragment : Fragment(), View.OnClickListener {
 
                     binding.tvSectorNoida.text = data.getStringExtra("fullAddress") ?: ""
 
-                    selectedLatitute =
-                        data.getStringExtra("latitude")?.toString()?.toDouble() ?: 0.0
-                    selectedLongitute =
-                        data.getStringExtra("longitude")?.toString()?.toDouble() ?: 0.0
+                    selectedLatitute = data.getStringExtra("latitude")?.toString()?.toDouble() ?: 0.0
+                    selectedLongitute = data.getStringExtra("longitude")?.toString()?.toDouble() ?: 0.0
                     /*    binding.etStreetNo.setText(data.getStringExtra("fullAddress") ?: "")
                         binding.etVillage.setText(data.getStringExtra("city") ?: "")
                         binding.etDistrict.setText(data.getStringExtra("district") ?: "")
@@ -334,8 +402,8 @@ class HomeFragment : Fragment(), View.OnClickListener {
                     )
                 }
 
-                selectedLatitute = addresses[0].latitude
-                selectedLongitute = addresses[0].longitude
+              /*  selectedLatitute = addresses[0].latitude
+                selectedLongitute = addresses[0].longitude*/
                 /* state = addresses[0].adminArea.toString()
                  locale = addresses[0].locale.toString()
                  locality = addresses[0].subLocality
@@ -359,6 +427,117 @@ class HomeFragment : Fragment(), View.OnClickListener {
         }
 
         return addressText
+    }
+
+
+    override fun onResume() {
+        super.onResume()
+        checkGpsAndPromptEnable(requireContext())
+    }
+
+    fun showEnableGpsDialog(context: Context) {
+        AlertDialog.Builder(context).apply {
+            setTitle("Enable GPS")
+            setMessage("GPS is required to get your location. Please enable GPS.")
+            setCancelable(false)
+            setPositiveButton("Enable") { _, _ ->
+                // Open location settings
+                val intent = Intent(Settings.ACTION_LOCATION_SOURCE_SETTINGS)
+                context.startActivity(intent)
+            }
+            setNegativeButton("Cancel") { dialog, _ ->
+                dialog.dismiss()
+            }
+            show()
+        }
+    }
+
+
+    private fun startLocationUpdates() {
+        if (ActivityCompat.checkSelfPermission(
+                requireContext(),
+                Manifest.permission.ACCESS_FINE_LOCATION
+            ) != PackageManager.PERMISSION_GRANTED && ActivityCompat.checkSelfPermission(
+                requireActivity(),
+                Manifest.permission.ACCESS_COARSE_LOCATION
+            ) != PackageManager.PERMISSION_GRANTED
+        ) {
+            ActivityCompat.requestPermissions(
+                requireActivity(),
+                arrayOf(
+                    Manifest.permission.CAMERA,
+                    Manifest.permission.WRITE_EXTERNAL_STORAGE
+                ),
+                111
+            )
+            return
+        }
+        fusedLocationClient.requestLocationUpdates(locationRequest, locationCallback, Looper.getMainLooper())
+    }
+
+
+    fun checkGpsAndPromptEnable(context: Context) {
+        val locationManager = context.getSystemService(Context.LOCATION_SERVICE) as LocationManager
+        if (locationManager.isProviderEnabled(LocationManager.GPS_PROVIDER)) {
+            // GPS is enabled
+            Toast.makeText(context, "GPS is enabled", Toast.LENGTH_SHORT).show()
+
+            //getCurrentLocationAddress(requireActivity(),binding.tvSectorNoida)
+            startLocationUpdates()
+
+
+            // Perform actions that require GPS here
+        } else {
+            // GPS is not enabled, show dialog
+            showEnableGpsDialog(context)
+        }
+    }
+
+
+
+    fun getCurrentLocationAddress(activity: Activity, addressTextView: TextView) {
+        if (ActivityCompat.checkSelfPermission(
+                activity, Manifest.permission.ACCESS_FINE_LOCATION
+            ) != PackageManager.PERMISSION_GRANTED && ActivityCompat.checkSelfPermission(
+                activity, Manifest.permission.ACCESS_COARSE_LOCATION
+            ) != PackageManager.PERMISSION_GRANTED
+        ) {
+            // Request location permissions
+            ActivityCompat.requestPermissions(
+                activity,
+                arrayOf(
+                    Manifest.permission.ACCESS_FINE_LOCATION,
+                    Manifest.permission.ACCESS_COARSE_LOCATION
+                ),
+                100
+            )
+            return
+        }
+    }
+
+
+    fun getCurrentAddressFromLatLong(context: Context, latitude: Double, longitude: Double): String {
+        // Create an instance of Geocoder
+        val geocoder = Geocoder(context, Locale.getDefault())
+
+        try {
+            // Get the list of addresses from the latitude and longitude
+            val addresses: MutableList<Address>? = geocoder.getFromLocation(latitude, longitude, 1)
+
+            // Check if the address is found
+            if (addresses!!.isNotEmpty()) {
+                // Get the first address in the list
+                val address = addresses[0]
+                // Return the address as a string
+                return address.getAddressLine(0) // or you can use address.locality, address.countryName, etc.
+            } else {
+                return "No address found"
+            }
+        } catch (e: Exception) {
+            e.printStackTrace()
+            Toast.makeText(context, "Unable to get address: ${e.message}", Toast.LENGTH_SHORT).show()
+            return "Unable to get address"
+        }
     }
 
 }

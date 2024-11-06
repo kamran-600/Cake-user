@@ -168,6 +168,7 @@ class MainActivity : AppCompatActivity() {
             ContextCompat.checkSelfPermission(this, android. Manifest.permission.ACCESS_COARSE_LOCATION) == PackageManager.PERMISSION_GRANTED -> {
                 // Coarse location permission granted
              //   Toast.makeText(this, "Location Permission granted (coarse)", Toast.LENGTH_SHORT).show()
+
                 dialog = CustomDialogFragment(
                     R.drawable.contact_access,
                     "Contact Permission Required",
