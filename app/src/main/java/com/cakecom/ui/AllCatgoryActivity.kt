@@ -10,6 +10,7 @@ import com.cakecom.ui.adapters.NameCategoryAdapter
 import com.cakecom.ui.adapters.SubCategoryProductAdapter
 import com.cakecom.utils.SharedPreference
 import com.cakecom.utils.checkInternet
+import com.cakecom.utils.showToast
 import com.cakecom.utils.statusBarTransparent
 import com.cakecom.viewModels.CategoryViewModel
 import com.user.busbooking.utils.ErrorUtil
@@ -23,6 +24,7 @@ class AllCatgoryActivity : BaseActivity(), View.OnClickListener {
     var idForSubCategory: String? = null
     lateinit var viewModel: CategoryViewModel
     var subCategoryProductadapter: SubCategoryProductAdapter? = null
+    var productIdd:String?=null
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         binding = ActivityAllCatgoryBinding.inflate(layoutInflater)
@@ -37,10 +39,17 @@ class AllCatgoryActivity : BaseActivity(), View.OnClickListener {
     private fun observer() {
         viewModel.makeFavouriteResponse.observe(this) { response ->
             if (response.success == true) {
+
                 val wishlistedIds = response.data // This is an array of product IDs in the wishlist
 
                 // Iterate through the products in the adapter and update their wishlisted status
                 subCategoryProductadapter?.updateAllProductsWishlistedStatus(wishlistedIds)
+
+                if (wishlistedIds!!.contains(productIdd)){
+                    showToast("Add to wishlist")
+                }else{
+                    showToast("Removed from wishlist")
+                }
             }
         }
 
@@ -59,6 +68,7 @@ class AllCatgoryActivity : BaseActivity(), View.OnClickListener {
                         ArrayList(data.products),
                         object : SubCategoryProductAdapter.Click {
                             override fun onClickProduct(position: Int, productId: String) {
+                                productIdd=productId
                                 hitfavouriteApi(productId)
                             }
                         }

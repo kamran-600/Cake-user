@@ -8,6 +8,7 @@ import com.cakecom.R
 import com.cakecom.databinding.ActivityFavouriteBinding
 import com.cakecom.ui.adapters.FavouriteAdapter
 import com.cakecom.utils.checkInternet
+import com.cakecom.utils.showToast
 import com.cakecom.utils.statusBarTransparent
 import com.cakecom.viewModels.CategoryViewModel
 import com.user.busbooking.utils.ErrorUtil
@@ -31,8 +32,7 @@ class FavouriteActivity : BaseActivity(), View.OnClickListener {
 
     private fun observer() {
         viewModel.makeFavouriteResponse.observe(this) {
-
-
+            showToast("Removed from wishlist")
             viewModel.wishlistData(accesstoken = sharedPreference.accessToken)
         }
         viewModel.wishListDataResponse.observe(this) {

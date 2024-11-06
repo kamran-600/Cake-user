@@ -9,6 +9,7 @@
     <string name="connection_lost_please_try_later">connection lost please try later</string>
     <string name="server_error_please_try_later">server error please try later</string>
     <string name="something_went_wrong">something went wrong</string>
+    <string name="select_from_saved_address"><u>Select From Saved Address</u></string>
 
 
 </resources>

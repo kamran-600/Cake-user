@@ -4,9 +4,8 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:fillViewport="true"
     android:background="@color/white"
-    >
+    android:fillViewport="true">
 
     <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
@@ -14,15 +13,22 @@
 
         android:background="@color/white">
 
-
+        <View
+            android:id="@+id/viewlIne"
+            android:layout_width="match_parent"
+            android:layout_height="20dp"
+            android:background="#FDF2F2"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
 
         <androidx.constraintlayout.widget.ConstraintLayout
             android:id="@+id/constTop"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:background="@drawable/home_screen_top_bg"
-            android:paddingVertical="40dp"
-            app:layout_constraintTop_toTopOf="parent">
+            android:paddingVertical="30dp"
+            app:layout_constraintTop_toBottomOf="@+id/viewlIne">
 
             <ImageView
                 android:id="@+id/ivYourLocation"
@@ -53,46 +59,39 @@
                 android:id="@+id/tvSectorNoida"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
+                android:layout_marginTop="3dp"
+                android:layout_marginEnd="5dp"
                 android:drawableEnd="@drawable/location_dd"
+                android:ellipsize="end"
                 android:fontFamily="@font/nunitosansbold"
                 android:gravity="start"
-                android:layout_marginEnd="5dp"
                 android:maxLines="2"
-                android:layout_marginTop="3dp"
-                android:ellipsize="end"
                 android:text=""
                 android:textColor="@color/black"
                 android:textSize="15sp"
-              app:layout_constraintTop_toBottomOf="@+id/tvYourLocation"
                 app:layout_constraintEnd_toStartOf="@+id/ivAddToWishList"
-                app:layout_constraintStart_toStartOf="@id/tvYourLocation" />
+                app:layout_constraintStart_toStartOf="@id/tvYourLocation"
+                app:layout_constraintTop_toBottomOf="@+id/tvYourLocation" />
 
 
             <ImageView
                 android:id="@+id/ivAddToWishList"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="10dp"
-                android:layout_marginTop="10dp"
-                android:layout_marginBottom="10dp"
                 android:padding="10dp"
                 android:src="@drawable/heart"
                 app:layout_constraintEnd_toStartOf="@id/ivNotification"
-                app:layout_constraintTop_toTopOf="parent" />
+                app:layout_constraintTop_toTopOf="@+id/ivYourLocation" />
 
             <ImageView
                 android:id="@+id/ivNotification"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="10dp"
-                android:layout_marginTop="10dp"
-                android:layout_marginBottom="10dp"
                 android:padding="10dp"
                 android:src="@drawable/notification"
                 app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintTop_toTopOf="parent" />
+                app:layout_constraintTop_toTopOf="@+id/ivAddToWishList" />
         </androidx.constraintlayout.widget.ConstraintLayout>
-
 
 
         <androidx.appcompat.widget.AppCompatEditText
@@ -155,23 +154,22 @@
             android:id="@+id/tvCakes"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:elevation="2dp"
+            android:fontFamily="@font/nunitosanssemibold"
             android:text="Cakes"
             android:textColor="@color/white"
-            android:elevation="2dp"
             android:textSize="20sp"
-            android:fontFamily="@font/nunitosanssemibold"
-            app:layout_constraintTop_toTopOf="@+id/ivCake"
             app:layout_constraintBottom_toBottomOf="@+id/ivCake"
-            app:layout_constraintStart_toStartOf="@+id/ivCake"
             app:layout_constraintEnd_toEndOf="@+id/ivCake"
-            />
+            app:layout_constraintStart_toStartOf="@+id/ivCake"
+            app:layout_constraintTop_toTopOf="@+id/ivCake" />
 
         <View
             android:id="@+id/viewCake"
             android:layout_width="0dp"
             android:layout_height="0dp"
-            android:background="@drawable/dark_bg"
             android:alpha="0.4"
+            android:background="@drawable/dark_bg"
 
             app:layout_constraintBottom_toBottomOf="@id/ivCake"
             app:layout_constraintEnd_toEndOf="@id/ivCake"
@@ -191,26 +189,27 @@
             app:layout_constraintStart_toEndOf="@id/ivCake"
             app:layout_constraintTop_toBottomOf="@id/dotIndicator"
             app:riv_corner_radius="10dp" />
+
         <TextView
             android:id="@+id/tvFlower"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:elevation="2dp"
+            android:fontFamily="@font/nunitosanssemibold"
             android:text="Flowers"
             android:textColor="@color/white"
-            android:elevation="2dp"
             android:textSize="20sp"
-            android:fontFamily="@font/nunitosanssemibold"
-            app:layout_constraintTop_toTopOf="@+id/ivFlower"
             app:layout_constraintBottom_toBottomOf="@+id/ivFlower"
-            app:layout_constraintStart_toStartOf="@+id/ivFlower"
             app:layout_constraintEnd_toEndOf="@+id/ivFlower"
-            />
+            app:layout_constraintStart_toStartOf="@+id/ivFlower"
+            app:layout_constraintTop_toTopOf="@+id/ivFlower" />
+
         <View
             android:id="@+id/viewFlower"
             android:layout_width="0dp"
             android:layout_height="0dp"
-            android:background="@drawable/dark_bg"
             android:alpha="0.4"
+            android:background="@drawable/dark_bg"
 
             app:layout_constraintBottom_toBottomOf="@id/ivFlower"
             app:layout_constraintEnd_toEndOf="@id/ivFlower"
@@ -218,30 +217,28 @@
             app:layout_constraintTop_toTopOf="@id/ivFlower" />
 
 
-<androidx.recyclerview.widget.RecyclerView
-    android:id="@+id/rvCategory"
-    android:layout_width="match_parent"
-    android:layout_height="0dp"
-    android:layout_marginTop="10dp"
-    android:visibility="gone"
-    android:layout_marginHorizontal="10dp"
-    app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
-    app:layout_constraintTop_toBottomOf="@+id/ivFlower"
-    app:layout_constraintBottom_toBottomOf="parent"
-    tools:listitem="@layout/item_category"
-    />
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/rvCategory"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_marginHorizontal="10dp"
+            android:layout_marginTop="10dp"
+            android:visibility="gone"
+            app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/ivFlower"
+            tools:listitem="@layout/item_category" />
 
         <TextView
             android:id="@+id/nodata"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="No Product Available"
-            app:layout_constraintTop_toBottomOf="@+id/ivFlower"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintEnd_toEndOf="parent"
-
             app:layout_constraintBottom_toBottomOf="parent"
-            />
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+
+            app:layout_constraintTop_toBottomOf="@+id/ivFlower" />
     </androidx.constraintlayout.widget.ConstraintLayout>
 
 </ScrollView>

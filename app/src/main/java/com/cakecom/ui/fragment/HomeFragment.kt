@@ -23,6 +23,7 @@ import com.cakecom.R
 import com.cakecom.databinding.FragmentHomeBinding
 import com.cakecom.ui.AllCatgoryActivity
 import com.cakecom.ui.FavouriteActivity
+import com.cakecom.ui.HomeActivity
 import com.cakecom.ui.LocationActivity
 import com.cakecom.ui.LoginActivity
 import com.cakecom.ui.adapters.CategoryAdapter
@@ -30,6 +31,7 @@ import com.cakecom.ui.adapters.ViewPagerAdapterHomeScreen
 import com.cakecom.utils.SharedPreference
 import com.cakecom.utils.checkInternet
 import com.cakecom.utils.showToast
+import com.cakecom.utils.statusBarTransparent
 import com.cakecom.viewModels.HomeViewModel
 import com.google.android.gms.location.FusedLocationProviderClient
 import com.google.android.gms.location.LocationServices
@@ -80,6 +82,7 @@ class HomeFragment : Fragment(), View.OnClickListener {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
+        (activity as HomeActivity).statusBarTransparent()
         initViews()
         initControll()
         observer()
