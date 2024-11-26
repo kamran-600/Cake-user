@@ -5,37 +5,36 @@
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    tools:context=".ui.AllCatgoryActivity">
+    tools:context=".ui.AllCategoryActivity">
 
     <androidx.constraintlayout.widget.ConstraintLayout
         android:id="@+id/constHeader"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="#FDF2F2"
-        app:layout_constraintTop_toTopOf="parent"
+        android:background="@color/status_bar_color"
+        app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent">
+        app:layout_constraintTop_toTopOf="parent">
 
-        <ImageView
+        <androidx.appcompat.widget.AppCompatImageView
             android:id="@+id/ivBack"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:src="@drawable/back_black"
-            android:padding="10dp"
-            android:layout_marginStart="10dp"
-            android:layout_marginTop="40dp"
-            app:layout_constraintBottom_toBottomOf="parent"
+            android:layout_marginStart="@dimen/_5sdp"
+            android:layout_marginTop="10dp"
             android:layout_marginBottom="10dp"
-            app:layout_constraintTop_toTopOf="parent"
+            android:padding="@dimen/_5sdp"
+            android:src="@drawable/back_black"
+            app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            />
+            app:layout_constraintTop_toTopOf="parent" />
 
-        <ImageView
-            android:id="@+id/ivfilter"
+        <androidx.appcompat.widget.AppCompatImageView
+            android:id="@+id/ivFilter"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginEnd="10dp"
-            android:padding="10dp"
+            android:padding="@dimen/_5sdp"
             android:src="@drawable/filter"
             app:layout_constraintBottom_toBottomOf="@+id/ivBack"
             app:layout_constraintEnd_toEndOf="parent"
@@ -46,147 +45,142 @@
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginHorizontal="10dp"
-            android:fontFamily="@font/nunitosanssemibold"
+            android:fontFamily="@font/nunitosansbold"
             android:gravity="center"
             android:text="Category"
             android:textColor="@color/black"
             android:textSize="15sp"
             app:layout_constraintBottom_toBottomOf="@+id/ivBack"
-            app:layout_constraintEnd_toStartOf="@+id/ivfilter"
+            app:layout_constraintEnd_toStartOf="@+id/ivFilter"
             app:layout_constraintStart_toEndOf="@+id/ivBack"
             app:layout_constraintTop_toTopOf="@+id/ivBack" />
 
     </androidx.constraintlayout.widget.ConstraintLayout>
-    
+
     <androidx.constraintlayout.widget.ConstraintLayout
         android:id="@+id/constFilter"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginTop="-10dp"
         android:layout_marginEnd="20dp"
+        android:background="@drawable/bg_round_white"
         android:elevation="3dp"
         android:visibility="gone"
-        android:background="@drawable/bg_round_white"
-
-        app:layout_constraintTop_toBottomOf="@+id/constHeader"
         app:layout_constraintEnd_toEndOf="@+id/constHeader"
-        >
-       <TextView
-           android:id="@+id/PriceHightoLow"
-           android:layout_width="wrap_content"
-           android:layout_height="wrap_content"
-           android:text="Price:High to Low"
-           android:layout_marginEnd="40dp"
-           app:layout_constraintEnd_toEndOf="parent"
-           android:fontFamily="sans-serif-medium"
-           android:layout_marginTop="10dp"
-           app:layout_constraintTop_toTopOf="parent"
-           android:textColor="@color/black"
-           app:layout_constraintStart_toStartOf="parent"
-           android:layout_marginStart="10dp"
-           />
-        <TextView
-           android:id="@+id/PriceLowtoHigh"
-           android:layout_width="wrap_content"
-           android:layout_height="wrap_content"
-           android:text="Price:Low to High"
-           android:fontFamily="sans-serif-medium"
-           android:layout_marginTop="10dp"
-         app:layout_constraintTop_toBottomOf="@+id/PriceHightoLow"
-           android:textColor="@color/black"
-           app:layout_constraintStart_toStartOf="parent"
-           android:layout_marginStart="10dp"
-           />
-        <TextView
-            android:id="@+id/RationgHightoLow"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Rating:High to Low"
-            android:fontFamily="sans-serif-medium"
-            android:layout_marginTop="10dp"
-          app:layout_constraintTop_toBottomOf="@+id/PriceLowtoHigh"
-            android:textColor="@color/black"
-            app:layout_constraintStart_toStartOf="parent"
-            android:layout_marginStart="10dp"
-            />
+        app:layout_constraintTop_toBottomOf="@+id/constHeader">
 
         <TextView
-            android:id="@+id/RationgLowtoHigh"
+            android:id="@+id/PriceHighToLow"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Rating:Low to High"
-            android:fontFamily="sans-serif-medium"
-            android:layout_marginTop="10dp"
-            app:layout_constraintTop_toBottomOf="@+id/RationgHightoLow"
+            android:layout_marginStart="@dimen/_10sdp"
+            android:layout_marginTop="@dimen/_10sdp"
+            android:layout_marginEnd="@dimen/_20sdp"
+            android:fontFamily="@font/nunitosansregular"
+            android:text="Price : High to Low"
+            android:textColor="@color/black"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <TextView
+            android:id="@+id/PriceLowToHigh"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/_10sdp"
+            android:layout_marginTop="@dimen/_10sdp"
+            android:layout_marginEnd="@dimen/_20sdp"
+            android:fontFamily="@font/nunitosansregular"
+            android:text="Price : Low to High"
             android:textColor="@color/black"
             app:layout_constraintStart_toStartOf="parent"
-            android:layout_marginStart="10dp"
-            />
+            app:layout_constraintTop_toBottomOf="@+id/PriceHighToLow" />
+
+        <TextView
+            android:id="@+id/RatingHighToLow"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/_10sdp"
+            android:layout_marginTop="@dimen/_10sdp"
+            android:layout_marginEnd="@dimen/_20sdp"
+            android:fontFamily="@font/nunitosansregular"
+            android:text="Rating : High to Low"
+            android:textColor="@color/black"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/PriceLowToHigh" />
+
+        <TextView
+            android:id="@+id/RatingLowToHigh"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/_10sdp"
+            android:layout_marginTop="@dimen/_10sdp"
+            android:layout_marginEnd="@dimen/_20sdp"
+            android:fontFamily="@font/nunitosansregular"
+            android:text="Rating : Low to High"
+            android:textColor="@color/black"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/RatingHighToLow" />
+
         <TextView
             android:id="@+id/tvNewest"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/_10sdp"
+            android:layout_marginTop="@dimen/_10sdp"
+            android:layout_marginBottom="@dimen/_20sdp"
+            android:fontFamily="@font/nunitosansregular"
             android:text="Newest"
-            android:fontFamily="sans-serif-medium"
-            android:layout_marginTop="10dp"
-            app:layout_constraintTop_toBottomOf="@+id/RationgLowtoHigh"
             android:textColor="@color/black"
-            app:layout_constraintStart_toStartOf="parent"
-            android:layout_marginStart="10dp"
             app:layout_constraintBottom_toBottomOf="parent"
-            android:layout_marginBottom="20dp"
-            />
-        
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/RatingLowToHigh" />
+
     </androidx.constraintlayout.widget.ConstraintLayout>
 
     <androidx.constraintlayout.widget.ConstraintLayout
         android:id="@+id/toprecycler"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="10dp"
-        android:layout_marginHorizontal="15dp"
+        android:layout_marginHorizontal="@dimen/_10sdp"
+        android:layout_marginTop="@dimen/_10sdp"
         android:background="@drawable/bg_round_brown"
-        app:layout_constraintTop_toBottomOf="@+id/constHeader"
-        >
+        app:layout_constraintTop_toBottomOf="@+id/constHeader">
 
         <androidx.recyclerview.widget.RecyclerView
             android:id="@+id/rvNameCategory"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
-            android:layout_marginHorizontal="10dp"
-            tools:listitem="@layout/itemname"
             android:orientation="horizontal"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintTop_toTopOf="parent"
+            app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
             app:layout_constraintBottom_toBottomOf="parent"
-            />
-
-
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            tools:listitem="@layout/itemname" />
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 
     <TextView
-        android:id="@+id/nodata"
+        android:id="@+id/noData"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="No Product Available"
-        app:layout_constraintTop_toBottomOf="@+id/toprecycler"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-
+        android:visibility="gone"
         app:layout_constraintBottom_toBottomOf="parent"
-        />
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/toprecycler" />
 
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/rvSubCategoryProduct"
         android:layout_width="match_parent"
         android:layout_height="0dp"
-        app:spanCount="2"
-        tools:listitem="@layout/product_subcategory"
         android:visibility="visible"
+        android:layout_marginTop="@dimen/_10sdp"
         app:layoutManager="androidx.recyclerview.widget.GridLayoutManager"
         app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/toprecycler" />
+        app:layout_constraintTop_toBottomOf="@+id/toprecycler"
+        app:spanCount="2"
+        tools:listitem="@layout/product_subcategory" />
 </androidx.constraintlayout.widget.ConstraintLayout>

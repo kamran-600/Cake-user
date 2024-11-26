@@ -1,6 +1,5 @@
 package com.cakecom.response
 
-
 import com.google.gson.annotations.SerializedName
 
 data class ResponseGroupByCategory(
@@ -16,6 +15,10 @@ data class ResponseGroupByCategory(
         val categoryId: String?,
         @SerializedName("categoryName")
         val categoryName: String?,
+        @SerializedName("categoryNameAr")
+        val categoryNameAr: String?,
+        @SerializedName("categoryNameEn")
+        val categoryNameEn: String?,
         @SerializedName("products")
         val products: ArrayList<Product?>?
     ) {
@@ -35,11 +38,26 @@ data class ResponseGroupByCategory(
             @SerializedName("inStock")
             val inStock: Boolean?,
             @SerializedName("price")
-            val price: Double?,
+            val price: Int?,
+            @SerializedName("ratings")
+            val ratings: List<Rating?>?,
             @SerializedName("titleAr")
             val titleAr: String?,
             @SerializedName("titleEn")
-            val titleEn: String?
-        )
+            val titleEn: String?,
+            @SerializedName("wishlisted")
+            val wishListed: Boolean?
+        ) {
+            data class Rating(
+                @SerializedName("_id")
+                val id: String?,
+                @SerializedName("rating")
+                val rating: Float?,
+                @SerializedName("review")
+                val review: String?,
+                @SerializedName("userId")
+                val userId: String?
+            )
+        }
     }
 }

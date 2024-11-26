@@ -12,8 +12,8 @@ import com.cakecom.ui.fragment.OnboardingFragment
 
 class ViewPagerAdapterHomeScreen() : RecyclerView.Adapter<ViewPagerAdapterHomeScreen.ViewHolder>() {
 
-    inner class ViewHolder(val Binding: ItemViewpagerBinding) :
-        RecyclerView.ViewHolder(Binding.root)
+    inner class ViewHolder(val binding: ItemViewpagerBinding) :
+        RecyclerView.ViewHolder(binding.root)
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ViewHolder {
         return ViewHolder(
@@ -25,13 +25,11 @@ class ViewPagerAdapterHomeScreen() : RecyclerView.Adapter<ViewPagerAdapterHomeSc
 
     override fun onBindViewHolder(holder: ViewHolder, position: Int) {
 
-        holder.Binding.img.setImageDrawable(
+        holder.binding.img.setImageDrawable(
             AppCompatResources.getDrawable(
                 holder.itemView.context,
                 R.drawable.birthday_cake
             )
         )
     }
-
-
 }

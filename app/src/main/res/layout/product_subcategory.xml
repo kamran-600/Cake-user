@@ -15,21 +15,20 @@
         <androidx.appcompat.widget.AppCompatImageView
             android:id="@+id/img"
             android:layout_width="match_parent"
-            android:layout_height="152dp"
+            android:layout_height="@dimen/_150sdp"
             android:scaleType="centerCrop"
             android:src="@drawable/birthday_cake"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent" />
 
-        <ImageView
+        <androidx.appcompat.widget.AppCompatImageView
             android:id="@+id/ivFav"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            app:layout_constraintTop_toTopOf="@+id/img"
-            app:layout_constraintEnd_toEndOf="parent"
-            android:src="@drawable/liked"
             android:padding="10dp"
-            />
+            android:src="@drawable/liked"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="@+id/img" />
 
         <androidx.appcompat.widget.AppCompatTextView
             android:id="@+id/tvName"
@@ -86,10 +85,8 @@
             android:text="+"
             android:textColor="@color/white"
             android:textSize="20sp"
-
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent" />
-
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 </androidx.cardview.widget.CardView>

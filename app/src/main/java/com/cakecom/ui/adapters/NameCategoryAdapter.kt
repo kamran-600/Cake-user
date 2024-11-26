@@ -1,5 +1,7 @@
 package com.cakecom.ui.adapters
 
+import android.annotation.SuppressLint
+import android.content.Context
 import android.graphics.Color
 import android.view.LayoutInflater
 import android.view.ViewGroup
@@ -8,9 +10,14 @@ import com.cakecom.R
 import com.cakecom.databinding.ItemnameBinding
 import com.cakecom.response.getSubCategoryByCategoryResponse
 
-class NameCategoryAdapter(private val categoryNameList: List<getSubCategoryByCategoryResponse.Data?>,var click:Click) :
+class NameCategoryAdapter(
+    private val context: Context,
+    private val categoryNameList: ArrayList<getSubCategoryByCategoryResponse.Data?>?,
+    private var click: Click
+) :
     RecyclerView.Adapter<NameCategoryAdapter.ViewHolder>() {
-var selectedPostion=0
+    private var selectedPosition = 0
+
     inner class ViewHolder(val binding: ItemnameBinding) :
         RecyclerView.ViewHolder(binding.root)
 
@@ -25,32 +32,30 @@ var selectedPostion=0
     }
 
     override fun getItemCount(): Int {
-        return categoryNameList.size
+        return categoryNameList?.size ?: 0
     }
 
+    @SuppressLint("NotifyDataSetChanged")
     override fun onBindViewHolder(holder: ViewHolder, position: Int) {
-
         holder.binding.apply {
-
-            itemName.text=categoryNameList?.get(position)?.nameAr
-            if (selectedPostion==position){
+            itemName.text = categoryNameList?.get(holder.bindingAdapterPosition)?.nameEn
+            if (selectedPosition == holder.bindingAdapterPosition) {
                 itemName.setBackgroundResource(R.drawable.bg_round_white)
                 itemName.setTextColor(Color.parseColor("#D30000"))
-            }else{
+            } else {
                 itemName.setTextColor(Color.parseColor("#000000"))
-                itemName.setBackgroundColor(Color.parseColor("#FEF4F8"))
+                itemName.setBackgroundColor(Color.parseColor("#FDF2F2"))
             }
 
             holder.itemView.setOnClickListener {
-               click.onClickCat(position,categoryNameList?.get(position)?.id?:"")
-                selectedPostion=position
+                click.onClickCat(position, categoryNameList?.get(position)?.id ?: "")
+                selectedPosition = position
                 notifyDataSetChanged()
-
             }
-
         }
     }
-    interface  Click{
-        fun onClickCat(position: Int,id:String)
+
+    interface Click {
+        fun onClickCat(position: Int, id: String)
     }
 }

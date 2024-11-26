@@ -78,9 +78,11 @@ dependencies {
     implementation("com.github.bumptech.glide:glide:4.13.2")
     implementation ("pl.droidsonroids.gif:android-gif-drawable:1.2.24")
 
-
     // For Google Map
     implementation ("com.google.android.gms:play-services-location:21.0.1")
     implementation ("com.google.android.gms:play-services-maps:18.2.0")
     implementation ("com.google.maps.android:android-maps-utils:0.5")
+
+    runtimeOnly("com.intuit.sdp:sdp-android:1.1.1")
+    runtimeOnly("com.intuit.ssp:ssp-android:1.1.1")
 }

@@ -16,10 +16,9 @@ class CategoryViewModel : BaseViewModel() {
     lateinit var disposable: Disposable
     var error = MutableLiveData<Throwable>()
     var progress = MutableLiveData<Boolean>()
-
-
     val getSubCategoryByCategory = MutableLiveData<getSubCategoryByCategoryResponse>()
-    fun getSubCategoryByCategory(accesstoken:String,id:String) {
+
+    fun getSubCategoryByCategory(accesstoken: String, id: String) {
         disposable = api.getSubCategoryByCategory(accesstoken = accesstoken, id = id)
             .subscribeOn(Schedulers.io())
             .observeOn(AndroidSchedulers.mainThread())
@@ -35,11 +34,14 @@ class CategoryViewModel : BaseViewModel() {
                     error.value = it
                 })
     }
-// get Product By Sub category
-  val productBySubCategory = MutableLiveData<ProductBySubCategory>()
-    fun getProductBySubCategory(accesstoken:String,id:String,subcategory:String) {
-        disposable = api.getProductBySubCategory(accesstoken = accesstoken, id = id,
-            subcategory = subcategory,)
+
+    val productBySubCategory = MutableLiveData<ProductBySubCategory>()
+
+    fun getProductBySubCategory(accesstoken: String, id: String, subcategory: String) {
+        disposable = api.getProductBySubCategory(
+            accesstoken = accesstoken, id = id,
+            subcategory = subcategory,
+        )
             .subscribeOn(Schedulers.io())
             .observeOn(AndroidSchedulers.mainThread())
             .doOnSubscribe {
@@ -55,9 +57,9 @@ class CategoryViewModel : BaseViewModel() {
                 })
     }
 
-    // get WishList Data
     val wishListDataResponse = MutableLiveData<WishListDataResponse>()
-        fun wishlistData(accesstoken:String) {
+
+    fun wishlistData(accesstoken: String) {
         disposable = api.wishlistData(accesstoken = accesstoken)
             .subscribeOn(Schedulers.io())
             .observeOn(AndroidSchedulers.mainThread())
@@ -74,10 +76,9 @@ class CategoryViewModel : BaseViewModel() {
                 })
     }
 
-
-    // get WishList Data
     val makeFavouriteResponse = MutableLiveData<FavouriteResponse>()
-    fun makefavouriteUnfavourite(accesstoken:String,id:String) {
+
+    fun makefavouriteUnfavourite(accesstoken: String, id: String) {
         disposable = api.makefavouriteUnfavourite(accesstoken = accesstoken, id = id)
             .subscribeOn(Schedulers.io())
             .observeOn(AndroidSchedulers.mainThread())
@@ -95,9 +96,7 @@ class CategoryViewModel : BaseViewModel() {
     }
 
     //filter
-
-
-    fun filter(accesstoken:String,id:String,sortBy:String,order:String) {
+    fun filter(accesstoken: String, id: String, sortBy: String, order: String) {
         disposable = api.filter(accesstoken = accesstoken, id = id, sortBy = sortBy, order = order)
             .subscribeOn(Schedulers.io())
             .observeOn(AndroidSchedulers.mainThread())
@@ -113,5 +112,4 @@ class CategoryViewModel : BaseViewModel() {
                     error.value = it
                 })
     }
-
 }

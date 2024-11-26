@@ -1,0 +1,65 @@
+package com.cakecom.ui.productCustomization
+
+import android.annotation.SuppressLint
+import android.content.Context
+import android.view.LayoutInflater
+import android.view.ViewGroup
+import androidx.core.content.ContextCompat
+import androidx.recyclerview.widget.RecyclerView
+import com.bumptech.glide.Glide
+import com.cakecom.R
+import com.cakecom.databinding.ItemFlavourBinding
+import com.cakecom.response.ToppingsResponse
+
+class ToppingAdapter(
+    val context: Context,
+    private val toppingList: ArrayList<ToppingsResponse.Data?>?,
+    private val onItemClick: (position: Int) -> Unit
+) : RecyclerView.Adapter<ToppingAdapter.ViewHolder>() {
+
+    inner class ViewHolder(val binding: ItemFlavourBinding) :
+        RecyclerView.ViewHolder(binding.root)
+
+    private var selectedPosition = 0
+
+    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ViewHolder {
+        return ViewHolder(
+            ItemFlavourBinding.inflate(
+                LayoutInflater.from(parent.context),
+                parent,
+                false
+            )
+        )
+    }
+
+    override fun getItemCount(): Int {
+        return toppingList?.size ?: 0
+    }
+
+    @SuppressLint("SetTextI18n")
+    override fun onBindViewHolder(holder: ViewHolder, position: Int) {
+        holder.binding.apply {
+            if (!toppingList?.get(holder.bindingAdapterPosition)?.image.isNullOrEmpty()) {
+                Glide.with(context).load((toppingList?.get(holder.bindingAdapterPosition)?.image ?: "").trim())
+                    .placeholder(R.drawable.home_placeholder).centerCrop().into(img)
+            } else {
+                Glide.with(context).load(R.drawable.home_placeholder).centerCrop().into(img)
+            }
+
+            if (selectedPosition == holder.bindingAdapterPosition) {
+                clMain.setBackgroundResource(R.drawable.bg_outline_red)
+            } else {
+                clMain.setBackgroundColor(ContextCompat.getColor(context, R.color.white))
+            }
+
+            tvName.text = toppingList?.get(holder.bindingAdapterPosition)?.nameEn
+            price.text = "${toppingList?.get(holder.bindingAdapterPosition)?.price.toString()} KWD"
+
+            root.setOnClickListener {
+                onItemClick(holder.bindingAdapterPosition)
+                selectedPosition = holder.bindingAdapterPosition
+                notifyDataSetChanged()
+            }
+        }
+    }
+}

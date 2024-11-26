@@ -40,6 +40,10 @@ class SubCategoryProductAdapter(
             price.text = "${product.price} KWD"
 
             ivFav.setOnClickListener {
+                click.addToWishList(position, product.id ?: "")
+            }
+
+            root.setOnClickListener {
                 click.onClickProduct(position, product.id ?: "")
             }
         }
@@ -54,6 +58,7 @@ class SubCategoryProductAdapter(
     }
 
     interface Click {
+        fun addToWishList(position: Int, productId: String)
         fun onClickProduct(position: Int, productId: String)
     }
 }

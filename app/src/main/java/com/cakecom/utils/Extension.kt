@@ -9,10 +9,12 @@ import android.os.Build
 import android.view.LayoutInflater
 import android.view.View
 import android.view.Window
+import android.view.WindowInsetsController
 import android.view.WindowManager
 import android.widget.ImageView
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.content.ContextCompat
 import androidx.fragment.app.Fragment
 import com.cakecom.R
 import com.cakecom.databinding.CustomDialogBinding
@@ -28,10 +30,35 @@ fun AppCompatActivity.statusBarTransparent() {
     }
 }
 
+fun AppCompatActivity.setStatusBarTextColor(
+    isDark: Boolean,
+    color: Int,
+    insetsController: WindowInsetsController?
+) {
+    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+        if (insetsController != null) {
+            if (isDark) {
+                insetsController.setSystemBarsAppearance(
+                    0,
+                    WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS
+                )
+            } else {
+                insetsController.setSystemBarsAppearance(
+                    WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS,
+                    WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS
+                )
+            }
+        }
+        window.statusBarColor =
+            ContextCompat.getColor(this, if (isDark) color else color)
+    }
+}
+
 fun isGPSEnabled(context: Context): Boolean {
     val locationManager = context.getSystemService(Context.LOCATION_SERVICE) as LocationManager
     return locationManager.isProviderEnabled(LocationManager.GPS_PROVIDER)
 }
+
 fun AppCompatActivity.setStatusBarBlack() {
     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
         window.apply {
@@ -46,17 +73,18 @@ fun AppCompatActivity.setStatusBarBlack() {
 fun AppCompatActivity.showToast(msg: String) {
     Toast.makeText(this, msg, Toast.LENGTH_SHORT).show()
 }
+
 fun Fragment.showToast(msg: String) {
     Toast.makeText(requireContext(), msg, Toast.LENGTH_SHORT).show()
 }
 
-fun AppCompatActivity.checkInternet(){
+fun AppCompatActivity.checkInternet() {
     Toast.makeText(this, "Check Internet Connection", Toast.LENGTH_SHORT).show()
 }
-fun Fragment.checkInternet(){
+
+fun Fragment.checkInternet() {
     Toast.makeText(context, "Check Internet Connection", Toast.LENGTH_SHORT).show()
 }
-
 
 
 fun showCustomDialog(context: Context, message: String) {
@@ -71,7 +99,7 @@ fun showCustomDialog(context: Context, message: String) {
     dialog.setContentView(binding.root)
 
     // Set the message text using the binding
-    binding.messageId.text=message
+    binding.messageId.text = message
     binding.btnOk.setOnClickListener {
         dialog.dismiss()
     }

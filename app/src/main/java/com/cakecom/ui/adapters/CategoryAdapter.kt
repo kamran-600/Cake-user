@@ -1,12 +1,17 @@
 package com.cakecom.ui.adapters
 
+import android.content.Context
 import android.view.LayoutInflater
 import android.view.ViewGroup
 import androidx.recyclerview.widget.RecyclerView
 import com.cakecom.databinding.ItemCategoryBinding
 import com.cakecom.response.ResponseGroupByCategory
 
-class CategoryAdapter(private val categoryList: ArrayList<ResponseGroupByCategory.Data?>,var click:Click) :
+class CategoryAdapter(
+    private val context: Context,
+    private val categoryList: ArrayList<ResponseGroupByCategory.Data?>,
+    private var onClick: OnClick
+) :
     RecyclerView.Adapter<CategoryAdapter.ViewHolder>() {
 
     inner class ViewHolder(val binding: ItemCategoryBinding) :
@@ -29,17 +34,19 @@ class CategoryAdapter(private val categoryList: ArrayList<ResponseGroupByCategor
     override fun onBindViewHolder(holder: ViewHolder, position: Int) {
         val categoryItem = categoryList[position]
         holder.binding.apply {
-            // Assuming 'name' is a property of your category item
             tvValentineCollection.text = categoryItem?.categoryName ?: "Unknown Category"
-            rvProduct.adapter=ProductAdapter(categoryItem?.products)
+            rvProduct.adapter =
+                ProductAdapter(context, categoryItem?.products, onItemClick = { position ->
+                    onClick.selectProduct(categoryItem?.products?.get(position)?.id ?: "")
+                })
             tvSeeAllVC.setOnClickListener {
-                click.onClickSeeAll(position,categoryItem?.categoryId?:"")
+                onClick.seeAll(position)
             }
         }
     }
 
-    interface Click{
-        fun onClickSeeAll(position: Int,id:String)
+    interface OnClick {
+        fun seeAll(position: Int)
+        fun selectProduct(productId: String)
     }
-
 }
