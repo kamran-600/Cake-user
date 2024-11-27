@@ -4,16 +4,21 @@ import androidx.lifecycle.MutableLiveData
 import com.cakecom.response.ColourResponse
 import com.cakecom.response.CombinationImageResponse
 import com.cakecom.response.FlavoursResponse
+import com.cakecom.response.ProductByIDResponse
 import com.cakecom.response.ShapesResponse
 import com.cakecom.response.ToppingsCategoryResponse
 import com.cakecom.response.ToppingsResponse
+import com.cakecom.response.UploadFileResponse
+import com.cakecom.response.resendOtpResponse
+import com.cakecom.utils.convertFormFileToMultipartBody
 import com.user.chor.base.BaseViewModel
 import io.reactivex.android.schedulers.AndroidSchedulers
 import io.reactivex.disposables.Disposable
 import io.reactivex.schedulers.Schedulers
+import java.io.File
 
 class ProductViewModel : BaseViewModel() {
-    lateinit var disposable: Disposable
+    private lateinit var disposable: Disposable
     var error = MutableLiveData<Throwable>()
     var progress = MutableLiveData<Boolean>()
 
@@ -153,4 +158,42 @@ class ProductViewModel : BaseViewModel() {
                 })
     }
 
+    val getById = MutableLiveData<ProductByIDResponse>()
+
+    fun getById(accesstoken: String, id: String) {
+        disposable = api.getById(
+            accesstoken = accesstoken, id = id
+        )
+            .subscribeOn(Schedulers.io())
+            .observeOn(AndroidSchedulers.mainThread())
+            .doOnSubscribe {
+                progress.value = true
+            }.doOnTerminate {
+                progress.value = false
+            }
+            .subscribe({
+                getById.value = it
+            },
+                {
+                    error.value = it
+                })
+    }
+
+    val uploadFileResponse = MutableLiveData<UploadFileResponse>()
+    fun uploadFileApi(accessToken: String, uploadUserFile: File?) {
+        disposable = api.uploadFileApi(
+            accessToken = accessToken,
+            uploadUserFile = convertFormFileToMultipartBody(
+                "images", uploadUserFile
+            )
+        ).subscribeOn(Schedulers.io()).observeOn(AndroidSchedulers.mainThread()).doOnSubscribe {
+            progress.value = true
+        }.doOnTerminate {
+            progress.value = false
+        }.subscribe({
+            uploadFileResponse.value = it
+        }, {
+            error.value = it
+        })
+    }
 }

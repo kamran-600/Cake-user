@@ -18,6 +18,10 @@ import androidx.core.content.ContextCompat
 import androidx.fragment.app.Fragment
 import com.cakecom.R
 import com.cakecom.databinding.CustomDialogBinding
+import okhttp3.MediaType.Companion.toMediaTypeOrNull
+import okhttp3.MultipartBody
+import okhttp3.RequestBody.Companion.asRequestBody
+import java.io.File
 
 fun AppCompatActivity.statusBarTransparent() {
     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
@@ -28,6 +32,13 @@ fun AppCompatActivity.statusBarTransparent() {
             statusBarColor = Color.TRANSPARENT
         }
     }
+}
+
+fun convertFormFileToMultipartBody(key: String, file: File?): MultipartBody.Part? = file?.let {
+    MultipartBody.Part.createFormData(
+        key, it.name,
+        it.asRequestBody("image/*".toMediaTypeOrNull())
+    )
 }
 
 fun AppCompatActivity.setStatusBarTextColor(

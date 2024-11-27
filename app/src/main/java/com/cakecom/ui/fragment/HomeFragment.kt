@@ -481,7 +481,7 @@ class HomeFragment : Fragment(), View.OnClickListener {
         val locationManager = context.getSystemService(Context.LOCATION_SERVICE) as LocationManager
         if (locationManager.isProviderEnabled(LocationManager.GPS_PROVIDER)) {
             // GPS is enabled
-            Toast.makeText(context, "GPS is enabled", Toast.LENGTH_SHORT).show()
+            //Toast.makeText(context, "GPS is enabled", Toast.LENGTH_SHORT).show()
 
             //getCurrentLocationAddress(requireActivity(),binding.tvSectorNoida)
             startLocationUpdates()

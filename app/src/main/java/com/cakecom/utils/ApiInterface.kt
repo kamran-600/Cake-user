@@ -7,20 +7,25 @@ import com.cakecom.response.FavouriteResponse
 import com.cakecom.response.FlavoursResponse
 import com.cakecom.response.LoginResponse
 import com.cakecom.response.OtpResponse
+import com.cakecom.response.ProductByIDResponse
 import com.cakecom.response.ProductBySubCategory
 import com.cakecom.response.ResponseGroupByCategory
 import com.cakecom.response.ShapesResponse
 import com.cakecom.response.ToppingsCategoryResponse
 import com.cakecom.response.ToppingsResponse
+import com.cakecom.response.UploadFileResponse
 import com.cakecom.response.WishListDataResponse
 import com.cakecom.response.completeProfileResponse
 import com.cakecom.response.getSubCategoryByCategoryResponse
 import com.cakecom.response.resendOtpResponse
 import io.reactivex.Observable
+import okhttp3.MultipartBody
 import retrofit2.http.Body
 import retrofit2.http.GET
 import retrofit2.http.Header
+import retrofit2.http.Multipart
 import retrofit2.http.POST
+import retrofit2.http.Part
 import retrofit2.http.Path
 import retrofit2.http.Query
 
@@ -48,6 +53,13 @@ interface ApiInterface {
         @Header("accesstoken") accesstoken: String,
     ): Observable<resendOtpResponse>
 
+    @Multipart
+    @POST(ConstantsUtil.uploadUser)
+    fun uploadFileApi(
+        @Header("accesstoken") accessToken: String,
+        @Part uploadUserFile: MultipartBody.Part?
+    ): Observable<UploadFileResponse>
+
     @GET(ConstantsUtil.groupByCategory)
     fun groupByCategory(
         @Header("accesstoken") accesstoken: String,
@@ -67,6 +79,12 @@ interface ApiInterface {
         @Path("id") id: String,
         @Query("subcategory") subcategory: String
     ): Observable<ProductBySubCategory>
+
+    @GET(ConstantsUtil.getById)
+    fun getById(
+        @Header("accesstoken") accesstoken: String,
+        @Path("id") id: String
+    ): Observable<ProductByIDResponse>
 
     @POST(ConstantsUtil.favourite)
     fun makefavouriteUnfavourite(

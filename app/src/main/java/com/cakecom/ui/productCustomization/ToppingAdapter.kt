@@ -36,7 +36,7 @@ class ToppingAdapter(
         return toppingList?.size ?: 0
     }
 
-    @SuppressLint("SetTextI18n")
+    @SuppressLint("SetTextI18n", "NotifyDataSetChanged")
     override fun onBindViewHolder(holder: ViewHolder, position: Int) {
         holder.binding.apply {
             if (!toppingList?.get(holder.bindingAdapterPosition)?.image.isNullOrEmpty()) {

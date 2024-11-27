@@ -68,6 +68,28 @@
         app:layout_constraintTop_toBottomOf="@+id/constHeader"
         app:riv_corner_radius="@dimen/_10sdp" />
 
+    <TextView
+        android:id="@+id/tvWroteOnCake"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/_10sdp"
+        android:layout_marginTop="@dimen/_5sdp"
+        android:padding="@dimen/_5sdp"
+        android:fontFamily="@font/nunitosansbold"
+        android:gravity="center"
+        android:text=""
+        android:visibility="gone"
+        android:inputType="textMultiLine"
+        app:layout_constraintHeight_max="@dimen/_100sdp"
+        android:textColor="@color/black"
+        android:textSize="@dimen/_13ssp"
+        android:background="@drawable/dialog_rounded_background"
+        android:backgroundTint="#CFFFFFFF"
+        android:layout_marginBottom="@dimen/_5sdp"
+        app:layout_constraintBottom_toBottomOf="@+id/cakeImage"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"/>
+
     <!-- Title -->
     <TextView
         android:id="@+id/tvTitle"
@@ -167,6 +189,7 @@
                 android:id="@+id/rclShapeView"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_10sdp"
                 android:visibility="visible"
                 app:layoutManager="androidx.recyclerview.widget.GridLayoutManager"
                 app:layout_constraintTop_toTopOf="parent"
@@ -177,6 +200,7 @@
                 android:id="@+id/rclFlavourView"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_10sdp"
                 android:visibility="gone"
                 app:layoutManager="androidx.recyclerview.widget.GridLayoutManager"
                 app:layout_constraintTop_toTopOf="parent"
@@ -187,6 +211,7 @@
                 android:id="@+id/rclColorView"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_10sdp"
                 android:elevation="@dimen/_10sdp"
                 android:visibility="gone"
                 app:layoutManager="androidx.recyclerview.widget.GridLayoutManager"
@@ -199,6 +224,7 @@
                 android:id="@+id/rclToppingCategoryView"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_10sdp"
                 android:orientation="horizontal"
                 android:visibility="gone"
                 app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
@@ -209,7 +235,7 @@
                 android:id="@+id/rclToppingView"
                 android:layout_width="match_parent"
                 android:layout_height="0dp"
-                android:layout_marginTop="@dimen/_5sdp"
+                android:layout_marginTop="@dimen/_10sdp"
                 android:visibility="gone"
                 app:layoutManager="androidx.recyclerview.widget.GridLayoutManager"
                 app:layout_constraintBottom_toBottomOf="parent"
@@ -268,10 +294,26 @@
                         android:drawableTop="@drawable/baseline_image_24"
                         android:fontFamily="@font/nunitosansregular"
                         android:gravity="center"
+                        android:visibility="visible"
                         android:padding="@dimen/_10sdp"
                         android:text="Upload Something to print"
                         android:textColor="@color/darkgrey"
                         android:textSize="@dimen/_11ssp"
+                        app:layout_constraintTop_toBottomOf="@+id/etWriteOnTheCake" />
+
+                    <com.makeramen.roundedimageview.RoundedImageView
+                        android:id="@+id/ivUploadPhoto"
+                        android:layout_width="match_parent"
+                        android:layout_height="@dimen/_80sdp"
+                        android:layout_marginTop="@dimen/_10sdp"
+                        android:background="@drawable/bg_outline_red_stroke"
+                        android:fontFamily="@font/nunitosansregular"
+                        android:scaleType="centerCrop"
+                        android:visibility="gone"
+                        app:riv_corner_radius="@dimen/_10sdp"
+                        android:textColor="@color/darkgrey"
+                        android:textSize="@dimen/_11ssp"
+                        android:src="@drawable/image_two"
                         app:layout_constraintTop_toBottomOf="@+id/etWriteOnTheCake" />
 
                     <androidx.appcompat.widget.AppCompatTextView
@@ -280,7 +322,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="@dimen/_10sdp"
                         android:fontFamily="@font/nunitosansbold"
-                        android:text="0.0 KWD"
+                        android:text="14.0 KWD"
                         android:textColor="#F15A29"
                         android:textSize="@dimen/_12sdp"
                         app:layout_constraintStart_toStartOf="parent"
