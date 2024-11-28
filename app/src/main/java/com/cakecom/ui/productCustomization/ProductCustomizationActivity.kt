@@ -180,6 +180,7 @@ class ProductCustomizationActivity : AppCompatActivity(), View.OnClickListener {
                     imageUri?.let { uri ->
                         val tempFile = createTempFileFromUri(uri)
                         tempFile?.let {
+                            //showToast("Under Development")
                             mViewModel.uploadFileApi(
                                 SharedPreference.get(this).accessToken,
                                 it
@@ -264,13 +265,14 @@ class ProductCustomizationActivity : AppCompatActivity(), View.OnClickListener {
         }
     }
 
+
     @SuppressLint("NotifyDataSetChanged", "SetTextI18n")
     private fun observer() {
         mViewModel.getById.observe(this) {
             totalPrice = it?.data?.product?.price.toString()
             binding.tvPrice.text = it?.data?.product?.price.toString() + " KWD"
             binding.tvTitle.text = it?.data?.product?.titleEn.toString()
-            binding.tvCat.text = it?.data?.product?.descriptionEn.toString()
+            binding.tvCat.text = it?.data?.product?.type.toString()
             binding.ratingBar.rating = it.data?.product?.averageRating ?: 0f
             binding.tvReviews.text = (it.data?.product?.ratings?.size ?: 0).toString() + " Reviews"
 
@@ -436,8 +438,13 @@ class ProductCustomizationActivity : AppCompatActivity(), View.OnClickListener {
 
     private fun createTempFileFromUri(uri: Uri): File? {
         return try {
-            val fileName = getFileName(uri) ?: "temp_file"
-            val tempFile = File.createTempFile(fileName, null, cacheDir)
+            // Get a valid file name or default to "temp_image"
+            val fileName = getFileName(uri)?.replace(Regex("[^a-zA-Z0-9._-]"), "_") ?: "temp_image"
+
+            // Force the .jpg extension
+            val tempFile = File.createTempFile(fileName.substringBeforeLast('.'), ".jpg", cacheDir)
+
+            // Copy the content from the URI to the temp file
             contentResolver.openInputStream(uri)?.use { inputStream ->
                 FileOutputStream(tempFile).use { outputStream ->
                     inputStream.copyTo(outputStream)
@@ -451,15 +458,20 @@ class ProductCustomizationActivity : AppCompatActivity(), View.OnClickListener {
     }
 
     private fun getFileName(uri: Uri): String? {
-        var name: String? = null
-        contentResolver.query(uri, null, null, null, null)?.use { cursor ->
-            if (cursor.moveToFirst()) {
-                val nameIndex = cursor.getColumnIndex(OpenableColumns.DISPLAY_NAME)
-                if (nameIndex >= 0) {
-                    name = cursor.getString(nameIndex)
+        return try {
+            var name: String? = null
+            contentResolver.query(uri, null, null, null, null)?.use { cursor ->
+                if (cursor.moveToFirst()) {
+                    val nameIndex = cursor.getColumnIndex(OpenableColumns.DISPLAY_NAME)
+                    if (nameIndex >= 0) {
+                        name = cursor.getString(nameIndex)
+                    }
                 }
             }
+            name
+        } catch (e: Exception) {
+            e.printStackTrace()
+            null
         }
-        return name
     }
 }

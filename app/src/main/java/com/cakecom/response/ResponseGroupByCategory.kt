@@ -24,11 +24,13 @@ data class ResponseGroupByCategory(
     ) {
         data class Product(
             @SerializedName("averageRating")
-            val averageRating: Int?,
+            val averageRating: Float?,
             @SerializedName("descriptionAr")
             val descriptionAr: String?,
             @SerializedName("descriptionEn")
             val descriptionEn: String?,
+            @SerializedName("type")
+            val type: String?,
             @SerializedName("discount")
             val discount: Int?,
             @SerializedName("_id")
@@ -38,7 +40,7 @@ data class ResponseGroupByCategory(
             @SerializedName("inStock")
             val inStock: Boolean?,
             @SerializedName("price")
-            val price: Int?,
+            val price: Float?,
             @SerializedName("ratings")
             val ratings: List<Rating?>?,
             @SerializedName("titleAr")

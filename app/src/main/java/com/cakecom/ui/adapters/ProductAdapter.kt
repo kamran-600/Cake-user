@@ -44,8 +44,8 @@ class ProductAdapter(
                 Glide.with(context).load(R.drawable.home_placeholder).centerCrop().into(img)
             }
 
-            tvName.text = productList?.get(position)?.titleEn
-            tvTitle.text = productList?.get(position)?.descriptionEn
+            tvName.text = productList?.get(position)?.titleEn ?: ""
+            tvTitle.text = productList?.get(position)?.type ?: ""
             price.text = "${productList?.get(position)?.price.toString()} KWD"
 
             root.setOnClickListener {

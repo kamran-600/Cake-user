@@ -31,12 +31,12 @@ class SubCategoryProductAdapter(
     override fun onBindViewHolder(holder: ViewHolder, position: Int) {
         val product = productList[position]
         holder.binding.apply {
-            // Display the correct icon based on wishlisted status
+            // Display the correct icon based on wishListed status
             ivFav.setImageResource(if (product.wishlisted == true) R.drawable.liked else R.drawable.unlike)
 
             Glide.with(img).load(product.images?.get(0)).into(img)
             tvName.text = product.titleEn
-            tvTitle.text = product.descriptionEn
+            tvTitle.text = product.type
             price.text = "${product.price} KWD"
 
             ivFav.setOnClickListener {

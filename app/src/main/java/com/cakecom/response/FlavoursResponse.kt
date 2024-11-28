@@ -22,7 +22,7 @@ data class FlavoursResponse(
         @SerializedName("nameEn")
         val nameEn: String?,
         @SerializedName("price")
-        val price: Int?,
+        val price: Float?,
         @SerializedName("updatedAt")
         val updatedAt: String?,
         @SerializedName("__v")

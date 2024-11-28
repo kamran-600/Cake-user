@@ -49,7 +49,6 @@ import com.google.android.gms.location.Priority
 import com.google.android.gms.maps.model.LatLng
 import com.user.busbooking.utils.ErrorUtil
 import com.user.chor.utils.NetworkUtil
-import com.user.chor.utils.ProgressDialogUtils
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -254,14 +253,14 @@ class HomeFragment : Fragment(), View.OnClickListener {
                 categoryAdapter?.notifyItemRangeChanged(0, categoryGroupList.size)
             }
         }
-        viewModel.progress.observe(viewLifecycleOwner) {
+        /*viewModel.progress.observe(viewLifecycleOwner) {
             if (it) {
                 ProgressDialogUtils.getInstance().hideProgress()
                 ProgressDialogUtils.getInstance().showProgress(requireContext(), false)
             } else {
                 ProgressDialogUtils.getInstance().hideProgress()
             }
-        }
+        }*/
         viewModel.error.observe(viewLifecycleOwner) {
             ErrorUtil.showError(requireContext(), it)
         }
@@ -407,7 +406,6 @@ class HomeFragment : Fragment(), View.OnClickListener {
                 if (address.postalCode != null) {
                     pinCode = address.postalCode
                 }
-
             }
         } catch (e: IOException) {
             e.localizedMessage?.let { Log.e("MapsActivity", it) }
@@ -415,7 +413,6 @@ class HomeFragment : Fragment(), View.OnClickListener {
 
         return addressText
     }
-
 
     override fun onResume() {
         super.onResume()
@@ -466,24 +463,18 @@ class HomeFragment : Fragment(), View.OnClickListener {
         )
     }
 
-
     private fun checkGpsAndPromptEnable(context: Context) {
         val locationManager = context.getSystemService(Context.LOCATION_SERVICE) as LocationManager
         if (locationManager.isProviderEnabled(LocationManager.GPS_PROVIDER)) {
             // GPS is enabled
-            //Toast.makeText(context, "GPS is enabled", Toast.LENGTH_SHORT).show()
-
             //getCurrentLocationAddress(requireActivity(),binding.tvSectorNoida)
             startLocationUpdates()
-
-
             // Perform actions that require GPS here
         } else {
             // GPS is not enabled, show dialog
             showEnableGpsDialog(context)
         }
     }
-
 
     fun getCurrentLocationAddress(activity: Activity, addressTextView: TextView) {
         if (ActivityCompat.checkSelfPermission(
@@ -511,18 +502,13 @@ class HomeFragment : Fragment(), View.OnClickListener {
         latitude: Double,
         longitude: Double
     ): String {
-        // Create an instance of Geocoder
         val geocoder = Geocoder(context, Locale.getDefault())
 
         try {
-            // Get the list of addresses from the latitude and longitude
             val addresses: MutableList<Address>? = geocoder.getFromLocation(latitude, longitude, 1)
-
-            // Check if the address is found
-            if (addresses!!.isNotEmpty()) {
-                // Get the first address in the list
+            //Check if the address is found
+            if (addresses?.isNotEmpty() == true) {
                 val address = addresses[0]
-                // Return the address as a string
                 return address.getAddressLine(0) // or you can use address.locality, address.countryName, etc.
             } else {
                 return "No address found"
@@ -534,5 +520,4 @@ class HomeFragment : Fragment(), View.OnClickListener {
             return "Unable to get address"
         }
     }
-
 }

@@ -13,7 +13,7 @@ data class WishListDataResponse(
 ) {
     data class Data(
         @SerializedName("averageRating")
-        val averageRating: Int?,
+        val averageRating: Float?,
         @SerializedName("category")
         val category: Category?,
         @SerializedName("descriptionAr")

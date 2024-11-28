@@ -112,7 +112,7 @@ data class ProductByIDResponse(
             @SerializedName("availableQuantity")
             val availableQuantity: Int?,
             @SerializedName("averageRating")
-            val averageRating: Int?,
+            val averageRating: Float?,
             @SerializedName("category")
             val category: String?,
             @SerializedName("createdAt")
@@ -130,7 +130,7 @@ data class ProductByIDResponse(
             @SerializedName("inStock")
             val inStock: Boolean?,
             @SerializedName("price")
-            val price: Int?,
+            val price: Float?,
             @SerializedName("ratings")
             val ratings: List<Any?>?,
             @SerializedName("skuLimit")

@@ -183,7 +183,7 @@ class ProductViewModel : BaseViewModel() {
     fun uploadFileApi(accessToken: String, uploadUserFile: File?) {
         disposable = api.uploadFileApi(
             accessToken = accessToken,
-            uploadUserFile = convertFormFileToMultipartBody(
+            images = convertFormFileToMultipartBody(
                 "images", uploadUserFile
             )
         ).subscribeOn(Schedulers.io()).observeOn(AndroidSchedulers.mainThread()).doOnSubscribe {

@@ -57,7 +57,7 @@ interface ApiInterface {
     @POST(ConstantsUtil.uploadUser)
     fun uploadFileApi(
         @Header("accesstoken") accessToken: String,
-        @Part uploadUserFile: MultipartBody.Part?
+        @Part images: MultipartBody.Part?
     ): Observable<UploadFileResponse>
 
     @GET(ConstantsUtil.groupByCategory)
