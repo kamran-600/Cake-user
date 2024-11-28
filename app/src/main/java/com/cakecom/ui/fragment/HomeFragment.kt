@@ -509,6 +509,7 @@ class HomeFragment : Fragment(), View.OnClickListener {
             //Check if the address is found
             if (addresses?.isNotEmpty() == true) {
                 val address = addresses[0]
+
                 return address.getAddressLine(0) // or you can use address.locality, address.countryName, etc.
             } else {
                 return "No address found"

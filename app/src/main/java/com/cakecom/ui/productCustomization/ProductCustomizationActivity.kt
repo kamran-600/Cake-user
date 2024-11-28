@@ -100,6 +100,7 @@ class ProductCustomizationActivity : AppCompatActivity(), View.OnClickListener {
                     binding.rclToppingView.isVisible = false
                     binding.rclToppingCategoryView.isVisible = false
                     binding.clWriteAndPrint.isVisible = false
+                    binding.tvWroteOnCake.isVisible = false
                     binding.btnNext.text = "Next"
                 }
 
@@ -111,6 +112,7 @@ class ProductCustomizationActivity : AppCompatActivity(), View.OnClickListener {
                     binding.rclToppingView.isVisible = false
                     binding.rclToppingCategoryView.isVisible = false
                     binding.clWriteAndPrint.isVisible = false
+                    binding.tvWroteOnCake.isVisible = false
                     binding.btnNext.text = "Next"
                 }
 
@@ -122,6 +124,7 @@ class ProductCustomizationActivity : AppCompatActivity(), View.OnClickListener {
                     binding.rclToppingView.isVisible = false
                     binding.rclToppingCategoryView.isVisible = false
                     binding.clWriteAndPrint.isVisible = false
+                    binding.tvWroteOnCake.isVisible = false
                     binding.btnNext.text = "Next"
                 }
 
@@ -133,6 +136,7 @@ class ProductCustomizationActivity : AppCompatActivity(), View.OnClickListener {
                     binding.rclToppingView.isVisible = true
                     binding.rclToppingCategoryView.isVisible = true
                     binding.clWriteAndPrint.isVisible = false
+                    binding.tvWroteOnCake.isVisible = false
                     binding.btnNext.text = "Next"
                 }
 
@@ -143,6 +147,11 @@ class ProductCustomizationActivity : AppCompatActivity(), View.OnClickListener {
                     binding.rclToppingView.isVisible = false
                     binding.rclToppingCategoryView.isVisible = false
                     binding.clWriteAndPrint.isVisible = true
+                    if (binding.tvWroteOnCake.text.isNullOrEmpty()) {
+                        binding.tvWroteOnCake.isVisible = false
+                    } else {
+                        binding.tvWroteOnCake.isVisible = true
+                    }
                     binding.btnNext.text = "Add to Cart"
                 }
             }
@@ -265,6 +274,7 @@ class ProductCustomizationActivity : AppCompatActivity(), View.OnClickListener {
         }
     }
 
+    var productImage = ""
 
     @SuppressLint("NotifyDataSetChanged", "SetTextI18n")
     private fun observer() {
@@ -277,7 +287,8 @@ class ProductCustomizationActivity : AppCompatActivity(), View.OnClickListener {
             binding.tvReviews.text = (it.data?.product?.ratings?.size ?: 0).toString() + " Reviews"
 
             if (it.data?.product?.images.isNullOrEmpty()) return@observe
-            Glide.with(this).load(it?.data?.product?.images?.get(0)).into(binding.cakeImage)
+            //productImage = it?.data?.product?.images?.get(0).toString()
+            //Glide.with(this).load(it?.data?.product?.images?.get(0)).into(binding.cakeImage)
         }
 
         mViewModel.uploadFileResponse.observe(this) {
