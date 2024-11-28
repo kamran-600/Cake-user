@@ -34,19 +34,19 @@ class LocationActivity : BaseActivity(), OnMapReadyCallback,
     private lateinit var fusedLocationClient: FusedLocationProviderClient
     private lateinit var lastLocation: Location
     private var mMap: GoogleMap? = null
-    var liveLocation: GPSTracker1? = null
+    private var liveLocation: GPSTracker1? = null
 
-    var countryName: String? = null
-    var fullAddress: String? = null
-    var postalCode: String? = null
-    var locale: String? = null
-    var state: String? = null
-    var district: String? = null
-    var locality: String? = null
-    var latitude: Double? =0.0
-    var longitude: Double? = 0.0
-    var city: String = ""
-    var pinCode: String = ""
+    private var countryName: String? = null
+    private var fullAddress: String? = null
+    private var postalCode: String? = null
+    private var locale: String? = null
+    private var state: String? = null
+    private var district: String? = null
+    private var locality: String? = null
+    private var latitude: Double? =0.0
+    private var longitude: Double? = 0.0
+    private var city: String = ""
+    private var pinCode: String = ""
 
     companion object {
         private const val LOCATION_PERMISSION_REQUEST_CODE = 1
@@ -63,10 +63,10 @@ class LocationActivity : BaseActivity(), OnMapReadyCallback,
     }
 
     override fun initView() {
-        Places.initialize(getApplicationContext(), "AIzaSyBjxmWZmWFgU3yusr7_WZQBQFP9Sw0eFMQ")
+        Places.initialize(applicationContext, "AIzaSyBjxmWZmWFgU3yusr7_WZQBQFP9Sw0eFMQ")
         liveLocation = GPSTracker1(this, this)
         latitude=intent.getDoubleExtra("latitude",0.0)
-        longitude=intent.getDoubleExtra("longitute",0.0)
+        longitude=intent.getDoubleExtra("longitude",0.0)
         binding.tvSectorCBlock.text=intent.getStringExtra("selectedAddress")
         fusedLocationClient = LocationServices.getFusedLocationProviderClient(this)
         mFusedLocationClient = LocationServices.getFusedLocationProviderClient(this)
@@ -81,7 +81,7 @@ class LocationActivity : BaseActivity(), OnMapReadyCallback,
             finish()
         }
         binding.mConfirmLocation.setOnClickListener {
-            mMap!!.setOnMarkerClickListener(this)
+            mMap?.setOnMarkerClickListener(this)
             setUpMapOnCurrentLocation()
         }
         binding.btnConfirmLocation.setOnClickListener {
@@ -100,10 +100,9 @@ class LocationActivity : BaseActivity(), OnMapReadyCallback,
 
             }
             setResult(Activity.RESULT_OK, mIntent)
-            onBackPressed()
+            finish()
         }
     }
-
 
     private fun setUpMapOnCurrentLocation() {
         if (ActivityCompat.checkSelfPermission(
@@ -143,8 +142,7 @@ class LocationActivity : BaseActivity(), OnMapReadyCallback,
     override fun onMapReady(googleMap: GoogleMap) {
         mMap = googleMap
         mMap!!.uiSettings.isZoomControlsEnabled = false
-        mMap!!.getUiSettings().setMyLocationButtonEnabled(false);
-
+        mMap!!.uiSettings.isMyLocationButtonEnabled = false
         mMap!!.setOnMarkerClickListener(this)
 
         setUpMap()
@@ -161,7 +159,7 @@ class LocationActivity : BaseActivity(), OnMapReadyCallback,
             // 2
             addresses = geocoder.getFromLocation(latLng.latitude, latLng.longitude, 1)
             // 3
-            if (null != addresses && !addresses.isEmpty()) {
+            if (!addresses.isNullOrEmpty()) {
                 address = addresses[0]
                 binding.tvSectorCBlock.text = address.getAddressLine(0)
 
@@ -181,7 +179,7 @@ class LocationActivity : BaseActivity(), OnMapReadyCallback,
                 city = addresses[0].locality
 
 
-                Log.i("TAG", "Manishlocale: " + locale)
+                Log.i("TAG", "locale: $locale")
 
                 if (address.postalCode != null) {
                     pinCode = address.postalCode
@@ -189,7 +187,7 @@ class LocationActivity : BaseActivity(), OnMapReadyCallback,
 
             }
         } catch (e: IOException) {
-            Log.e("MapsActivity", e.localizedMessage)
+            e.localizedMessage?.let { Log.e("MapsActivity", it) }
         }
 
         return addressText

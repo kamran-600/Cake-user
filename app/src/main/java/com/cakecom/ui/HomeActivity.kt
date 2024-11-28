@@ -4,17 +4,12 @@ import android.content.Context
 import android.location.LocationManager
 import android.os.Build
 import android.os.Bundle
-import androidx.activity.enableEdgeToEdge
 import androidx.annotation.RequiresApi
 import androidx.appcompat.app.AppCompatActivity
-import androidx.core.content.ContextCompat
-import androidx.core.view.ViewCompat
-import androidx.core.view.WindowInsetsCompat
 import com.cakecom.R
 import com.cakecom.databinding.ActivityHomeBinding
 import com.cakecom.ui.fragment.HomeFragment
 import com.cakecom.utils.SharedPreference
-import com.cakecom.utils.setStatusBarBlack
 import com.cakecom.utils.setStatusBarTextColor
 
 class HomeActivity : AppCompatActivity() {

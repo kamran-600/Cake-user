@@ -32,7 +32,6 @@ import com.cakecom.databinding.FragmentHomeBinding
 import com.cakecom.response.ResponseGroupByCategory
 import com.cakecom.ui.AllCategoryActivity
 import com.cakecom.ui.FavouriteActivity
-import com.cakecom.ui.HomeActivity
 import com.cakecom.ui.LocationActivity
 import com.cakecom.ui.LoginActivity
 import com.cakecom.ui.adapters.CategoryAdapter
@@ -40,7 +39,6 @@ import com.cakecom.ui.adapters.ViewPagerAdapterHomeScreen
 import com.cakecom.ui.productCustomization.ProductCustomizationActivity
 import com.cakecom.utils.SharedPreference
 import com.cakecom.utils.checkInternet
-import com.cakecom.utils.statusBarTransparent
 import com.cakecom.viewModels.HomeViewModel
 import com.google.android.gms.location.FusedLocationProviderClient
 import com.google.android.gms.location.LocationCallback
@@ -65,21 +63,13 @@ class HomeFragment : Fragment(), View.OnClickListener {
 
     private lateinit var binding: FragmentHomeBinding
     private lateinit var viewModel: HomeViewModel
-    var countryName: String? = null
-    var fullAddress: String? = null
-    var postalCode: String? = null
     private var locale: String? = null
-    var state: String? = null
-    var district: String? = null
-    var locality: String? = null
-    var latitude: Double? = 0.0
-    var longitude: Double? = 0.0
     var city: String = ""
     private var pinCode: String = ""
     private var categoryAdapter: CategoryAdapter? = null
     private var categoryGroupList = ArrayList<ResponseGroupByCategory.Data?>()
-    private var selectedLatitute: Double? = 0.0
-    private var selectedLongitute: Double? = 0.0
+    private var selectedLatitude: Double? = 0.0
+    private var selectedLongitude: Double? = 0.0
     private lateinit var fusedLocationClient: FusedLocationProviderClient
     private val locationPermissionCode = 1000
     private var searchJob: Job? = null
@@ -137,16 +127,16 @@ class HomeFragment : Fragment(), View.OnClickListener {
         locationCallback = object : LocationCallback() {
             override fun onLocationResult(locationResult: LocationResult) {
                 locationResult.lastLocation?.let { location ->
-                    if ((selectedLatitute == 0.0) && (selectedLongitute == 0.0)) {
+                    if ((selectedLatitude == 0.0) && (selectedLongitude == 0.0)) {
 
                         // Get latitude and longitude
-                        selectedLatitute = location.latitude
-                        selectedLongitute = location.longitude
+                        selectedLatitude = location.latitude
+                        selectedLongitude = location.longitude
 
                         binding.tvSectorNoida.text = getCurrentAddressFromLatLong(
                             context = requireContext(),
-                            latitude = selectedLatitute ?: 0.0,
-                            longitude = selectedLongitute ?: 0.0
+                            latitude = selectedLatitude ?: 0.0,
+                            longitude = selectedLongitude ?: 0.0
                         )
 
                     } else {
@@ -222,8 +212,8 @@ class HomeFragment : Fragment(), View.OnClickListener {
             R.id.tvSectorNoida, R.id.ivYourLocation -> {
                 val intent = Intent(requireContext(), LocationActivity::class.java).apply {
                     putExtra("ChangeLocation", "ChangeLocation")
-                    putExtra("latitude", selectedLatitute)
-                    putExtra("longitute", selectedLongitute)
+                    putExtra("latitude", selectedLatitude)
+                    putExtra("longitude", selectedLongitude)
                     putExtra("selectedAddress", binding.tvSectorNoida.text.toString())
                 }
                 startActivityForResult(intent, 786)
@@ -327,9 +317,9 @@ class HomeFragment : Fragment(), View.OnClickListener {
 
                     binding.tvSectorNoida.text = data.getStringExtra("fullAddress") ?: ""
 
-                    selectedLatitute =
+                    selectedLatitude =
                         data.getStringExtra("latitude")?.toDouble() ?: 0.0
-                    selectedLongitute =
+                    selectedLongitude =
                         data.getStringExtra("longitude")?.toDouble() ?: 0.0
                     /*    binding.etStreetNo.setText(data.getStringExtra("fullAddress") ?: "")
                         binding.etVillage.setText(data.getStringExtra("city") ?: "")
@@ -354,11 +344,11 @@ class HomeFragment : Fragment(), View.OnClickListener {
         fusedLocationClient.lastLocation
             .addOnSuccessListener { location: Location? ->
                 if (location != null) {
-                    selectedLatitute = location.latitude
-                    selectedLongitute = location.longitude
+                    selectedLatitude = location.latitude
+                    selectedLongitude = location.longitude
                     // Use the latitude and longitude as needed
-                    println("Current location: Latitude: $selectedLatitute, Longitude: $selectedLongitute")
-                    getAddress(LatLng(selectedLatitute ?: 0.0, selectedLongitute ?: 0.0))
+                    println("Current location: Latitude: $selectedLatitude, Longitude: $selectedLongitude")
+                    getAddress(LatLng(selectedLatitude ?: 0.0, selectedLongitude ?: 0.0))
 
                 } else {
                     // Handle null location
@@ -399,8 +389,8 @@ class HomeFragment : Fragment(), View.OnClickListener {
                     )
                 }
 
-                /*  selectedLatitute = addresses[0].latitude
-                  selectedLongitute = addresses[0].longitude*/
+                /*  selectedLatitude = addresses[0].latitude
+                  selectedLongitude = addresses[0].longitude*/
                 /* state = addresses[0].adminArea.toString()
                  locale = addresses[0].locale.toString()
                  locality = addresses[0].subLocality
@@ -412,7 +402,7 @@ class HomeFragment : Fragment(), View.OnClickListener {
                  city = addresses[0].locality*/
 
 
-                Log.i("TAG", "Manishlocale: $locale")
+                Log.i("TAG", "locale: $locale")
 
                 if (address.postalCode != null) {
                     pinCode = address.postalCode

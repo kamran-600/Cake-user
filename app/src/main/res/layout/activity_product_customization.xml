@@ -93,28 +93,33 @@
     <!-- Title -->
     <TextView
         android:id="@+id/tvTitle"
-        android:layout_width="wrap_content"
+        android:layout_width="0dp"
         android:layout_height="wrap_content"
+        android:singleLine="true"
         android:layout_marginStart="@dimen/_10sdp"
+        android:layout_marginEnd="@dimen/_10sdp"
         android:layout_marginTop="@dimen/_5sdp"
         android:fontFamily="@font/nunitosansbold"
-        android:gravity="center"
         android:text="Always Happy"
         android:textColor="@color/black"
         android:textSize="@dimen/_13ssp"
+        app:layout_constraintEnd_toStartOf="@+id/tvPrice"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/cakeImage" />
 
     <androidx.appcompat.widget.AppCompatTextView
         android:id="@+id/tvCat"
-        android:layout_width="wrap_content"
+        android:layout_width="0dp"
         android:layout_height="wrap_content"
+        app:layout_constraintHeight_max="@dimen/_50sdp"
         android:layout_marginStart="@dimen/_10sdp"
         android:layout_marginEnd="@dimen/_10sdp"
         android:fontFamily="@font/nunitosansregular"
         android:text="Fruits"
         android:textColor="#757575"
         android:textSize="@dimen/_12ssp"
+        android:inputType="text"
+        app:layout_constraintEnd_toStartOf="@+id/ratingBar"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/tvTitle" />
 
@@ -166,7 +171,7 @@
         android:layout_marginTop="@dimen/_10sdp"
         android:background="@color/white"
         app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/tvReviews">
+        app:layout_constraintTop_toBottomOf="@+id/tvCat">
 
         <View
             android:layout_width="match_parent"
