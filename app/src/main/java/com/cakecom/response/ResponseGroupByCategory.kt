@@ -32,7 +32,7 @@ data class ResponseGroupByCategory(
             @SerializedName("type")
             val type: String?,
             @SerializedName("discount")
-            val discount: Int?,
+            val discount: Float?,
             @SerializedName("_id")
             val id: String?,
             @SerializedName("images")

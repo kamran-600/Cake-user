@@ -28,7 +28,7 @@ data class ProductBySubCategory(
             @SerializedName("descriptionEn")
             val descriptionEn: String?,
             @SerializedName("discount")
-            val discount: Int?,
+            val discount: Float?,
             @SerializedName("_id")
             val id: String?,
             @SerializedName("images")
