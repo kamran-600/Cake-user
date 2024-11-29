@@ -185,11 +185,11 @@ class ProductCustomizationActivity : AppCompatActivity(), View.OnClickListener {
                     imageUri?.let { uri ->
                         val tempFile = createTempFileFromUri(uri)
                         tempFile?.let {
-                            //showToast("Under Development")
-                            mViewModel.uploadFileApi(
+                            showToast("Under Development")
+                            /*mViewModel.uploadFileApi(
                                 SharedPreference.get(this).accessToken,
                                 it
-                            )
+                            )*/
                         }
                     }
                 }
