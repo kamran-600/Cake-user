@@ -83,8 +83,8 @@
         android:textColor="@color/black"
         android:textSize="@dimen/_13ssp"
         android:background="@drawable/dialog_rounded_background"
-        android:backgroundTint="#CFFFFFFF"
-        android:layout_marginBottom="@dimen/_5sdp"
+        android:backgroundTint="#BAFFFFFF"
+        android:layout_marginBottom="@dimen/_10sdp"
         app:layout_constraintBottom_toBottomOf="@+id/cakeImage"/>
 
     <!-- Title -->
