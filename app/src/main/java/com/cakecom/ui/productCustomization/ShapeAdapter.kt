@@ -36,14 +36,14 @@ class ShapeAdapter(
         return shapeList?.size ?: 0
     }
 
-    @SuppressLint("SetTextI18n")
+    @SuppressLint("SetTextI18n", "NotifyDataSetChanged")
     override fun onBindViewHolder(holder: ViewHolder, position: Int) {
         holder.binding.apply {
             if (!shapeList?.get(position)?.image.isNullOrEmpty()) {
                 Glide.with(context).load(shapeList?.get(position)?.image ?: "")
-                    .placeholder(R.drawable.home_placeholder).centerCrop().into(img)
+                    .placeholder(R.drawable.home_placeholder).into(img)
             } else {
-                Glide.with(context).load(R.drawable.home_placeholder).centerCrop().into(img)
+                Glide.with(context).load(R.drawable.home_placeholder).into(img)
             }
 
             if (selectedPosition == holder.bindingAdapterPosition) {

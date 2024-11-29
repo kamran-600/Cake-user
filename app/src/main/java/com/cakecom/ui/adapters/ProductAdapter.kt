@@ -39,9 +39,9 @@ class ProductAdapter(
         holder.binding.apply {
             if (!productList?.get(position)?.images.isNullOrEmpty()) {
                 Glide.with(context).load(productList?.get(position)?.images?.get(0) ?: "")
-                    .placeholder(R.drawable.home_placeholder).centerCrop().into(img)
+                    .placeholder(R.drawable.home_placeholder).into(img)
             } else {
-                Glide.with(context).load(R.drawable.home_placeholder).centerCrop().into(img)
+                Glide.with(context).load(R.drawable.home_placeholder).into(img)
             }
 
             tvName.text = productList?.get(position)?.titleEn ?: ""
