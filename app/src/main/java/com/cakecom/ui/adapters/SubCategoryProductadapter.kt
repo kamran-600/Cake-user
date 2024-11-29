@@ -37,7 +37,9 @@ class SubCategoryProductAdapter(
             Glide.with(img).load(product.images?.get(0)).into(img)
             tvName.text = product.titleEn
             tvTitle.text = product.type
-            price.text = "${product.price} KWD"
+            price.text = "${product.discount} KWD"
+            tvPriceWithoutDiscount.text = "${product.price} KWD"
+            tvPriceWithoutDiscount.paintFlags = tvPriceWithoutDiscount.paintFlags or android.graphics.Paint.STRIKE_THRU_TEXT_FLAG
 
             ivFav.setOnClickListener {
                 click.addToWishList(position, product.id ?: "")

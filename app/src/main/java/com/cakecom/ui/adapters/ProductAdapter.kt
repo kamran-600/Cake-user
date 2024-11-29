@@ -46,7 +46,9 @@ class ProductAdapter(
 
             tvName.text = productList?.get(position)?.titleEn ?: ""
             tvTitle.text = productList?.get(position)?.type ?: ""
-            price.text = "${productList?.get(position)?.price.toString()} KWD"
+            price.text = "${productList?.get(position)?.discount.toString()} KWD"
+            tvPriceWithoutDiscount.text = "${productList?.get(position)?.price.toString()} KWD"
+            tvPriceWithoutDiscount.paintFlags = tvPriceWithoutDiscount.paintFlags or android.graphics.Paint.STRIKE_THRU_TEXT_FLAG
 
             root.setOnClickListener {
                 onItemClick(position)

@@ -147,11 +147,7 @@ class ProductCustomizationActivity : AppCompatActivity(), View.OnClickListener {
                     binding.rclToppingView.isVisible = false
                     binding.rclToppingCategoryView.isVisible = false
                     binding.clWriteAndPrint.isVisible = true
-                    if (binding.tvWroteOnCake.text.isNullOrEmpty()) {
-                        binding.tvWroteOnCake.isVisible = false
-                    } else {
-                        binding.tvWroteOnCake.isVisible = true
-                    }
+                    binding.tvWroteOnCake.isVisible = !binding.tvWroteOnCake.text.isNullOrEmpty()
                     binding.btnNext.text = "Add to Cart"
                 }
             }
@@ -274,13 +270,15 @@ class ProductCustomizationActivity : AppCompatActivity(), View.OnClickListener {
         }
     }
 
-    var productImage = ""
+    //var productImage = ""
 
     @SuppressLint("NotifyDataSetChanged", "SetTextI18n")
     private fun observer() {
         mViewModel.getById.observe(this) {
             totalPrice = it?.data?.product?.price.toString()
-            binding.tvPrice.text = it?.data?.product?.price.toString() + " KWD"
+            binding.tvPrice.text = it?.data?.product?.discount.toString() + " KWD"
+            binding.tvPriceWithoutDiscount.text = it?.data?.product?.price.toString() + " KWD"
+            binding.tvPriceWithoutDiscount.paintFlags = binding.tvPriceWithoutDiscount.paintFlags or android.graphics.Paint.STRIKE_THRU_TEXT_FLAG
             binding.tvTitle.text = it?.data?.product?.titleEn.toString()
             binding.tvCat.text = it?.data?.product?.type.toString()
             binding.ratingBar.rating = it.data?.product?.averageRating ?: 0f

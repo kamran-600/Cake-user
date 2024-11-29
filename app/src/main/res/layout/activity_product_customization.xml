@@ -128,7 +128,20 @@
         android:text="0.0 KWD"
         android:textColor="#F15A29"
         android:textSize="@dimen/_13sdp"
+        app:layout_constraintEnd_toStartOf="@+id/tvPriceWithoutDiscount"
+        app:layout_constraintTop_toTopOf="@+id/tvTitle" />
+
+    <androidx.appcompat.widget.AppCompatTextView
+        android:id="@+id/tvPriceWithoutDiscount"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginEnd="@dimen/_10sdp"
+        android:fontFamily="@font/nunitosansbold"
+        android:text="@string/_0_0_kwd"
+        android:textColor="@color/darkgrey"
+        android:textSize="@dimen/_9sdp"
         app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintBottom_toBottomOf="@+id/tvPrice"
         app:layout_constraintTop_toTopOf="@+id/tvTitle" />
 
     <androidx.appcompat.widget.AppCompatRatingBar
@@ -278,6 +291,8 @@
                         android:background="@drawable/bg_outline_grey"
                         android:fontFamily="@font/nunitosansregular"
                         android:gravity="start"
+                        android:maxEms="40"
+                        android:maxLength="40"
                         android:inputType="textMultiLine"
                         android:hint="E.g Happy Birthday"
                         android:padding="@dimen/_10sdp"
