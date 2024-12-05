@@ -12,7 +12,9 @@ import android.view.Window
 import android.view.WindowInsetsController
 import android.view.WindowManager
 import android.widget.ImageView
+import android.widget.TextView
 import android.widget.Toast
+import androidx.annotation.ColorRes
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
 import androidx.fragment.app.Fragment
@@ -22,6 +24,8 @@ import okhttp3.MediaType.Companion.toMediaTypeOrNull
 import okhttp3.MultipartBody
 import okhttp3.RequestBody.Companion.asRequestBody
 import java.io.File
+import java.text.SimpleDateFormat
+import java.util.Locale
 
 fun AppCompatActivity.statusBarTransparent() {
     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
@@ -120,4 +124,18 @@ fun showCustomDialog(context: Context, message: String) {
 
     // Show the dialog
     dialog.show()
+}
+
+internal fun Context.getColorCompat(@ColorRes color: Int) =
+    ContextCompat.getColor(this, color)
+
+internal fun TextView.setTextColorRes(@ColorRes color: Int) =
+    setTextColor(context.getColorCompat(color))
+
+
+fun String.toFormattedDate(): String {//
+    val outputFormat = SimpleDateFormat("MMM dd, yyyy", Locale.ENGLISH)
+    val inputFormat = SimpleDateFormat("yyyy-MM-dd", Locale.ENGLISH)
+    val date = inputFormat.parse(this)
+    return outputFormat.format(date)
 }

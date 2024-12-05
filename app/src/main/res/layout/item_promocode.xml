@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_margin="10dp"
+    android:padding="15dp"
+    android:background="@drawable/coupon"
+    >
+
+    <androidx.appcompat.widget.AppCompatTextView
+        android:id="@+id/tvPromoCodeName"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="10dp"
+
+        android:ellipsize="end"
+        android:fontFamily="@font/nunitosansbold"
+        android:singleLine="true"
+        android:text="WELCOME20"
+        android:textColor="@color/black"
+        android:textSize="14sp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <androidx.appcompat.widget.AppCompatTextView
+        android:id="@+id/tvPromoCodeDescription"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="10dp"
+        android:layout_marginTop="15dp"
+        android:ellipsize="end"
+        android:fontFamily="@font/nunitosansregular"
+        android:text="Lorem ipsum dolor sit amet, consectetur \n adipiscing elit."
+        android:textColor="@color/black"
+        android:textSize="12sp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/tvPromoCodeName"/>
+
+    <androidx.appcompat.widget.AppCompatTextView
+        android:id="@+id/tvExpireDate"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:fontFamily="@font/nunitosansregular"
+        android:text="Expire on 26th June"
+        android:textColor="@color/red"
+        android:textSize="12sp"
+        app:layout_constraintBottom_toBottomOf="@+id/btnApply"
+        app:layout_constraintEnd_toStartOf="@+id/btnApply"
+        app:layout_constraintStart_toStartOf="@+id/tvPromoCodeDescription"
+        app:layout_constraintTop_toTopOf="@+id/btnApply" />
+
+
+    <TextView
+        android:id="@id/btnApply"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginEnd="10dp"
+        android:background="@drawable/bg_button"
+        android:backgroundTint="@color/red"
+        android:fontFamily="@font/nunitosanssemibold"
+        android:gravity="center"
+        android:layout_marginTop="20dp"
+        android:paddingHorizontal="30dp"
+        android:paddingVertical="6dp"
+        android:text="Apply"
+        android:textColor="@color/white"
+        android:textSize="14sp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toEndOf="@+id/tvExpireDate"
+        app:layout_constraintTop_toBottomOf="@+id/tvPromoCodeDescription" />
+
+
+</androidx.constraintlayout.widget.ConstraintLayout>

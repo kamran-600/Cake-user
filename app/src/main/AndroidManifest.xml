@@ -3,7 +3,6 @@
     xmlns:tools="http://schemas.android.com/tools">
 
     <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
-    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
     <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
     <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
@@ -36,6 +35,24 @@
         android:usesCleartextTraffic="true"
         tools:targetApi="31">
         <activity
+            android:name=".ui.savedAddress.SavedAddressActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.cardMessage.CardMessageActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.placeOrder.PlaceOrderActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.paymentMethod.PaymentMethodActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.promocode.PromocodeActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.changeRecipientLocation.ChangeRecipientLocationActivity"
+            android:exported="false" />
+        <activity
             android:name=".ui.productCustomization.ProductCustomizationActivity"
             android:exported="false" />
         <activity
@@ -49,7 +66,16 @@
             android:exported="false" />
         <activity
             android:name=".ui.HomeActivity"
-            android:exported="false" />
+            android:exported="true">
+
+            <!--
+                <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+            -->
+        </activity>
         <activity
             android:name=".ui.ProfileActivity"
             android:exported="true" />

@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#FEF4F8"
+    tools:context=".ui.cardMessage.CardMessageActivity">
+
+    <ImageView
+        android:id="@+id/mBackButton"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="14dp"
+        android:layout_marginTop="50dp"
+        android:padding="10dp"
+        android:src="@drawable/back"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <TextView
+        android:id="@+id/tvCardMessage"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:fontFamily="@font/nunitosansbold"
+        android:text="Card Message"
+        android:textColor="#1A1D26"
+        android:textSize="16sp"
+        app:layout_constraintBottom_toBottomOf="@+id/mBackButton"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="@+id/mBackButton" />
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_marginTop="10dp"
+        android:background="@color/white"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/mBackButton">
+
+        <TextView
+            android:id="@+id/tvYourMessage"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="15dp"
+            android:layout_marginTop="15dp"
+            android:fontFamily="@font/nunitosansbold"
+            android:text="Your Message"
+            android:textColor="@color/black"
+            android:textSize="24sp"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <TextView
+            android:id="@+id/YourMessageSubHeading"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="5dp"
+            android:fontFamily="sans-serif-medium"
+            android:text="What would you like to say?"
+            android:textColor="#6D6D6D"
+            android:textSize="14sp"
+            app:layout_constraintStart_toStartOf="@+id/tvYourMessage"
+            app:layout_constraintTop_toBottomOf="@+id/tvYourMessage" />
+
+        <EditText
+            android:id="@+id/etTo"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:layout_marginEnd="10dp"
+            android:background="@drawable/bg_round_white_border_ea"
+            android:fontFamily="@font/nunitosanssemibold"
+            android:gravity="start|center_vertical"
+            android:hint="To (Optional)"
+            android:padding="16dp"
+            android:textColor="@color/black"
+            android:textSize="12sp"
+            app:layout_constraintEnd_toStartOf="@+id/etFrom"
+            app:layout_constraintStart_toStartOf="@+id/YourMessageSubHeading"
+            app:layout_constraintTop_toBottomOf="@+id/YourMessageSubHeading" />
+
+        <EditText
+            android:id="@+id/etFrom"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="10dp"
+            android:layout_marginEnd="20dp"
+            android:background="@drawable/bg_round_white_border_ea"
+            android:fontFamily="@font/nunitosanssemibold"
+            android:gravity="start|center_vertical"
+            android:hint="From (Optional)"
+            android:padding="16dp"
+            android:textColor="@color/black"
+            android:textSize="12sp"
+            app:layout_constraintBottom_toBottomOf="@+id/etTo"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toEndOf="@+id/etTo"
+            app:layout_constraintTop_toTopOf="@+id/etTo" />
+        <EditText
+            android:id="@+id/etAdditionalDirection"
+            android:layout_width="match_parent"
+            android:layout_height="140dp"
+            android:layout_margin="16dp"
+            android:background="@drawable/bg_outline_grey"
+            android:fontFamily="@font/nunitosanssemibold"
+            android:gravity="start"
+            android:hint="Additional Direction (Optional)"
+            android:padding="16dp"
+            android:textColor="@color/black"
+            android:textSize="12sp"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/etTo" />
+
+        <androidx.appcompat.widget.AppCompatTextView
+            android:id="@+id/btnSubmit"
+            android:layout_width="0dp"
+            android:layout_height="61dp"
+            android:layout_marginHorizontal="15dp"
+            android:layout_marginTop="50dp"
+            android:layout_marginBottom="30dp"
+            android:background="@drawable/bg_button"
+            android:fontFamily="sans-serif-medium"
+            android:gravity="center"
+            android:paddingVertical="16dp"
+            android:text="Submit"
+            android:textColor="@color/white"
+            android:textSize="14sp"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+             />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</androidx.constraintlayout.widget.ConstraintLayout>

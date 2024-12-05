@@ -10,6 +10,7 @@ import android.provider.MediaStore
 import android.provider.OpenableColumns
 import android.text.Editable
 import android.text.TextWatcher
+import android.util.Log
 import android.view.View
 import android.widget.Toast
 import androidx.activity.result.ActivityResultLauncher
@@ -26,6 +27,7 @@ import com.cakecom.response.FlavoursResponse
 import com.cakecom.response.ShapesResponse
 import com.cakecom.response.ToppingsCategoryResponse
 import com.cakecom.response.ToppingsResponse
+import com.cakecom.ui.HomeActivity
 import com.cakecom.utils.SharedPreference
 import com.cakecom.utils.setStatusBarTextColor
 import com.cakecom.utils.showToast
@@ -34,7 +36,6 @@ import com.user.busbooking.utils.ErrorUtil
 import com.user.chor.utils.ProgressDialogUtils
 import java.io.File
 import java.io.FileOutputStream
-import java.util.ArrayList
 
 class ProductCustomizationActivity : AppCompatActivity(), View.OnClickListener {
     private lateinit var binding: ActivityProductCustomizationBinding
@@ -264,7 +265,7 @@ class ProductCustomizationActivity : AppCompatActivity(), View.OnClickListener {
                     binding.clWriteAndPrint.isVisible = true
                     binding.btnNext.text = "Add to Cart"
                 } else if (binding.writeAndPrintLabel.isChecked) {
-                    showToast("Under Development")
+                    startActivity(Intent(this, HomeActivity::class.java).putExtra("come", "cart"))
                 }
             }
         }
@@ -278,7 +279,8 @@ class ProductCustomizationActivity : AppCompatActivity(), View.OnClickListener {
             totalPrice = it?.data?.product?.price.toString()
             binding.tvPrice.text = it?.data?.product?.discount.toString() + " KWD"
             binding.tvPriceWithoutDiscount.text = it?.data?.product?.price.toString() + " KWD"
-            binding.tvPriceWithoutDiscount.paintFlags = binding.tvPriceWithoutDiscount.paintFlags or android.graphics.Paint.STRIKE_THRU_TEXT_FLAG
+            binding.tvPriceWithoutDiscount.paintFlags =
+                binding.tvPriceWithoutDiscount.paintFlags or android.graphics.Paint.STRIKE_THRU_TEXT_FLAG
             binding.tvTitle.text = it?.data?.product?.titleEn.toString()
             binding.tvCat.text = it?.data?.product?.type.toString()
             binding.ratingBar.rating = it.data?.product?.averageRating ?: 0f
@@ -457,9 +459,15 @@ class ProductCustomizationActivity : AppCompatActivity(), View.OnClickListener {
             contentResolver.openInputStream(uri)?.use { inputStream ->
                 FileOutputStream(tempFile).use { outputStream ->
                     inputStream.copyTo(outputStream)
+
                 }
+                binding.ivUploadPhoto.isVisible = true
+                Glide.with(this).load(tempFile).into(binding.ivUploadPhoto)
+                Log.d("Image", "createTempFileFromUri:$tempFile ")
             }
             tempFile
+
+
         } catch (e: Exception) {
             e.printStackTrace()
             null

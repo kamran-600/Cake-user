@@ -82,7 +82,11 @@ dependencies {
     implementation ("com.google.android.gms:play-services-location:21.0.1")
     implementation ("com.google.android.gms:play-services-maps:18.2.0")
     implementation ("com.google.maps.android:android-maps-utils:0.5")
+    
 
     runtimeOnly("com.intuit.sdp:sdp-android:1.1.1")
     runtimeOnly("com.intuit.ssp:ssp-android:1.1.1")
+
+    //Custom Calender
+    implementation("com.kizitonwose.calendar:view:2.6.0")
 }

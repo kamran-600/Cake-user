@@ -1,0 +1,435 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#FEF4F8"
+    tools:context=".ui.changeRecipientLocation.ChangeRecipientLocationActivity">
+
+    <ImageView
+        android:id="@+id/mBackButton"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="14dp"
+        android:layout_marginTop="50dp"
+        android:padding="10dp"
+        android:src="@drawable/back"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <androidx.core.widget.NestedScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_marginTop="10dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/mBackButton"
+        app:layout_constraintVertical_bias="1.0"
+        tools:layout_editor_absoluteX="-201dp">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="@color/white">
+
+            <androidx.appcompat.widget.AppCompatTextView
+                android:id="@+id/tvSelectYourLocation"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="20dp"
+                android:layout_marginTop="15dp"
+                android:layout_marginBottom="10dp"
+                android:ellipsize="end"
+                android:fontFamily="@font/nunitosanssemibold"
+                android:singleLine="true"
+                android:text="Select Location"
+                android:textColor="@color/black"
+                android:textSize="16sp"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <androidx.appcompat.widget.AppCompatTextView
+                android:id="@+id/tvSelectFromSavedAddress"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="20dp"
+                android:layout_marginTop="15dp"
+                android:layout_marginBottom="10dp"
+                android:drawableStart="@drawable/location"
+                android:drawablePadding="12dp"
+                android:ellipsize="end"
+                android:fontFamily="@font/nunitosanssemibold"
+                android:singleLine="true"
+                android:text="@string/select_from_the_saved_address"
+                android:textColor="@color/red"
+                android:textSize="16sp"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/tvSelectYourLocation" />
+
+            <EditText
+                android:id="@+id/etRecipientName"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_margin="16dp"
+                android:background="@drawable/bg_outline_red33"
+                android:drawableEnd="@drawable/select_contact"
+                android:fontFamily="@font/nunitosanssemibold"
+                android:gravity="start|center_vertical"
+                android:hint="Recipient Name"
+                android:padding="16dp"
+                android:textColor="@color/black"
+                android:textSize="12sp"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/tvSelectFromSavedAddress" />
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/ConstEnterMobile"
+                android:layout_width="match_parent"
+                android:layout_height="61dp"
+                android:layout_marginHorizontal="15dp"
+                android:layout_marginTop="20dp"
+                android:background="@drawable/bg_outline_red33"
+                android:visibility="visible"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/etRecipientName">
+
+                <View
+                    android:layout_width="1dp"
+                    android:layout_height="match_parent"
+                    android:layout_marginStart="18dp"
+                    android:background="@color/red"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintStart_toEndOf="@id/etCode"
+                    app:layout_constraintTop_toTopOf="parent" />
+
+                <com.hbb20.CountryCodePicker
+                    android:id="@+id/etCode"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="5dp"
+                    app:ccpDialog_showFlag="true"
+                    app:ccp_contentColor="#2A2A2A"
+                    app:ccp_defaultLanguage="ENGLISH"
+                    app:ccp_defaultPhoneCode="965"
+                    app:ccp_excludedCountries="IL"
+                    app:ccp_showArrow="true"
+                    app:ccp_showFlag="false"
+                    app:ccp_showNameCode="false"
+                    app:ccp_showPhoneCode="true"
+
+                    app:ccp_textSize="16sp"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent"
+
+                    />
+
+                <!-- <androidx.appcompat.widget.AppCompatImageView
+                     android:id="@+id/etDropArrow"
+                     android:layout_width="13dp"
+                     android:layout_height="10dp"
+                     android:layout_marginStart="20dp"
+                     android:layout_marginTop="1.5dp"
+                     android:layout_marginEnd="1dp"
+                     android:tint="#2A2A2A"
+                     app:layout_constraintBottom_toBottomOf="@+id/etCode"
+                     app:layout_constraintEnd_toEndOf="@+id/etCode"
+                     app:layout_constraintStart_toEndOf="@+id/etCode"
+                     app:layout_constraintTop_toTopOf="@+id/etCode"
+                     app:srcCompat="@drawable/ccp_ic_arrow_drop_down"
+                     app:tint="#6C7278" />-->
+
+                <androidx.appcompat.widget.AppCompatEditText
+                    android:id="@+id/etAcMobileNumber"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginHorizontal="30dp"
+                    android:layout_marginVertical="18dp"
+                    android:background="@null"
+                    android:fontFamily="@font/nunitosansregular"
+                    android:hint="Enter Your Phone Number"
+                    android:inputType="number"
+                    android:lineHeight="21dp"
+                    android:maxLength="15"
+                    android:textColor="#1A1C1E"
+                    android:textColorHint="#9E9E9E"
+                    android:textSize="14sp"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toEndOf="@+id/etCode"
+                    app:layout_constraintTop_toTopOf="parent" />
+
+
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+            <TextView
+                android:id="@+id/tvRecipient"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="16dp"
+                android:layout_marginTop="10dp"
+                android:fontFamily="@font/nunitosansbold"
+                android:text="Recipient"
+                android:textColor="#1A1D26"
+                android:textSize="16sp"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/ConstEnterMobile" />
+
+            <androidx.cardview.widget.CardView
+                android:id="@+id/cardMap"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="16dp"
+                android:layout_marginTop="10dp"
+                app:cardCornerRadius="10dp"
+                app:cardElevation="1dp"
+                app:layout_constraintTop_toBottomOf="@+id/tvRecipient">
+
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:background="@color/white">
+
+                    <FrameLayout
+                        android:id="@+id/mapFragment"
+                        android:layout_width="match_parent"
+                        android:layout_height="150dp"
+                        android:background="@drawable/corner10"
+                        android:padding="10dp"
+                        app:layout_constraintTop_toTopOf="parent" />
+
+                    <androidx.constraintlayout.widget.ConstraintLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="10dp"
+                        android:padding="12dp"
+                        android:visibility="gone"
+                        app:layout_constraintTop_toBottomOf="@+id/mapFragment">
+
+                        <ImageView
+                            android:id="@+id/ivLocation"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="7dp"
+                            android:src="@drawable/address_two"
+                            app:layout_constraintStart_toStartOf="parent"
+                            app:layout_constraintTop_toTopOf="parent" />
+
+                        <TextView
+                            android:id="@+id/tvUserName"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="12dp"
+                            android:fontFamily="@font/nunitosansbold"
+                            android:text="Ankit"
+                            android:textColor="#1A1D26"
+                            android:textSize="16sp"
+                            app:layout_constraintStart_toEndOf="@+id/ivLocation"
+                            app:layout_constraintTop_toTopOf="parent" />
+
+
+                        <TextView
+                            android:id="@+id/tvUserDetails"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="4dp"
+                            android:fontFamily="@font/nunitosansregular"
+                            android:text="Abdulaziz road, Saudi Arabia \nPhone Number :+973-8794651657"
+                            android:textColor="@color/darkgrey"
+                            android:textSize="12sp"
+                            app:layout_constraintStart_toStartOf="@+id/tvUserName"
+                            app:layout_constraintTop_toBottomOf="@+id/tvUserName" />
+
+                        <TextView
+                            android:id="@+id/btnUserChange"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="@font/nunitosansbold"
+                            android:padding="5dp"
+                            android:text="Change"
+                            android:textColor="@color/red"
+                            android:textSize="14sp"
+                            app:layout_constraintBottom_toBottomOf="@+id/tvUserName"
+                            app:layout_constraintEnd_toEndOf="parent"
+                            app:layout_constraintTop_toBottomOf="@+id/tvUserName" />
+                    </androidx.constraintlayout.widget.ConstraintLayout>
+
+
+                </androidx.constraintlayout.widget.ConstraintLayout>
+            </androidx.cardview.widget.CardView>
+
+            <TextView
+                android:id="@+id/btnSelectDropAddress"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_margin="16dp"
+                android:background="@drawable/bg_outline_red33"
+                android:drawableEnd="@drawable/select_drop_address"
+                android:fontFamily="@font/nunitosanssemibold"
+                android:gravity="start|center_vertical"
+                android:padding="14dp"
+                android:text="Select Drop Address"
+                android:textColor="@color/black"
+                android:textSize="12sp"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/cardMap" />
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/clAddOn"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_margin="16dp"
+                android:background="@drawable/corner_round_white"
+                android:backgroundTint="#FEF4F8"
+                android:padding="5dp"
+                app:layout_constraintTop_toBottomOf="@+id/btnSelectDropAddress">
+
+                <TextView
+                    android:id="@+id/btnHouse"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/bg_round_pink_red"
+                    android:fontFamily="@font/nunitosanssemibold"
+                    android:gravity="center"
+                    android:paddingVertical="10dp"
+                    android:text="House"
+                    android:textColor="@color/red"
+                    android:textSize="12sp"
+
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintEnd_toStartOf="@+id/btnApartment"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent" />
+
+                <TextView
+                    android:id="@+id/btnApartment"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginHorizontal="30dp"
+                    android:background="@drawable/bg_round_white_border_ea"
+                    android:fontFamily="@font/nunitosanssemibold"
+                    android:gravity="center"
+                    android:paddingVertical="10dp"
+                    android:text="Apartment"
+                    android:textColor="@color/black"
+                    android:textSize="12sp"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintEnd_toStartOf="@+id/btnOffice"
+                    app:layout_constraintStart_toEndOf="@+id/btnHouse"
+                    app:layout_constraintTop_toTopOf="parent" />
+
+                <TextView
+                    android:id="@+id/btnOffice"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/bg_round_white_border_ea"
+                    android:fontFamily="@font/nunitosanssemibold"
+                    android:gravity="center"
+                    android:paddingVertical="10dp"
+                    android:text="Office"
+                    android:textColor="@color/black"
+                    android:textSize="12sp"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toEndOf="@+id/btnApartment"
+                    app:layout_constraintTop_toTopOf="parent" />
+
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+            <EditText
+                android:id="@+id/etFlatNumber"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_margin="16dp"
+                android:background="@drawable/bg_outline_red33"
+                android:fontFamily="@font/nunitosanssemibold"
+                android:gravity="start|center_vertical"
+                android:hint="Flat Number, House No. Building"
+                android:padding="16dp"
+                android:textColor="@color/black"
+                android:textSize="12sp"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/clAddOn" />
+
+            <EditText
+                android:id="@+id/etStreet"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_margin="16dp"
+                android:background="@drawable/bg_outline_red33"
+                android:fontFamily="@font/nunitosanssemibold"
+                android:gravity="start|center_vertical"
+                android:hint="Street"
+                android:padding="16dp"
+                android:textColor="@color/black"
+                android:textSize="12sp"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/etFlatNumber" />
+
+            <EditText
+                android:id="@+id/etArea"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_margin="16dp"
+                android:background="@drawable/bg_outline_red33"
+                android:fontFamily="@font/nunitosanssemibold"
+                android:gravity="start|center_vertical"
+                android:hint="Area"
+                android:padding="16dp"
+                android:textColor="@color/black"
+                android:textSize="12sp"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/etStreet" />
+
+            <EditText
+                android:id="@+id/etAdditionalDirection"
+                android:layout_width="match_parent"
+                android:layout_height="140dp"
+                android:layout_margin="16dp"
+                android:background="@drawable/bg_outline_grey"
+                android:fontFamily="@font/nunitosanssemibold"
+                android:gravity="start"
+                android:hint="Additional Direction (Optional)"
+                android:padding="16dp"
+                android:textColor="@color/black"
+                android:textSize="12sp"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/etArea" />
+
+            <CheckBox
+                android:id="@+id/checkSaveThisAddress"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_margin="16dp"
+                android:fontFamily="@font/nunitosansregular"
+                android:src="@drawable/checked_box_selector"
+                android:text="Save This Address"
+                android:textColor="@color/black"
+                android:textSize="14sp"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/etAdditionalDirection" />
+
+            <androidx.appcompat.widget.AppCompatTextView
+                android:id="@+id/btnConfirm"
+                android:layout_width="0dp"
+                android:layout_height="61dp"
+                android:layout_marginHorizontal="15dp"
+                android:layout_marginTop="50dp"
+                android:layout_marginBottom="20dp"
+                android:background="@drawable/bg_button"
+                android:fontFamily="sans-serif-medium"
+                android:gravity="center"
+                android:paddingVertical="16dp"
+                android:text="Confirm"
+                android:textColor="@color/white"
+                android:textSize="14sp"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/checkSaveThisAddress" />
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+    </androidx.core.widget.NestedScrollView>
+</androidx.constraintlayout.widget.ConstraintLayout>

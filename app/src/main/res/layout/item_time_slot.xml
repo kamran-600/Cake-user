@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:layout_margin="7dp"
+    android:id="@+id/tvSlot"
+    android:background="@drawable/bg_round_pink_red"
+    android:fontFamily="@font/nunitosansregular"
+    android:padding="12dp"
+    android:text="10 AM - 11 AM"
+    android:textColor="@color/black"
+    android:textSize="11sp" />
+

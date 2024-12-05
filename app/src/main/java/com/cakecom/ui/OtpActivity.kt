@@ -62,7 +62,7 @@ class OtpActivity : BaseActivity() {
                 finishAffinity()
             }else{
                 showToast("Login Successfully!")
-
+                SharedPreference.get(this).loginIN=="true"
                 startActivity(Intent(this,HomeActivity::class.java))
                 finishAffinity()
             }

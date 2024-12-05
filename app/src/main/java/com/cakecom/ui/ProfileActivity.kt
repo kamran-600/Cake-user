@@ -2,13 +2,9 @@ package com.cakecom.ui
 
 import android.content.Intent
 import android.os.Bundle
-import android.util.Patterns
 import android.view.View
 import android.widget.Toast
-import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
-import androidx.core.view.ViewCompat
-import androidx.core.view.WindowInsetsCompat
 import androidx.lifecycle.ViewModelProvider
 import com.cakecom.R
 import com.cakecom.databinding.ActivityProfileBinding
@@ -23,7 +19,7 @@ import com.user.chor.utils.NetworkUtil
 import com.user.chor.utils.ProgressDialogUtils
 
 class ProfileActivity : AppCompatActivity(), View.OnClickListener {
-    lateinit var viewModel:LoginViewModel
+    lateinit var viewModel: LoginViewModel
     lateinit var binding: ActivityProfileBinding
     var isCheckBoxChecked = false
 
@@ -38,10 +34,10 @@ class ProfileActivity : AppCompatActivity(), View.OnClickListener {
     }
 
     private fun observer() {
-        viewModel.completeProfileResponse.observe(this){
-            SharedPreference.get(this).profileComplete="true"
+        viewModel.completeProfileResponse.observe(this) {
+            SharedPreference.get(this).profileComplete = "true"
             showToast("Registered Successfully!")
-           SharedPreference?.get(this)?.accessToken= it.data?.accessToken.toString()
+            SharedPreference?.get(this)?.accessToken = it.data?.accessToken.toString()
             startActivity(Intent(this@ProfileActivity, HomeActivity::class.java))
             finishAffinity()
         }
@@ -66,7 +62,7 @@ class ProfileActivity : AppCompatActivity(), View.OnClickListener {
     }
 
     private fun initViews() {
-        viewModel=ViewModelProvider(this).get(LoginViewModel::class.java)
+        viewModel = ViewModelProvider(this).get(LoginViewModel::class.java)
     }
 
     override fun onClick(p0: View?) {
@@ -91,15 +87,15 @@ class ProfileActivity : AppCompatActivity(), View.OnClickListener {
     }
 
     private fun hitProfileApi() {
-        if (NetworkUtil.isConnectionAvailable(this)){
+        if (NetworkUtil.isConnectionAvailable(this)) {
             viewModel.completeProfile(
                 request = completeProfileRequest(
                     email = binding.etvEmail.text.toString().trim(),
                     firstName = binding.etvFirstName.text.toString(),
                     lastName = binding.etvLastName.text.toString()
-                ), accesstoken = SharedPreference.get(this).accessToken?:""
+                ), accesstoken = SharedPreference.get(this).accessToken ?: ""
             )
-        }else{
+        } else {
             checkInternet()
         }
     }
@@ -107,7 +103,7 @@ class ProfileActivity : AppCompatActivity(), View.OnClickListener {
     // Validation function
     fun validateForm(): Boolean {
         val emailRegex = Regex("^[A-Za-z0-9+_.-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,6}$")
-       // val emailRegex = Regex("^[_A-Za-z0-9-\\\\+]+(\\\\.[_A-Za-z0-9-]+)*@\" + \"[A-Za-z0-9-]+(\\\\.[A-Za-z0-9]+)*(\\\\.[A-Za-z]{2,})\$")
+        // val emailRegex = Regex("^[_A-Za-z0-9-\\\\+]+(\\\\.[_A-Za-z0-9-]+)*@\" + \"[A-Za-z0-9-]+(\\\\.[A-Za-z0-9]+)*(\\\\.[A-Za-z]{2,})\$")
 
         if (binding.etvFirstName.text.toString().isEmpty()) {
             showToast("First Name is required")
@@ -115,7 +111,7 @@ class ProfileActivity : AppCompatActivity(), View.OnClickListener {
             // binding.etvFirstName.requestFocus()
             return false
         }
-        if (binding.etvFirstName.text.toString().length<2) {
+        if (binding.etvFirstName.text.toString().length < 2) {
             showToast("First Name should be more than 2 digit")
             //binding.etvFirstName.error = "First Name is required"
             // binding.etvFirstName.requestFocus()
@@ -131,7 +127,7 @@ class ProfileActivity : AppCompatActivity(), View.OnClickListener {
             return false
         }
 
-        if (binding.etvLastName.text.toString().length<2) {
+        if (binding.etvLastName.text.toString().length < 2) {
             showToast("Last Name should be more than 2 digit")
             //binding.etvFirstName.error = "First Name is required"
             // binding.etvFirstName.requestFocus()
@@ -144,7 +140,7 @@ class ProfileActivity : AppCompatActivity(), View.OnClickListener {
                   binding.etvEmail.requestFocus()
             */
             return false
-        }  else if (!emailRegex.matches(binding.etvEmail.text.toString().trim())) {
+        } else if (!emailRegex.matches(binding.etvEmail.text.toString().trim())) {
             showToast("Please enter a valid email address")
             return false
         }
