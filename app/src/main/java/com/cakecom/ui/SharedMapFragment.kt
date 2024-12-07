@@ -71,9 +71,11 @@ class SharedMapFragment(context: Context? = null) : Fragment() {
                 return
             }
             googleMap.isMyLocationEnabled = true
-            fetchCurrentLocation { currentLatLng ->
-                DestinationLatLng.currentLat = currentLatLng.latitude
-                DestinationLatLng.currentLng = currentLatLng.longitude
+            fetchCurrentLocation {
+                var currentLatLng =
+                    LatLng(DestinationLatLng.currentLat, DestinationLatLng.currentLng)
+                // DestinationLatLng.currentLat = currentLatLng.latitude
+                //DestinationLatLng.currentLng = currentLatLng.longitude
                 // Add current location marker
                 googleMap.addMarker(
                     MarkerOptions().position(currentLatLng).title("Your Location")

@@ -16,7 +16,6 @@ import android.provider.Settings
 import android.text.Editable
 import android.text.TextWatcher
 import android.util.Log
-import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -26,15 +25,18 @@ import androidx.appcompat.app.AppCompatActivity.RESULT_OK
 import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
 import androidx.core.view.isVisible
+import androidx.fragment.app.Fragment
 import androidx.lifecycle.ViewModelProvider
 import com.cakecom.R
 import com.cakecom.databinding.FragmentHomeBinding
 import com.cakecom.response.ResponseGroupByCategory
 import com.cakecom.ui.AllCategoryActivity
+import com.cakecom.ui.DestinationLatLng
 import com.cakecom.ui.FavouriteActivity
 import com.cakecom.ui.LocationActivity
 import com.cakecom.ui.LoginActivity
 import com.cakecom.ui.adapters.CategoryAdapter
+import com.cakecom.ui.adapters.OnClick
 import com.cakecom.ui.adapters.ViewPagerAdapterHomeScreen
 import com.cakecom.ui.productCustomization.ProductCustomizationActivity
 import com.cakecom.utils.SharedPreference
@@ -278,28 +280,29 @@ class HomeFragment : Fragment(), View.OnClickListener {
     }
 
     private fun initAdapter() {
-        categoryAdapter = CategoryAdapter(requireContext(), categoryGroupList, object : CategoryAdapter.OnClick {
-            override fun seeAll(position: Int) {
-                startActivity(
-                    Intent(
-                        requireContext(),
-                        AllCategoryActivity::class.java
-                    ).apply {
-                        putExtra("idForSubCategory", categoryGroupList[position]?.categoryId)
-                        putExtra("categoryName", categoryGroupList[position]?.categoryNameEn)
-                    })
-            }
+        categoryAdapter =
+            CategoryAdapter(requireContext(), categoryGroupList, object : OnClick {
+                override fun seeAll(position: Int) {
+                    startActivity(
+                        Intent(
+                            requireContext(),
+                            AllCategoryActivity::class.java
+                        ).apply {
+                            putExtra("idForSubCategory", categoryGroupList[position]?.categoryId)
+                            putExtra("categoryName", categoryGroupList[position]?.categoryNameEn)
+                        })
+                }
 
-            override fun selectProduct(productId: String) {
-                startActivity(
-                    Intent(
-                        requireContext(),
-                        ProductCustomizationActivity::class.java
-                    ).apply {
-                        putExtra("productId", productId)
-                    })
-            }
-        })
+                override fun selectProduct(productId: String) {
+                    startActivity(
+                        Intent(
+                            requireContext(),
+                            ProductCustomizationActivity::class.java
+                        ).apply {
+                            putExtra("productId", productId)
+                        })
+                }
+            })
 
         binding.rvCategory.adapter = categoryAdapter
     }
@@ -324,6 +327,7 @@ class HomeFragment : Fragment(), View.OnClickListener {
                         binding.etVillage.setText(data.getStringExtra("city") ?: "")
                         binding.etDistrict.setText(data.getStringExtra("district") ?: "")
                         binding.etState.setText(data.getStringExtra("state") ?: ""*/
+                    getLatLng()
                 }
             }
         }
@@ -348,7 +352,7 @@ class HomeFragment : Fragment(), View.OnClickListener {
                     // Use the latitude and longitude as needed
                     println("Current location: Latitude: $selectedLatitude, Longitude: $selectedLongitude")
                     getAddress(LatLng(selectedLatitude ?: 0.0, selectedLongitude ?: 0.0))
-
+                    getLatLng()
                 } else {
                     // Handle null location
                     println("Location not available")
@@ -406,6 +410,7 @@ class HomeFragment : Fragment(), View.OnClickListener {
                 if (address.postalCode != null) {
                     pinCode = address.postalCode
                 }
+                getLatLng()
             }
         } catch (e: IOException) {
             e.localizedMessage?.let { Log.e("MapsActivity", it) }
@@ -436,6 +441,10 @@ class HomeFragment : Fragment(), View.OnClickListener {
         }
     }
 
+    fun getLatLng() {
+        DestinationLatLng.currentLat = selectedLatitude ?: 0.0
+        DestinationLatLng.currentLng = selectedLongitude ?: 0.0
+    }
 
     private fun startLocationUpdates() {
         if (ActivityCompat.checkSelfPermission(

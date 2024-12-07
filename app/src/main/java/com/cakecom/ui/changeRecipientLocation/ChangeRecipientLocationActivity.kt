@@ -1,50 +1,131 @@
 package com.cakecom.ui.changeRecipientLocation
 
+import ConstantsUtil
 import android.content.Intent
 import android.os.Bundle
+import android.os.Handler
 import android.widget.TextView
+import androidx.appcompat.app.AlertDialog
+import androidx.core.view.isVisible
+import androidx.lifecycle.ViewModelProvider
 import com.cakecom.R
 import com.cakecom.databinding.ActivityChangeRecipientLocationBinding
+import com.cakecom.databinding.PopupLayoutBinding
+import com.cakecom.response.CreateAddressRequest
+import com.cakecom.ui.DestinationLatLng
 import com.cakecom.ui.SharedMapFragment
 import com.cakecom.ui.savedAddress.SavedAddressActivity
+import com.cakecom.utils.checkInternet
+import com.cakecom.utils.showToast
+import com.cakecom.viewModels.AddressViewModel
+import com.user.busbooking.utils.ErrorUtil
+import com.user.chor.utils.ProgressDialogUtils
 import com.user.nuzul.base.BaseActivity
 
 class ChangeRecipientLocationActivity : BaseActivity() {
     lateinit var binding: ActivityChangeRecipientLocationBinding
+    lateinit var viewModel: AddressViewModel
+    var type = 1
+    var come = ""
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         binding = ActivityChangeRecipientLocationBinding.inflate(layoutInflater)
         setContentView(binding.root)
         initView()
         initControl()
+        observer()
     }
 
     override fun initView() {
+        viewModel = ViewModelProvider(this)[AddressViewModel::class.java]
         //binding.rvSavedAddress.adapter = AddAddressAdapter(this)
         supportFragmentManager
             .beginTransaction()
             .replace(com.cakecom.R.id.mapFragment, SharedMapFragment(this))
             .commit()
+
+
     }
 
     override fun initControl() {
+        /*  binding.checkSaveThisAddress.setOnCheckedChangeListener { buttonView, isChecked ->
+              if (isChecked) {
+                  binding.checkSaveThisAddress.setButtonDrawable(R.drawable.checked)
+              } else {
+                  binding.checkSaveThisAddress.setButtonDrawable(R.drawable.unchecked)
+
+              }
+          }*/
+        binding.tvSelectFromSavedAddress.setOnClickListener {
+            var intent = Intent(this, SavedAddressActivity::class.java)
+            startActivityForResult(intent, 110)
+
+        }
         binding.btnHouse.setOnClickListener {
+            type = 1
             updateButtonStyles(binding.btnHouse)
 
         }
         binding.btnApartment.setOnClickListener {
+            type = 2
             updateButtonStyles(binding.btnApartment)
 
         }
         binding.btnOffice.setOnClickListener {
+            type = 3
             updateButtonStyles(binding.btnOffice)
         }
-        binding.tvSelectFromSavedAddress.setOnClickListener {
-            var intent = Intent(this, SavedAddressActivity::class.java)
-            startActivityForResult(intent, 110)
+        binding.btnConfirm.setOnClickListener {
+            if (validation()) {
+                viewModel.createAddress(
+                    accessToken = sharedPreference.accessToken, request = CreateAddressRequest(
+                        additionalInfo = binding.etAdditionalDirection.text.toString(),
+                        area = binding.etArea.text.toString(),
+                        houseNo = binding.etFlatNumber.text.toString(),
+                        countryCode = binding.etCode.selectedCountryCodeWithPlus,
+                        lat = DestinationLatLng.currentLat,
+                        long = DestinationLatLng.currentLng,
+                        mobileNumber = binding.etAcMobileNumber.text.toString().trim(),
+                        recipientName = binding.etRecipientName.text.toString().trim(),
+                        residenceNumber = binding.etAcMobileNumber.text.toString().trim(),
+                        save = binding.checkSaveThisAddress.isChecked,
+                        street = binding.etStreet.text.toString(),
+                        type = type
+                    )
+                )
+            } else checkInternet()
+
         }
         binding.mBackButton.setOnClickListener { finish() }
 
+    }
+
+    fun observer() {
+        viewModel.createAddressResponse.observe(this) {
+            if (come == "addAddress") {
+                addAddressSuccessful()
+            } else {
+                var intent = Intent()
+                var phone = it.data?.countryCode + " " + it?.data?.mobileNumber
+                var address = it.data?.houseNo + ", " + it.data?.street + ", " + it?.data?.area
+                intent.putExtra("name", it.data?.recipientName)
+                intent.putExtra("phone", phone)
+                intent.putExtra("address", address)
+                setResult(110, intent)
+                finish()
+            }
+        }
+        viewModel.progress.observe(this) {
+            if (it) {
+                ProgressDialogUtils.getInstance().hideProgress()
+                ProgressDialogUtils.getInstance().showProgress(this, false)
+            } else {
+                ProgressDialogUtils.getInstance().hideProgress()
+            }
+        }
+        viewModel.error.observe(this) {
+            ErrorUtil.showError(this, it)
+        }
     }
 
     private fun updateButtonStyles(selectedButton: TextView) {
@@ -59,4 +140,76 @@ class ChangeRecipientLocationActivity : BaseActivity() {
         selectedButton.setTextColor(this.getColor(R.color.red))
         selectedButton.setBackgroundResource(R.drawable.bg_round_pink_red)
     }
+
+    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+        super.onActivityResult(requestCode, resultCode, data)
+        if (requestCode == 110) {
+            come = data?.getStringExtra("come").toString()
+            if (data?.getStringExtra("come") == "addAddress") {
+                binding.checkSaveThisAddress.isChecked = true
+                binding.mapFragment.isVisible = false
+                binding.btnSelectDropAddress.isVisible = false
+                binding.tvSelectFromSavedAddress.isVisible = false
+                binding.checkSaveThisAddress.isVisible = false
+                binding.tvSelectYourLocation.text = "Personal Details"
+                binding.tvRecipient.text = "Location Details"
+            } else {
+                var intent = Intent()
+                intent.putExtra("name", data?.getStringExtra("name"))
+                intent.putExtra("phone", data?.getStringExtra("phone"))
+                intent.putExtra("address", data?.getStringExtra("address"))
+                setResult(110, intent)
+                finish()
+            }
+        }
+    }
+
+    fun validation(): Boolean {
+        if (binding.etRecipientName.text.toString().isEmpty()) {
+            showToast("Please enter recipient name")
+            return false
+        } else if (binding.etAcMobileNumber.text.toString().isEmpty()) {
+            showToast("Please enter phone number")
+            return false
+        } else if (binding.etAcMobileNumber.text?.length!! < 7) {
+            showToast("Mobile number should be of  minimum  7 digits long")
+            return false
+        } else if (binding.etFlatNumber.text.toString().isEmpty()) {
+            showToast("Please enter flat number")
+            return false
+        } else if (binding.etStreet.text.toString().isEmpty()) {
+            showToast("Please enter street")
+            return false
+        } else if (binding.etArea.text.toString().isEmpty()) {
+            showToast("Please enter area")
+            return false
+        } else if (binding.etAdditionalDirection.text.toString().isEmpty()) {
+            showToast("Please enter additional direction")
+            return false
+        }
+        return true
+
+    }
+
+    fun addAddressSuccessful() {
+        val dialogBuilder = AlertDialog.Builder(this)
+        var popBinding: PopupLayoutBinding =
+            PopupLayoutBinding.inflate(layoutInflater)
+        dialogBuilder.setView(popBinding.root)
+        dialogBuilder.setCancelable(false)
+        // Create and show the AlertDialog
+        val alertDialog = dialogBuilder.create()
+        alertDialog.show()
+        // Customize the AlertDialog's background
+        popBinding.tvPermissionHeading.text = "New Address Added!"
+        popBinding.tvArabic.isVisible = false
+        popBinding.popupImageView.setImageDrawable(this.getDrawable(R.drawable.success))
+        Handler().postDelayed(Runnable {
+            alertDialog.dismiss()
+            var intent = Intent(this, SavedAddressActivity::class.java)
+            startActivityForResult(intent, 110)
+        }, 2000)
+
+    }
+
 }

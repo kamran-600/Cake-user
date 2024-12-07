@@ -11,6 +11,7 @@ import androidx.lifecycle.ViewModelProvider
 import com.cakecom.R
 import com.cakecom.databinding.ActivityLoginBinding
 import com.cakecom.request.LoginRequest
+import com.cakecom.utils.SharedPreference
 import com.cakecom.utils.checkInternet
 import com.cakecom.utils.showCustomDialog
 import com.cakecom.utils.showToast
@@ -38,6 +39,7 @@ class LoginActivity : BaseActivity(), View.OnClickListener {
     private fun observer() {
         viewModel.loginResponse.observe(this) {
             it.data?.let {
+
                 startActivity(Intent(this, OtpActivity::class.java).apply {
                     putExtra("accessToken", it.accessToken)
                 })

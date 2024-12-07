@@ -45,8 +45,9 @@ class CategoryAdapter(
         }
     }
 
-    interface OnClick {
-        fun seeAll(position: Int)
-        fun selectProduct(productId: String)
-    }
+
+}
+interface OnClick {
+    fun seeAll(position: Int)
+    fun selectProduct(productId: String)
 }

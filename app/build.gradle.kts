@@ -89,4 +89,7 @@ dependencies {
 
     //Custom Calender
     implementation("com.kizitonwose.calendar:view:2.6.0")
+
+    //TAP Pay
+    implementation ("com.github.Tap-Payments:goSellSDK-AndroidX:3.19.24")
 }

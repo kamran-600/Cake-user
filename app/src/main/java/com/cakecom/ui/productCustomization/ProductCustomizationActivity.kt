@@ -22,6 +22,7 @@ import androidx.lifecycle.ViewModelProvider
 import com.bumptech.glide.Glide
 import com.cakecom.R
 import com.cakecom.databinding.ActivityProductCustomizationBinding
+import com.cakecom.response.AddToCartRequest
 import com.cakecom.response.ColourResponse
 import com.cakecom.response.FlavoursResponse
 import com.cakecom.response.ShapesResponse
@@ -45,6 +46,7 @@ class ProductCustomizationActivity : AppCompatActivity(), View.OnClickListener {
     private var flavourList = ArrayList<FlavoursResponse.Data?>()
     private var colorList = ArrayList<ColourResponse.Data?>()
     private var toppingList = ArrayList<ToppingsResponse.Data?>()
+    private var toppingListString = ArrayList<String>()
     private var toppingsCategoryList = ArrayList<ToppingsCategoryResponse.Data?>()
 
     private var shapeAdapter: ShapeAdapter? = null
@@ -57,8 +59,11 @@ class ProductCustomizationActivity : AppCompatActivity(), View.OnClickListener {
     private var selectedFlavourId = ""
     private var selectedColorId = ""
     private var selectedToppingId = ""
+    private var productId = ""
 
     private var totalPrice = ""
+    private var uploadSomethingPrint =
+        "https://cakecom-bucket.s3.me-south-1.amazonaws.com/Uploads/User/1733484130556_WhatsApp_Image_2024-03-19_at_10.23.35_PM_1-resized_1_100.jpg"
 
     private lateinit var permissionLauncher: ActivityResultLauncher<String>
     private lateinit var imagePickerLauncher: ActivityResultLauncher<Intent>
@@ -84,7 +89,7 @@ class ProductCustomizationActivity : AppCompatActivity(), View.OnClickListener {
     private fun initViews() {
         mViewModel = ViewModelProvider(this)[ProductViewModel::class.java]
         mViewModel.getShapes(SharedPreference.get(this).accessToken)
-
+        productId= intent.getStringExtra("productId").toString()
         mViewModel.getById(
             SharedPreference.get(this).accessToken,
             intent.getStringExtra("productId").toString()
@@ -186,11 +191,11 @@ class ProductCustomizationActivity : AppCompatActivity(), View.OnClickListener {
                     imageUri?.let { uri ->
                         val tempFile = createTempFileFromUri(uri)
                         tempFile?.let {
-                            showToast("Under Development")
-                            /*mViewModel.uploadFileApi(
+                            // showToast("Under Development")
+                            mViewModel.uploadFileApi(
                                 SharedPreference.get(this).accessToken,
                                 it
-                            )*/
+                            )
                         }
                     }
                 }
@@ -226,6 +231,7 @@ class ProductCustomizationActivity : AppCompatActivity(), View.OnClickListener {
 
             R.id.btnNext -> {
                 if (binding.shapeLabel.isChecked) {
+                    toppingListString.clear()
                     binding.flavourLabel.isChecked = true
                     mViewModel.getFlavours(SharedPreference.get(this).accessToken)
                     binding.rclShapeView.isVisible = false
@@ -236,6 +242,7 @@ class ProductCustomizationActivity : AppCompatActivity(), View.OnClickListener {
                     binding.clWriteAndPrint.isVisible = false
                     binding.btnNext.text = "Next"
                 } else if (binding.flavourLabel.isChecked) {
+                    toppingListString.clear()
                     binding.colorLabel.isChecked = true
                     mViewModel.getColors(SharedPreference.get(this).accessToken)
                     binding.rclShapeView.isVisible = false
@@ -246,6 +253,7 @@ class ProductCustomizationActivity : AppCompatActivity(), View.OnClickListener {
                     binding.clWriteAndPrint.isVisible = false
                     binding.btnNext.text = "Next"
                 } else if (binding.colorLabel.isChecked) {
+                    toppingListString.clear()
                     binding.toppingsLabel.isChecked = true
                     mViewModel.getToppingCategories(SharedPreference.get(this).accessToken)
                     binding.rclShapeView.isVisible = false
@@ -256,6 +264,7 @@ class ProductCustomizationActivity : AppCompatActivity(), View.OnClickListener {
                     binding.clWriteAndPrint.isVisible = false
                     binding.btnNext.text = "Next"
                 } else if (binding.toppingsLabel.isChecked) {
+                    toppingListString.clear()
                     binding.writeAndPrintLabel.isChecked = true
                     binding.rclShapeView.isVisible = false
                     binding.rclColorView.isVisible = false
@@ -265,7 +274,27 @@ class ProductCustomizationActivity : AppCompatActivity(), View.OnClickListener {
                     binding.clWriteAndPrint.isVisible = true
                     binding.btnNext.text = "Add to Cart"
                 } else if (binding.writeAndPrintLabel.isChecked) {
-                    startActivity(Intent(this, HomeActivity::class.java).putExtra("come", "cart"))
+                    toppingListString.add(selectedToppingId)
+                    if (binding.etWriteOnTheCake.text.toString().isEmpty())
+                        showToast("Please write something on the cake")
+                    else if (uploadSomethingPrint.isEmpty())
+                        showToast("Please upload something to print")
+                    else if (binding.etWriteAdditional.text.toString().isEmpty())
+                        showToast("Please write something additional")
+                    else
+                        mViewModel.addToCart(
+                            accessToken = SharedPreference.get(this).accessToken,
+                            request = AddToCartRequest(
+                                colour = selectedColorId,
+                                flavour = selectedFlavourId,
+                                message = binding.etWriteAdditional.text.toString().trim(),
+                                printOnCake = uploadSomethingPrint,
+                                productId = productId,
+                                shape = selectedShapeId,
+                                toppings = toppingListString,
+                                writeOnCake = binding.etWriteOnTheCake.text.toString().trim()
+                            )
+                        )
                 }
             }
         }
@@ -352,6 +381,12 @@ class ProductCustomizationActivity : AppCompatActivity(), View.OnClickListener {
                 .load(it.data?.imageUrl.toString())
                 .placeholder(R.drawable.home_placeholder)
                 .into(binding.cakeImage)
+        }
+
+        mViewModel.addToCartResponse.observe(this) {
+            showToast(it.message.toString())
+            startActivity(Intent(this, HomeActivity::class.java).putExtra("come", "cart"))
+            finishAffinity()
         }
 
         mViewModel.progress.observe(this) {

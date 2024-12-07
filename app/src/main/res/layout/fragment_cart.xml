@@ -37,6 +37,8 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toTopOf="parent"
                 tools:itemCount="2"
                 tools:listitem="@layout/item_add_to_cart" />
@@ -121,6 +123,8 @@
                 android:layout_marginTop="16dp"
                 android:orientation="horizontal"
                 app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toBottomOf="@+id/clAddOn"
                 app:spanCount="1"
                 tools:listitem="@layout/cake_flower_item" />
@@ -468,8 +472,8 @@
                 android:layout_margin="16dp"
                 android:background="@drawable/bg_outline_red33"
                 android:fontFamily="@font/nunitosansregular"
-                android:padding="16dp"
                 android:hint="Promocode"
+                android:padding="16dp"
                 android:textColor="@color/darkgrey"
                 android:textSize="14sp"
                 app:layout_constraintStart_toStartOf="parent"

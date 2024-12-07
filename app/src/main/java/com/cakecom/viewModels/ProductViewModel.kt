@@ -1,6 +1,8 @@
 package com.cakecom.viewModels
 
 import androidx.lifecycle.MutableLiveData
+import com.cakecom.response.AddToCartRequest
+import com.cakecom.response.AddToCartResponse
 import com.cakecom.response.ColourResponse
 import com.cakecom.response.CombinationImageResponse
 import com.cakecom.response.FlavoursResponse
@@ -9,7 +11,6 @@ import com.cakecom.response.ShapesResponse
 import com.cakecom.response.ToppingsCategoryResponse
 import com.cakecom.response.ToppingsResponse
 import com.cakecom.response.UploadFileResponse
-import com.cakecom.response.resendOtpResponse
 import com.cakecom.utils.convertFormFileToMultipartBody
 import com.user.chor.base.BaseViewModel
 import io.reactivex.android.schedulers.AndroidSchedulers
@@ -192,6 +193,23 @@ class ProductViewModel : BaseViewModel() {
             progress.value = false
         }.subscribe({
             uploadFileResponse.value = it
+        }, {
+            error.value = it
+        })
+    }
+
+
+    val addToCartResponse = MutableLiveData<AddToCartResponse>()
+    fun addToCart(accessToken: String, request: AddToCartRequest) {
+        disposable = api.addToCart(
+            accessToken = accessToken, request
+
+        ).subscribeOn(Schedulers.io()).observeOn(AndroidSchedulers.mainThread()).doOnSubscribe {
+            progress.value = true
+        }.doOnTerminate {
+            progress.value = false
+        }.subscribe({
+            addToCartResponse.value = it
         }, {
             error.value = it
         })

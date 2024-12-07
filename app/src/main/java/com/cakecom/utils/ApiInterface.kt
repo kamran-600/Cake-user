@@ -1,10 +1,17 @@
 import com.cakecom.request.LoginRequest
 import com.cakecom.request.OtpResquest
 import com.cakecom.request.completeProfileRequest
+import com.cakecom.response.AddToCartRequest
+import com.cakecom.response.AddToCartResponse
 import com.cakecom.response.ColourResponse
 import com.cakecom.response.CombinationImageResponse
+import com.cakecom.response.CreateAddressRequest
+import com.cakecom.response.CreateAddressResponse
 import com.cakecom.response.FavouriteResponse
 import com.cakecom.response.FlavoursResponse
+import com.cakecom.response.GetAddressByIdResponse
+import com.cakecom.response.GetAllAddressResponse
+import com.cakecom.response.GetAllCartAItemResponse
 import com.cakecom.response.LoginResponse
 import com.cakecom.response.OtpResponse
 import com.cakecom.response.ProductByIDResponse
@@ -24,10 +31,12 @@ import retrofit2.http.Body
 import retrofit2.http.GET
 import retrofit2.http.Header
 import retrofit2.http.Multipart
+import retrofit2.http.PATCH
 import retrofit2.http.POST
 import retrofit2.http.Part
 import retrofit2.http.Path
 import retrofit2.http.Query
+import retrofit2.http.Url
 
 interface ApiInterface {
 
@@ -65,6 +74,12 @@ interface ApiInterface {
         @Header("accesstoken") accesstoken: String,
         @Query("type") type: String,
         @Query("search") search: String
+    ): Observable<ResponseGroupByCategory>
+
+    @GET(ConstantsUtil.groupByCategory)
+    fun groupByCategory(
+        @Header("accesstoken") accesstoken: String,
+        @Query("addons") addons: String
     ): Observable<ResponseGroupByCategory>
 
     @GET(ConstantsUtil.getSubCategoryByCategory)
@@ -139,4 +154,40 @@ interface ApiInterface {
         @Query("colour") colour: String,
         @Query("toppings") toppings: String
     ): Observable<CombinationImageResponse>
+
+    @POST(ConstantsUtil.createAddress)
+    fun createAddress(
+        @Header("accesstoken") accessToken: String,
+        @Body request: CreateAddressRequest
+    ): Observable<CreateAddressResponse>
+
+    @PATCH()
+    fun updateAddress(
+        @Url url: String,
+        @Header("accesstoken") accessToken: String,
+        @Body request: CreateAddressRequest
+    ): Observable<CreateAddressResponse>
+
+    @GET(ConstantsUtil.getAllAddress)
+    fun getAllAddress(
+        @Header("accesstoken") accessToken: String
+    ): Observable<GetAllAddressResponse>
+
+    @GET()
+    fun getAddressById(
+        @Url url: String,
+        @Header("accesstoken") accessToken: String
+    ): Observable<GetAddressByIdResponse>
+
+    @GET(ConstantsUtil.getAllCartItems)
+    fun getAllCartItems(
+        @Header("accesstoken") accessToken: String
+    ): Observable<GetAllCartAItemResponse>
+
+    @POST(ConstantsUtil.addToCart)
+    fun addToCart(
+        @Header("accesstoken") accessToken: String,
+        @Body request: AddToCartRequest
+    ): Observable<AddToCartResponse>
+
 }

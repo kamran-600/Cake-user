@@ -9,7 +9,7 @@
    <androidx.constraintlayout.widget.ConstraintLayout
        android:layout_width="match_parent"
        android:layout_height="wrap_content"
-       android:layout_marginHorizontal="10dp"
+       android:padding="10dp"
        app:layout_constraintBottom_toBottomOf="parent"
        android:background="@drawable/bg_round_white"
        app:layout_constraintStart_toStartOf="parent"

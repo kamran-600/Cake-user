@@ -20,19 +20,22 @@ import com.cakecom.databinding.BottomCalenderBinding
 import com.cakecom.databinding.Example1CalendarDayBinding
 import com.cakecom.databinding.FragmentCartBinding
 import com.cakecom.response.ResponseGroupByCategory
+import com.cakecom.ui.AllCategoryActivity
 import com.cakecom.ui.SharedMapFragment
 import com.cakecom.ui.adapters.AddOnsAdapter
 import com.cakecom.ui.adapters.AddToCartAdapter
+import com.cakecom.ui.adapters.OnClick
 import com.cakecom.ui.adapters.OnClickListener
 import com.cakecom.ui.adapters.TimeSlotAdapter
 import com.cakecom.ui.cardMessage.CardMessageActivity
 import com.cakecom.ui.changeRecipientLocation.ChangeRecipientLocationActivity
+import com.cakecom.ui.productCustomization.ProductCustomizationActivity
 import com.cakecom.ui.promocode.PromocodeActivity
 import com.cakecom.utils.SharedPreference
 import com.cakecom.utils.checkInternet
 import com.cakecom.utils.setTextColorRes
 import com.cakecom.utils.toFormattedDate
-import com.cakecom.viewModels.HomeViewModel
+import com.cakecom.viewModels.CartViewModel
 import com.google.android.material.bottomsheet.BottomSheetBehavior
 import com.google.android.material.bottomsheet.BottomSheetDialog
 import com.kizitonwose.calendar.core.CalendarDay
@@ -42,6 +45,7 @@ import com.kizitonwose.calendar.view.MonthDayBinder
 import com.kizitonwose.calendar.view.ViewContainer
 import com.user.busbooking.utils.ErrorUtil
 import com.user.chor.utils.NetworkUtil
+import com.user.chor.utils.ProgressDialogUtils
 import java.time.DayOfWeek
 import java.time.LocalDate
 import java.time.Month
@@ -54,7 +58,7 @@ class CartFragment : Fragment() {
     lateinit var binding: FragmentCartBinding
     lateinit var bindingBottomDate: BottomCalenderBinding
     var dialog: BottomSheetDialog? = null
-    private lateinit var viewModel: HomeViewModel
+    private lateinit var viewModel: CartViewModel
 
     @RequiresApi(Build.VERSION_CODES.O)
     private var today = LocalDate.now()
@@ -92,38 +96,31 @@ class CartFragment : Fragment() {
     fun initAdapter() {
 
 
-        /* CategoryAdapter(requireContext(), categoryGroupList, object : CategoryAdapter.OnClick {
-             override fun seeAll(position: Int) {
-                 startActivity(Intent(
-                     requireContext(), AllCategoryActivity::class.java
-                 ).apply {
-                     putExtra("idForSubCategory", categoryGroupList[position]?.categoryId)
-                     putExtra("categoryName", categoryGroupList[position]?.categoryNameEn)
-                 })
-             }
+        categoryAdapter = AddOnsAdapter(requireContext(), categoryGroupList, object : OnClick {
+            override fun seeAll(position: Int) {
+                startActivity(Intent(
+                    requireContext(), AllCategoryActivity::class.java
+                ).apply {
+                    putExtra("idForSubCategory", categoryGroupList[position]?.categoryId)
+                    putExtra("categoryName", categoryGroupList[position]?.categoryNameEn)
+                })
+            }
 
-             override fun selectProduct(productId: String) {
-                 startActivity(Intent(
-                     requireContext(), ProductCustomizationActivity::class.java
-                 ).apply {
-                     putExtra("productId", productId)
-                 })
-             }
-         })*/
-        categoryAdapter =
-            AddOnsAdapter(requireContext(), object : OnClickListener {
-                override fun onClick(position: Int, where: String, item: Int) {
-
-                }
-
-            })
+            override fun selectProduct(productId: String) {
+                startActivity(Intent(
+                    requireContext(), ProductCustomizationActivity::class.java
+                ).apply {
+                    putExtra("productId", productId)
+                })
+            }
+        })
         binding.rvAddOns.adapter = categoryAdapter
     }
 
     @RequiresApi(Build.VERSION_CODES.O)
     fun initViews() {
-        viewModel = ViewModelProvider(this)[HomeViewModel::class.java]
-        hitCategoryApi("cake", "")
+        viewModel = ViewModelProvider(this)[CartViewModel::class.java]
+        hitCategoryApi("ballons", "")
         binding.clDateTime.isVisible = false
         binding.clUserAddress.isVisible = false
 
@@ -132,6 +129,11 @@ class CartFragment : Fragment() {
             .replace(com.cakecom.R.id.mapFragment, SharedMapFragment(requireContext()))
             .commit()
 
+    }
+
+    override fun onResume() {
+        super.onResume()
+        viewModel.getAllCartItems(SharedPreference.get(requireContext()).accessToken)
     }
 
     @RequiresApi(Build.VERSION_CODES.O)
@@ -147,7 +149,7 @@ class CartFragment : Fragment() {
                 var intent = Intent(requireContext(), PromocodeActivity::class.java)
                 startActivityForResult(intent, 111)
             } else {
-                promocode=""
+                promocode = ""
                 binding.tvApply.text = "Apply"
                 binding.tvPromocode.text = ""
             }
@@ -165,14 +167,17 @@ class CartFragment : Fragment() {
             startActivityForResult(intent, 110)
         }
         binding.btnBalloons.setOnClickListener {
+            hitCategoryApi("ballons", "")
             updateButtonStyles(binding.btnBalloons)
 
         }
         binding.btnCandles.setOnClickListener {
+            hitCategoryApi("candles", "")
             updateButtonStyles(binding.btnCandles)
 
         }
         binding.btnCelebration.setOnClickListener {
+            hitCategoryApi("celebration", "")
             updateButtonStyles(binding.btnCelebration)
         }
 
@@ -192,6 +197,24 @@ class CartFragment : Fragment() {
     }
 
     fun observer() {
+        viewModel.GetAllCartAItemResponse.observe(viewLifecycleOwner){
+            binding.rvAddItem.adapter = AddToCartAdapter(requireContext(),it.data ,object : OnClickListener {
+                override fun onClick(position: Int, where: String, item: Int) {
+                    /*
+                    when (where) {
+                         "add" -> {
+                             showToast("add")
+                         }
+
+                         "remove" -> {
+                             showToast("remove")
+                         }
+                     }
+                     */
+                }
+
+            })
+        }
         viewModel.responseGroupByCategory.observe(viewLifecycleOwner) {
             if (it.data.isNullOrEmpty()) {
                 binding.rvAddOns.isVisible = false
@@ -201,42 +224,28 @@ class CartFragment : Fragment() {
                 categoryGroupList.addAll(it.data)
                 categoryAdapter?.notifyItemRangeChanged(0, categoryGroupList.size)
             }
-        }/*viewModel.progress.observe(viewLifecycleOwner) {
+        }
+        viewModel.progress.observe(viewLifecycleOwner) {
             if (it) {
                 ProgressDialogUtils.getInstance().hideProgress()
                 ProgressDialogUtils.getInstance().showProgress(requireContext(), false)
             } else {
                 ProgressDialogUtils.getInstance().hideProgress()
             }
-        }*/
+        }
         viewModel.error.observe(viewLifecycleOwner) {
             ErrorUtil.showError(requireContext(), it)
         }
 
-        binding.rvAddItem.adapter = AddToCartAdapter(requireContext(), object : OnClickListener {
-            override fun onClick(position: Int, where: String, item: Int) {
-                /*
-                when (where) {
-                     "add" -> {
-                         showToast("add")
-                     }
 
-                     "remove" -> {
-                         showToast("remove")
-                     }
-                 }
-                 */
-            }
 
-        })
     }
 
     private fun hitCategoryApi(type: String, search: String) {
         if (NetworkUtil.isConnectionAvailable(requireContext())) {
             viewModel.groupByCategory(
-                type = type,
+                addons = type,
                 accesstoken = SharedPreference.get(requireContext()).accessToken,
-                search = search
             )
         } else {
             checkInternet()
@@ -254,6 +263,9 @@ class CartFragment : Fragment() {
             //binding.btnAddDateTime.isVisible = false
         }
         if (requestCode == 110) {
+            binding.tvUserDetails.text =
+                data?.getStringExtra("address") + "\n" + data?.getStringExtra("phone")
+            binding.tvUserName.text = data?.getStringExtra("name")
             binding.clUserAddress.isVisible = true
             binding.btnAddRecipientDetails.isVisible = false
         }

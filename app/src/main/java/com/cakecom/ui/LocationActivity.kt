@@ -9,6 +9,7 @@ import android.location.Location
 import android.os.Bundle
 import android.util.Log
 import androidx.core.app.ActivityCompat
+import androidx.core.view.isVisible
 import com.cakecom.R
 import com.cakecom.databinding.ActivityLocationBinding
 import com.cakecom.utils.GPSTracker1
@@ -43,7 +44,7 @@ class LocationActivity : BaseActivity(), OnMapReadyCallback,
     private var state: String? = null
     private var district: String? = null
     private var locality: String? = null
-    private var latitude: Double? =0.0
+    private var latitude: Double? = 0.0
     private var longitude: Double? = 0.0
     private var city: String = ""
     private var pinCode: String = ""
@@ -65,14 +66,18 @@ class LocationActivity : BaseActivity(), OnMapReadyCallback,
     override fun initView() {
         Places.initialize(applicationContext, "AIzaSyBjxmWZmWFgU3yusr7_WZQBQFP9Sw0eFMQ")
         liveLocation = GPSTracker1(this, this)
-        latitude=intent.getDoubleExtra("latitude",0.0)
-        longitude=intent.getDoubleExtra("longitude",0.0)
-        binding.tvSectorCBlock.text=intent.getStringExtra("selectedAddress")
+        latitude = intent.getDoubleExtra("latitude", 0.0)
+        longitude = intent.getDoubleExtra("longitude", 0.0)
+        binding.tvSectorCBlock.text = intent.getStringExtra("selectedAddress")
         fusedLocationClient = LocationServices.getFusedLocationProviderClient(this)
         mFusedLocationClient = LocationServices.getFusedLocationProviderClient(this)
 
         val mapFragment = supportFragmentManager.findFragmentById(R.id.map) as SupportMapFragment
         mapFragment.getMapAsync(this)
+
+        if (intent.getStringExtra("come") == "addAddress") {
+            binding.selectFromSavedAddress.isVisible = false
+        }
 
     }
 
@@ -85,22 +90,43 @@ class LocationActivity : BaseActivity(), OnMapReadyCallback,
             setUpMapOnCurrentLocation()
         }
         binding.btnConfirmLocation.setOnClickListener {
-            val mIntent = Intent().apply {
-                putExtra("countryName", countryName)
-                putExtra("state", state)
-                putExtra("fullAddress", fullAddress)
-                putExtra("postalCode", postalCode)
-                putExtra("locale", locale)
-                putExtra("locality", locality)
-                putExtra("latitude", latitude.toString())
-                putExtra("longitude", longitude.toString())
-                putExtra("district", district)
-                putExtra("pinCode", pinCode)
-                putExtra("city", city)
+            if (intent.getStringExtra("come") == "addAddress") {
+                val mIntent = Intent().apply {
+                    putExtra("countryName", countryName)
+                    putExtra("state", state)
+                    putExtra("fullAddress", fullAddress)
+                    putExtra("postalCode", postalCode)
+                    putExtra("locale", locale)
+                    putExtra("locality", locality)
+                    putExtra("latitude", latitude.toString())
+                    putExtra("longitude", longitude.toString())
+                    putExtra("district", district)
+                    putExtra("pinCode", pinCode)
+                    putExtra("city", city)
+                    putExtra("address", fullAddress)
+                    putExtra("come", "addAddress")
+                }
+                setResult(110, mIntent)
+                finish()
 
+            } else {
+                val mIntent = Intent().apply {
+                    putExtra("countryName", countryName)
+                    putExtra("state", state)
+                    putExtra("fullAddress", fullAddress)
+                    putExtra("postalCode", postalCode)
+                    putExtra("locale", locale)
+                    putExtra("locality", locality)
+                    putExtra("latitude", latitude.toString())
+                    putExtra("longitude", longitude.toString())
+                    putExtra("district", district)
+                    putExtra("pinCode", pinCode)
+                    putExtra("city", city)
+
+                }
+                setResult(Activity.RESULT_OK, mIntent)
+                finish()
             }
-            setResult(Activity.RESULT_OK, mIntent)
-            finish()
         }
     }
 
@@ -125,9 +151,7 @@ class LocationActivity : BaseActivity(), OnMapReadyCallback,
                 lastLocation = location
                 //  latitude = location.latitude
                 // longitude = location.longitude
-
-                val currentLatLng = LatLng(location.latitude,location.longitude)
-
+                val currentLatLng = LatLng(location.latitude, location.longitude)
                 placeMarkerOnMap(currentLatLng)
                 mMap?.animateCamera(CameraUpdateFactory.newLatLngZoom(currentLatLng, 19f))
 
@@ -212,10 +236,10 @@ class LocationActivity : BaseActivity(), OnMapReadyCallback,
             // Got last known location. In some rare situations this can be null.
             if (location != null) {
                 lastLocation = location
-             //  latitude = location.latitude
-               // longitude = location.longitude
+                //  latitude = location.latitude
+                // longitude = location.longitude
 
-                val currentLatLng = LatLng(latitude?:0.0,longitude?:0.0)
+                val currentLatLng = LatLng(latitude ?: 0.0, longitude ?: 0.0)
 
                 placeMarkerOnMap(currentLatLng)
                 mMap?.animateCamera(CameraUpdateFactory.newLatLngZoom(currentLatLng, 19f))

@@ -5,9 +5,14 @@ import android.view.LayoutInflater
 import android.view.ViewGroup
 import androidx.recyclerview.widget.RecyclerView
 import com.cakecom.databinding.ItemAddToCartBinding
+import com.cakecom.response.GetAllCartAItemResponse
 import com.cakecom.utils.showCustomDialog
 
-class AddToCartAdapter(private val context: Context, var onClickListener: OnClickListener) :
+class AddToCartAdapter(
+    private val context: Context,
+    var list: List<GetAllCartAItemResponse.Data?>?,
+    var onClickListener: OnClickListener
+) :
     RecyclerView.Adapter<AddToCartAdapter.ViewHolder>() {
     class ViewHolder(val binding: ItemAddToCartBinding) : RecyclerView.ViewHolder(binding.root)
 
@@ -35,7 +40,7 @@ class AddToCartAdapter(private val context: Context, var onClickListener: OnClic
                 if (10 > item) {
                     tvItemNo.text = (++item).toString()
                     onClickListener.onClick(position, "add", item)
-                }else showCustomDialog(context,"Max limit reached")
+                } else showCustomDialog(context, "Max limit reached")
             }
         }
 
@@ -43,7 +48,7 @@ class AddToCartAdapter(private val context: Context, var onClickListener: OnClic
     }
 
     override fun getItemCount(): Int {
-        return 2
+        return list?.size ?: 0
     }
 }
 
