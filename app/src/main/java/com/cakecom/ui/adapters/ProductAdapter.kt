@@ -43,7 +43,6 @@ class ProductAdapter(
             } else {
                 Glide.with(context).load(R.drawable.home_placeholder).into(img)
             }
-
             tvName.text = productList?.get(position)?.titleEn ?: ""
             tvTitle.text = productList?.get(position)?.type ?: ""
             price.text = "${productList?.get(position)?.discount.toString()} KWD"

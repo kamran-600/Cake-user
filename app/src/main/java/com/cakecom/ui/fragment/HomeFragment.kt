@@ -97,6 +97,7 @@ class HomeFragment : Fragment(), View.OnClickListener {
 
     private fun initViews() {
         viewModel = ViewModelProvider(this)[HomeViewModel::class.java]
+        viewModel.offerBanners()
         binding.viewFlower.setBackgroundResource(R.drawable.dark_bg)
         binding.viewCake.setBackgroundResource(R.drawable.bg_outline_red)
         fusedLocationClient = LocationServices.getFusedLocationProviderClient(requireContext())
@@ -190,8 +191,7 @@ class HomeFragment : Fragment(), View.OnClickListener {
         }
 
         hitCategoryApi(type, "")
-        binding.viewPager.adapter = ViewPagerAdapterHomeScreen()
-        binding.dotIndicator.attachTo(binding.viewPager)
+
     }
 
     private fun initControl() {
@@ -265,6 +265,10 @@ class HomeFragment : Fragment(), View.OnClickListener {
         }*/
         viewModel.error.observe(viewLifecycleOwner) {
             ErrorUtil.showError(requireContext(), it)
+        }
+        viewModel.responseOfferBanners.observe(viewLifecycleOwner){
+            binding.viewPager.adapter = ViewPagerAdapterHomeScreen(it.data)
+            binding.dotIndicator.attachTo(binding.viewPager)
         }
     }
 

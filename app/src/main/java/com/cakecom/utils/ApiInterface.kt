@@ -3,15 +3,18 @@ import com.cakecom.request.OtpResquest
 import com.cakecom.request.completeProfileRequest
 import com.cakecom.response.AddToCartRequest
 import com.cakecom.response.AddToCartResponse
+import com.cakecom.response.BannerResponse
 import com.cakecom.response.ColourResponse
 import com.cakecom.response.CombinationImageResponse
 import com.cakecom.response.CreateAddressRequest
 import com.cakecom.response.CreateAddressResponse
+import com.cakecom.response.DeleteCartItemById
 import com.cakecom.response.FavouriteResponse
 import com.cakecom.response.FlavoursResponse
 import com.cakecom.response.GetAddressByIdResponse
 import com.cakecom.response.GetAllAddressResponse
 import com.cakecom.response.GetAllCartAItemResponse
+import com.cakecom.response.GetPromoCodeList
 import com.cakecom.response.LoginResponse
 import com.cakecom.response.OtpResponse
 import com.cakecom.response.ProductByIDResponse
@@ -20,6 +23,7 @@ import com.cakecom.response.ResponseGroupByCategory
 import com.cakecom.response.ShapesResponse
 import com.cakecom.response.ToppingsCategoryResponse
 import com.cakecom.response.ToppingsResponse
+import com.cakecom.response.UpdateToCartRequest
 import com.cakecom.response.UploadFileResponse
 import com.cakecom.response.WishListDataResponse
 import com.cakecom.response.completeProfileResponse
@@ -28,6 +32,7 @@ import com.cakecom.response.resendOtpResponse
 import io.reactivex.Observable
 import okhttp3.MultipartBody
 import retrofit2.http.Body
+import retrofit2.http.DELETE
 import retrofit2.http.GET
 import retrofit2.http.Header
 import retrofit2.http.Multipart
@@ -179,15 +184,37 @@ interface ApiInterface {
         @Header("accesstoken") accessToken: String
     ): Observable<GetAddressByIdResponse>
 
+    @DELETE()
+    fun deleteToCartID(
+        @Url url: String,
+        @Header("accesstoken") accessToken: String
+    ): Observable<DeleteCartItemById>
+
     @GET(ConstantsUtil.getAllCartItems)
     fun getAllCartItems(
         @Header("accesstoken") accessToken: String
     ): Observable<GetAllCartAItemResponse>
 
+    @GET(ConstantsUtil.getPromoCode)
+    fun getPromoCode(
+        @Header("accesstoken") accessToken: String
+    ): Observable<GetPromoCodeList>
+
+    @GET(ConstantsUtil.offerBanners)
+    fun offerBanners(
+    ): Observable<BannerResponse>
+
     @POST(ConstantsUtil.addToCart)
     fun addToCart(
         @Header("accesstoken") accessToken: String,
         @Body request: AddToCartRequest
+    ): Observable<AddToCartResponse>
+
+    @PATCH()
+    fun updateToCart(
+        @Url url: String,
+        @Header("accesstoken") accessToken: String,
+        @Body request: UpdateToCartRequest
     ): Observable<AddToCartResponse>
 
 }

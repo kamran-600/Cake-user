@@ -6,11 +6,10 @@ import android.view.ViewGroup
 import androidx.recyclerview.widget.RecyclerView
 import com.cakecom.R
 import com.cakecom.databinding.ItemTimeSlotBinding
-import com.cakecom.ui.adapters.AddToCartAdapter.ViewHolder
 
 class TimeSlotAdapter(
     private val context: Context,
-    //private val productList: ArrayList<ResponseGroupByCategory.Data.Product?>?,
+    private val timeSlotList: List<String>,
     var onClickListener: OnClickListener
 ) :
     RecyclerView.Adapter<TimeSlotAdapter.ViewHolder>() {
@@ -31,12 +30,13 @@ class TimeSlotAdapter(
     }
 
     override fun getItemCount(): Int {
-        return 10
+        return timeSlotList.size
     }
 
     override fun onBindViewHolder(holder: ViewHolder, position: Int) {
         holder.binding.apply {
             // Set click listener
+            tvSlot.text = timeSlotList[position].toString()
             root.setOnClickListener {
                 if (selectedItem != position) {
                     val previouslySelectedItem = selectedItem
@@ -44,7 +44,7 @@ class TimeSlotAdapter(
                     // Notify item changes to reflect selection
                     notifyItemChanged(previouslySelectedItem)
                     notifyItemChanged(selectedItem)
-                    onClickListener.onClick(position,tvSlot.text.toString(), 0)
+                    onClickListener.onClick(position, tvSlot.text.toString(), 0)
                 }
             }
 

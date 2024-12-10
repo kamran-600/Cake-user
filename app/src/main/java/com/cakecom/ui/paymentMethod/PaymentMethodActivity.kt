@@ -1,21 +1,42 @@
 package com.cakecom.ui.paymentMethod
 
 import android.os.Bundle
-import androidx.activity.enableEdgeToEdge
-import androidx.appcompat.app.AppCompatActivity
-import androidx.core.view.ViewCompat
-import androidx.core.view.WindowInsetsCompat
+import androidx.core.view.isVisible
 import com.cakecom.R
+import com.cakecom.databinding.ActivityPaymentMethodBinding
+import com.user.nuzul.base.BaseActivity
 
-class PaymentMethodActivity : AppCompatActivity() {
+class PaymentMethodActivity : BaseActivity() {
+    lateinit var binding: ActivityPaymentMethodBinding
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        enableEdgeToEdge()
-        setContentView(R.layout.activity_payment_method)
-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
-            val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
-            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
-            insets
+        binding = ActivityPaymentMethodBinding.inflate(layoutInflater)
+        setContentView(binding.root)
+        initView()
+        initControl()
+
+    }
+
+    override fun initView() {
+        binding.mBackButton.setOnClickListener { onBackPressedDispatcher.onBackPressed() }
+        binding.rgPaymentMethod.setOnCheckedChangeListener { group, checkedId ->
+            when (checkedId) {
+                R.id.rbCard -> {
+                    binding.clCard.isVisible = true
+                }
+
+                R.id.rbWallet -> {
+                    binding.clCard.isVisible = false
+                }
+
+                R.id.rbCOD -> {
+                    binding.clCard.isVisible = false
+                }
+            }
+
         }
+    }
+
+    override fun initControl() {
     }
 }

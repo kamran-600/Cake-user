@@ -4,6 +4,7 @@ import android.content.Context
 import android.view.LayoutInflater
 import android.view.ViewGroup
 import androidx.recyclerview.widget.RecyclerView
+import com.bumptech.glide.Glide
 import com.cakecom.databinding.ItemAddToCartBinding
 import com.cakecom.response.GetAllCartAItemResponse
 import com.cakecom.utils.showCustomDialog
@@ -29,18 +30,31 @@ class AddToCartAdapter(
 
     override fun onBindViewHolder(holder: AddToCartAdapter.ViewHolder, position: Int) {
         holder.binding.apply {
-            var item = 1
+            var maxItem = list?.get(position)?.product?.skuLimit ?: 0
+            var item = list?.get(position)?.quantity?:0
+            tvCakesName.text = list?.get(position)?.flavour?.nameEn
+            tvItemNo.text = list?.get(position)?.quantity.toString()
+            price.text = list?.get(position)?.unitPrice.toString()
+            Glide.with(context).load(list?.get(position)?.product?.images?.get(0)).into(ivCake)
+            tvTitle.text = list?.get(position)?.product?.type
+            price.text = list?.get(position)?.totalPrice.toString()+" KWD"
             ivRemove.setOnClickListener {
-                if (item > 1) {
+                if (item >=0) {
                     tvItemNo.text = (--item).toString()
+                    price.text = (list?.get(position)?.unitPrice?.times(item)).toString()+" KWD"
                     onClickListener.onClick(position, "remove", item)
                 }
             }
             ivAdd.setOnClickListener {
-                if (10 > item) {
+                if (maxItem > item) {
                     tvItemNo.text = (++item).toString()
+                    price.text =(list?.get(position)?.unitPrice?.times(item)).toString()+" KWD"
                     onClickListener.onClick(position, "add", item)
+
                 } else showCustomDialog(context, "Max limit reached")
+            }
+            tvCakesName.setOnClickListener {
+                onClickListener.onClick(position, "edit", item)
             }
         }
 

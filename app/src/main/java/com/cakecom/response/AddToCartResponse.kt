@@ -33,3 +33,14 @@ data class AddToCartRequest(
     val toppings: ArrayList<String>,
     val writeOnCake: String? // Write anything
 )
+data class UpdateToCartRequest(
+    val colour: String?, // 67443c7bad431152c77fd136
+    val flavour: String?, // 67443b63ad431152c77fd09c
+    val message: String?, // just a message
+    val printOnCake: String?, // Print something
+    val productId: String?, // 674711ca0c70c08ea9d78f25
+    val shape: String?, // 67443aabad431152c77fd053
+    val toppings: ArrayList<String>,
+    val writeOnCake: String?, // Write anything
+    val quantity: Int? // Write anything
+)

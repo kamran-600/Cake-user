@@ -1,5 +1,6 @@
 package com.cakecom.ui.productCustomization
 
+import ConstantsUtil
 import android.Manifest
 import android.annotation.SuppressLint
 import android.content.Intent
@@ -28,6 +29,7 @@ import com.cakecom.response.FlavoursResponse
 import com.cakecom.response.ShapesResponse
 import com.cakecom.response.ToppingsCategoryResponse
 import com.cakecom.response.ToppingsResponse
+import com.cakecom.response.UpdateToCartRequest
 import com.cakecom.ui.HomeActivity
 import com.cakecom.utils.SharedPreference
 import com.cakecom.utils.setStatusBarTextColor
@@ -62,6 +64,9 @@ class ProductCustomizationActivity : AppCompatActivity(), View.OnClickListener {
     private var productId = ""
 
     private var totalPrice = ""
+    private var come = ""
+    private var updateItemId = ""
+    private var quantity = 0
     private var uploadSomethingPrint =
         "https://cakecom-bucket.s3.me-south-1.amazonaws.com/Uploads/User/1733484130556_WhatsApp_Image_2024-03-19_at_10.23.35_PM_1-resized_1_100.jpg"
 
@@ -88,8 +93,26 @@ class ProductCustomizationActivity : AppCompatActivity(), View.OnClickListener {
     @SuppressLint("SetTextI18n")
     private fun initViews() {
         mViewModel = ViewModelProvider(this)[ProductViewModel::class.java]
+        come = intent.getStringExtra("come").toString()
+        if (come == "update") {
+            quantity = intent.getIntExtra("quantity", 0)
+            updateItemId = intent.getStringExtra("updateItemId").toString()
+            selectedColorId = intent.getStringExtra("selectedColorId").toString()
+            selectedFlavourId = intent.getStringExtra("selectedFlavourId").toString()
+            selectedShapeId = intent.getStringExtra("selectedShapeId").toString()
+            binding.tvWroteOnCake.text = intent.getStringExtra("writeOnCake").toString()
+            toppingListString.add(intent.getStringExtra("toppingListString").toString())
+            mViewModel.combinationImage(
+                SharedPreference.get(this).accessToken,
+                shape = selectedShapeId,
+                flavour = selectedFlavourId,
+                colour = selectedColorId,
+                toppings = intent.getStringExtra("toppingListString").toString()
+            )
+        }
+
         mViewModel.getShapes(SharedPreference.get(this).accessToken)
-        productId= intent.getStringExtra("productId").toString()
+        productId = intent.getStringExtra("productId").toString()
         mViewModel.getById(
             SharedPreference.get(this).accessToken,
             intent.getStringExtra("productId").toString()
@@ -281,20 +304,38 @@ class ProductCustomizationActivity : AppCompatActivity(), View.OnClickListener {
                         showToast("Please upload something to print")
                     else if (binding.etWriteAdditional.text.toString().isEmpty())
                         showToast("Please write something additional")
-                    else
-                        mViewModel.addToCart(
-                            accessToken = SharedPreference.get(this).accessToken,
-                            request = AddToCartRequest(
-                                colour = selectedColorId,
-                                flavour = selectedFlavourId,
-                                message = binding.etWriteAdditional.text.toString().trim(),
-                                printOnCake = uploadSomethingPrint,
-                                productId = productId,
-                                shape = selectedShapeId,
-                                toppings = toppingListString,
-                                writeOnCake = binding.etWriteOnTheCake.text.toString().trim()
+                    else {
+                        if (come == "update") {
+                            mViewModel.updateToCart(
+                                url = ConstantsUtil.urlBase + ConstantsUtil.updateToCart + updateItemId,
+                                accessToken = SharedPreference.get(this).accessToken,
+                                request = UpdateToCartRequest(
+                                    colour = selectedColorId,
+                                    flavour = selectedFlavourId,
+                                    message = binding.etWriteAdditional.text.toString().trim(),
+                                    printOnCake = uploadSomethingPrint,
+                                    productId = productId,
+                                    shape = selectedShapeId,
+                                    toppings = toppingListString,
+                                    writeOnCake = binding.etWriteOnTheCake.text.toString().trim(),
+                                    quantity = quantity
+                                )
                             )
-                        )
+                        } else
+                            mViewModel.addToCart(
+                                accessToken = SharedPreference.get(this).accessToken,
+                                request = AddToCartRequest(
+                                    colour = selectedColorId,
+                                    flavour = selectedFlavourId,
+                                    message = binding.etWriteAdditional.text.toString().trim(),
+                                    printOnCake = uploadSomethingPrint,
+                                    productId = productId,
+                                    shape = selectedShapeId,
+                                    toppings = toppingListString,
+                                    writeOnCake = binding.etWriteOnTheCake.text.toString().trim(),
+                                )
+                            )
+                    }
                 }
             }
         }
@@ -384,6 +425,11 @@ class ProductCustomizationActivity : AppCompatActivity(), View.OnClickListener {
         }
 
         mViewModel.addToCartResponse.observe(this) {
+            showToast(it.message.toString())
+            startActivity(Intent(this, HomeActivity::class.java).putExtra("come", "cart"))
+            finishAffinity()
+        }
+        mViewModel.updateToCartResponse.observe(this) {
             showToast(it.message.toString())
             startActivity(Intent(this, HomeActivity::class.java).putExtra("come", "cart"))
             finishAffinity()

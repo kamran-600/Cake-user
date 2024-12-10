@@ -1,21 +1,35 @@
 package com.cakecom.ui.cardMessage
 
+import android.content.Intent
 import android.os.Bundle
-import androidx.activity.enableEdgeToEdge
-import androidx.appcompat.app.AppCompatActivity
-import androidx.core.view.ViewCompat
-import androidx.core.view.WindowInsetsCompat
-import com.cakecom.R
+import com.cakecom.databinding.ActivityCardMessageBinding
+import com.user.nuzul.base.BaseActivity
 
-class CardMessageActivity : AppCompatActivity() {
+class CardMessageActivity : BaseActivity() {
+    lateinit var binding: ActivityCardMessageBinding
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        enableEdgeToEdge()
-        setContentView(R.layout.activity_card_message)
-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
-            val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
-            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
-            insets
+        binding = ActivityCardMessageBinding.inflate(layoutInflater)
+        setContentView(binding.root)
+        initView()
+        initControl()
+
+    }
+
+    override fun initView() {
+        binding.mBackButton.setOnClickListener { finish() }
+        binding.btnSubmit.setOnClickListener {
+            val intent = Intent()
+            intent.putExtra("data","data")
+            intent.putExtra("message", binding.etAdditionalDirection.text.toString())
+            intent.putExtra("from", binding.etFrom.text.toString())
+            intent.putExtra("to", binding.etTo.text.toString())
+            setResult(112, intent)
+            finish()
         }
+    }
+
+    override fun initControl() {
+
     }
 }

@@ -10,6 +10,7 @@ import com.cakecom.response.ProductByIDResponse
 import com.cakecom.response.ShapesResponse
 import com.cakecom.response.ToppingsCategoryResponse
 import com.cakecom.response.ToppingsResponse
+import com.cakecom.response.UpdateToCartRequest
 import com.cakecom.response.UploadFileResponse
 import com.cakecom.utils.convertFormFileToMultipartBody
 import com.user.chor.base.BaseViewModel
@@ -210,6 +211,23 @@ class ProductViewModel : BaseViewModel() {
             progress.value = false
         }.subscribe({
             addToCartResponse.value = it
+        }, {
+            error.value = it
+        })
+    }
+
+    val updateToCartResponse = MutableLiveData<AddToCartResponse>()
+    fun updateToCart(url: String, accessToken: String, request: UpdateToCartRequest) {
+        disposable = api.updateToCart(
+            url,
+            accessToken = accessToken, request
+
+        ).subscribeOn(Schedulers.io()).observeOn(AndroidSchedulers.mainThread()).doOnSubscribe {
+            progress.value = true
+        }.doOnTerminate {
+            progress.value = false
+        }.subscribe({
+            updateToCartResponse.value = it
         }, {
             error.value = it
         })

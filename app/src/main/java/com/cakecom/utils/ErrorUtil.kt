@@ -2,25 +2,17 @@ package com.user.busbooking.utils
 
 import Const.showToast2
 import android.app.Activity
-import android.app.AlertDialog
 import android.content.ContentValues.TAG
 import android.content.Context
 import android.content.Intent
-import android.graphics.Color
-import android.graphics.drawable.ColorDrawable
-import android.os.Handler
-import android.os.Looper
 import android.util.Log
-import android.view.LayoutInflater
-import android.widget.TextView
 import android.widget.Toast
-import androidx.appcompat.app.AppCompatActivity
-import androidx.core.view.isVisible
 import com.cakecom.R
+import com.cakecom.ui.LoginActivity
 import com.user.chor.utils.GsonUtil.getGsonInstance
+import retrofit2.HttpException
 import java.net.ConnectException
 import java.net.SocketTimeoutException
-import retrofit2.HttpException
 import java.net.UnknownHostException
 
 
@@ -57,7 +49,7 @@ object ErrorUtil {
                         }
 
                         401 -> {
-                         //   showDialogBy(context)
+                            //   showDialogBy(context)
                             displayError(context, throwable)
 
                         }
@@ -87,38 +79,35 @@ object ErrorUtil {
     }
 
 
+    /*  private fun showDialogBy(context: Context) {
 
+          val dialogLayout =
+              LayoutInflater.from(context).inflate(R.layout.force_logout_dialog, null)
+          val myBuilder = AlertDialog.Builder(context, 0).create()
+          myBuilder?.window?.setBackgroundDrawable(ColorDrawable(Color.TRANSPARENT))
+          myBuilder?.apply {
+              setView(dialogLayout)
+              setCancelable(false)
+          }?.show()
+          var btnok = dialogLayout.findViewById<TextView>(R.id.btnOkay)
+          btnok.setOnClickListener {
 
+              val intent = Intent(
+                  context,
+                  LoginActivity::class.java
+              )
+              SharedPreference.get(context).accessToken = ""
+              SharedPreference.get(context).firstTIme = false
+              SharedPreference.get(context).isProfileCompleted = false
+              SharedPreference.get(context).isOtpVerified = false
+              context.startActivity(intent)
+              (context as Activity).finishAffinity()
 
-  /*  private fun showDialogBy(context: Context) {
+              myBuilder.dismiss()
 
-        val dialogLayout =
-            LayoutInflater.from(context).inflate(R.layout.force_logout_dialog, null)
-        val myBuilder = AlertDialog.Builder(context, 0).create()
-        myBuilder?.window?.setBackgroundDrawable(ColorDrawable(Color.TRANSPARENT))
-        myBuilder?.apply {
-            setView(dialogLayout)
-            setCancelable(false)
-        }?.show()
-        var btnok = dialogLayout.findViewById<TextView>(R.id.btnOkay)
-        btnok.setOnClickListener {
+          }
 
-            val intent = Intent(
-                context,
-                LoginActivity::class.java
-            )
-            SharedPreference.get(context).accessToken = ""
-            SharedPreference.get(context).firstTIme = false
-            SharedPreference.get(context).isProfileCompleted = false
-            SharedPreference.get(context).isOtpVerified = false
-            context.startActivity(intent)
-            (context as Activity).finishAffinity()
-
-            myBuilder.dismiss()
-
-        }
-
-    }*/
+      }*/
 
     fun displayError(context: Context, exception: HttpException) {
         Log.i(TAG, "displayError()")
@@ -127,13 +116,22 @@ object ErrorUtil {
                 exception.response()?.errorBody()?.charStream(),
                 ErrorBean::class.java // Make sure you have this data class
             )
-
+            if (errorBody.message.toString().contains("Invalid Access Token") || errorBody.message.toString().contains("Invalid Token")) {
+                context.startActivity(Intent(context, LoginActivity::class.java))
+                if (context is Activity) {
+                    (context as Activity).finishAffinity()
+                }
+            }
             // Show the error message in a Toast
             Toast.makeText(context, errorBody.message, Toast.LENGTH_SHORT).show()
 
         } catch (e: Exception) {
             Log.e("MyExceptions", e.message!!)
-            Toast.makeText(context, context.getString(R.string.something_went_wrong), Toast.LENGTH_SHORT).show()
+            Toast.makeText(
+                context,
+                context.getString(R.string.something_went_wrong),
+                Toast.LENGTH_SHORT
+            ).show()
         }
     }
 }

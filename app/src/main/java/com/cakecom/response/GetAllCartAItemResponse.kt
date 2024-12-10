@@ -1,5 +1,7 @@
 package com.cakecom.response
 
+import com.user.darb_driver.utils.Duration
+
 data class GetAllCartAItemResponse(
     val `data`: List<Data?>?,
     val message: String?, // Cart items retrieved successfully
@@ -16,8 +18,8 @@ data class GetAllCartAItemResponse(
         val quantity: Int?, // 1
         val shape: Shape?,
         val toppings: List<Topping?>?,
-        val totalPrice: Int?, // 1163
-        val unitPrice: Int?, // 1163
+        val totalPrice: Double?, // 1163
+        val unitPrice: Double?, // 1163
         val updatedAt: String?, // 2024-12-06T13:02:57.937Z
         val user: String?, // 672f0022f3ea7372cd29905a
         val writeOnCake: String? // happy
@@ -38,14 +40,14 @@ data class GetAllCartAItemResponse(
         data class Product(
             val _id: String?, // 674edc771fbb8463df4c2817
             val availableQuantity: Int?, // 0
-            val averageRating: Int?, // 0
+            val averageRating: Float?, // 0
             val category: String?, // 67444d4cad431152c77fe46f
             val descriptionAr: String?, // testing
             val descriptionEn: String?, // testing
-            val discount: Int?, // 50
+            val discount: Double?, // 50
             val images: List<String?>?,
             val inStock: Boolean?, // true
-            val price: Int?, // 100
+            val price: Double?, // 100
             val ratings: List<Any?>?,
             val skuLimit: Int?, // 10
             val subcategories: List<String?>?,

@@ -82,7 +82,7 @@ class SharedMapFragment(context: Context? = null) : Fragment() {
                 )
                 // Add destination marker
                 googleMap.addMarker(
-                    MarkerOptions().position(destinationLatLng).title("Destination")
+                    MarkerOptions().position(destinationLatLng).title("Bakery's location")
                 )
                 // Adjust camera bounds
                 googleMap.moveCamera(
@@ -195,8 +195,8 @@ class SharedMapFragment(context: Context? = null) : Fragment() {
 }
 
 object DestinationLatLng {
-    var DestinationLat = 28.6139
-    var DestinationLng = 77.2090
+    var DestinationLat = 29.28830146789550
+    var DestinationLng = 47.97100830078125
     var currentLat = 0.0
     var currentLng = 0.0
 

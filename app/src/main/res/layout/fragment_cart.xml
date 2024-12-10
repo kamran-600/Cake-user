@@ -126,7 +126,6 @@
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toBottomOf="@+id/clAddOn"
-                app:spanCount="1"
                 tools:listitem="@layout/cake_flower_item" />
 
             <TextView
@@ -174,7 +173,7 @@
                     android:textColor="@color/black"
                     android:textSize="12sp"
                     android:visibility="gone"
-                    app:layout_constraintEnd_toStartOf="@+id/btnChange"
+                    app:layout_constraintEnd_toStartOf="@+id/btnAddCardMsg"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toBottomOf="@+id/tvToName" />
 
@@ -192,7 +191,7 @@
                     app:layout_constraintTop_toBottomOf="@+id/tvMessage" />
 
                 <TextView
-                    android:id="@+id/btnChange"
+                    android:id="@+id/btnAddCardMsg"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:fontFamily="@font/nunitosansbold"
@@ -381,8 +380,11 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_margin="16dp"
+                android:background="@null"
+                android:button="@null"
+                android:drawableStart="@drawable/checked_box_selector"
+                android:drawablePadding="12dp"
                 android:fontFamily="@font/nunitosansregular"
-                android:src="@drawable/checked_box_selector"
                 android:text=" Save This Address"
                 android:textColor="@color/black"
                 android:textSize="14sp"
@@ -432,7 +434,9 @@
                     android:id="@+id/ivAvailablePoints"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:src="@drawable/checked_box_selector"
+                    android:background="@null"
+                    android:button="@null"
+                    android:drawableEnd="@drawable/checked_box_selector"
                     app:layout_constraintBottom_toBottomOf="@+id/tvAvailablePoints"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintTop_toBottomOf="@+id/tvAvailablePoints" />
@@ -500,8 +504,11 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_margin="16dp"
+                android:background="@null"
+                android:button="@null"
+                android:drawableStart="@drawable/checked_box_selector"
+                android:drawablePadding="12dp"
                 android:fontFamily="@font/nunitosansregular"
-                android:src="@drawable/checked_box_selector"
                 android:text="Keep my Identity secret"
                 android:textColor="@color/black"
                 android:textSize="14sp"

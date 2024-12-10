@@ -4,13 +4,13 @@ package com.cakecom.ui.adapters
 import android.view.LayoutInflater
 import android.view.ViewGroup
 import androidx.appcompat.content.res.AppCompatResources
-import androidx.fragment.app.Fragment
 import androidx.recyclerview.widget.RecyclerView
+import com.bumptech.glide.Glide
 import com.cakecom.R
 import com.cakecom.databinding.ItemViewpagerBinding
-import com.cakecom.ui.fragment.OnboardingFragment
+import com.cakecom.response.BannerResponse
 
-class ViewPagerAdapterHomeScreen() : RecyclerView.Adapter<ViewPagerAdapterHomeScreen.ViewHolder>() {
+class ViewPagerAdapterHomeScreen(var data: List<BannerResponse.Data?>?) : RecyclerView.Adapter<ViewPagerAdapterHomeScreen.ViewHolder>() {
 
     inner class ViewHolder(val binding: ItemViewpagerBinding) :
         RecyclerView.ViewHolder(binding.root)
@@ -21,15 +21,9 @@ class ViewPagerAdapterHomeScreen() : RecyclerView.Adapter<ViewPagerAdapterHomeSc
         )
     }
 
-    override fun getItemCount(): Int = 3
+    override fun getItemCount(): Int = data?.size?:0
 
     override fun onBindViewHolder(holder: ViewHolder, position: Int) {
-
-        holder.binding.img.setImageDrawable(
-            AppCompatResources.getDrawable(
-                holder.itemView.context,
-                R.drawable.birthday_cake
-            )
-        )
+        Glide.with(holder.itemView.context).load(data?.get(position)?.bannerImage).placeholder(R.drawable.banner).into(holder.binding.img)
     }
 }

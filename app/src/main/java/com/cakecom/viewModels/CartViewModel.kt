@@ -1,7 +1,9 @@
 package com.cakecom.viewModels
 
 import androidx.lifecycle.MutableLiveData
+import com.cakecom.response.DeleteCartItemById
 import com.cakecom.response.GetAllCartAItemResponse
+import com.cakecom.response.GetPromoCodeList
 import com.cakecom.response.ResponseGroupByCategory
 import com.user.chor.base.BaseViewModel
 import io.reactivex.android.schedulers.AndroidSchedulers
@@ -32,9 +34,10 @@ class CartViewModel : BaseViewModel() {
                 })
 
     }
+
     //Group By Category Data
     val responseGroupByCategory = MutableLiveData<ResponseGroupByCategory>()
-    fun groupByCategory(addons:String,accesstoken:String) {
+    fun groupByCategory(addons: String, accesstoken: String) {
         disposable = api.groupByCategory(addons = addons, accesstoken = accesstoken)
             .subscribeOn(Schedulers.io())
             .observeOn(AndroidSchedulers.mainThread())
@@ -45,6 +48,44 @@ class CartViewModel : BaseViewModel() {
             }
             .subscribe({
                 responseGroupByCategory.value = it
+            },
+                {
+                    error.value = it
+                })
+    }
+
+    //Delete Item From Cart
+    val responseDeleteToCartID = MutableLiveData<DeleteCartItemById>()
+    fun deleteToCartID(url: String, accesstoken: String) {
+        disposable = api.deleteToCartID(url, accesstoken)
+            .subscribeOn(Schedulers.io())
+            .observeOn(AndroidSchedulers.mainThread())
+            .doOnSubscribe {
+                progress.value = true
+            }.doOnTerminate {
+                progress.value = false
+            }
+            .subscribe({
+                responseDeleteToCartID.value = it
+            },
+                {
+                    error.value = it
+                })
+    }
+
+    //GET Promocode
+    val responseGetPromoCode = MutableLiveData<GetPromoCodeList>()
+    fun getPromoCode(accesstoken: String) {
+        disposable = api.getPromoCode(accesstoken)
+            .subscribeOn(Schedulers.io())
+            .observeOn(AndroidSchedulers.mainThread())
+            .doOnSubscribe {
+                progress.value = true
+            }.doOnTerminate {
+                progress.value = false
+            }
+            .subscribe({
+                responseGetPromoCode.value = it
             },
                 {
                     error.value = it

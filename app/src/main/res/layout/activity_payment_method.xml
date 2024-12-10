@@ -43,9 +43,10 @@
         app:layout_constraintTop_toBottomOf="@+id/mBackButton">
 
         <RadioGroup
+            android:id="@+id/rgPaymentMethod"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-
+            android:layout_marginTop="10dp"
             app:layout_constraintTop_toTopOf="parent">
 
             <RadioButton
@@ -53,8 +54,9 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginHorizontal="20dp"
+                android:background="@null"
                 android:button="@null"
-                android:drawableEnd="@drawable/radio_off"
+                android:drawableEnd="@drawable/radio_selection"
                 android:fontFamily="@font/nunitosansbold"
                 android:text="Via Credit Card / Debit Card"
                 android:textSize="16sp" />
@@ -140,8 +142,9 @@
                 android:layout_height="wrap_content"
                 android:layout_marginHorizontal="20dp"
                 android:layout_marginTop="20dp"
+                android:background="@null"
                 android:button="@null"
-                android:drawableEnd="@drawable/radio_off"
+                android:drawableEnd="@drawable/radio_selection"
                 android:fontFamily="@font/nunitosansbold"
                 android:text="Wallet"
                 android:textSize="16sp" />
@@ -161,8 +164,9 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_margin="20dp"
+                android:background="@null"
                 android:button="@null"
-                android:drawableEnd="@drawable/radio_off"
+                android:drawableEnd="@drawable/radio_selection"
                 android:fontFamily="@font/nunitosansbold"
                 android:text="COD"
                 android:textSize="16sp" />
