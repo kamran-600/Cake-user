@@ -5,6 +5,7 @@ import android.content.Intent
 import android.os.Bundle
 import android.os.Handler
 import android.widget.TextView
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AlertDialog
 import androidx.core.view.isVisible
 import androidx.lifecycle.ViewModelProvider
@@ -12,17 +13,23 @@ import com.cakecom.R
 import com.cakecom.databinding.ActivityChangeRecipientLocationBinding
 import com.cakecom.databinding.PopupLayoutBinding
 import com.cakecom.response.CreateAddressRequest
+import com.cakecom.response.RequestCalculateCharge
 import com.cakecom.ui.DestinationLatLng
 import com.cakecom.ui.SharedMapFragment
+import com.cakecom.ui.savedAddress.AutocompleActivity
 import com.cakecom.ui.savedAddress.SavedAddressActivity
+import com.cakecom.utils.SharedPreference
 import com.cakecom.utils.checkInternet
 import com.cakecom.utils.showToast
 import com.cakecom.viewModels.AddressViewModel
+import com.google.android.gms.maps.model.LatLng
 import com.user.busbooking.utils.ErrorUtil
 import com.user.chor.utils.ProgressDialogUtils
 import com.user.nuzul.base.BaseActivity
 
 class ChangeRecipientLocationActivity : BaseActivity() {
+    private var latitude=DestinationLatLng.currentLat
+    private var longitude=DestinationLatLng.currentLng
     lateinit var binding: ActivityChangeRecipientLocationBinding
     lateinit var viewModel: AddressViewModel
     var type = 1
@@ -41,21 +48,18 @@ class ChangeRecipientLocationActivity : BaseActivity() {
         //binding.rvSavedAddress.adapter = AddAddressAdapter(this)
         supportFragmentManager
             .beginTransaction()
-            .replace(com.cakecom.R.id.mapFragment, SharedMapFragment(this))
+            .replace(com.cakecom.R.id.mapFragment, SharedMapFragment(this),"map")
             .commit()
 
 
     }
 
     override fun initControl() {
-        /*  binding.checkSaveThisAddress.setOnCheckedChangeListener { buttonView, isChecked ->
-              if (isChecked) {
-                  binding.checkSaveThisAddress.setButtonDrawable(R.drawable.checked)
-              } else {
-                  binding.checkSaveThisAddress.setButtonDrawable(R.drawable.unchecked)
 
-              }
-          }*/
+        binding.btnSelectDropAddress.setOnClickListener {
+            val intent =  Intent(this, AutocompleActivity::class.java)
+            resultLauncher.launch(intent)
+        }
         binding.tvSelectFromSavedAddress.setOnClickListener {
             var intent = Intent(this, SavedAddressActivity::class.java)
             startActivityForResult(intent, 110)
@@ -83,8 +87,8 @@ class ChangeRecipientLocationActivity : BaseActivity() {
                         area = binding.etArea.text.toString(),
                         houseNo = binding.etFlatNumber.text.toString(),
                         countryCode = binding.etCode.selectedCountryCodeWithPlus,
-                        lat = DestinationLatLng.currentLat,
-                        long = DestinationLatLng.currentLng,
+                        lat = latitude,
+                        long = longitude,
                         mobileNumber = binding.etAcMobileNumber.text.toString().trim(),
                         recipientName = binding.etRecipientName.text.toString().trim(),
                         residenceNumber = binding.etAcMobileNumber.text.toString().trim(),
@@ -99,6 +103,24 @@ class ChangeRecipientLocationActivity : BaseActivity() {
         binding.mBackButton.setOnClickListener { finish() }
 
     }
+    var resultLauncher = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
+        if (result.resultCode == 111) {
+            // There are no request codes
+            val data: Intent? = result.data
+
+               latitude=data?.getStringExtra("lat")?.toDouble()?:0.0
+               longitude=data?.getStringExtra("lng")?.toDouble()?:0.0
+               binding.btnSelectDropAddress.text=data?.getStringExtra("name")?.toString()
+            var fragment=supportFragmentManager.findFragmentByTag("map")
+            if (fragment is SharedMapFragment){
+                fragment.removePoly(LatLng(latitude,longitude))
+                fragment.drawRoute(LatLng(latitude,longitude),LatLng(DestinationLatLng.DestinationLat,DestinationLatLng.DestinationLng))
+            }
+
+
+        }
+    }
+
 
     fun observer() {
         viewModel.createAddressResponse.observe(this) {
@@ -110,7 +132,10 @@ class ChangeRecipientLocationActivity : BaseActivity() {
                 var address = it.data?.houseNo + ", " + it.data?.street + ", " + it?.data?.area
                 intent.putExtra("name", it.data?.recipientName)
                 intent.putExtra("phone", phone)
+                intent.putExtra("addressId", it.data?._id.toString())
                 intent.putExtra("address", address)
+                intent.putExtra("lat", it.data?.latitude.toString())
+                intent.putExtra("lng", it.data?.longitude.toString())
                 setResult(110, intent)
                 finish()
             }
@@ -158,6 +183,9 @@ class ChangeRecipientLocationActivity : BaseActivity() {
                 intent.putExtra("name", data?.getStringExtra("name"))
                 intent.putExtra("phone", data?.getStringExtra("phone"))
                 intent.putExtra("address", data?.getStringExtra("address"))
+                intent.putExtra("addressId", data?.getStringExtra("addressId"))
+                intent.putExtra("lat", data?.getStringExtra("lat"))
+                intent.putExtra("lng", data?.getStringExtra("lng"))
                 setResult(110, intent)
                 finish()
             }
@@ -182,9 +210,6 @@ class ChangeRecipientLocationActivity : BaseActivity() {
             return false
         } else if (binding.etArea.text.toString().isEmpty()) {
             showToast("Please enter area")
-            return false
-        } else if (binding.etAdditionalDirection.text.toString().isEmpty()) {
-            showToast("Please enter additional direction")
             return false
         }
         return true
@@ -211,5 +236,6 @@ class ChangeRecipientLocationActivity : BaseActivity() {
         }, 2000)
 
     }
+
 
 }

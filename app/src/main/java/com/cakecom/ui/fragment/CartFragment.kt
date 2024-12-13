@@ -677,7 +677,7 @@ class CartFragment : Fragment() {
 
     @RequiresApi(Build.VERSION_CODES.O)
     fun isDateSelectable(date: LocalDate): Boolean {
-        return date >= today && date.dayOfWeek != DayOfWeek.SUNDAY
+        return date >= today
     }
 
     fun handleDateSelection(date: LocalDate) {

@@ -1,23 +1,21 @@
 package com.cakecom.ui
-
-import android.app.Activity
 import android.content.Context
 import android.location.LocationManager
 import android.os.Build
 import android.os.Bundle
 import androidx.annotation.RequiresApi
 import androidx.appcompat.app.AppCompatActivity
-import androidx.fragment.app.Fragment
+import androidx.navigation.NavController
+import androidx.navigation.fragment.NavHostFragment
 import com.cakecom.R
 import com.cakecom.databinding.ActivityHomeBinding
-import com.cakecom.ui.fragment.CartFragment
-import com.cakecom.ui.fragment.HomeFragment
 import com.cakecom.utils.SharedPreference
 import com.cakecom.utils.setStatusBarTextColor
 
 class HomeActivity : AppCompatActivity() {
     private lateinit var binding: ActivityHomeBinding
     private lateinit var locationManager: LocationManager
+    private lateinit var navController: NavController
     var fragmentOpened = "home"
 
     @RequiresApi(Build.VERSION_CODES.R)
@@ -27,8 +25,15 @@ class HomeActivity : AppCompatActivity() {
         setContentView(binding.root)
         setStatusBarTextColor(false, R.color.status_bar_color, window.insetsController)
         SharedPreference.get(this).loggedIn = "true"
+        initView()
         getFragment()
         initControl()
+    }
+
+    private fun initView() {
+        val navHostFragment =
+            supportFragmentManager.findFragmentById(R.id.fragmentFontainer) as NavHostFragment
+        navController = navHostFragment.navController
     }
 
     private fun initControl() {
@@ -37,22 +42,22 @@ class HomeActivity : AppCompatActivity() {
             when (it.itemId) {
                 R.id.home -> {
                     fragmentOpened = "home"
-                    replaceFragment(HomeFragment())
+                    replaceFragment(R.id.homeFragment)
                 }
 
                 R.id.event -> {
                     fragmentOpened = "event"
-                    replaceFragment(HomeFragment())
+                    replaceFragment(R.id.homeFragment)
                 }
 
                 R.id.cart -> {
                     fragmentOpened = "cart"
-                    replaceFragment(CartFragment())
+                    replaceFragment(R.id.cartFragment)
                 }
 
                 R.id.profile -> {
-                    fragmentOpened = "profile"
-                    replaceFragment(HomeFragment())
+                    fragmentOpened = "Profile"
+                    replaceFragment(R.id.profileFragment)
                 }
 
             }
@@ -66,17 +71,21 @@ class HomeActivity : AppCompatActivity() {
         fragmentOpened = intent.getStringExtra("come").toString()
         when (fragmentOpened) {
             "home" -> {
-                replaceFragment(HomeFragment())
+                replaceFragment(R.id.homeFragment)
                 binding.bottomNavigationView.selectedItemId = R.id.home
             }
 
             "cart" -> {
                 binding.bottomNavigationView.selectedItemId = R.id.event
-                replaceFragment(CartFragment())
+                replaceFragment(R.id.cartFragment)
+            }
+            "Profile" -> {
+                binding.bottomNavigationView.selectedItemId = R.id.event
+                replaceFragment(R.id.profileFragment)
             }
 
             else -> {
-                replaceFragment(HomeFragment())
+                replaceFragment(R.id.homeFragment)
                 binding.bottomNavigationView.selectedItemId = R.id.home
             }
         }
@@ -86,20 +95,7 @@ class HomeActivity : AppCompatActivity() {
         locationManager = getSystemService(Context.LOCATION_SERVICE) as LocationManager
     }
 
-    fun replaceFragment(fragment: Fragment, addToBackStack: Boolean = false) {
-        val tag = fragment.javaClass.simpleName
-        val currentFragment = supportFragmentManager.findFragmentByTag(tag)
-
-        if (currentFragment != null && currentFragment.isVisible) {
-            // Fragment is already added and visible, no need to replace
-            return
-        }
-
-        val transaction = supportFragmentManager.beginTransaction()
-        transaction.replace(R.id.fragmentFontainer, fragment, tag)
-        if (addToBackStack) {
-            transaction.addToBackStack(null)
-        }
-        transaction.commit()
+    fun replaceFragment(fragment: Int) {
+        navController.navigate(fragment)
     }
 }

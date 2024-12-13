@@ -411,7 +411,7 @@ class HomeFragment : Fragment(), View.OnClickListener {
 
     private fun getAddress(latLng: LatLng): String {
         // 1
-        val geocoder = Geocoder(requireContext())
+        val geocoder = Geocoder(requireActivity())
         val addresses: List<Address>?
         val address: Address?
         var addressText = ""

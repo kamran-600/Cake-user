@@ -35,6 +35,12 @@
         android:usesCleartextTraffic="true"
         tools:targetApi="31">
         <activity
+            android:name=".ui.productCustomization.FlowerDetailActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.savedAddress.AutocompleActivity"
+            android:exported="false" />
+        <activity
             android:name=".ui.changeRecipientLocation.UpdateAddressActivity"
             android:exported="false" />
         <activity
