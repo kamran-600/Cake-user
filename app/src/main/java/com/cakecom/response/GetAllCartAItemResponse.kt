@@ -34,13 +34,13 @@ data class GetAllCartAItemResponse(
             val image: String?, // https://cakecom-bucket.s3.me-south-1.amazonaws.com/Uploads/Admin/1732524869828_Vanilla1.png
             val nameAr: String?, // فانيليا
             val nameEn: String?, // Vanilla
-            val price: Int? // 299
+            val price: String? // 299
         )
 
         data class Product(
             val _id: String?, // 674edc771fbb8463df4c2817
             val availableQuantity: Int?, // 0
-            val averageRating: Float?, // 0
+            val averageRating: String?, // 0
             val category: String?, // 67444d4cad431152c77fe46f
             val descriptionAr: String?, // testing
             val descriptionEn: String?, // testing
@@ -63,7 +63,7 @@ data class GetAllCartAItemResponse(
             val nameAr: String?, // معيار صغير
             val nameEn: String?, // Small Standards
             val people: Int?, // 1
-            val price: Int?, // 200
+            val price: String?, // 200
             val weight: Int? // 1
         ) {
             data class Dimensions(
@@ -79,7 +79,7 @@ data class GetAllCartAItemResponse(
             val image: String?, // https://cakecom-bucket.s3.me-south-1.amazonaws.com/Uploads/Admin/1733120139508_color-d-4.png
             val nameAr: String?, // Ribbons
             val nameEn: String?, // Ribbons
-            val price: Int? // 600
+            val price: String? // 600
         )
     }
 }

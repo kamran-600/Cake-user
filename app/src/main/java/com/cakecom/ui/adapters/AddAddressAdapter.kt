@@ -11,7 +11,7 @@ import com.cakecom.response.GetAllAddressResponse
 class AddAddressAdapter(
     val context: Context,
     var data: List<GetAllAddressResponse.Data?>?,
-    var onClickListener: OnClickListener
+    var onClickItem: onClickItem
 
 ) :
     RecyclerView.Adapter<AddAddressAdapter.ViewHolder>() {
@@ -51,7 +51,7 @@ class AddAddressAdapter(
             }
             tvEdit.setOnClickListener {
                 clMenu.isVisible = !clMenu.isVisible
-                onClickListener.onClick(
+                onClickItem.selectaddress(
                     position = position,
                     where = "edit",
                     item = 0
@@ -59,21 +59,24 @@ class AddAddressAdapter(
             }
             tvDelete.setOnClickListener {
                 clMenu.isVisible = !clMenu.isVisible
-                onClickListener.onClick(
+                onClickItem.selectaddress(
                     position = position,
                     where = "delete",
                     item = 0
                 )
             }
             root.setOnClickListener {
-                onClickListener.onClick(
+                onClickItem.selectaddress(
                     position = position,
                     where = "main",
-                    item = 0
+                    item = 0,
                 )
             }
 
         }
     }
+}
+interface onClickItem{
+    fun selectaddress(position: Int,where:String,item:Int)
 }
 

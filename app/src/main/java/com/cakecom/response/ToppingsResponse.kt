@@ -15,6 +15,7 @@ data class ToppingsResponse(
         val category: String?,
         @SerializedName("createdAt")
         val createdAt: String?,
+        var selected: Boolean?,
         @SerializedName("_id")
         val id: String?,
         @SerializedName("image")

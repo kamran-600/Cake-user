@@ -16,10 +16,20 @@ import com.cakecom.response.GetAllAddressResponse
 import com.cakecom.response.GetAllCartAItemResponse
 import com.cakecom.response.GetPromoCodeList
 import com.cakecom.response.LoginResponse
+import com.cakecom.response.MessageModel
 import com.cakecom.response.OtpResponse
 import com.cakecom.response.ProductByIDResponse
 import com.cakecom.response.ProductBySubCategory
+import com.cakecom.response.RequestCalculateCharge
+import com.cakecom.response.RequestDeliveryCharge
+import com.cakecom.response.RequestPlaceOrder
+import com.cakecom.response.ResponseAddOn
+import com.cakecom.response.ResponseCalculateDelivery
+import com.cakecom.response.ResponseCategoryByType
+import com.cakecom.response.ResponseDeliveryCharge
 import com.cakecom.response.ResponseGroupByCategory
+import com.cakecom.response.ResponseLoyalty
+import com.cakecom.response.ResponseOrderPlace
 import com.cakecom.response.ShapesResponse
 import com.cakecom.response.ToppingsCategoryResponse
 import com.cakecom.response.ToppingsResponse
@@ -84,7 +94,7 @@ interface ApiInterface {
     @GET(ConstantsUtil.groupByCategory)
     fun groupByCategory(
         @Header("accesstoken") accesstoken: String,
-        @Query("addons") addons: String
+        @Query("type") addons: String
     ): Observable<ResponseGroupByCategory>
 
     @GET(ConstantsUtil.getSubCategoryByCategory)
@@ -209,11 +219,43 @@ interface ApiInterface {
         @Header("accesstoken") accessToken: String,
         @Body request: AddToCartRequest
     ): Observable<AddToCartResponse>
-
-    @PATCH()
-    fun updateToCart(
-        @Url url: String,
+    @POST("api/v1/user/order/deliveryCharges")
+    fun getDeliveryCharge(
         @Header("accesstoken") accessToken: String,
+        @Body request: RequestDeliveryCharge
+    ): Observable<ResponseDeliveryCharge>
+    @POST("api/v1/user/order/calculateOrderDetails")
+    fun calculateDelivery(
+        @Header("accesstoken") accessToken: String,
+        @Body request: RequestCalculateCharge
+    ): Observable<ResponseCalculateDelivery>
+    @GET("api/v1/user/loyaltyPointsCriteria")
+    fun getLoyaltyPoints(
+        @Header("accesstoken") accessToken: String,
+
+    ): Observable<ResponseLoyalty>
+    @POST("api/v1/user/order")
+    fun placeOrder(
+        @Header("accesstoken") accessToken: String,
+        @Body request: RequestPlaceOrder
+    ): Observable<ResponseOrderPlace>
+
+    @GET("api/v1/user/products/categories")
+    fun addOn(
+        @Header("accesstoken") accessToken: String,
+    ): Observable<ResponseAddOn>
+
+    @GET("api/v1/user/products")
+    fun getProductByType(
+        @Header("accesstoken") accessToken: String,
+        @Query("categoryId") categoryId: String,
+    ): Observable<ResponseCategoryByType>
+
+    @PATCH("api/v1/user/cart/update/{id}")
+    fun updateToCart(
+
+        @Header("accesstoken") accessToken: String,
+        @Path("id")id:String?,
         @Body request: UpdateToCartRequest
     ): Observable<AddToCartResponse>
 

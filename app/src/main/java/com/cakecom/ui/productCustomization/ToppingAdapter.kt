@@ -14,13 +14,14 @@ import com.cakecom.response.ToppingsResponse
 class ToppingAdapter(
     val context: Context,
     private val toppingList: ArrayList<ToppingsResponse.Data?>?,
-    private val onItemClick: (position: Int) -> Unit
+    var selectTop:selectTop
+
 ) : RecyclerView.Adapter<ToppingAdapter.ViewHolder>() {
 
     inner class ViewHolder(val binding: ItemFlavourBinding) :
         RecyclerView.ViewHolder(binding.root)
 
-    private var selectedPosition = 0
+
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ViewHolder {
         return ViewHolder(
@@ -46,7 +47,7 @@ class ToppingAdapter(
                 Glide.with(context).load(R.drawable.home_placeholder).centerCrop().into(img)
             }
 
-            if (selectedPosition == holder.bindingAdapterPosition) {
+            if (toppingList?.get(position)?.selected==true) {
                 clMain.setBackgroundResource(R.drawable.bg_outline_red)
             } else {
                 clMain.setBackgroundColor(ContextCompat.getColor(context, R.color.white))
@@ -56,10 +57,13 @@ class ToppingAdapter(
             price.text = "${toppingList?.get(holder.bindingAdapterPosition)?.price.toString()} KWD"
 
             root.setOnClickListener {
-                onItemClick(holder.bindingAdapterPosition)
-                selectedPosition = holder.bindingAdapterPosition
+                toppingList?.get(position)?.selected = toppingList?.get(position)?.selected != true
+                selectTop.clickSelection(toppingList?.get(position)?.id.toString())
                 notifyDataSetChanged()
             }
         }
     }
+}
+interface selectTop{
+    fun clickSelection(id:String)
 }

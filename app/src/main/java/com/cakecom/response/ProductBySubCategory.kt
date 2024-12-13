@@ -20,7 +20,7 @@ data class ProductBySubCategory(
         data class Product(
             var wishlisted: Boolean?,
             @SerializedName("averageRating")
-            val averageRating: Float?,
+            val averageRating: String?,
             @SerializedName("category")
             val category: Category?,
             @SerializedName("descriptionAr")

@@ -27,8 +27,10 @@ import androidx.core.content.ContextCompat
 import androidx.core.view.isVisible
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.ViewModelProvider
+import androidx.lifecycle.lifecycleScope
 import com.cakecom.R
 import com.cakecom.databinding.FragmentHomeBinding
+import com.cakecom.response.BannerResponse
 import com.cakecom.response.ResponseGroupByCategory
 import com.cakecom.ui.AllCategoryActivity
 import com.cakecom.ui.DestinationLatLng
@@ -38,6 +40,8 @@ import com.cakecom.ui.LoginActivity
 import com.cakecom.ui.adapters.CategoryAdapter
 import com.cakecom.ui.adapters.OnClick
 import com.cakecom.ui.adapters.ViewPagerAdapterHomeScreen
+import com.cakecom.ui.adapters.clickBanner
+import com.cakecom.ui.productCustomization.FlowerDetailActivity
 import com.cakecom.ui.productCustomization.ProductCustomizationActivity
 import com.cakecom.utils.SharedPreference
 import com.cakecom.utils.checkInternet
@@ -195,6 +199,7 @@ class HomeFragment : Fragment(), View.OnClickListener {
     }
 
     private fun initControl() {
+        hitCategoryApi("cake","")
         binding.ivCake.setOnClickListener(this)
         binding.ivFlower.setOnClickListener(this)
         binding.ivNotification.setOnClickListener(this)
@@ -252,23 +257,77 @@ class HomeFragment : Fragment(), View.OnClickListener {
 
                 categoryGroupList.clear()
                 categoryGroupList.addAll(it.data)
-                categoryAdapter?.notifyItemRangeChanged(0, categoryGroupList.size)
+
             }
+            categoryAdapter=null
+            categoryAdapter = CategoryAdapter(requireContext(), categoryGroupList, object : OnClick {
+                    override fun seeAll(position: Int) {
+                        startActivity(
+                            Intent(
+                                requireContext(),
+                                AllCategoryActivity::class.java
+                            ).apply {
+                                putExtra("idForSubCategory", categoryGroupList[position]?.categoryId)
+                                putExtra("categoryName", categoryGroupList[position]?.categoryNameEn)
+                            })
+                    }
+
+                    override fun selectProduct(productId: String) {
+                        if (type == "cake") {
+                            startActivity(
+                                Intent(
+                                    requireContext(),
+                                    ProductCustomizationActivity::class.java
+                                ).apply {
+                                    putExtra("productId", productId)
+                                })
+                        }
+                        else{
+                            startActivity(
+                                Intent(
+                                    requireContext(),
+                                    FlowerDetailActivity::class.java
+                                ).apply {
+                                    putExtra("productId", productId)
+                                })
+                        }
+                    }
+                })
+
+            binding.rvCategory.adapter = categoryAdapter
+
+
         }
-        /*viewModel.progress.observe(viewLifecycleOwner) {
-            if (it) {
-                ProgressDialogUtils.getInstance().hideProgress()
-                ProgressDialogUtils.getInstance().showProgress(requireContext(), false)
-            } else {
-                ProgressDialogUtils.getInstance().hideProgress()
-            }
-        }*/
+
         viewModel.error.observe(viewLifecycleOwner) {
             ErrorUtil.showError(requireContext(), it)
         }
         viewModel.responseOfferBanners.observe(viewLifecycleOwner){
-            binding.viewPager.adapter = ViewPagerAdapterHomeScreen(it.data)
+            binding.viewPager.adapter = ViewPagerAdapterHomeScreen(it.data,object :clickBanner{
+                override fun banner(data: BannerResponse.Data) {
+                    startActivity(
+                        Intent(
+                            requireContext(),
+                            AllCategoryActivity::class.java
+                        ).apply {
+                            putExtra("idForSubCategory", data.category?._id.toString())
+                            putExtra("categoryName", data.category?.nameEn)
+                        })
+                }
+
+            })
             binding.dotIndicator.attachTo(binding.viewPager)
+            autoScrollViewPager()
+        }
+    }
+
+    private fun autoScrollViewPager() {
+        lifecycleScope.launch {
+            while (true) {
+                delay(2000) // Delay for 2 seconds
+                val nextItem = (binding.viewPager.currentItem + 1) % (binding.viewPager.adapter as ViewPagerAdapterHomeScreen).itemCount
+                binding.viewPager.currentItem = nextItem
+            }
         }
     }
 
@@ -284,31 +343,6 @@ class HomeFragment : Fragment(), View.OnClickListener {
     }
 
     private fun initAdapter() {
-        categoryAdapter =
-            CategoryAdapter(requireContext(), categoryGroupList, object : OnClick {
-                override fun seeAll(position: Int) {
-                    startActivity(
-                        Intent(
-                            requireContext(),
-                            AllCategoryActivity::class.java
-                        ).apply {
-                            putExtra("idForSubCategory", categoryGroupList[position]?.categoryId)
-                            putExtra("categoryName", categoryGroupList[position]?.categoryNameEn)
-                        })
-                }
-
-                override fun selectProduct(productId: String) {
-                    startActivity(
-                        Intent(
-                            requireContext(),
-                            ProductCustomizationActivity::class.java
-                        ).apply {
-                            putExtra("productId", productId)
-                        })
-                }
-            })
-
-        binding.rvCategory.adapter = categoryAdapter
     }
 
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
@@ -462,8 +496,8 @@ class HomeFragment : Fragment(), View.OnClickListener {
             ActivityCompat.requestPermissions(
                 requireActivity(),
                 arrayOf(
-                    Manifest.permission.CAMERA,
-                    Manifest.permission.WRITE_EXTERNAL_STORAGE
+                    Manifest.permission.ACCESS_FINE_LOCATION,
+                    Manifest.permission.ACCESS_COARSE_LOCATION
                 ),
                 111
             )

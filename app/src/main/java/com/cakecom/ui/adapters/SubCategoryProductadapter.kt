@@ -33,8 +33,9 @@ class SubCategoryProductAdapter(
         holder.binding.apply {
             // Display the correct icon based on wishListed status
             ivFav.setImageResource(if (product.wishlisted == true) R.drawable.liked else R.drawable.unlike)
-
-            Glide.with(img).load(product.images?.get(0)).into(img)
+            if (!product.images.isNullOrEmpty()) {
+                Glide.with(img).load(product.images?.get(0)).into(img)
+            }
             tvName.text = product.titleEn
             tvTitle.text = product.type
             price.text = "${product.discount} KWD"

@@ -40,10 +40,10 @@ class AddOnsAdapter(
         holder.binding.apply {
             tvValentineCollection.isVisible=false
             tvSeeAllVC.isVisible=false
-            rvProduct.adapter =
-                ProductAdapter(context, categoryItem?.products, onItemClick = { position ->
+          //  rvProduct.adapter =
+               /* ProductAdapter(context, categoryItem?.products, onItemClick = { position ->
                     onClick.selectProduct(categoryItem?.products?.get(position)?.id ?: "")
-                })
+                })*/
         }
     }
 }

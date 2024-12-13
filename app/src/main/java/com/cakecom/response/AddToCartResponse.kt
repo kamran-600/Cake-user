@@ -16,8 +16,8 @@ data class AddToCartResponse(
         val quantity: Int?, // 1
         val shape: String?, // 67443aabad431152c77fd053
         val toppings: List<String?>?,
-        val totalPrice: Int?, // 1119
-        val unitPrice: Int?, // 1119
+        val totalPrice: String?, // 1119
+        val unitPrice: String?, // 1119
         val updatedAt: String?, // 2024-12-06T12:22:00.391Z
         val user: String?, // 672234f4328f813637d617c4
         val writeOnCake: String? // Write anything
@@ -33,6 +33,34 @@ data class AddToCartRequest(
     val toppings: ArrayList<String>,
     val writeOnCake: String? // Write anything
 )
+data class RequestDeliveryCharge(
+ val addressId:String
+)
+
+data class RequestCalculateCharge(
+    val addressId: String?,
+    val useLoyaltyPoints: Boolean?,
+    val promoCodeId: String?,
+)
+
+
+data class RequestPlaceOrder(
+    val addressId: String?,
+    val cardMessage: CardMessage?,
+    val deliveryDate: String?,
+    var paymentOption: String?,
+    val promoCodeId: String?,
+    val timeSlot: String?,
+    var transactionId: String?,
+    val useLoyaltyPoints: Boolean?
+) {
+    data class CardMessage(
+        val additionalMessage: String?,
+        val from: String?,
+        val to: String?
+    )
+}
+
 data class UpdateToCartRequest(
     val colour: String?, // 67443c7bad431152c77fd136
     val flavour: String?, // 67443b63ad431152c77fd09c
@@ -44,3 +72,5 @@ data class UpdateToCartRequest(
     val writeOnCake: String?, // Write anything
     val quantity: Int? // Write anything
 )
+
+data class MessageModel(var message: String?)

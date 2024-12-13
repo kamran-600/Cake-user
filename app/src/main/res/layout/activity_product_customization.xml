@@ -202,12 +202,13 @@
             <androidx.recyclerview.widget.RecyclerView
                 android:id="@+id/rclShapeView"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
+                android:layout_height="match_parent"
                 android:layout_marginTop="@dimen/_10sdp"
                 android:visibility="visible"
                 app:layoutManager="androidx.recyclerview.widget.GridLayoutManager"
                 app:layout_constraintTop_toTopOf="parent"
                 app:spanCount="2"
+
                 tools:listitem="@layout/item_shape" />
 
             <androidx.recyclerview.widget.RecyclerView
@@ -300,7 +301,11 @@
                         android:textColorHint="@color/darkgrey"
                         android:textSize="@dimen/_11ssp"
                         app:layout_constraintTop_toBottomOf="@+id/tvWriteOnTheCake" />
-
+<androidx.constraintlayout.widget.ConstraintLayout
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:id="@+id/clImage"
+    app:layout_constraintTop_toBottomOf="@+id/etWriteOnTheCake">
                     <androidx.appcompat.widget.AppCompatTextView
                         android:id="@+id/tvUploadPhoto"
                         android:layout_width="match_parent"
@@ -315,7 +320,7 @@
                         android:text="Upload Something to print"
                         android:textColor="@color/darkgrey"
                         android:textSize="@dimen/_11ssp"
-                        app:layout_constraintTop_toBottomOf="@+id/etWriteOnTheCake" />
+                        app:layout_constraintTop_toTopOf="parent" />
 
                     <com.makeramen.roundedimageview.RoundedImageView
                         android:id="@+id/ivUploadPhoto"
@@ -325,13 +330,23 @@
                         android:background="@drawable/bg_outline_red_stroke"
                         android:fontFamily="@font/nunitosansregular"
                         android:scaleType="centerCrop"
+                        android:padding="1dp"
                         android:visibility="gone"
                         app:riv_corner_radius="@dimen/_10sdp"
                         android:textColor="@color/darkgrey"
                         android:textSize="@dimen/_11ssp"
                         android:src="@drawable/image_two"
-                        app:layout_constraintTop_toBottomOf="@+id/etWriteOnTheCake" />
-
+                        app:layout_constraintTop_toTopOf="parent"/>
+                    <ImageView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:src="@drawable/close_popup"
+                        app:layout_constraintTop_toTopOf="@+id/ivUploadPhoto"
+                        app:layout_constraintEnd_toEndOf="@+id/ivUploadPhoto"
+                        android:layout_margin="16dp"
+                        android:id="@+id/remove"
+                        android:visibility="gone"/>
+</androidx.constraintlayout.widget.ConstraintLayout>
                     <androidx.appcompat.widget.AppCompatTextView
                         android:id="@+id/tvPriceWrite"
                         android:layout_width="wrap_content"
@@ -342,7 +357,7 @@
                         android:textColor="#F15A29"
                         android:textSize="@dimen/_12sdp"
                         app:layout_constraintStart_toStartOf="parent"
-                        app:layout_constraintTop_toBottomOf="@+id/tvUploadPhoto" />
+                        app:layout_constraintTop_toBottomOf="@+id/clImage" />
 
                     <androidx.appcompat.widget.AppCompatTextView
                         android:id="@+id/tvWeWillRockYou"

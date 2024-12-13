@@ -7,6 +7,7 @@ import com.cakecom.databinding.ActivitySavedAddressBinding
 import com.cakecom.ui.LocationActivity
 import com.cakecom.ui.adapters.AddAddressAdapter
 import com.cakecom.ui.adapters.OnClickListener
+import com.cakecom.ui.adapters.onClickItem
 import com.cakecom.ui.changeRecipientLocation.UpdateAddressActivity
 import com.cakecom.viewModels.AddressViewModel
 import com.user.busbooking.utils.ErrorUtil
@@ -49,8 +50,9 @@ class SavedAddressActivity : BaseActivity() {
     fun observer() {
         viewModel.getAllAddressResponse.observe(this) {
             binding.rvSavedAddress.adapter =
-                AddAddressAdapter(this, it.data, object : OnClickListener {
-                    override fun onClick(position: Int, where: String, item: Int) {
+                AddAddressAdapter(this, it.data, object : onClickItem {
+
+                    override fun selectaddress(position: Int, where: String, item: Int) {
                         when (where) {
                             "edit" -> {
                                 var intent = Intent(
@@ -78,6 +80,9 @@ class SavedAddressActivity : BaseActivity() {
                                 intent.putExtra("name", it.data?.get(position)?.recipientName)
                                 intent.putExtra("phone", phone)
                                 intent.putExtra("address", address)
+                                intent.putExtra("addressId",   it.data?.get(position)?._id.toString())
+                                intent.putExtra("lat",   it.data?.get(position)?.latitude.toString())
+                                intent.putExtra("lng",   it.data?.get(position)?.longitude.toString())
                                 setResult(110, intent)
                                 finish()
                             }

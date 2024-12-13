@@ -17,6 +17,7 @@ import com.user.chor.base.BaseViewModel
 import io.reactivex.android.schedulers.AndroidSchedulers
 import io.reactivex.disposables.Disposable
 import io.reactivex.schedulers.Schedulers
+import okhttp3.MultipartBody
 import java.io.File
 
 class ProductViewModel : BaseViewModel() {
@@ -182,12 +183,11 @@ class ProductViewModel : BaseViewModel() {
     }
 
     val uploadFileResponse = MutableLiveData<UploadFileResponse>()
-    fun uploadFileApi(accessToken: String, uploadUserFile: File?) {
+    fun uploadFileApi(accessToken: String, uploadUserFile: MultipartBody.Part?) {
         disposable = api.uploadFileApi(
             accessToken = accessToken,
-            images = convertFormFileToMultipartBody(
-                "images", uploadUserFile
-            )
+
+            images = uploadUserFile
         ).subscribeOn(Schedulers.io()).observeOn(AndroidSchedulers.mainThread()).doOnSubscribe {
             progress.value = true
         }.doOnTerminate {
@@ -217,10 +217,10 @@ class ProductViewModel : BaseViewModel() {
     }
 
     val updateToCartResponse = MutableLiveData<AddToCartResponse>()
-    fun updateToCart(url: String, accessToken: String, request: UpdateToCartRequest) {
+    fun updateToCart(accessToken: String,id:String?, request: UpdateToCartRequest) {
         disposable = api.updateToCart(
-            url,
-            accessToken = accessToken, request
+
+            accessToken = accessToken,id, request
 
         ).subscribeOn(Schedulers.io()).observeOn(AndroidSchedulers.mainThread()).doOnSubscribe {
             progress.value = true

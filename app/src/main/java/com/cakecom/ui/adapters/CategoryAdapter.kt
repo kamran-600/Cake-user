@@ -36,8 +36,12 @@ class CategoryAdapter(
         holder.binding.apply {
             tvValentineCollection.text = categoryItem?.categoryName ?: "Unknown Category"
             rvProduct.adapter =
-                ProductAdapter(context, categoryItem?.products, onItemClick = { position ->
-                    onClick.selectProduct(categoryItem?.products?.get(position)?.id ?: "")
+                ProductAdapter(context, categoryItem?.products?: arrayListOf(), object :click {
+                    override fun onClick(position: Int) {
+                        onClick.selectProduct(categoryItem?.products?.get(position)?._id ?: "")
+                    }
+
+
                 })
             tvSeeAllVC.setOnClickListener {
                 onClick.seeAll(position)

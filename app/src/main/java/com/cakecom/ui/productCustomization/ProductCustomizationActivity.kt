@@ -4,6 +4,8 @@ import ConstantsUtil
 import android.Manifest
 import android.annotation.SuppressLint
 import android.content.Intent
+import android.content.pm.PackageManager
+import android.graphics.Bitmap
 import android.net.Uri
 import android.os.Build
 import android.os.Bundle
@@ -18,11 +20,14 @@ import androidx.activity.result.ActivityResultLauncher
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.annotation.RequiresApi
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.app.ActivityCompat
+import androidx.core.content.ContextCompat
 import androidx.core.view.isVisible
 import androidx.lifecycle.ViewModelProvider
 import com.bumptech.glide.Glide
 import com.cakecom.R
 import com.cakecom.databinding.ActivityProductCustomizationBinding
+import com.cakecom.databinding.LayoutChooseFileOptionBinding
 import com.cakecom.response.AddToCartRequest
 import com.cakecom.response.ColourResponse
 import com.cakecom.response.FlavoursResponse
@@ -35,10 +40,16 @@ import com.cakecom.utils.SharedPreference
 import com.cakecom.utils.setStatusBarTextColor
 import com.cakecom.utils.showToast
 import com.cakecom.viewModels.ProductViewModel
+import com.google.android.material.bottomsheet.BottomSheetDialog
 import com.user.busbooking.utils.ErrorUtil
 import com.user.chor.utils.ProgressDialogUtils
+import okhttp3.MediaType.Companion.toMediaTypeOrNull
+import okhttp3.MultipartBody
+import okhttp3.RequestBody.Companion.asRequestBody
+import java.io.ByteArrayOutputStream
 import java.io.File
 import java.io.FileOutputStream
+import java.io.IOException
 
 class ProductCustomizationActivity : AppCompatActivity(), View.OnClickListener {
     private lateinit var binding: ActivityProductCustomizationBinding
@@ -65,10 +76,10 @@ class ProductCustomizationActivity : AppCompatActivity(), View.OnClickListener {
 
     private var totalPrice = ""
     private var come = ""
+    private val CAMERA_REQUEST = 111
     private var updateItemId = ""
     private var quantity = 0
-    private var uploadSomethingPrint =
-        "https://cakecom-bucket.s3.me-south-1.amazonaws.com/Uploads/User/1733484130556_WhatsApp_Image_2024-03-19_at_10.23.35_PM_1-resized_1_100.jpg"
+    private var uploadSomethingPrint =""
 
     private lateinit var permissionLauncher: ActivityResultLauncher<String>
     private lateinit var imagePickerLauncher: ActivityResultLauncher<Intent>
@@ -79,13 +90,13 @@ class ProductCustomizationActivity : AppCompatActivity(), View.OnClickListener {
         binding = ActivityProductCustomizationBinding.inflate(layoutInflater)
         setContentView(binding.root)
         setStatusBarTextColor(false, R.color.status_bar_color, window.insetsController)
-
+        initViews()
         initShapeRecycler()
         initFlavourRecycler()
         initColorRecycler()
         initToppingCategoryRecycler()
         initToppingRecycler()
-        initViews()
+
         initControl()
         observer()
     }
@@ -98,10 +109,22 @@ class ProductCustomizationActivity : AppCompatActivity(), View.OnClickListener {
             quantity = intent.getIntExtra("quantity", 0)
             updateItemId = intent.getStringExtra("updateItemId").toString()
             selectedColorId = intent.getStringExtra("selectedColorId").toString()
-            selectedFlavourId = intent.getStringExtra("selectedFlavourId").toString()
+            if (intent.getStringExtra("printOnCake").toString()!="null") {
+                uploadSomethingPrint = intent.getStringExtra("printOnCake").toString()
+                binding.remove.isVisible=true
+                Glide.with(this).load(uploadSomethingPrint).into(binding.ivUploadPhoto)
+                binding.tvUploadPhoto.isVisible = false
+                binding.ivUploadPhoto.isVisible = true
+            }
             selectedShapeId = intent.getStringExtra("selectedShapeId").toString()
+            binding.etWriteOnTheCake.setText( intent.getStringExtra("writeOnCake").toString())
+            selectedFlavourId = intent.getStringExtra("selectedFlavourId").toString()
             binding.tvWroteOnCake.text = intent.getStringExtra("writeOnCake").toString()
-            toppingListString.add(intent.getStringExtra("toppingListString").toString())
+            toppingListString.addAll(intent.getStringExtra("toppingListString")?.split(",")?: arrayListOf())
+            mViewModel.getById(
+                SharedPreference.get(this).accessToken,
+                intent.getStringExtra("productId").toString()
+            )
             mViewModel.combinationImage(
                 SharedPreference.get(this).accessToken,
                 shape = selectedShapeId,
@@ -113,10 +136,7 @@ class ProductCustomizationActivity : AppCompatActivity(), View.OnClickListener {
 
         mViewModel.getShapes(SharedPreference.get(this).accessToken)
         productId = intent.getStringExtra("productId").toString()
-        mViewModel.getById(
-            SharedPreference.get(this).accessToken,
-            intent.getStringExtra("productId").toString()
-        )
+
 
         binding.shapeLabel.isChecked = true
         binding.staticOptions.setOnCheckedChangeListener { _, checkedId ->
@@ -177,7 +197,12 @@ class ProductCustomizationActivity : AppCompatActivity(), View.OnClickListener {
                     binding.rclToppingCategoryView.isVisible = false
                     binding.clWriteAndPrint.isVisible = true
                     binding.tvWroteOnCake.isVisible = !binding.tvWroteOnCake.text.isNullOrEmpty()
-                    binding.btnNext.text = "Add to Cart"
+                    if (come == "update") {
+                        binding.btnNext.text = "Update Cart"
+                    }
+                    else{
+                        binding.btnNext.text = "Add to Cart"
+                    }
                 }
             }
         }
@@ -206,26 +231,79 @@ class ProductCustomizationActivity : AppCompatActivity(), View.OnClickListener {
                     Toast.makeText(this, "Permission Denied", Toast.LENGTH_SHORT).show()
                 }
             }
-
         imagePickerLauncher =
             registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
                 if (result.resultCode == RESULT_OK) {
-                    val imageUri: Uri? = result.data?.data
-                    imageUri?.let { uri ->
-                        val tempFile = createTempFileFromUri(uri)
-                        tempFile?.let {
-                            // showToast("Under Development")
-                            mViewModel.uploadFileApi(
-                                SharedPreference.get(this).accessToken,
-                                it
-                            )
-                        }
+
+                    val imageUri: Uri? = result?.data?.data
+                    if (imageUri != null) {
+                        val requestBody =  getPath(imageUri)?.let { File(it) }?.asRequestBody("image/jpeg".toMediaTypeOrNull())
+                        val multipartBody = MultipartBody.Part.createFormData("images", getPath(imageUri)?.let { File(it) }?.name, requestBody!!)
+                        mViewModel.uploadFileApi(SharedPreference.get(this).accessToken,
+                            multipartBody)
                     }
                 }
             }
     }
+    val cameraLauncher =
+        registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
+
+
+            /* val imageUri: Uri? = result?.data?.data
+             if (imageUri != null) {
+                 val requestBody =  getPath(imageUri)?.let { File(it) }?.asRequestBody("image/jpeg".toMediaTypeOrNull())
+                 val multipartBody = MultipartBody.Part.createFormData("images", getPath(imageUri)?.let { File(it) }?.name, requestBody!!)
+                 mViewModel.uploadFileApi(SharedPreference.get(this).accessToken,
+                     multipartBody)
+             }*/
+            if (result.resultCode == -1) {
+                try {
+                    val imageBitmap = result.data?.extras?.get("data") as Bitmap
+
+
+                    var file = bitmapToFile(imageBitmap)
+                    val requestBody =  file?.asRequestBody("image/jpeg".toMediaTypeOrNull())
+                    val multipartBody = MultipartBody.Part.createFormData("images", file?.name, requestBody!!)
+                    mViewModel.uploadFileApi(SharedPreference.get(this).accessToken,
+                        multipartBody)
+
+                } catch (e: IOException) {
+                    e.printStackTrace()
+                }
+
+
+            }
+        }
+
+
+    private fun bitmapToFile(bitmap: Bitmap): File {
+        val filesDir = applicationContext.filesDir
+        val imageFile = File(filesDir, "image.png")
+        val outputStream = ByteArrayOutputStream()
+        bitmap.compress(Bitmap.CompressFormat.PNG, 100, outputStream)
+        val byteArray = outputStream.toByteArray()
+        imageFile.writeBytes(byteArray)
+        return imageFile
+    }
+
+    private fun getPath(uri: Uri?): String? {
+        val projection = arrayOf<String>(MediaStore.Images.Media.DATA)
+        val cursor = contentResolver.query(uri!!, projection, null, null, null) ?: return null
+        val column_index = cursor.getColumnIndexOrThrow(MediaStore.Images.Media.DATA)
+        cursor.moveToFirst()
+        val s = cursor.getString(column_index)
+        cursor.close()
+        return s
+    }
 
     private fun initControl() {
+        binding.remove.setOnClickListener {
+            uploadSomethingPrint=""
+            binding.ivUploadPhoto.setImageBitmap(null)
+            binding.remove.isVisible=false
+            binding.tvUploadPhoto.isVisible = false
+            binding.ivUploadPhoto.isVisible = true
+        }
         binding.ivBack.setOnClickListener(this)
         binding.ivAddToWishList.setOnClickListener(this)
         binding.tvUploadPhoto.setOnClickListener(this)
@@ -245,16 +323,18 @@ class ProductCustomizationActivity : AppCompatActivity(), View.OnClickListener {
             }
 
             R.id.tvUploadPhoto -> {
-                requestGalleryPermission()
+                sheetDialog()
             }
 
             R.id.ivUploadPhoto -> {
-                requestGalleryPermission()
+                sheetDialog()
             }
 
             R.id.btnNext -> {
                 if (binding.shapeLabel.isChecked) {
-                    toppingListString.clear()
+                    if (come != "update") {
+                        toppingListString.clear()
+                    }
                     binding.flavourLabel.isChecked = true
                     mViewModel.getFlavours(SharedPreference.get(this).accessToken)
                     binding.rclShapeView.isVisible = false
@@ -265,7 +345,9 @@ class ProductCustomizationActivity : AppCompatActivity(), View.OnClickListener {
                     binding.clWriteAndPrint.isVisible = false
                     binding.btnNext.text = "Next"
                 } else if (binding.flavourLabel.isChecked) {
-                    toppingListString.clear()
+                    if (come != "update") {
+                        toppingListString.clear()
+                    }
                     binding.colorLabel.isChecked = true
                     mViewModel.getColors(SharedPreference.get(this).accessToken)
                     binding.rclShapeView.isVisible = false
@@ -276,7 +358,9 @@ class ProductCustomizationActivity : AppCompatActivity(), View.OnClickListener {
                     binding.clWriteAndPrint.isVisible = false
                     binding.btnNext.text = "Next"
                 } else if (binding.colorLabel.isChecked) {
-                    toppingListString.clear()
+                    if (come != "update") {
+                        toppingListString.clear()
+                    }
                     binding.toppingsLabel.isChecked = true
                     mViewModel.getToppingCategories(SharedPreference.get(this).accessToken)
                     binding.rclShapeView.isVisible = false
@@ -287,7 +371,6 @@ class ProductCustomizationActivity : AppCompatActivity(), View.OnClickListener {
                     binding.clWriteAndPrint.isVisible = false
                     binding.btnNext.text = "Next"
                 } else if (binding.toppingsLabel.isChecked) {
-                    toppingListString.clear()
                     binding.writeAndPrintLabel.isChecked = true
                     binding.rclShapeView.isVisible = false
                     binding.rclColorView.isVisible = false
@@ -295,19 +378,20 @@ class ProductCustomizationActivity : AppCompatActivity(), View.OnClickListener {
                     binding.rclToppingView.isVisible = false
                     binding.rclToppingCategoryView.isVisible = false
                     binding.clWriteAndPrint.isVisible = true
-                    binding.btnNext.text = "Add to Cart"
-                } else if (binding.writeAndPrintLabel.isChecked) {
-                    toppingListString.add(selectedToppingId)
-                    if (binding.etWriteOnTheCake.text.toString().isEmpty())
-                        showToast("Please write something on the cake")
-                    else if (uploadSomethingPrint.isEmpty())
-                        showToast("Please upload something to print")
-                    else if (binding.etWriteAdditional.text.toString().isEmpty())
-                        showToast("Please write something additional")
-                    else {
+                    if (come == "update") {
+                        binding.btnNext.text = "Update Cart"
+                    }
+                    else{
+                        binding.btnNext.text = "Add to Cart"
+                    }
+                }
+                else if (binding.writeAndPrintLabel.isChecked) {
+
+
                         if (come == "update") {
                             mViewModel.updateToCart(
-                                url = ConstantsUtil.urlBase + ConstantsUtil.updateToCart + updateItemId,
+
+
                                 accessToken = SharedPreference.get(this).accessToken,
                                 request = UpdateToCartRequest(
                                     colour = selectedColorId,
@@ -319,7 +403,7 @@ class ProductCustomizationActivity : AppCompatActivity(), View.OnClickListener {
                                     toppings = toppingListString,
                                     writeOnCake = binding.etWriteOnTheCake.text.toString().trim(),
                                     quantity = quantity
-                                )
+                                ), id = null
                             )
                         } else
                             mViewModel.addToCart(
@@ -335,7 +419,7 @@ class ProductCustomizationActivity : AppCompatActivity(), View.OnClickListener {
                                     writeOnCake = binding.etWriteOnTheCake.text.toString().trim(),
                                 )
                             )
-                    }
+
                 }
             }
         }
@@ -349,28 +433,30 @@ class ProductCustomizationActivity : AppCompatActivity(), View.OnClickListener {
             totalPrice = it?.data?.product?.price.toString()
             binding.tvPrice.text = it?.data?.product?.discount.toString() + " KWD"
             binding.tvPriceWithoutDiscount.text = it?.data?.product?.price.toString() + " KWD"
+          //  binding.tvPriceWrite.text=
             binding.tvPriceWithoutDiscount.paintFlags =
                 binding.tvPriceWithoutDiscount.paintFlags or android.graphics.Paint.STRIKE_THRU_TEXT_FLAG
             binding.tvTitle.text = it?.data?.product?.titleEn.toString()
             binding.tvCat.text = it?.data?.product?.type.toString()
-            binding.ratingBar.rating = it.data?.product?.averageRating ?: 0f
+            binding.ratingBar.rating = it.data?.product?.averageRating?.toFloat() ?: 0f
             binding.tvReviews.text = (it.data?.product?.ratings?.size ?: 0).toString() + " Reviews"
 
             if (it.data?.product?.images.isNullOrEmpty()) return@observe
-            //productImage = it?.data?.product?.images?.get(0).toString()
-            //Glide.with(this).load(it?.data?.product?.images?.get(0)).into(binding.cakeImage)
         }
 
         mViewModel.uploadFileResponse.observe(this) {
-            if (it.files.isNullOrEmpty()) {
+            if (it.data.isNullOrEmpty()) {
                 binding.tvUploadPhoto.isVisible = true
                 binding.ivUploadPhoto.isVisible = false
             } else {
-                Glide.with(this).load(it?.files[0].toString()).into(binding.ivUploadPhoto)
+                uploadSomethingPrint=it.data[0]
+                binding.remove.isVisible=true
+                Glide.with(this).load(it?.data[0].toString()).into(binding.ivUploadPhoto)
                 binding.tvUploadPhoto.isVisible = false
                 binding.ivUploadPhoto.isVisible = true
             }
         }
+
         mViewModel.getToppingCategories.observe(this) {
             if (it.data.isNullOrEmpty()) return@observe
             mViewModel.getToppings(
@@ -384,8 +470,11 @@ class ProductCustomizationActivity : AppCompatActivity(), View.OnClickListener {
 
         mViewModel.getToppings.observe(this) {
             if (it.data.isNullOrEmpty()) return@observe
+
             toppingList.clear()
             toppingList.addAll(it.data)
+
+
             toppingAdapter?.notifyDataSetChanged()
         }
 
@@ -393,20 +482,42 @@ class ProductCustomizationActivity : AppCompatActivity(), View.OnClickListener {
             if (it.data.isNullOrEmpty()) return@observe
             colorList.clear()
             colorList.addAll(it.data)
-            colorAdapter?.notifyItemRangeChanged(0, it.data.size)
+            if (!colorList.isNullOrEmpty() && selectedColorId.isNullOrEmpty()) {
+                selectedColorId = colorList[0]?.id.toString()
+            }
+            mViewModel.combinationImage(
+                SharedPreference.get(this).accessToken,
+                shape = selectedShapeId,
+                flavour = selectedFlavourId,
+                colour = selectedColorId,
+                toppings = selectedToppingId
+            )
+            if (selectedColorId.isNotEmpty()){
+                colorAdapter?.selectedPosition=colorList.indexOf(colorList.find { it?.id==selectedColorId })
+                colorAdapter?.notifyDataSetChanged()
+            }
+            colorAdapter?.notifyDataSetChanged()
         }
 
         mViewModel.getShapes.observe(this) {
             if (it.data.isNullOrEmpty()) return@observe
+            if (!it.data.isNullOrEmpty()&& selectedShapeId.isNullOrEmpty()) {
+                selectedShapeId = it.data[0]?.id.toString()
+            }
+
             mViewModel.combinationImage(
                 SharedPreference.get(this).accessToken,
-                shape = it.data[0]?.id.toString(),
+                shape = selectedShapeId,
                 flavour = selectedFlavourId,
                 colour = selectedColorId,
                 toppings = selectedToppingId
             )
             shapeList.clear()
             shapeList.addAll(it.data)
+            if (selectedShapeId.isNotEmpty()){
+                shapeAdapter?.selectedPosition=shapeList.indexOf(shapeList.find { it?.id==selectedShapeId })
+            }
+
             shapeAdapter?.notifyItemRangeChanged(0, it.data.size)
         }
 
@@ -414,10 +525,25 @@ class ProductCustomizationActivity : AppCompatActivity(), View.OnClickListener {
             if (it.data.isNullOrEmpty()) return@observe
             flavourList.clear()
             flavourList.addAll(it.data)
-            flavourAdapter?.notifyItemRangeChanged(0, it.data.size)
+            if (!it.data.isNullOrEmpty()&&selectedFlavourId.isNullOrEmpty()) {
+                selectedFlavourId = it.data[0]?.id.toString()
+            }
+            if (selectedFlavourId.isNotEmpty()){
+                flavourAdapter?.selectedPosition=flavourList.indexOf(flavourList.find { it?.id==selectedFlavourId })
+                flavourAdapter?.notifyDataSetChanged()
+            }
+            flavourAdapter?.notifyDataSetChanged()
+            mViewModel.combinationImage(
+                SharedPreference.get(this).accessToken,
+                shape = selectedShapeId,
+                flavour = selectedFlavourId,
+                colour = selectedColorId,
+                toppings = selectedToppingId
+            )
         }
 
         mViewModel.combinationImage.observe(this) {
+
             Glide.with(this)
                 .load(it.data?.imageUrl.toString())
                 .placeholder(R.drawable.home_placeholder)
@@ -447,6 +573,7 @@ class ProductCustomizationActivity : AppCompatActivity(), View.OnClickListener {
     }
 
     private fun initShapeRecycler() {
+
         shapeAdapter = ShapeAdapter(this, shapeList, onItemClick = { position ->
             selectedShapeId = shapeList[position]?.id.toString()
             mViewModel.combinationImage(
@@ -457,7 +584,9 @@ class ProductCustomizationActivity : AppCompatActivity(), View.OnClickListener {
                 toppings = selectedToppingId
             )
         })
+
         binding.rclShapeView.adapter = shapeAdapter
+
     }
 
     private fun initFlavourRecycler() {
@@ -472,6 +601,7 @@ class ProductCustomizationActivity : AppCompatActivity(), View.OnClickListener {
             )
         })
         binding.rclFlavourView.adapter = flavourAdapter
+
     }
 
     private fun initColorRecycler() {
@@ -486,25 +616,46 @@ class ProductCustomizationActivity : AppCompatActivity(), View.OnClickListener {
             )
         })
         binding.rclColorView.adapter = colorAdapter
+
     }
 
     private fun initToppingRecycler() {
-        toppingAdapter = ToppingAdapter(this, toppingList, onItemClick = { position ->
-            selectedToppingId = toppingList[position]?.id.toString()
-            mViewModel.combinationImage(
-                SharedPreference.get(this).accessToken,
-                shape = selectedShapeId,
-                flavour = selectedFlavourId,
-                colour = selectedColorId,
-                toppings = selectedToppingId
-            )
+        if (toppingListString.isNotEmpty()){
+            toppingListString.forEach {data->
+                if (toppingList.map { it?.id }.contains(data)){
+                    toppingList.find { it?.id==data }?.selected=true
+                }
+            }
+        }
+        toppingAdapter = ToppingAdapter(this, toppingList,object :selectTop{
+            override fun clickSelection(id: String) {
+
+                if (toppingListString.contains(id)){
+                    toppingListString.remove(id)
+                    selectedToppingId = ""
+                }
+                else{
+                    selectedToppingId = id
+                    toppingListString.add(id)
+                }
+                mViewModel.combinationImage(
+                    SharedPreference.get(this@ProductCustomizationActivity).accessToken,
+                    shape = selectedShapeId,
+                    flavour = selectedFlavourId,
+                    colour = selectedColorId,
+                    toppings = selectedToppingId
+                )
+            }
+
         })
+
         binding.rclToppingView.adapter = toppingAdapter
     }
 
     private fun initToppingCategoryRecycler() {
         toppingCategoryAdapter =
             ToppingCategoryAdapter(this, toppingsCategoryList, onItemClick = { position ->
+
                 mViewModel.getToppings(
                     SharedPreference.get(this).accessToken,
                     toppingsCategoryList[position]?.id.toString()
@@ -526,6 +677,86 @@ class ProductCustomizationActivity : AppCompatActivity(), View.OnClickListener {
         }
 
         permissionLauncher.launch(permission)
+    }
+    private fun checkPermissions(): Boolean {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            return (ContextCompat.checkSelfPermission(
+                this,
+                Manifest.permission.CAMERA
+            ) == PackageManager.PERMISSION_GRANTED
+                    || ContextCompat.checkSelfPermission(
+                this,
+                Manifest.permission.READ_MEDIA_IMAGES
+            ) == PackageManager.PERMISSION_GRANTED)
+        } else {
+            return (ContextCompat.checkSelfPermission(
+                this,
+                Manifest.permission.CAMERA
+            ) == PackageManager.PERMISSION_GRANTED
+                    || ContextCompat.checkSelfPermission(
+                this,
+                Manifest.permission.WRITE_EXTERNAL_STORAGE
+            ) == PackageManager.PERMISSION_GRANTED  || ContextCompat.checkSelfPermission(
+                this,
+                Manifest.permission.READ_EXTERNAL_STORAGE
+            ) == PackageManager.PERMISSION_GRANTED)
+        }
+    }
+    private fun requestPermissions() {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            ActivityCompat.requestPermissions(
+                this,
+                arrayOf(
+                    Manifest.permission.CAMERA,
+                    Manifest.permission.READ_MEDIA_IMAGES
+                ),
+                111
+            )
+        } else {
+            ActivityCompat.requestPermissions(
+                this,
+                arrayOf(
+                    Manifest.permission.CAMERA,
+                    Manifest.permission.WRITE_EXTERNAL_STORAGE
+                ),
+                111
+            )
+        }
+    }
+
+    private fun sheetDialog() {
+        val dialog = BottomSheetDialog(this)
+        val binding = LayoutChooseFileOptionBinding.inflate(layoutInflater)
+        dialog.setContentView(binding.root)
+        dialog.show()
+        binding.mTakeFromDeviceGallery.setOnClickListener {
+            if (!checkPermissions()) {
+                requestPermissions()
+            } else {
+                openGallery()
+                dialog.dismiss()
+            }
+        }
+        binding.mCaptureViaDevice.setOnClickListener {
+            if (!checkPermissions()) {
+                requestPermissions()
+            } else {
+                openCamera()
+                dialog.dismiss()
+            }
+
+        }
+        binding.closeBottomSheet.setOnClickListener { dialog.dismiss() }
+    }
+    private fun openCamera() {
+        val cameraIntent = Intent(MediaStore.ACTION_IMAGE_CAPTURE)
+
+        cameraLauncher.launch(cameraIntent)
+    }
+    private fun openGallery() {
+        val galleryIntent = Intent(Intent.ACTION_PICK)
+        galleryIntent.type = "image/*"
+        imagePickerLauncher.launch(galleryIntent)
     }
 
     private fun createTempFileFromUri(uri: Uri): File? {

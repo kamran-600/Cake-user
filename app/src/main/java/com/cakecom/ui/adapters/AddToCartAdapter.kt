@@ -32,7 +32,7 @@ class AddToCartAdapter(
         holder.binding.apply {
             var maxItem = list?.get(position)?.product?.skuLimit ?: 0
             var item = list?.get(position)?.quantity?:0
-            tvCakesName.text = list?.get(position)?.flavour?.nameEn
+            tvCakesName.text = list?.get(position)?.product?.titleEn.toString()
             tvItemNo.text = list?.get(position)?.quantity.toString()
             price.text = list?.get(position)?.unitPrice.toString()
             Glide.with(context).load(list?.get(position)?.product?.images?.get(0)).into(ivCake)
@@ -42,19 +42,19 @@ class AddToCartAdapter(
                 if (item >=0) {
                     tvItemNo.text = (--item).toString()
                     price.text = (list?.get(position)?.unitPrice?.times(item)).toString()+" KWD"
-                    onClickListener.onClick(position, "remove", item)
+                    onClickListener.changeQty(position, "remove", item,list?.get(position)!!, list!![position]?._id.toString())
                 }
             }
             ivAdd.setOnClickListener {
                 if (maxItem > item) {
                     tvItemNo.text = (++item).toString()
                     price.text =(list?.get(position)?.unitPrice?.times(item)).toString()+" KWD"
-                    onClickListener.onClick(position, "add", item)
+                    onClickListener.changeQty(position, "add", item, list?.get(position)!!,list!![position]?._id.toString())
 
                 } else showCustomDialog(context, "Max limit reached")
             }
             tvCakesName.setOnClickListener {
-                onClickListener.onClick(position, "edit", item)
+                onClickListener.changeQty(position, "edit", item,list?.get(position)!!)
             }
         }
 
@@ -68,4 +68,5 @@ class AddToCartAdapter(
 
 interface OnClickListener {
     fun onClick(position: Int, where: String, item: Int = 0)
+    fun changeQty(position: Int, where: String, item: Int = 0,data:GetAllCartAItemResponse.Data?=null,cartId:String?=null)
 }

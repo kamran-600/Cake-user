@@ -4,16 +4,17 @@ import android.annotation.SuppressLint
 import android.content.Context
 import android.view.LayoutInflater
 import android.view.ViewGroup
+import androidx.core.view.isVisible
 import androidx.recyclerview.widget.RecyclerView
 import com.bumptech.glide.Glide
 import com.cakecom.R
 import com.cakecom.databinding.CakeFlowerItemBinding
-import com.cakecom.response.ResponseGroupByCategory
+import com.cakecom.response.ResponseCategoryByType
 
 class ProductAdapter(
     private val context: Context,
-    private val productList: ArrayList<ResponseGroupByCategory.Data.Product?>?,
-    private val onItemClick: (position: Int) -> Unit
+    private val productList: ArrayList<ResponseCategoryByType.Data>,
+    private var click: click,var type:Int?=null
 ) :
     RecyclerView.Adapter<ProductAdapter.ViewHolder>() {
 
@@ -37,6 +38,12 @@ class ProductAdapter(
     @SuppressLint("SetTextI18n")
     override fun onBindViewHolder(holder: ViewHolder, position: Int) {
         holder.binding.apply {
+            if (type!=null){
+                tvPriceWithoutDiscount.isVisible=false
+            }
+            mainL.setOnClickListener {
+                click.onClick(position)
+            }
             if (!productList?.get(position)?.images.isNullOrEmpty()) {
                 Glide.with(context).load(productList?.get(position)?.images?.get(0) ?: "")
                     .placeholder(R.drawable.home_placeholder).into(img)
@@ -49,9 +56,9 @@ class ProductAdapter(
             tvPriceWithoutDiscount.text = "${productList?.get(position)?.price.toString()} KWD"
             tvPriceWithoutDiscount.paintFlags = tvPriceWithoutDiscount.paintFlags or android.graphics.Paint.STRIKE_THRU_TEXT_FLAG
 
-            root.setOnClickListener {
-                onItemClick(position)
-            }
         }
     }
+}
+interface click{
+    fun onClick(position: Int)
 }

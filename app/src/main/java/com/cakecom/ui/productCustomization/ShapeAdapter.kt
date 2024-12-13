@@ -20,7 +20,7 @@ class ShapeAdapter(
     inner class ViewHolder(val binding: ItemShapeBinding) :
         RecyclerView.ViewHolder(binding.root)
 
-    private var selectedPosition = 0
+     var selectedPosition = 0
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ViewHolder {
         return ViewHolder(

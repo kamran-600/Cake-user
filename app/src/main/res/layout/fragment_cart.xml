@@ -6,6 +6,24 @@
     android:layout_height="match_parent"
     android:background="#FEF4F8"
     tools:context=".ui.fragment.CartFragment">
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent"
+        android:text="@string/if_your_cart_is_empty_show_this_place_holder_there_is_nothing_in_your_cart_let_s_add_some_items"
+        android:gravity="center"
+        android:layout_marginHorizontal="18dp"
+        android:visibility="gone"
+        android:fontFamily="@font/nunitosanssemibold"
+        android:textSize="18sp"
+        android:id="@+id/empty"/>
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+
+        android:id="@+id/clMain">
 
     <TextView
         android:id="@+id/tvCart"
@@ -66,7 +84,7 @@
                 android:padding="5dp"
                 app:layout_constraintTop_toBottomOf="@+id/tvAddOns">
 
-                <TextView
+              <!--  <TextView
                     android:id="@+id/btnBalloons"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
@@ -112,21 +130,41 @@
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintStart_toEndOf="@+id/btnCandles"
                     app:layout_constraintTop_toTopOf="parent" />
+-->
 
+                <androidx.recyclerview.widget.RecyclerView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+                    android:orientation="horizontal"
+
+                    android:id="@+id/rvAddon"/>
             </androidx.constraintlayout.widget.ConstraintLayout>
+<RelativeLayout
+    android:layout_width="0dp"
+    android:layout_height="wrap_content"
+    app:layout_constraintStart_toStartOf="parent"
+    app:layout_constraintEnd_toEndOf="parent"
+    app:layout_constraintTop_toBottomOf="@+id/clAddOn"
+    android:id="@+id/rlAdd">
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/rvAddOns"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="6dp"
+        android:layout_marginTop="16dp"
 
-            <androidx.recyclerview.widget.RecyclerView
-                android:id="@+id/rvAddOns"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginHorizontal="6dp"
-                android:layout_marginTop="16dp"
-                android:orientation="horizontal"
-                app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@+id/clAddOn"
-                tools:listitem="@layout/cake_flower_item" />
+        android:orientation="horizontal"
+        app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+
+        tools:listitem="@layout/cake_flower_item" />
+
+</RelativeLayout>
 
             <TextView
                 android:id="@+id/tvCardMessage"
@@ -139,7 +177,7 @@
                 android:textColor="#1A1D26"
                 android:textSize="16sp"
                 app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@+id/rvAddOns" />
+                app:layout_constraintTop_toBottomOf="@+id/rlAdd" />
 
             <androidx.constraintlayout.widget.ConstraintLayout
                 android:id="@+id/clCardMessage"
@@ -156,8 +194,9 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:fontFamily="@font/nunitosansregular"
-                    android:text="There's no card message included  with \nyour order."
+                    android:hint="There's no card message included  with \nyour order."
                     android:textColor="@color/black"
+                    android:textColorHint="@color/black"
                     android:textSize="12sp"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toTopOf="parent" />
@@ -169,7 +208,7 @@
                     android:layout_marginTop="10dp"
                     android:layout_marginEnd="10dp"
                     android:fontFamily="@font/nunitosansregular"
-                    android:text="Message : Happy Birthday"
+                    android:text=""
                     android:textColor="@color/black"
                     android:textSize="12sp"
                     android:visibility="gone"
@@ -183,7 +222,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="10dp"
                     android:fontFamily="@font/nunitosansregular"
-                    android:text="From : Ankit"
+
                     android:textColor="@color/black"
                     android:textSize="12sp"
                     android:visibility="gone"
@@ -355,7 +394,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="4dp"
                     android:fontFamily="@font/nunitosansregular"
-                    android:text="Aug 12, 2024 | 10 Am to 11 Am"
+                    android:text=""
                     android:textColor="@color/darkgrey"
                     android:textSize="12sp"
                     app:layout_constraintStart_toStartOf="@+id/tvDeliveryDateTime"
@@ -401,7 +440,7 @@
                 android:fontFamily="@font/nunitosanssemibold"
                 android:gravity="center"
                 android:padding="16dp"
-                android:text="Select Delivery Date &amp; Time"
+                android:hint="Select Delivery Date &amp; Time"
                 android:textColor="@color/black"
                 android:textSize="12sp"
                 app:layout_constraintStart_toStartOf="parent"
@@ -447,7 +486,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginStart="12dp"
                     android:fontFamily="@font/nunitosansbold"
-                    android:text="Available Points - 20000"
+
                     android:textColor="#1A1D26"
                     android:textSize="16sp"
                     app:layout_constraintStart_toStartOf="parent"
@@ -590,6 +629,7 @@
                 android:layout_margin="16dp"
                 android:fontFamily="@font/nunitosansregular"
                 android:text="Discount"
+                android:visibility="gone"
                 android:textColor="@color/darkgrey"
                 android:textSize="16sp"
                 app:layout_constraintStart_toStartOf="parent"
@@ -599,6 +639,7 @@
                 android:id="@+id/Discount"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
+                android:visibility="gone"
                 android:layout_marginHorizontal="16dp"
                 android:fontFamily="@font/nunitosansextralight"
                 android:text="Sub-Total "
@@ -633,7 +674,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginHorizontal="16dp"
                 android:fontFamily="@font/nunitosansextrabold"
-                android:text="KWD 56"
+                android:text=""
                 android:textColor="@color/black"
                 android:textSize="16sp"
                 app:layout_constraintEnd_toEndOf="parent"
@@ -665,7 +706,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:fontFamily="@font/nunitosansextrabold"
-                    android:text="56 KWD"
+                    android:text=""
                     android:textColor="@color/red"
                     android:textSize="20sp"
                     app:layout_constraintBottom_toBottomOf="@+id/btnContinue"
@@ -693,5 +734,6 @@
 
 
     </androidx.core.widget.NestedScrollView>
+    </androidx.constraintlayout.widget.ConstraintLayout>
 
 </androidx.constraintlayout.widget.ConstraintLayout>

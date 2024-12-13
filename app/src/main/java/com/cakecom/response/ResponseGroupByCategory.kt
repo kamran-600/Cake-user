@@ -20,11 +20,11 @@ data class ResponseGroupByCategory(
         @SerializedName("categoryNameEn")
         val categoryNameEn: String?,
         @SerializedName("products")
-        val products: ArrayList<Product?>?
+        val products: ArrayList<ResponseCategoryByType.Data>?
     ) {
         data class Product(
             @SerializedName("averageRating")
-            val averageRating: Float?,
+            val averageRating: String?,
             @SerializedName("descriptionAr")
             val descriptionAr: String?,
             @SerializedName("descriptionEn")

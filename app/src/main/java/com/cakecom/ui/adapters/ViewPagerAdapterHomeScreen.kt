@@ -10,7 +10,7 @@ import com.cakecom.R
 import com.cakecom.databinding.ItemViewpagerBinding
 import com.cakecom.response.BannerResponse
 
-class ViewPagerAdapterHomeScreen(var data: List<BannerResponse.Data?>?) : RecyclerView.Adapter<ViewPagerAdapterHomeScreen.ViewHolder>() {
+class ViewPagerAdapterHomeScreen(var data: List<BannerResponse.Data?>?,var clickBanner: clickBanner) : RecyclerView.Adapter<ViewPagerAdapterHomeScreen.ViewHolder>() {
 
     inner class ViewHolder(val binding: ItemViewpagerBinding) :
         RecyclerView.ViewHolder(binding.root)
@@ -25,5 +25,12 @@ class ViewPagerAdapterHomeScreen(var data: List<BannerResponse.Data?>?) : Recycl
 
     override fun onBindViewHolder(holder: ViewHolder, position: Int) {
         Glide.with(holder.itemView.context).load(data?.get(position)?.bannerImage).placeholder(R.drawable.banner).into(holder.binding.img)
+        holder.binding.root.setOnClickListener {
+            clickBanner.banner(data?.get(position)!!)
+        }
     }
+}
+
+interface clickBanner{
+    fun banner(data:BannerResponse.Data)
 }

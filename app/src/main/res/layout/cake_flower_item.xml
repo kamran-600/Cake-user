@@ -2,10 +2,10 @@
 <androidx.cardview.widget.CardView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="@dimen/_130sdp"
-    android:layout_height="wrap_content"
+    android:layout_height="@dimen/_185sdp"
     android:layout_marginStart="@dimen/_5sdp"
     app:cardCornerRadius="@dimen/_10sdp"
-
+    android:id="@+id/mainL"
     app:cardUseCompatPadding="true">
 
     <androidx.constraintlayout.widget.ConstraintLayout
@@ -32,7 +32,7 @@
             android:gravity="start"
             android:text="Rose Bunch"
             android:textColor="#1A1D26"
-            android:textSize="14sp"
+            android:textSize="12sp"
             android:layout_marginEnd="@dimen/_5sdp"
             app:layout_constraintEnd_toStartOf="@+id/btnAdd"
             app:layout_constraintStart_toStartOf="parent"
@@ -60,6 +60,7 @@
             android:layout_marginStart="10dp"
             android:fontFamily="@font/nunitosanssemibold"
             android:gravity="start"
+            android:layout_marginTop="5dp"
             android:text="0.0 KWD"
             android:textColor="#D30000"
             android:textSize="@dimen/_9ssp"

@@ -2,6 +2,7 @@ package com.cakecom.ui.fragment
 
 import ConstantsUtil
 import android.content.Intent
+import android.content.res.ColorStateList
 import android.graphics.Color
 import android.graphics.drawable.ColorDrawable
 import android.os.Build
@@ -11,7 +12,9 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.LinearLayout
 import android.widget.TextView
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.annotation.RequiresApi
+import androidx.core.content.ContextCompat
 import androidx.core.view.children
 import androidx.core.view.isVisible
 import androidx.fragment.app.Fragment
@@ -20,15 +23,21 @@ import com.cakecom.R
 import com.cakecom.databinding.BottomCalenderBinding
 import com.cakecom.databinding.Example1CalendarDayBinding
 import com.cakecom.databinding.FragmentCartBinding
-import com.cakecom.response.ResponseGroupByCategory
-import com.cakecom.ui.AllCategoryActivity
+import com.cakecom.response.AddToCartRequest
+import com.cakecom.response.GetAllCartAItemResponse
+import com.cakecom.response.RequestCalculateCharge
+import com.cakecom.response.RequestPlaceOrder
+import com.cakecom.response.ResponseCategoryByType
+import com.cakecom.response.UpdateToCartRequest
 import com.cakecom.ui.DestinationLatLng
 import com.cakecom.ui.SharedMapFragment
-import com.cakecom.ui.adapters.AddOnsAdapter
 import com.cakecom.ui.adapters.AddToCartAdapter
-import com.cakecom.ui.adapters.OnClick
+import com.cakecom.ui.adapters.AddonCatAdapter
 import com.cakecom.ui.adapters.OnClickListener
+import com.cakecom.ui.adapters.ProductAdapter
 import com.cakecom.ui.adapters.TimeSlotAdapter
+import com.cakecom.ui.adapters.click
+import com.cakecom.ui.adapters.onCLicks
 import com.cakecom.ui.cardMessage.CardMessageActivity
 import com.cakecom.ui.changeRecipientLocation.ChangeRecipientLocationActivity
 import com.cakecom.ui.paymentMethod.PaymentMethodActivity
@@ -40,6 +49,7 @@ import com.cakecom.utils.setTextColorRes
 import com.cakecom.utils.showToast
 import com.cakecom.utils.toFormattedDate
 import com.cakecom.viewModels.CartViewModel
+import com.google.android.gms.maps.model.LatLng
 import com.google.android.material.bottomsheet.BottomSheetBehavior
 import com.google.android.material.bottomsheet.BottomSheetDialog
 import com.kizitonwose.calendar.core.CalendarDay
@@ -49,7 +59,7 @@ import com.kizitonwose.calendar.view.MonthDayBinder
 import com.kizitonwose.calendar.view.ViewContainer
 import com.user.busbooking.utils.ErrorUtil
 import com.user.chor.utils.NetworkUtil
-import com.user.chor.utils.ProgressDialogUtils
+import okhttp3.internal.wait
 import java.time.DayOfWeek
 import java.time.LocalDate
 import java.time.Month
@@ -63,16 +73,19 @@ class CartFragment : Fragment() {
     lateinit var bindingBottomDate: BottomCalenderBinding
     var dialog: BottomSheetDialog? = null
     private lateinit var viewModel: CartViewModel
-
+    private var addressId=""
     @RequiresApi(Build.VERSION_CODES.O)
     private var today = LocalDate.now()
     private val autoSelectedDates = mutableSetOf<LocalDate>()
     private val selectedDates = mutableListOf<LocalDate>()
-    private var categoryAdapter: AddOnsAdapter? = null
-    private var categoryGroupList = ArrayList<ResponseGroupByCategory.Data?>()
+    private var categoryAdapter: ProductAdapter? = null
+    private var categoryGroupList = ArrayList<ResponseCategoryByType.Data>()
     lateinit var monthCalendarView: com.kizitonwose.calendar.view.CalendarView
-
+    private var latitude=0.0
+    private var longitude=0.0
     var promocode = ""
+    private var cartId=""
+    private var totalAmout=""
     var quantity = 0
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -100,37 +113,37 @@ class CartFragment : Fragment() {
 
     fun initAdapter() {
 
-        categoryAdapter = AddOnsAdapter(requireContext(), categoryGroupList, object : OnClick {
-            override fun seeAll(position: Int) {
-                startActivity(Intent(
-                    requireContext(), AllCategoryActivity::class.java
-                ).apply {
-                    putExtra("idForSubCategory", categoryGroupList[position]?.categoryId)
-                    putExtra("categoryName", categoryGroupList[position]?.categoryNameEn)
-                })
-            }
+        categoryAdapter = ProductAdapter(requireContext(), categoryGroupList?: arrayListOf(), object :click{
+            override fun onClick(position: Int) {
+                viewModel.addToCart(
+                    accessToken = SharedPreference.get(requireContext()).accessToken,
+                    request = AddToCartRequest(
+                        colour = null,
+                        flavour = null,
+                        message = null,
+                        printOnCake = null,
+                        productId = categoryGroupList[position]._id.toString(),
+                        shape = null,
+                        toppings = arrayListOf(),
+                        writeOnCake = null,
+                    )
+                )
 
-            override fun selectProduct(productId: String) {
-                startActivity(Intent(
-                    requireContext(), ProductCustomizationActivity::class.java
-                ).apply {
-                    putExtra("productId", productId)
-                })
             }
-        })
+        },1)
         binding.rvAddOns.adapter = categoryAdapter
     }
 
     @RequiresApi(Build.VERSION_CODES.O)
     fun initViews() {
         viewModel = ViewModelProvider(this)[CartViewModel::class.java]
-        hitCategoryApi("ballons", "")
+     //   hitCategoryApi("ballons", "")
         binding.clDateTime.isVisible = false
         binding.clUserAddress.isVisible = false
         viewModel.getAllCartItems(SharedPreference.get(requireContext()).accessToken)
         childFragmentManager
             .beginTransaction()
-            .replace(R.id.mapFragment, SharedMapFragment(requireContext()))
+            .replace(R.id.mapFragment, SharedMapFragment(requireContext()),"map")
             .commit()
 
     }
@@ -141,6 +154,18 @@ class CartFragment : Fragment() {
 
     @RequiresApi(Build.VERSION_CODES.O)
     fun initControl() {
+        viewModel.httpCalculateDeliveryCharge(SharedPreference.get(requireContext()).accessToken,
+            RequestCalculateCharge(null,binding.ivAvailablePoints.isChecked,null)
+        )
+        binding.ivAvailablePoints.setOnCheckedChangeListener { buttonView, isChecked ->
+            if (buttonView.isPressed){
+
+                    viewModel.httpCalculateDeliveryCharge(SharedPreference.get(requireContext()).accessToken,
+                        RequestCalculateCharge(addressId,isChecked,null)
+                    )
+
+            }
+        }
         binding.btnAddDateTime.setOnClickListener {
             CalenderDateBottom()
         }
@@ -162,34 +187,45 @@ class CartFragment : Fragment() {
             startActivityForResult(intent, 112)
         }
         binding.btnAddRecipientDetails.setOnClickListener {
-            var intent = Intent(requireContext(), ChangeRecipientLocationActivity::class.java)
-            startActivityForResult(intent, 110)
+            val intent =  Intent(requireContext(), ChangeRecipientLocationActivity::class.java)
+            resultLauncher.launch(intent)
         }
         binding.btnUserChange.setOnClickListener {
-            var intent = Intent(requireContext(), ChangeRecipientLocationActivity::class.java)
-            startActivityForResult(intent, 110)
+
+            val intent =  Intent(requireContext(), ChangeRecipientLocationActivity::class.java)
+            resultLauncher.launch(intent)
+
         }
-        binding.btnBalloons.setOnClickListener {
-            hitCategoryApi("ballons", "")
+     /*   binding.btnBalloons.setOnClickListener {
+          //  hitCategoryApi("ballons", "")
             updateButtonStyles(binding.btnBalloons)
 
         }
         binding.btnCandles.setOnClickListener {
-            hitCategoryApi("candles", "")
+         //   hitCategoryApi("candles", "")
             updateButtonStyles(binding.btnCandles)
 
         }
         binding.btnCelebration.setOnClickListener {
-            hitCategoryApi("celebration", "")
+         //   hitCategoryApi("celebration", "")
             updateButtonStyles(binding.btnCelebration)
-        }
+        }*/
 
         binding.btnContinue.setOnClickListener {
-            startActivity(Intent(requireContext(), PaymentMethodActivity::class.java))
+            if (validation()) {
+                var model=RequestPlaceOrder(addressId,RequestPlaceOrder.CardMessage(binding.tvMessage.text.toString(),binding.tvFromName.text.toString(),binding.tvToName.text.toString(),),binding.DeliveryDateTime.text.toString().split("|")[0].trim(),"0",promocode,binding.DeliveryDateTime.text.toString().split("|")[1].trim()
+                ,"",binding.ivAvailablePoints.isChecked)
+                PaymentMethodActivity.modelData=model
+                startActivity(Intent(requireContext(), PaymentMethodActivity::class.java)
+                    .putExtra("amount",totalAmout.toString()))
+            }
         }
 
     }
 
+
+
+/*
     private fun updateButtonStyles(selectedButton: TextView) {
         // Reset styles for all buttons
         val buttons = listOf(binding.btnBalloons, binding.btnCandles, binding.btnCelebration)
@@ -202,16 +238,127 @@ class CartFragment : Fragment() {
         selectedButton.setTextColor(requireContext().getColor(R.color.red))
         selectedButton.setBackgroundResource(R.drawable.corner_round_white)
     }
+*/
+
+
+
+
+
+
+    var resultLauncher = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
+        if (result.resultCode == 110) {
+            // There are no request codes
+            val data: Intent? = result.data
+            if (!data?.getStringExtra("address").isNullOrEmpty()) {
+                binding.tvUserDetails.text =
+                    data?.getStringExtra("address") + "\n" + data?.getStringExtra("phone")
+                binding.tvUserName.text = data?.getStringExtra("name")
+                binding.clUserAddress.isVisible = true
+                binding.btnAddRecipientDetails.isVisible = false
+                addressId=data?.getStringExtra("addressId").toString()
+                viewModel.httpCalculateDeliveryCharge(SharedPreference.get(requireContext()).accessToken,
+                    RequestCalculateCharge(addressId,binding.ivAvailablePoints.isChecked,null)
+                )
+                latitude=data?.getStringExtra("lat").toString().toDouble()
+                longitude=data?.getStringExtra("lng").toString().toDouble()
+                var fragment=childFragmentManager.findFragmentByTag("map")
+                if (fragment is SharedMapFragment){
+                    fragment.removePoly(LatLng(latitude,longitude))
+                    fragment.drawRoute(
+                        LatLng(latitude,longitude),
+                        LatLng(DestinationLatLng.DestinationLat,DestinationLatLng.DestinationLng)
+                    )
+                }
+            }
+        }
+    }
 
     fun observer() {
+        viewModel.responseAddon.observe(viewLifecycleOwner){
+
+            binding.rvAddon.adapter=AddonCatAdapter(it.data?: arrayListOf(),requireContext(),object :onCLicks{
+                override fun selectCat(id: String) {
+                    hitCategoryApi(id)
+                }
+
+            })
+            if (it.data!=null) {
+                hitCategoryApi(it.data?.get(0)?._id.toString())
+            }
+        }
+        viewModel.addToCartResponse.observe(viewLifecycleOwner){
+
+            viewModel.getAllCartItems(SharedPreference.get(requireContext()).accessToken)
+
+        }
+        viewModel.responseCalculateCharge.observe(viewLifecycleOwner){
+            binding.DeliveryFee.text="KWD "+it.data?.deliveryFee.toString()
+            binding.tvAvailablePoints.text="Available Points-${it.data?.availableLoyaltyPoints.toString()}"
+            binding.Discount.text="- KWD "+it.data?.promoDiscount.toString()
+            if ((it.data?.promoDiscount?.toDouble()?:0.0)>0){
+                binding.Discount.isVisible=true
+                binding.tvDiscount.isVisible=true
+            }
+            else{
+                binding.Discount.isVisible=false
+                binding.tvDiscount.isVisible=false
+            }
+            binding.TotalAmount.text="KWD "+((it.data?.totalPrice?.toDouble()?:0.0)+(it.data?.deliveryFee?.toDouble()?:0.0)).toString()
+            binding.tvTotalCharge.text="KWD "+((it.data?.totalPrice?.toDouble()?:0.0)+(it.data?.deliveryFee?.toDouble()?:0.0)).toString()
+            totalAmout=((it.data?.totalPrice?.toDouble()?:0.0)+(it.data?.deliveryFee?.toDouble()?:0.0)).toString()
+        }
         viewModel.GetAllCartAItemResponse.observe(viewLifecycleOwner) {
+
+            viewModel.httpAddon(SharedPreference.get(requireContext()).accessToken)
+            viewModel.httpCalculateDeliveryCharge(SharedPreference.get(requireContext()).accessToken,
+                RequestCalculateCharge(addressId,true,promocode)
+            )
+            if (it.data.isNullOrEmpty()){
+                binding.clMain.isVisible=false
+                binding.empty.isVisible=true
+                binding.btnContinue.setTextColor(ContextCompat.getColorStateList(requireContext(), R.color.darkgrey))
+            }
+            else{
+                binding.clMain.isVisible=true
+                binding.empty.isVisible=false
+                binding.btnContinue.backgroundTintList = ColorStateList.valueOf(requireContext().getColor(R.color.red))
+
+
+            }
+            binding.SubTotal.text= "KWD "+(it.data?.map { it?.totalPrice?.toDouble()?:0.0 }?.sum()).toString()
+            viewModel.httpGetLoyaltyPoints(SharedPreference.get(requireContext()).accessToken)
+
             binding.rvAddItem.adapter =
                 AddToCartAdapter(requireContext(), it.data, object : OnClickListener {
                     override fun onClick(position: Int, where: String, item: Int) {
+
+                    }
+
+
+
+                    override fun changeQty(
+                        position: Int,
+                        where: String,
+                        item: Int,
+                        data: GetAllCartAItemResponse.Data?,
+                        cartId: String?
+                    ) {
                         quantity = item
                         when (where) {
                             "add" -> {
-                                //showToast("add")
+                                viewModel.updateToCart(
+                                    accessToken = SharedPreference.get(requireContext()).accessToken,
+                                    request = UpdateToCartRequest(
+                                        colour = null,
+                                        flavour = null,
+                                        message = null,
+                                        printOnCake = null,
+                                        productId = data?.product?._id.toString(),
+                                        shape = null,
+                                        toppings = arrayListOf(),
+                                        writeOnCake = null,quantity=item
+                                    ), id = cartId
+                                )
                             }
 
                             "remove" -> {
@@ -222,13 +369,27 @@ class CartFragment : Fragment() {
                                         )?._id.toString(),
                                         SharedPreference.get(requireContext()).accessToken
                                     )
+                                }
+                                else{
+                                    viewModel.updateToCart(
+                                        accessToken = SharedPreference.get(requireContext()).accessToken,
+                                        request = UpdateToCartRequest(
+                                            colour = null,
+                                            flavour = null,
+                                            message = null,
+                                            printOnCake = null,
+                                            productId = data?.product?._id.toString(),
+                                            shape = null,
+                                            toppings = arrayListOf(),
+                                            writeOnCake = null,quantity=item
+                                        ), id = cartId
+                                    )
 
                                 }
                             }
 
                             "edit" -> {
-                                var toppingListString =
-                                    it.data?.get(position)?.toppings?.get(0)?._id
+                                var toppingListString = it.data?.get(position)?.toppings
                                 startActivity(Intent(
                                     requireContext(), ProductCustomizationActivity::class.java
                                 ).apply {
@@ -245,9 +406,11 @@ class CartFragment : Fragment() {
                                         "selectedShapeId",
                                         it.data?.get(position)?.shape?._id
                                     )
-                                    putExtra("toppingListString", toppingListString)
+                                    putExtra("toppingListString", it.data?.get(position)?.toppings?.map { it?._id }?.joinToString(","))
                                     putExtra("writeOnCake", it.data?.get(position)?.writeOnCake)
                                     putExtra("updateItemId", it.data?.get(position)?._id)
+
+
                                     putExtra("printOnCake", it.data?.get(position)?.printOnCake)
                                     putExtra("come", "update")
                                     putExtra("quantity", quantity)
@@ -259,7 +422,10 @@ class CartFragment : Fragment() {
 
                 })
         }
-        viewModel.responseGroupByCategory.observe(viewLifecycleOwner) {
+        viewModel.updateToCartResponse.observe(viewLifecycleOwner){
+            viewModel.getAllCartItems(SharedPreference.get(requireContext()).accessToken)
+        }
+        viewModel.responseCategoryByType.observe(viewLifecycleOwner) {
             categoryGroupList.clear()
             if (it.data.isNullOrEmpty()) {
                 binding.rvAddOns.isVisible = false
@@ -269,19 +435,16 @@ class CartFragment : Fragment() {
                 categoryGroupList.addAll(it.data)
                 categoryAdapter?.notifyItemRangeChanged(0, categoryGroupList.size)
             }
+
         }
         viewModel.responseDeleteToCartID.observe(viewLifecycleOwner) {
             showToast(it.message.toString())
             viewModel.getAllCartItems(SharedPreference.get(requireContext()).accessToken)
         }
-        viewModel.progress.observe(viewLifecycleOwner) {
-            if (it) {
-                ProgressDialogUtils.getInstance().hideProgress()
-                ProgressDialogUtils.getInstance().showProgress(requireContext(), false)
-            } else {
-                ProgressDialogUtils.getInstance().hideProgress()
-            }
+        viewModel.responseLoyalty.observe(viewLifecycleOwner){
+            binding.tvAvailablePointsWeUse.text="User can use ${it.data?.maxRedeem} Points as KWD ${it.data?.pointValue}"
         }
+
         viewModel.error.observe(viewLifecycleOwner) {
             ErrorUtil.showError(requireContext(), it)
         }
@@ -289,11 +452,12 @@ class CartFragment : Fragment() {
 
     }
 
-    private fun hitCategoryApi(type: String, search: String) {
+    private fun hitCategoryApi(type: String) {
         if (NetworkUtil.isConnectionAvailable(requireContext())) {
-            viewModel.groupByCategory(
-                addons = type,
-                accesstoken = SharedPreference.get(requireContext()).accessToken,
+            viewModel.httpCategoryByType(
+
+                accessToken = SharedPreference.get(requireContext()).accessToken,
+                categiryId = type
             )
         } else {
             checkInternet()
@@ -306,31 +470,25 @@ class CartFragment : Fragment() {
             if (!data?.getStringExtra("data").isNullOrEmpty()) {
                 binding.tvMessage.isVisible = true
                 binding.tvFromName.isVisible = true
-                binding.tvMessage.text = data?.getStringExtra("message")
-                binding.tvToName.text = data?.getStringExtra("to")
-                binding.tvFromName.text = data?.getStringExtra("from")
+                binding.tvMessage.text ="Message: "+ data?.getStringExtra("message")
+                binding.tvToName.text ="To: "+ data?.getStringExtra("to")
+                binding.tvFromName.text ="From: "+ data?.getStringExtra("from")
             }
 
         }
         if (requestCode == 111) {
             if (!data?.getStringExtra("promocode").isNullOrEmpty()) {
-                promocode = data?.getStringExtra("promocode").toString()
+                promocode = data?.getStringExtra("promocodeName").toString()
                 binding.tvPromocode.text = data?.getStringExtra("promocode")
-                binding.Discount.text = data?.getStringExtra("promocodeName")
+
                 binding.tvApply.text = "Clear"
-                //binding.clDateTime.isVisible = true
-                //binding.btnAddDateTime.isVisible = false
+                viewModel.httpCalculateDeliveryCharge(SharedPreference.get(requireContext()).accessToken,
+                    RequestCalculateCharge(addressId,true,data?.getStringExtra("promocodeName").toString())
+                )
+
             }
         }
-        if (requestCode == 110) {
-            if (!data?.getStringExtra("address").isNullOrEmpty()) {
-                binding.tvUserDetails.text =
-                    data?.getStringExtra("address") + "\n" + data?.getStringExtra("phone")
-                binding.tvUserName.text = data?.getStringExtra("name")
-                binding.clUserAddress.isVisible = true
-                binding.btnAddRecipientDetails.isVisible = false
-            }
-        }
+
     }
 
     @RequiresApi(Build.VERSION_CODES.O)
@@ -341,18 +499,18 @@ class CartFragment : Fragment() {
         var timeSlot = ""
         //var timeSlotList= listOf("10:00 AM - 11:00 AM","11:00 AM - 12:00 PM","12:00 PM - 01:00 PM","01:00 PM - 02:00 PM","02:00 PM - 03:00 PM","03:00 PM - 04:00 PM","04:00 PM - 05:00 PM","05:00 PM - 06:00 PM","06:00 PM - 07:00 PM","07:00 PM - 08:00 PM","08:00 PM - 09:00 PM","09:00 PM - 10:00 PM")
         var timeSlotList = listOf(
-            "10 AM - 11 AM",
-            "11 AM - 12 PM",
-            "12 PM - 01 PM",
-            "01 PM - 02 PM",
-            "02 PM - 03 PM",
-            "03 PM - 04 PM",
-            "04 PM - 05 PM",
-            "05 PM - 06 PM",
-            "06 PM - 07 PM",
-            "07 PM - 08 PM",
-            "08 PM - 09 PM",
-            "09 PM - 10 PM"
+            "10:00 AM-11:00 AM",
+            "11:00 AM-12:00 PM",
+            "12:00 PM-01:00 PM",
+            "01:00 PM-02:00 PM",
+            "02:00 PM-03:00 PM",
+            "03:00 PM-04:00 PM",
+            "04:00 PM-05:00 PM",
+            "05:00 PM-06:00 PM",
+            "06:00 PM-07:00 PM",
+            "07:00 PM-08:00 PM",
+            "08:00 PM-09:00 PM",
+            "09:00 PM-10:00 PM"
         )
         dialog = BottomSheetDialog(requireContext(), R.style.AppBottomSheetDialogTheme)
         bindingBottomDate = BottomCalenderBinding.inflate(LayoutInflater.from(requireContext()))
@@ -370,11 +528,16 @@ class CartFragment : Fragment() {
         }
         customCalender()
         bindingBottomDate.btnConfirm.setOnClickListener {
+        if (!selectedDates.isNullOrEmpty()) {
             binding.clDateTime.isVisible = true
             binding.btnAddDateTime.isVisible = false
             binding.DeliveryDateTime.text =
                 selectedDates[0].toString().toFormattedDate() + " | " + timeSlot
             dialog?.dismiss()
+        }
+            else{
+                showToast("Please select Date")
+        }
 
 
         }
@@ -383,6 +546,16 @@ class CartFragment : Fragment() {
             TimeSlotAdapter(requireContext(), timeSlotList, object : OnClickListener {
                 override fun onClick(position: Int, where: String, item: Int) {
                     timeSlot = where
+                }
+
+                override fun changeQty(
+                    position: Int,
+                    where: String,
+                    item: Int,
+                    data: GetAllCartAItemResponse.Data?,
+                    cartId: String?
+                ) {
+
                 }
 
             })
@@ -485,12 +658,13 @@ class CartFragment : Fragment() {
                 //textView.setTextColor(Color.parseColor("#00B19A"))
                 textView.background = null
                 textView.isClickable = true // Allow clicks on today's date if selectable
-            } else if (date.dayOfWeek == DayOfWeek.SUNDAY) {
+            }
+           /* else if (date.dayOfWeek == DayOfWeek.SUNDAY) {
                 // Gray out Fridays if they should not be selectable
                 textView.setTextColorRes(R.color.red)
                 textView.background = null
                 textView.isClickable = false // Prevent clicks on Fridays
-            } else {
+            }*/ else {
                 // Normal selectable date style
                 textView.setTextColor(Color.parseColor("#042437"))
                 textView.background = null
@@ -542,6 +716,21 @@ class CartFragment : Fragment() {
 
     private fun getDirectionURL(): String {
         return "https://maps.googleapis.com/maps/api/directions/json?origin=${DestinationLatLng.currentLat},${DestinationLatLng.currentLng}&destination=${DestinationLatLng.DestinationLat},${DestinationLatLng.DestinationLng}&key=AIzaSyA4L_dBeJDWuqtBT9ZOOUhjigbh6Lxi43s"
+    }
+
+    private fun validation():Boolean{
+        if (addressId.isNullOrEmpty()){
+            showToast("Please Select Addrress")
+            return false
+        }
+
+        else if ( binding.DeliveryDateTime.text.isNullOrEmpty()){
+            showToast("Please select delivery date & time")
+            return false
+        }
+        else{
+            return true
+        }
     }
 
 }

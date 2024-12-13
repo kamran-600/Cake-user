@@ -14,13 +14,14 @@ data class ProductByIDResponse(
         @SerializedName("product")
         val product: Product?,
         @SerializedName("suggestions")
-        val suggestions: ArrayList<Suggestion?>?
+        val suggestions: ArrayList<Suggestion>?,
+        val suggestedProducts: ArrayList<Suggestion>?
     ) {
         data class Product(
             @SerializedName("availableQuantity")
             val availableQuantity: Int?,
             @SerializedName("averageRating")
-            val averageRating: Float?,
+            val averageRating: String?,
             @SerializedName("category")
             val category: Category?,
             @SerializedName("createdAt")
@@ -34,7 +35,7 @@ data class ProductByIDResponse(
             @SerializedName("_id")
             val id: String?,
             @SerializedName("images")
-            val images: List<String?>?,
+            val images: ArrayList<String>?,
             @SerializedName("inStock")
             val inStock: Boolean?,
             @SerializedName("price")
@@ -112,7 +113,7 @@ data class ProductByIDResponse(
             @SerializedName("availableQuantity")
             val availableQuantity: Int?,
             @SerializedName("averageRating")
-            val averageRating: Float?,
+            val averageRating: String?,
             @SerializedName("category")
             val category: String?,
             @SerializedName("createdAt")

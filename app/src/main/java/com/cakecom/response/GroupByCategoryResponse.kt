@@ -21,7 +21,7 @@ data class GroupByCategoryResponse(
     ) {
         data class Product(
             @SerializedName("averageRating")
-            val averageRating: Float?,
+            val averageRating: String?,
             @SerializedName("descriptionAr")
             val descriptionAr: String?,
             @SerializedName("descriptionEn")
