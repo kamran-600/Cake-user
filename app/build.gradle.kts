@@ -2,7 +2,7 @@ plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.jetbrains.kotlin.android)
 }
-
+//skey   sk_test_RkOry9HxQBCKXpPheTZF1UbE
 android {
     namespace = "com.cakecom"
     compileSdk = 34
@@ -87,9 +87,14 @@ dependencies {
     runtimeOnly("com.intuit.sdp:sdp-android:1.1.1")
     runtimeOnly("com.intuit.ssp:ssp-android:1.1.1")
 
+    implementation("androidx.navigation:navigation-fragment-ktx:2.7.3")
+    implementation("androidx.navigation:navigation-ui-ktx:2.7.7")
+    implementation("com.github.Tap-Payments:goSellSDK-AndroidX:3.19.24")
+
     //Custom Calender
     implementation("com.kizitonwose.calendar:view:2.6.0")
 
     //TAP Pay
     implementation ("com.github.Tap-Payments:goSellSDK-AndroidX:3.19.24")
+
 }

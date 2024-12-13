@@ -147,14 +147,24 @@ class SharedMapFragment(context: Context? = null) : Fragment() {
             }
         }
     }
-
-    private fun drawRoute(currentLatLng: LatLng, destinationLatLng: LatLng) {
-        val polylineOptions = PolylineOptions()
+    var polylineOptions :PolylineOptions?=null
+     fun drawRoute(currentLatLng: LatLng, destinationLatLng: LatLng) {
+         polylineOptions = PolylineOptions()
             .add(currentLatLng)
             .add(destinationLatLng)
             .color(Color.BLUE)
             .width(8f)
-        googleMap.addPolyline(polylineOptions)
+        googleMap.addPolyline(polylineOptions!!)
+    }
+    fun removePoly(currentLatLng:LatLng){
+        googleMap.clear()
+        googleMap.addMarker(
+            MarkerOptions().position(currentLatLng).title("Your Location")
+        )
+        // Add destination marker
+        googleMap.addMarker(
+            MarkerOptions().position(destinationLatLng).title("Bakery's location")
+        )
     }
 
     override fun onRequestPermissionsResult(

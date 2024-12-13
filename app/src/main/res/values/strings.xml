@@ -13,6 +13,21 @@
     <string name="_0_0_kwd"><strike>0.0 KWD</strike></string>
     <string name="delivery_date_time"><![CDATA[Delivery Date & Time]]></string>
     <string name="select_from_the_saved_address"><u>Select From the Saved Address</u></string>
+    <string name="profile">Profile</string>
+    <string name="if_your_cart_is_empty_show_this_place_holder_there_is_nothing_in_your_cart_let_s_add_some_items">If your cart is empty show this place holder There is nothing in your cart, Let\'s add some items.</string>
+    <string name="customize">Customize</string>
+    <string name="more_option">More options</string>
+    <string name="add_to_cart">Add To Cart</string>
+    <string name="description">Description</string>
+    <string name="order_placed_we_re_on_it">Order Placed ! We\'re on it.</string>
+    <string name="thanks_for_your_order">Thanks for your order</string>
+    <string name="order_id">Order Id -</string>
+    <string name="delivery_date_amp_time"><![CDATA[Delivery Date & Time]]></string>
+    <string name="recipient_details">Recipient Details</string>
+    <string name="card_message">Card Message</string>
+    <string name="items">Items</string>
+    <string name="payment_details">Payment Details</string>
+    <string name="total_amount">Total Amount</string>
 
 
 </resources>

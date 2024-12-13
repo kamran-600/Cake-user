@@ -4,6 +4,7 @@ import android.content.Intent
 import android.os.Bundle
 import androidx.lifecycle.ViewModelProvider
 import com.cakecom.databinding.ActivityPromocodeBinding
+import com.cakecom.response.GetAllCartAItemResponse
 import com.cakecom.ui.adapters.OnClickListener
 import com.cakecom.ui.adapters.PromoCodeListAdapter
 import com.cakecom.viewModels.CartViewModel
@@ -42,6 +43,16 @@ class PromocodeActivity : BaseActivity() {
                     intent.putExtra("promocodeName", it.data?.get(position)?._id)
                     setResult(111, intent)
                     finish()
+                }
+
+                override fun changeQty(
+                    position: Int,
+                    where: String,
+                    item: Int,
+                    data: GetAllCartAItemResponse.Data?,
+                    cartId: String?
+                ) {
+
                 }
             })
         }

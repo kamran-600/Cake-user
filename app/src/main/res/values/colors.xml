@@ -9,6 +9,7 @@
     <color name="status_bar_color">#FDF2F2</color>
     <color name="status_bar_color_dark">#000000</color>
     <color name="selection_color">#00B19A</color>
+    <color name="textColor">#1A1D26</color>
     <color name="inactive_text_color">#BEBEBE</color>
     <color name="selected_text_color">#00B19A</color>
 </resources>
