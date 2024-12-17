@@ -414,9 +414,9 @@ class PaymentMethodActivity : BaseActivity() , SessionDelegate {
         bindingBottomDate.txtOrderId.text=data.orderId.toString()
         bindingBottomDate.txtDateTime.text=data.deliveryDate.toString()
         bindingBottomDate.userName.text=data.address?.recipientName.toString()
-        bindingBottomDate.to.text="To :"+data.cardMessage?.to.toString()
-        bindingBottomDate.from.text="From :"+data.cardMessage?.from.toString()
-        bindingBottomDate.msg.text="Message :"+data.cardMessage?.additionalMessage.toString()
+        bindingBottomDate.to.text=data.cardMessage?.to.toString()
+        bindingBottomDate.from.text=data.cardMessage?.from.toString()
+        bindingBottomDate.msg.text=data.cardMessage?.additionalMessage.toString()
         bindingBottomDate.txtTotalAmount.text="KWD "+data.price.toString()
 
         bindingBottomDate.address.text=data.address?.houseNo+","+data.address?.area+","+data.address?.street

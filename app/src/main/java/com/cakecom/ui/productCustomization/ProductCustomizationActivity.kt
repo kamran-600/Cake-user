@@ -403,7 +403,7 @@ class ProductCustomizationActivity : AppCompatActivity(), View.OnClickListener {
                                     toppings = toppingListString,
                                     writeOnCake = binding.etWriteOnTheCake.text.toString().trim(),
                                     quantity = quantity
-                                ), id = null
+                                ), id = updateItemId
                             )
                         } else
                             mViewModel.addToCart(
