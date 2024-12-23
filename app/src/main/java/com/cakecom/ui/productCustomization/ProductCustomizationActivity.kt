@@ -68,10 +68,7 @@ class ProductCustomizationActivity : AppCompatActivity(), View.OnClickListener {
     private var toppingAdapter: ToppingAdapter? = null
     private var toppingCategoryAdapter: ToppingCategoryAdapter? = null
 
-    private var selectedShapeId = ""
-    private var selectedFlavourId = ""
-    private var selectedColorId = ""
-    private var selectedToppingId = ""
+
     private var productId = ""
 
     private var totalPrice = ""
@@ -83,7 +80,12 @@ class ProductCustomizationActivity : AppCompatActivity(), View.OnClickListener {
 
     private lateinit var permissionLauncher: ActivityResultLauncher<String>
     private lateinit var imagePickerLauncher: ActivityResultLauncher<Intent>
-
+    companion object{
+        private var selectedShapeId = ""
+        private var selectedFlavourId = ""
+        private var selectedColorId = ""
+        private var selectedToppingId = ""
+    }
     @RequiresApi(Build.VERSION_CODES.R)
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -100,7 +102,19 @@ class ProductCustomizationActivity : AppCompatActivity(), View.OnClickListener {
         initControl()
         observer()
     }
-
+    override fun onSaveInstanceState(outState: Bundle) {
+        super.onSaveInstanceState(outState)
+        outState.putString("selectedShapeId", selectedShapeId)
+        outState.putString("selectedColorId", selectedColorId)
+        outState.putString("selectedFlavourId", selectedFlavourId)
+    }
+    override fun onRestoreInstanceState(savedInstanceState: Bundle) {
+        super.onRestoreInstanceState(savedInstanceState)
+        selectedShapeId = savedInstanceState.getString("selectedShapeId").toString()
+        selectedColorId = savedInstanceState.getString("selectedColorId").toString()
+        selectedFlavourId = savedInstanceState.getString("selectedFlavourId").toString()
+        // Use the saved imagePath to display the image
+    }
     @SuppressLint("SetTextI18n")
     private fun initViews() {
         mViewModel = ViewModelProvider(this)[ProductViewModel::class.java]

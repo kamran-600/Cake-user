@@ -107,7 +107,7 @@
             android:background="@drawable/bg_outline_grey"
             android:fontFamily="@font/nunitosanssemibold"
             android:gravity="start"
-            android:hint="Additional Direction (Optional)"
+            android:hint="Additional Message (Optional)"
             android:padding="16dp"
             android:textColor="@color/black"
             android:textSize="12sp"

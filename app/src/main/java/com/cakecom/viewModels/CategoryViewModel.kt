@@ -97,8 +97,8 @@ class CategoryViewModel : BaseViewModel() {
     }
 
     //filter
-    fun filter(accesstoken: String, id: String, sortBy: String, order: String) {
-        disposable = api.filter(accesstoken = accesstoken, id = id, sortBy = sortBy, order = order)
+    fun filter(accesstoken: String, id: String, sortBy: String, order: String,subId:String) {
+        disposable = api.filter(accesstoken = accesstoken, id = id, sortBy = sortBy, order = order, subcategory = subId)
             .subscribeOn(Schedulers.io())
             .observeOn(AndroidSchedulers.mainThread())
             .doOnSubscribe {

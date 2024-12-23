@@ -412,7 +412,7 @@ class PaymentMethodActivity : BaseActivity() , SessionDelegate {
         dialog?.behavior?.state = BottomSheetBehavior.STATE_EXPANDED
         dialog?.setCanceledOnTouchOutside(false)
         bindingBottomDate.txtOrderId.text=data.orderId.toString()
-        bindingBottomDate.txtDateTime.text=data.deliveryDate.toString()
+        bindingBottomDate.txtDateTime.text=data.deliveryDate.toString()+" | ${data.timeSlot.toString()}"
         bindingBottomDate.userName.text=data.address?.recipientName.toString()
         bindingBottomDate.to.text=data.cardMessage?.to.toString()
         bindingBottomDate.from.text=data.cardMessage?.from.toString()

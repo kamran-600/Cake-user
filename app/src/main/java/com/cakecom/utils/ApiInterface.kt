@@ -131,8 +131,9 @@ interface ApiInterface {
     fun filter(
         @Header("accesstoken") accesstoken: String,
         @Path("id") id: String,
-        @Query("sortBy") sortBy: String,
-        @Query("order") order: String
+        @Query("subcategory") subcategory: String,
+        @Query("sortBy") sortBy: String?,
+        @Query("order") order: String?
     ): Observable<ProductBySubCategory>
 
     @GET(ConstantsUtil.getToppingCategories)

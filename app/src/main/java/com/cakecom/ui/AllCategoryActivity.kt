@@ -11,6 +11,7 @@ import com.cakecom.R
 import com.cakecom.databinding.ActivityAllCatgoryBinding
 import com.cakecom.ui.adapters.NameCategoryAdapter
 import com.cakecom.ui.adapters.SubCategoryProductAdapter
+import com.cakecom.ui.productCustomization.FlowerDetailActivity
 import com.cakecom.ui.productCustomization.ProductCustomizationActivity
 import com.cakecom.utils.SharedPreference
 import com.cakecom.utils.checkInternet
@@ -78,12 +79,27 @@ class AllCategoryActivity : BaseActivity(), View.OnClickListener {
                             }
 
                             override fun onClickProduct(position: Int, productId: String) {
-                                startActivity(
-                                    Intent(
-                                        this@AllCategoryActivity,
-                                        ProductCustomizationActivity::class.java
-                                    ).putExtra("productId", productId)
-                                )
+                                if (intent.hasExtra("type")){
+                                    if (intent.getStringExtra("type").toString()=="cake"){
+                                        startActivity(
+                                            Intent(
+                                                this@AllCategoryActivity,
+                                                ProductCustomizationActivity::class.java
+                                            ).putExtra("productId", productId)
+                                        )
+
+                                    }
+                                    else{
+                                        startActivity(
+                                            Intent(
+                                                this@AllCategoryActivity,
+                                                FlowerDetailActivity::class.java
+                                            ).apply {
+                                                putExtra("productId", productId)
+                                            })
+
+                                    }
+                                }
                             }
                         }
                     )
@@ -167,11 +183,11 @@ class AllCategoryActivity : BaseActivity(), View.OnClickListener {
             }
 
             R.id.PriceHighToLow -> {
-                hitFilterApi("price", "desc")
+                hitFilterApi("discount", "desc")
             }
 
             R.id.PriceLowToHigh -> {
-                hitFilterApi("price", "asc")
+                hitFilterApi("discount", "asc")
             }
 
             R.id.RatingHighToLow -> {
@@ -197,6 +213,7 @@ class AllCategoryActivity : BaseActivity(), View.OnClickListener {
             viewModel.filter(
                 accesstoken = SharedPreference.get(this).accessToken,
                 id = intent.getStringExtra("idForSubCategory") ?: "",
+                subId = idForSubCategory.toString(),
                 sortBy = sortBy,
                 order = order
             )

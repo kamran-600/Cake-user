@@ -38,6 +38,9 @@ class FlowerDetailActivity : AppCompatActivity() {
         binding.btnBack.setOnClickListener {
             finish()
         }
+        binding.fav.setOnClickListener {
+            model.makefavouriteUnfavourite(SharedPreference.get(this).accessToken,intent.getStringExtra("productId").toString())
+        }
         model.getById(SharedPreference.get(this).accessToken,intent.getStringExtra("productId").toString())
         binding.addBtn.setOnClickListener {
             model.addToCart(
@@ -65,6 +68,12 @@ class FlowerDetailActivity : AppCompatActivity() {
         model.getById.observe(this) {
             if (!it.data?.product?.images.isNullOrEmpty()) {
                 Glide.with(this).load(it.data?.product?.images?.get(0)).into(binding.img)
+            }
+            if (it.data?.product?.wishlisted==true){
+                binding.fav.setImageResource(R.drawable.un_fav)
+            }
+            else{
+                binding.fav.setImageResource(R.drawable.fav)
             }
             binding.rvFlower.adapter=FlowerImagesAdapter(it.data?.product?.images?: arrayListOf(),this)
             binding.name.text=it.data?.product?.titleEn.toString()
@@ -96,6 +105,9 @@ class FlowerDetailActivity : AppCompatActivity() {
             })
             binding.desContent.text=it.data?.product?.descriptionEn.toString()
 
+        }
+        model.makeFavouriteResponse.observe(this){
+            model.getById(SharedPreference.get(this@FlowerDetailActivity).accessToken,intent.getStringExtra("productId").toString())
         }
         model.addToCartResponse.observe(this){
             showToast("Item Added")

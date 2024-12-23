@@ -78,7 +78,7 @@ class HomeFragment : Fragment(), View.OnClickListener {
     private lateinit var fusedLocationClient: FusedLocationProviderClient
     private val locationPermissionCode = 1000
     private var searchJob: Job? = null
-    private var type = "cake"
+    private var types = "cake"
     private lateinit var locationManager: LocationManager
     private lateinit var locationRequest: LocationRequest
     private lateinit var locationCallback: LocationCallback
@@ -166,17 +166,23 @@ class HomeFragment : Fragment(), View.OnClickListener {
                     delay(200) // Wait for 2 seconds
                     s?.let {
                         if (it.isNotEmpty()) {
-                            hitCategoryApi(type, it.toString())
+                            hitCategoryApi(types, it.toString())
                         } else {
-                            hitCategoryApi(type, "")
+                            hitCategoryApi(types, "")
                         }
                     }
                 }
             }
 
-            override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {}
+            override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {
 
-            override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {}
+            }
+
+            override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {
+                if (s.toString().startsWith(" ")){
+                    binding.etvSearch.setText("")
+                }
+            }
         })
 
         // Check for location permission
@@ -194,7 +200,7 @@ class HomeFragment : Fragment(), View.OnClickListener {
             )
         }
 
-        hitCategoryApi(type, "")
+        hitCategoryApi(types, "")
 
     }
 
@@ -226,15 +232,15 @@ class HomeFragment : Fragment(), View.OnClickListener {
             }
 
             R.id.ivCake -> {
-                type = "cake"
-                hitCategoryApi(type, "")
+                types = "cake"
+                hitCategoryApi(types, "")
                 binding.viewFlower.setBackgroundResource(R.drawable.dark_bg)
                 binding.viewCake.setBackgroundResource(R.drawable.bg_outline_red)
             }
 
             R.id.ivFlower -> {
-                type = "flower"
-                hitCategoryApi(type, "")
+                types = "flower"
+                hitCategoryApi(types, "")
                 binding.viewFlower.setBackgroundResource(R.drawable.bg_outline_red)
                 binding.viewCake.setBackgroundResource(R.drawable.dark_bg)
             }
@@ -269,11 +275,12 @@ class HomeFragment : Fragment(), View.OnClickListener {
                             ).apply {
                                 putExtra("idForSubCategory", categoryGroupList[position]?.categoryId)
                                 putExtra("categoryName", categoryGroupList[position]?.categoryNameEn)
+                                putExtra("type",types.toString())
                             })
                     }
 
                     override fun selectProduct(productId: String) {
-                        if (type == "cake") {
+                        if (types == "cake") {
                             startActivity(
                                 Intent(
                                     requireContext(),
@@ -312,6 +319,7 @@ class HomeFragment : Fragment(), View.OnClickListener {
                         ).apply {
                             putExtra("idForSubCategory", data.category?._id.toString())
                             putExtra("categoryName", data.category?.nameEn)
+                            putExtra("type",types.toString())
                         })
                 }
 

@@ -5,6 +5,7 @@ import com.cakecom.response.AddToCartRequest
 import com.cakecom.response.AddToCartResponse
 import com.cakecom.response.ColourResponse
 import com.cakecom.response.CombinationImageResponse
+import com.cakecom.response.FavouriteResponse
 import com.cakecom.response.FlavoursResponse
 import com.cakecom.response.ProductByIDResponse
 import com.cakecom.response.ShapesResponse
@@ -66,6 +67,24 @@ class ProductViewModel : BaseViewModel() {
                     error.value = it
                 })
     }
+    val makeFavouriteResponse = MutableLiveData<FavouriteResponse>()
+    fun makefavouriteUnfavourite(accesstoken: String, id: String) {
+        disposable = api.makefavouriteUnfavourite(accesstoken = accesstoken, id = id)
+            .subscribeOn(Schedulers.io())
+            .observeOn(AndroidSchedulers.mainThread())
+            .doOnSubscribe {
+                progress.value = true
+            }.doOnTerminate {
+                progress.value = false
+            }
+            .subscribe({
+                makeFavouriteResponse.value = it
+            },
+                {
+                    error.value = it
+                })
+    }
+
 
     val getFlavours = MutableLiveData<FlavoursResponse>()
 
