@@ -3,6 +3,7 @@ package com.cakecom.ui
 import android.content.Intent
 import android.os.Bundle
 import android.os.CountDownTimer
+import android.util.Log
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
@@ -17,6 +18,8 @@ import com.cakecom.utils.checkInternet
 import com.cakecom.utils.showToast
 import com.cakecom.utils.statusBarTransparent
 import com.cakecom.viewModels.LoginViewModel
+import com.google.android.gms.tasks.OnCompleteListener
+import com.google.firebase.messaging.FirebaseMessaging
 import com.google.gson.Gson
 import com.user.busbooking.utils.ErrorUtil
 import com.user.chor.utils.NetworkUtil
@@ -39,6 +42,7 @@ class OtpActivity : BaseActivity() {
         initControl()
         startTimer()
         observer()
+        registerDeviceForToken()
 
 
 
@@ -136,7 +140,11 @@ class OtpActivity : BaseActivity() {
 
     private fun hitOtpApi() {
         if (NetworkUtil.isConnectionAvailable(this)){
-            viewModel.otpAPI(request = OtpResquest(otp = binding.pinview.text.toString().toInt()), accesstoken = accessToken?:"")
+            viewModel.otpAPI(request = OtpResquest(
+                otp = binding.pinview.text.toString().toInt(),
+                deviceToken = sharedPreference.deviceToken,
+                deviceType = 1
+            ), accesstoken = accessToken?:"")
 
         }else{
             checkInternet()
@@ -190,5 +198,33 @@ class OtpActivity : BaseActivity() {
 
         }
     }
+
+    private fun registerDeviceForToken() {
+        val thread = object : Thread() {
+            override fun run() {
+                try {
+                    FirebaseMessaging.getInstance().token
+                        .addOnCompleteListener(OnCompleteListener { firebaseToken ->
+                            if (firebaseToken == null) {
+                                return@OnCompleteListener
+                            }
+
+                            // Get new Instance ID token
+                            sharedPreference.deviceToken = firebaseToken.result
+                            Log.d("token", "observer: token - ${firebaseToken.result}")
+
+                        })
+
+
+                } catch (e1: Exception) {
+                    e1.printStackTrace()
+                }
+
+                super.run()
+            }
+        }
+        thread.start()
+    }
+
 
 }

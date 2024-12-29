@@ -1,5 +1,6 @@
 import com.cakecom.request.LoginRequest
 import com.cakecom.request.OtpResquest
+import com.cakecom.request.ReadNotificationRequest
 import com.cakecom.request.completeProfileRequest
 import com.cakecom.response.AddToCartRequest
 import com.cakecom.response.AddToCartResponse
@@ -17,9 +18,12 @@ import com.cakecom.response.GetAllCartAItemResponse
 import com.cakecom.response.GetPromoCodeList
 import com.cakecom.response.LoginResponse
 import com.cakecom.response.MessageModel
+import com.cakecom.response.NotificationCountResponse
+import com.cakecom.response.NotificationListRespone
 import com.cakecom.response.OtpResponse
 import com.cakecom.response.ProductByIDResponse
 import com.cakecom.response.ProductBySubCategory
+import com.cakecom.response.ReadNotificationResponse
 import com.cakecom.response.RequestCalculateCharge
 import com.cakecom.response.RequestDeliveryCharge
 import com.cakecom.response.RequestPlaceOrder
@@ -57,19 +61,19 @@ interface ApiInterface {
 
     @POST(ConstantsUtil.login)
     fun login(
-        @Body request: LoginRequest
+        @Body request: LoginRequest,
     ): Observable<LoginResponse>
 
     @POST(ConstantsUtil.otp)
     fun otp(
         @Header("accesstoken") accesstoken: String,
-        @Body request: OtpResquest
+        @Body request: OtpResquest,
     ): Observable<OtpResponse>
 
     @POST(ConstantsUtil.completeProfile)
     fun completeProfile(
         @Header("accesstoken") accesstoken: String,
-        @Body request: completeProfileRequest
+        @Body request: completeProfileRequest,
     ): Observable<completeProfileResponse>
 
     @GET(ConstantsUtil.resendOtp)
@@ -81,39 +85,39 @@ interface ApiInterface {
     @POST(ConstantsUtil.uploadUser)
     fun uploadFileApi(
         @Header("accesstoken") accessToken: String,
-        @Part images: MultipartBody.Part?
+        @Part images: MultipartBody.Part?,
     ): Observable<UploadFileResponse>
 
     @GET(ConstantsUtil.groupByCategory)
     fun groupByCategory(
         @Header("accesstoken") accesstoken: String,
         @Query("type") type: String,
-        @Query("search") search: String
+        @Query("search") search: String,
     ): Observable<ResponseGroupByCategory>
 
     @GET(ConstantsUtil.groupByCategory)
     fun groupByCategory(
         @Header("accesstoken") accesstoken: String,
-        @Query("type") addons: String
+        @Query("type") addons: String,
     ): Observable<ResponseGroupByCategory>
 
     @GET(ConstantsUtil.getSubCategoryByCategory)
     fun getSubCategoryByCategory(
         @Header("accesstoken") accesstoken: String,
-        @Path("id") id: String
+        @Path("id") id: String,
     ): Observable<getSubCategoryByCategoryResponse>
 
     @GET(ConstantsUtil.getProductBySubCategory)
     fun getProductBySubCategory(
         @Header("accesstoken") accesstoken: String,
         @Path("id") id: String,
-        @Query("subcategory") subcategory: String
+        @Query("subcategory") subcategory: String,
     ): Observable<ProductBySubCategory>
 
     @GET(ConstantsUtil.getById)
     fun getById(
         @Header("accesstoken") accesstoken: String,
-        @Path("id") id: String
+        @Path("id") id: String,
     ): Observable<ProductByIDResponse>
 
     @POST(ConstantsUtil.favourite)
@@ -133,33 +137,33 @@ interface ApiInterface {
         @Path("id") id: String,
         @Query("subcategory") subcategory: String,
         @Query("sortBy") sortBy: String?,
-        @Query("order") order: String?
+        @Query("order") order: String?,
     ): Observable<ProductBySubCategory>
 
     @GET(ConstantsUtil.getToppingCategories)
     fun getToppingCategories(
-        @Header("accesstoken") accessToken: String
+        @Header("accesstoken") accessToken: String,
     ): Observable<ToppingsCategoryResponse>
 
     @GET(ConstantsUtil.getToppings)
     fun getToppings(
         @Header("accesstoken") accessToken: String,
-        @Query("categoryId") categoryId: String
+        @Query("categoryId") categoryId: String,
     ): Observable<ToppingsResponse>
 
     @GET(ConstantsUtil.getFlavours)
     fun getFlavours(
-        @Header("accesstoken") accessToken: String
+        @Header("accesstoken") accessToken: String,
     ): Observable<FlavoursResponse>
 
     @GET(ConstantsUtil.getColors)
     fun getColors(
-        @Header("accesstoken") accessToken: String
+        @Header("accesstoken") accessToken: String,
     ): Observable<ColourResponse>
 
     @GET(ConstantsUtil.getShapes)
     fun getShapes(
-        @Header("accesstoken") accessToken: String
+        @Header("accesstoken") accessToken: String,
     ): Observable<ShapesResponse>
 
     @GET(ConstantsUtil.combinationImage)
@@ -168,77 +172,96 @@ interface ApiInterface {
         @Query("shape") shape: String,
         @Query("flavour") flavour: String,
         @Query("colour") colour: String,
-        @Query("toppings") toppings: String
+        @Query("toppings") toppings: String,
     ): Observable<CombinationImageResponse>
 
     @POST(ConstantsUtil.createAddress)
     fun createAddress(
         @Header("accesstoken") accessToken: String,
-        @Body request: CreateAddressRequest
+        @Body request: CreateAddressRequest,
     ): Observable<CreateAddressResponse>
 
     @PATCH()
     fun updateAddress(
         @Url url: String,
         @Header("accesstoken") accessToken: String,
-        @Body request: CreateAddressRequest
+        @Body request: CreateAddressRequest,
     ): Observable<CreateAddressResponse>
 
     @GET(ConstantsUtil.getAllAddress)
     fun getAllAddress(
-        @Header("accesstoken") accessToken: String
+        @Header("accesstoken") accessToken: String,
     ): Observable<GetAllAddressResponse>
 
     @GET()
     fun getAddressById(
         @Url url: String,
-        @Header("accesstoken") accessToken: String
+        @Header("accesstoken") accessToken: String,
     ): Observable<GetAddressByIdResponse>
 
     @DELETE()
     fun deleteToCartID(
         @Url url: String,
-        @Header("accesstoken") accessToken: String
+        @Header("accesstoken") accessToken: String,
     ): Observable<DeleteCartItemById>
 
     @GET(ConstantsUtil.getAllCartItems)
     fun getAllCartItems(
-        @Header("accesstoken") accessToken: String
+        @Header("accesstoken") accessToken: String,
     ): Observable<GetAllCartAItemResponse>
 
     @GET(ConstantsUtil.getPromoCode)
     fun getPromoCode(
-        @Header("accesstoken") accessToken: String
+        @Header("accesstoken") accessToken: String,
     ): Observable<GetPromoCodeList>
 
     @GET(ConstantsUtil.offerBanners)
     fun offerBanners(
     ): Observable<BannerResponse>
 
+    @GET(ConstantsUtil.notificationList)
+    fun notificationList(
+        @Header("accesstoken") accessToken: String,
+        ): Observable<NotificationListRespone>
+
+    @GET(ConstantsUtil.notificationCount)
+    fun notificationCount(
+        @Header("accesstoken") accessToken: String,
+        ): Observable<NotificationCountResponse>
+
     @POST(ConstantsUtil.addToCart)
     fun addToCart(
         @Header("accesstoken") accessToken: String,
-        @Body request: AddToCartRequest
+        @Body request: AddToCartRequest,
     ): Observable<AddToCartResponse>
+    @POST(ConstantsUtil.readNotification)
+    fun readNotification(
+        @Header("accesstoken") accesstoken: String,
+        @Body request: ReadNotificationRequest,
+    ): Observable<ReadNotificationResponse>
+
     @POST("api/v1/user/order/deliveryCharges")
     fun getDeliveryCharge(
         @Header("accesstoken") accessToken: String,
-        @Body request: RequestDeliveryCharge
+        @Body request: RequestDeliveryCharge,
     ): Observable<ResponseDeliveryCharge>
+
     @POST("api/v1/user/order/calculateOrderDetails")
     fun calculateDelivery(
         @Header("accesstoken") accessToken: String,
-        @Body request: RequestCalculateCharge
+        @Body request: RequestCalculateCharge,
     ): Observable<ResponseCalculateDelivery>
+
     @GET("api/v1/user/loyaltyPointsCriteria")
     fun getLoyaltyPoints(
         @Header("accesstoken") accessToken: String,
 
-    ): Observable<ResponseLoyalty>
+        ): Observable<ResponseLoyalty>
+
     @POST("api/v1/user/order")
     fun placeOrder(
         @Header("accesstoken") accessToken: String,
-        @Body request: RequestPlaceOrder
+        @Body request: RequestPlaceOrder,
     ): Observable<ResponseOrderPlace>
 
     @GET("api/v1/user/products/categories")
@@ -256,8 +279,8 @@ interface ApiInterface {
     fun updateToCart(
 
         @Header("accesstoken") accessToken: String,
-        @Path("id")id:String?,
-        @Body request: UpdateToCartRequest
+        @Path("id") id: String?,
+        @Body request: UpdateToCartRequest,
     ): Observable<AddToCartResponse>
 
 }

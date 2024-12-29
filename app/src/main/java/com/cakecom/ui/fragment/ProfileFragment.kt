@@ -1,5 +1,6 @@
 package com.cakecom.ui.fragment
 
+import android.content.Intent
 import android.os.Bundle
 import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
@@ -8,6 +9,8 @@ import android.view.ViewGroup
 import com.cakecom.R
 import com.cakecom.databinding.FragmentHomeBinding
 import com.cakecom.databinding.FragmentProfileBinding
+import com.cakecom.ui.LoginActivity
+import com.cakecom.utils.SharedPreference
 
 
 class ProfileFragment : Fragment() {
@@ -36,6 +39,12 @@ class ProfileFragment : Fragment() {
     }
 
     private fun initControl() {
+        binding.logout.setOnClickListener {
+            SharedPreference.instance?.loggedIn=""
+            SharedPreference.instance?.loginIN=""
+            startActivity(Intent(requireContext(), LoginActivity::class.java))
+               requireActivity().finishAffinity()
+        }
 
     }
 

@@ -30,6 +30,9 @@ object ConstantsUtil {
     const val getAllCartItems = "api/v1/user/cart/getAllItems"
     const val getPromoCode = "api/v1/user/promoCode"
     const val offerBanners = "api/v1/user/offerBanners"
+    const val notificationList = "api/v1/user/notification/list"
+    const val notificationCount = "api/v1/user/notification/count"
+    const val readNotification = "api/v1/user/notification/read"
 
     const val PASSWORD_PATTERN =
         "^(?=.*[a-z])(?=.*[A-Z])(?=.*\\d)(?=.*[@\$!%*?&])[A-Za-z\\d@\$!%*?&]{7,15}\$\n"

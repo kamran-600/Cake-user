@@ -2,21 +2,20 @@ package com.cakecom.ui
 
 import android.content.Intent
 import android.os.Bundle
+import android.util.Log
 import android.view.View
-import androidx.activity.enableEdgeToEdge
-import androidx.appcompat.app.AppCompatActivity
-import androidx.core.view.ViewCompat
-import androidx.core.view.WindowInsetsCompat
+
 import androidx.lifecycle.ViewModelProvider
 import com.cakecom.R
 import com.cakecom.databinding.ActivityLoginBinding
 import com.cakecom.request.LoginRequest
-import com.cakecom.utils.SharedPreference
 import com.cakecom.utils.checkInternet
 import com.cakecom.utils.showCustomDialog
 import com.cakecom.utils.showToast
 import com.cakecom.utils.statusBarTransparent
 import com.cakecom.viewModels.LoginViewModel
+import com.google.android.gms.tasks.OnCompleteListener
+import com.google.firebase.messaging.FirebaseMessaging
 import com.user.busbooking.utils.ErrorUtil
 import com.user.chor.utils.NetworkUtil
 import com.user.chor.utils.ProgressDialogUtils
@@ -123,4 +122,8 @@ class LoginActivity : BaseActivity(), View.OnClickListener {
             }
         }
     }
+
+
+
+
 }

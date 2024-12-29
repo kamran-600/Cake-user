@@ -1,7 +1,11 @@
 package com.cakecom.viewModels
 
 import androidx.lifecycle.MutableLiveData
+import com.cakecom.request.ReadNotificationRequest
 import com.cakecom.response.BannerResponse
+import com.cakecom.response.NotificationCountResponse
+import com.cakecom.response.NotificationListRespone
+import com.cakecom.response.ReadNotificationResponse
 import com.cakecom.response.ResponseGroupByCategory
 import com.user.chor.base.BaseViewModel
 import io.reactivex.android.schedulers.AndroidSchedulers
@@ -44,6 +48,62 @@ class HomeViewModel : BaseViewModel() {
             }
             .subscribe({
                 responseOfferBanners.value = it
+            },
+                {
+                    error.value = it
+                })
+    }
+
+    val notificationListRespone = MutableLiveData<NotificationListRespone>()
+    fun notificationListApi(accesstoken:String) {
+        disposable = api.notificationList(accesstoken)
+            .subscribeOn(Schedulers.io())
+            .observeOn(AndroidSchedulers.mainThread())
+            .doOnSubscribe {
+                progress.value = true
+            }.doOnTerminate {
+                progress.value = false
+            }
+            .subscribe({
+                notificationListRespone.value = it
+            },
+                {
+                    error.value = it
+                })
+    }
+
+    val notificationCountResponse = MutableLiveData<NotificationCountResponse>()
+    fun notificationCountApi(accesstoken:String) {
+        disposable = api.notificationCount(accesstoken)
+            .subscribeOn(Schedulers.io())
+            .observeOn(AndroidSchedulers.mainThread())
+            .doOnSubscribe {
+                progress.value = true
+            }.doOnTerminate {
+                progress.value = false
+            }
+            .subscribe({
+                notificationCountResponse.value = it
+            },
+                {
+                    error.value = it
+                })
+    }
+  val readNotificationResponse = MutableLiveData<ReadNotificationResponse>()
+    fun readNotificationApi(accesstoken:String,request:ReadNotificationRequest) {
+        disposable = api.readNotification(
+            accesstoken ,
+            request
+        )
+            .subscribeOn(Schedulers.io())
+            .observeOn(AndroidSchedulers.mainThread())
+            .doOnSubscribe {
+                progress.value = true
+            }.doOnTerminate {
+                progress.value = false
+            }
+            .subscribe({
+                readNotificationResponse.value = it
             },
                 {
                     error.value = it

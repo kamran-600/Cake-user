@@ -1,6 +1,7 @@
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.jetbrains.kotlin.android)
+    id("com.google.gms.google-services")
 }
 //skey   sk_test_RkOry9HxQBCKXpPheTZF1UbE
 android {
@@ -96,5 +97,12 @@ dependencies {
 
     //TAP Pay
     implementation ("com.github.Tap-Payments:goSellSDK-AndroidX:3.19.24")
+    //Notification
+    implementation(platform("com.google.firebase:firebase-bom:33.6.0"))
+    implementation("com.google.firebase:firebase-analytics")
+    implementation ("com.google.firebase:firebase-core:21.1.1")
+    implementation ("com.google.firebase:firebase-messaging-ktx:24.0.3")
+    implementation ("com.google.firebase:firebase-auth-ktx:23.1.0")
+    implementation ("com.google.android.gms:play-services-auth:21.2.0")
 
 }

@@ -41,6 +41,7 @@ import com.cakecom.ui.adapters.CategoryAdapter
 import com.cakecom.ui.adapters.OnClick
 import com.cakecom.ui.adapters.ViewPagerAdapterHomeScreen
 import com.cakecom.ui.adapters.clickBanner
+import com.cakecom.ui.notification.NotificationActivity
 import com.cakecom.ui.productCustomization.FlowerDetailActivity
 import com.cakecom.ui.productCustomization.ProductCustomizationActivity
 import com.cakecom.utils.SharedPreference
@@ -246,13 +247,28 @@ class HomeFragment : Fragment(), View.OnClickListener {
             }
 
             R.id.ivNotification -> {
-                startActivity(Intent(requireContext(), LoginActivity::class.java))
-                requireActivity().finishAffinity()
+                startActivity(Intent(requireContext(), NotificationActivity::class.java))
+
             }
         }
     }
 
     private fun observer() {
+        viewModel.notificationCountResponse.observe(viewLifecycleOwner)
+        {
+            if (it.data?.count!=0) {
+                 binding.tvUnreadNotifications.isVisible = true
+                var count=it?.data?.count
+                if (count != null) {
+                    if (count>=99)
+                        binding.tvUnreadNotifications.text ="99+"
+                }
+                else{
+                    binding.tvUnreadNotifications.text =count
+
+                }
+            } else binding.tvUnreadNotifications.isVisible = false
+        }
         viewModel.responseGroupByCategory.observe(viewLifecycleOwner) {
             if (it.data.isNullOrEmpty()) {
                 binding.nodata.isVisible = true
@@ -467,6 +483,7 @@ class HomeFragment : Fragment(), View.OnClickListener {
 
     override fun onResume() {
         super.onResume()
+        viewModel.notificationCountApi(SharedPreference.instance?.accessToken ?: "")
         checkGpsAndPromptEnable(requireContext())
     }
 

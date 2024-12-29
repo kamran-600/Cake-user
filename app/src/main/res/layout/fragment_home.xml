@@ -81,6 +81,24 @@
                 android:src="@drawable/notification"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintTop_toTopOf="@+id/ivAddToWishList" />
+
+            <androidx.appcompat.widget.AppCompatTextView
+                android:id="@+id/tvUnreadNotifications"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="1dp"
+                android:background="@drawable/corner12_red"
+                android:elevation="1dp"
+                android:fontFamily="@font/nunitosansregular"
+                android:paddingVertical="3dp"
+                android:paddingHorizontal="5dp"
+                android:text="22"
+                android:textColor="@color/white"
+                android:textSize="10sp"
+                android:visibility="gone"
+                app:layout_constraintEnd_toEndOf="@+id/ivNotification"
+                app:layout_constraintTop_toTopOf="@+id/ivNotification" />
+
         </androidx.constraintlayout.widget.ConstraintLayout>
 
         <androidx.appcompat.widget.AppCompatEditText

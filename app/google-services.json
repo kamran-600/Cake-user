@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "158644191993",
+    "project_id": "cakecom-e3f54",
+    "storage_bucket": "cakecom-e3f54.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:158644191993:android:5d3eadd3d300991b70d828",
+        "android_client_info": {
+          "package_name": "com.cakecom"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCfeVX2SsXI9dUqXpmwK-MX3q0b44WxDX8"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

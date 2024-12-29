@@ -7,8 +7,10 @@ interface AppConstants {
             Base URL
         */
         const val BASE_URL_FOR_DEVELOPMENT = "http://3.28.85.13:3000/api/"
+      const val PERSISTABLE_PREFRENCE_NAME = "social_media"
 
-        // Formats
+
+      // Formats
 
       //  const val PASSWORD_PATTERN = "^(?=.*[0-9])(?=.*[a-z])(?=.*[A-Z])(?=.*[\\\\\\/%§\"&“|`´}{°><:.;#')(@_\$\"!?*=^-]).{8,}\$"
         const val PASSWORD_PATTERN = "^(?=.*?[a-zA-Z])(?=.*?[0-9])(?=.*?[#?!@$%^&<>*~:`-]).{8,}$"

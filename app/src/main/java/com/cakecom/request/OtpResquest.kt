@@ -5,5 +5,10 @@ import com.google.gson.annotations.SerializedName
 
 data class OtpResquest(
     @SerializedName("otp")
-    val otp: Int?
+    val otp: Int?,
+    @SerializedName("deviceToken")
+    val deviceToken: String?,
+    @SerializedName("deviceType")
+    val deviceType: Int?,
+
 )
