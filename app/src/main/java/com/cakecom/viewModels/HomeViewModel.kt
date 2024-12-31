@@ -3,9 +3,11 @@ package com.cakecom.viewModels
 import androidx.lifecycle.MutableLiveData
 import com.cakecom.request.ReadNotificationRequest
 import com.cakecom.response.BannerResponse
+import com.cakecom.response.MessageModel
 import com.cakecom.response.NotificationCountResponse
 import com.cakecom.response.NotificationListRespone
 import com.cakecom.response.ReadNotificationResponse
+import com.cakecom.response.ResponseActiveTabs
 import com.cakecom.response.ResponseGroupByCategory
 import com.user.chor.base.BaseViewModel
 import io.reactivex.android.schedulers.AndroidSchedulers
@@ -30,6 +32,23 @@ class HomeViewModel : BaseViewModel() {
             }
             .subscribe({
                 responseGroupByCategory.value = it
+            },
+                {
+                    error.value = it
+                })
+    }
+   var responseActiveTab=MutableLiveData<ResponseActiveTabs>()
+    fun httpGetActiveTab(accesstoken: String) {
+        disposable = api.getActiveTabs(accesstoken)
+            .subscribeOn(Schedulers.io())
+            .observeOn(AndroidSchedulers.mainThread())
+            .doOnSubscribe {
+                progress.value = true
+            }.doOnTerminate {
+                progress.value = false
+            }
+            .subscribe({
+                responseActiveTab.value = it
             },
                 {
                     error.value = it

@@ -5,6 +5,7 @@ import com.cakecom.request.LoginRequest
 import com.cakecom.request.OtpResquest
 import com.cakecom.request.completeProfileRequest
 import com.cakecom.response.LoginResponse
+import com.cakecom.response.MessageModel
 import com.cakecom.response.OtpResponse
 import com.cakecom.response.completeProfileResponse
 import com.cakecom.response.resendOtpResponse
@@ -22,6 +23,7 @@ class LoginViewModel : BaseViewModel() {
     lateinit var disposable: Disposable
     var error = MutableLiveData<Throwable>()
     var progress = MutableLiveData<Boolean>()
+    var responseLogout = MutableLiveData<MessageModel>()
 
     //Signup or login
     val loginResponse = MutableLiveData<LoginResponse>()
@@ -36,6 +38,22 @@ class LoginViewModel : BaseViewModel() {
             }
             .subscribe({
                 loginResponse.value = it
+            },
+                {
+                    error.value = it
+                })
+    }
+    fun httpLogout(accesstoken: String) {
+        disposable = api.logout(accesstoken)
+            .subscribeOn(Schedulers.io())
+            .observeOn(AndroidSchedulers.mainThread())
+            .doOnSubscribe {
+                progress.value = true
+            }.doOnTerminate {
+                progress.value = false
+            }
+            .subscribe({
+                responseLogout.value = it
             },
                 {
                     error.value = it

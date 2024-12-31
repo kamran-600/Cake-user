@@ -27,6 +27,7 @@ import com.cakecom.response.ReadNotificationResponse
 import com.cakecom.response.RequestCalculateCharge
 import com.cakecom.response.RequestDeliveryCharge
 import com.cakecom.response.RequestPlaceOrder
+import com.cakecom.response.ResponseActiveTabs
 import com.cakecom.response.ResponseAddOn
 import com.cakecom.response.ResponseCalculateDelivery
 import com.cakecom.response.ResponseCategoryByType
@@ -277,10 +278,17 @@ interface ApiInterface {
 
     @PATCH("api/v1/user/cart/update/{id}")
     fun updateToCart(
-
         @Header("accesstoken") accessToken: String,
         @Path("id") id: String?,
         @Body request: UpdateToCartRequest,
     ): Observable<AddToCartResponse>
 
+    @POST("api/v1/user/auth/logout")
+    fun logout(
+        @Header("accesstoken") accessToken: String,
+    ):Observable<MessageModel>
+    @GET("api/v1/user/getActiveTabs")
+    fun getActiveTabs(
+        @Header("accesstoken") accessToken: String,
+    ):Observable<ResponseActiveTabs>
 }

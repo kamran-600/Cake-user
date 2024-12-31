@@ -30,6 +30,7 @@ class HomeActivity : AppCompatActivity() {
         initControl()
     }
 
+
     private fun initView() {
         val navHostFragment =
             supportFragmentManager.findFragmentById(R.id.fragmentFontainer) as NavHostFragment

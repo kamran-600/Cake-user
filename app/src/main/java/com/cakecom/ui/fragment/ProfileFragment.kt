@@ -6,14 +6,17 @@ import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import androidx.lifecycle.ViewModelProvider
 import com.cakecom.R
 import com.cakecom.databinding.FragmentHomeBinding
 import com.cakecom.databinding.FragmentProfileBinding
 import com.cakecom.ui.LoginActivity
 import com.cakecom.utils.SharedPreference
+import com.cakecom.viewModels.LoginViewModel
 
 
 class ProfileFragment : Fragment() {
+    lateinit var model:LoginViewModel
     lateinit var binding:FragmentProfileBinding
 
 
@@ -36,19 +39,26 @@ class ProfileFragment : Fragment() {
         super.onViewCreated(view, savedInstanceState)
         initView()
         initControl()
+        observer()
     }
 
     private fun initControl() {
         binding.logout.setOnClickListener {
-            SharedPreference.instance?.loggedIn=""
-            SharedPreference.instance?.loginIN=""
-            startActivity(Intent(requireContext(), LoginActivity::class.java))
-               requireActivity().finishAffinity()
+            model.httpLogout(SharedPreference.get(requireContext()).accessToken)
+
         }
 
     }
+    private fun observer(){
+        model.responseLogout.observe(viewLifecycleOwner){
+            SharedPreference.instance?.loggedIn=""
+            SharedPreference.instance?.loginIN=""
+            startActivity(Intent(requireContext(), LoginActivity::class.java))
+            requireActivity().finishAffinity()
+        }
+    }
 
     private fun initView() {
-
+        model=ViewModelProvider(this)[LoginViewModel::class.java]
     }
 }

@@ -201,12 +201,11 @@ class HomeFragment : Fragment(), View.OnClickListener {
             )
         }
 
-        hitCategoryApi(types, "")
+
 
     }
 
     private fun initControl() {
-        hitCategoryApi("cake","")
         binding.ivCake.setOnClickListener(this)
         binding.ivFlower.setOnClickListener(this)
         binding.ivNotification.setOnClickListener(this)
@@ -254,6 +253,40 @@ class HomeFragment : Fragment(), View.OnClickListener {
     }
 
     private fun observer() {
+        viewModel.responseActiveTab.observe(viewLifecycleOwner){
+            if (it.data?.flower==false&& it.data.cake==false){
+                types=""
+            }
+
+             if (it.data?.cake==false){
+                binding.ivCake.visibility=View.INVISIBLE
+                binding.tvCakes.visibility=View.INVISIBLE
+                binding.viewCake.visibility=View.INVISIBLE
+            }
+            else{
+                 binding.ivCake.visibility=View.VISIBLE
+                 binding.tvCakes.visibility=View.VISIBLE
+                 binding.viewCake.visibility=View.VISIBLE
+                 types="cake"
+
+             }
+             if (it.data?.flower==false){
+                binding.ivFlower.visibility=View.INVISIBLE
+                binding.tvFlower.visibility=View.INVISIBLE
+                binding.viewPager.visibility=View.INVISIBLE
+
+            }
+            else{
+                if (it.data?.cake==false){
+                    types="flower"
+                }
+                 binding.ivFlower.visibility=View.VISIBLE
+                 binding.tvFlower.visibility=View.VISIBLE
+                 binding.viewPager.visibility=View.VISIBLE
+             }
+            hitCategoryApi(types, "")
+
+        }
         viewModel.notificationCountResponse.observe(viewLifecycleOwner)
         {
             if (it.data?.count!=0) {
@@ -262,12 +295,19 @@ class HomeFragment : Fragment(), View.OnClickListener {
                 if (count != null) {
                     if (count>=99)
                         binding.tvUnreadNotifications.text ="99+"
-                }
-                else{
-                    binding.tvUnreadNotifications.text =count
+                    else{
+                        binding.tvUnreadNotifications.text =count.toString()
 
+                    }
                 }
-            } else binding.tvUnreadNotifications.isVisible = false
+                else {
+                    binding.tvUnreadNotifications.isVisible = false
+                }
+
+            }
+            else {
+                binding.tvUnreadNotifications.isVisible = false
+            }
         }
         viewModel.responseGroupByCategory.observe(viewLifecycleOwner) {
             if (it.data.isNullOrEmpty()) {
@@ -483,6 +523,7 @@ class HomeFragment : Fragment(), View.OnClickListener {
 
     override fun onResume() {
         super.onResume()
+        viewModel.httpGetActiveTab(SharedPreference.get(requireActivity()).accessToken)
         viewModel.notificationCountApi(SharedPreference.instance?.accessToken ?: "")
         checkGpsAndPromptEnable(requireContext())
     }
