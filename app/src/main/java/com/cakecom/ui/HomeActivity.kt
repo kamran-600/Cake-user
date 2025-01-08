@@ -11,6 +11,7 @@ import com.cakecom.R
 import com.cakecom.databinding.ActivityHomeBinding
 import com.cakecom.utils.SharedPreference
 import com.cakecom.utils.setStatusBarTextColor
+import com.cakecom.utils.showToast
 
 class HomeActivity : AppCompatActivity() {
     private lateinit var binding: ActivityHomeBinding
@@ -47,8 +48,9 @@ class HomeActivity : AppCompatActivity() {
                 }
 
                 R.id.event -> {
-                    fragmentOpened = "event"
-                    replaceFragment(R.id.homeFragment)
+//                    fragmentOpened = "event"
+//                    replaceFragment(R.id.homeFragment)
+                    showToast("not yet completed")
                 }
 
                 R.id.cart -> {
