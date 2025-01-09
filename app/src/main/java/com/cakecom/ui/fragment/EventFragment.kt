@@ -1,5 +1,7 @@
 package com.cakecom.ui.fragment
 
+import android.app.Activity
+import android.content.Intent
 import android.graphics.Color
 import android.os.Build
 import android.os.Bundle
@@ -14,7 +16,9 @@ import androidx.fragment.app.Fragment
 import com.cakecom.R
 import com.cakecom.databinding.EventFragmentBinding
 import com.cakecom.databinding.Example1CalendarDayBinding
+import com.cakecom.ui.AddEventActivitity
 import com.cakecom.utils.setTextColorRes
+import com.cakecom.utils.showToast
 import com.cakecom.viewModels.CartViewModel
 import com.kizitonwose.calendar.core.CalendarDay
 import com.kizitonwose.calendar.core.DayPosition
@@ -67,6 +71,9 @@ class EventFragment : Fragment() {
     }
 
     private fun initControl() {
+        binding.apply {
+            ivaddEvent.setOnClickListener { moveToActivity(AddEventActivitity::class.java)}
+        }
     }
 
     private fun initAdapter() {
@@ -246,6 +253,11 @@ class EventFragment : Fragment() {
     @RequiresApi(Build.VERSION_CODES.O)
     fun DayOfWeek.displayText(): String {
         return this.getDisplayName(TextStyle.SHORT, Locale.ENGLISH)
+    }
+
+    private fun moveToActivity(destination: Class<out Activity>) {
+        val intent = Intent(requireContext(), destination)
+        startActivity(intent)
     }
 
 }
