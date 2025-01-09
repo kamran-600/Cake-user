@@ -1,23 +1,28 @@
 package com.cakecom.ui
 
+import android.content.Intent
 import android.graphics.Color
 import android.graphics.drawable.ColorDrawable
 import android.os.Build
 import android.os.Bundle
+import android.os.Handler
 import android.view.LayoutInflater
 import androidx.annotation.RequiresApi
+import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.view.isVisible
 import androidx.lifecycle.ViewModelProvider
 import com.cakecom.R
-import com.cakecom.databinding.BottomCalenderBinding
 import com.cakecom.databinding.CancelOrderBottomBinding
 import com.cakecom.databinding.OrderDetailActivityBinding
+import com.cakecom.databinding.PopupLayoutBinding
+import com.cakecom.databinding.SucsessDialogBinding
+import com.cakecom.ui.savedAddress.SavedAddressActivity
 import com.cakecom.utils.showToast
 import com.cakecom.utils.statusBarTransparent
 import com.cakecom.viewModels.M5ViewModal
 import com.google.android.material.bottomsheet.BottomSheetBehavior
 import com.google.android.material.bottomsheet.BottomSheetDialog
-import java.time.LocalDate
 
 
 class OrderDetailActivity : AppCompatActivity() {
@@ -78,11 +83,22 @@ class OrderDetailActivity : AppCompatActivity() {
 
         // Confirm button functionality
         binding.confirmButton.setOnClickListener {
-            showToast("working")
-            bottomSheetDialog.dismiss()
+            addSuccessful()
         }
     }
 
+
+    private fun addSuccessful() {
+        val dialogBuilder = AlertDialog.Builder(this)
+        val popBinding: SucsessDialogBinding = SucsessDialogBinding.inflate(layoutInflater)
+        dialogBuilder.setView(popBinding.root)
+        dialogBuilder.setCancelable(false)
+        val alertDialog = dialogBuilder.create()
+        alertDialog.show()
+        popBinding.root.postDelayed({
+            alertDialog.dismiss()
+        }, 2000)
+    }
 
 }
 
