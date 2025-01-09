@@ -1,0 +1,166 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_gravity="center"
+    android:layout_marginBottom="@dimen/_10sdp"
+    android:layout_marginHorizontal="@dimen/_2sdp"
+    android:layout_height="wrap_content"
+    android:background="@drawable/bg_outline_grey">
+
+    <androidx.appcompat.widget.AppCompatTextView
+        android:id="@+id/tvOrderNumber"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="21dp"
+        android:layout_marginTop="21dp"
+        android:fontFamily="@font/nunitosansbold"
+        android:text="#5234523"
+        android:textColor="@color/black"
+        android:textSize="14sp"
+        android:textStyle="bold"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <TextView
+        android:id="@+id/tvDateTime"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="21dp"
+        android:layout_marginTop="8dp"
+        android:fontFamily="@font/nunitosanssemibold"
+        android:text="14th August 2024  10 AM"
+        android:textColor="#6D6D6D"
+        android:textSize="12sp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/tvOrderNumber" />
+
+    <com.makeramen.roundedimageview.RoundedImageView
+        android:id="@+id/ivThumbnail"
+        android:layout_width="70dp"
+        android:layout_height="60dp"
+        android:layout_marginTop="21dp"
+        android:padding="2dp"
+        android:scaleType="fitXY"
+        android:src="@drawable/ic_order_item"
+        app:layout_constraintEnd_toStartOf="@id/ivThumbnail2"
+        app:layout_constraintTop_toTopOf="parent"
+        app:riv_corner_radius="6dp" />
+
+    <com.makeramen.roundedimageview.RoundedImageView
+        android:id="@+id/ivThumbnail2"
+        android:layout_width="70dp"
+        android:layout_height="60dp"
+        android:layout_marginTop="21dp"
+        android:layout_marginEnd="21dp"
+        android:padding="2dp"
+        android:scaleType="fitXY"
+        android:src="@drawable/ic_order_item"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:riv_corner_radius="6dp" />
+
+    <androidx.appcompat.widget.AppCompatTextView
+        android:id="@+id/tvMoreImages"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:background="@color/transparent"
+        android:gravity="center"
+        android:text="+2 More"
+        app:riv_corner_radius="6dp"
+        android:textColor="#FFFFFF"
+        android:textSize="12sp"
+        android:fontFamily="@font/nunitosanssemibold"
+        app:layout_constraintBottom_toBottomOf="@id/ivThumbnail2"
+        app:layout_constraintEnd_toEndOf="@id/ivThumbnail2"
+        app:layout_constraintStart_toStartOf="@id/ivThumbnail2"
+        app:layout_constraintTop_toTopOf="@id/ivThumbnail2" />
+
+    <View
+        android:id="@+id/vLine"
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:layout_marginTop="21dp"
+        android:alpha="0.5"
+        android:background="#BFBFBF"
+        app:layout_constraintTop_toBottomOf="@id/ivThumbnail2" />
+
+    <androidx.appcompat.widget.AppCompatTextView
+        android:id="@+id/tvPaymentMethodLabel"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="21dp"
+        android:layout_marginTop="21dp"
+        android:fontFamily="@font/nunitosanssemibold"
+        android:text="Payment Method"
+        android:textColor="#6D6D6D"
+        android:textSize="12sp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/vLine" />
+
+    <androidx.appcompat.widget.AppCompatImageView
+        android:id="@+id/ivMastercard"
+        android:layout_width="25dp"
+        android:layout_height="20dp"
+        android:layout_marginTop="21dp"
+        android:layout_marginEnd="21dp"
+        android:src="@drawable/ic_visa_card"
+        app:layout_constraintBottom_toBottomOf="@+id/tvPaymentMethodLabel"
+        app:layout_constraintEnd_toStartOf="@+id/tvPaymentMethod"
+        app:layout_constraintTop_toBottomOf="@id/vLine" />
+
+    <androidx.appcompat.widget.AppCompatTextView
+        android:id="@+id/tvPaymentMethod"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="8dp"
+        android:layout_marginEnd="21dp"
+        android:fontFamily="sans-serif-black"
+        android:gravity="center"
+        android:text="Debit Card"
+        android:textColor="#1A1D26"
+        android:textSize="14sp"
+        app:layout_constraintBottom_toBottomOf="@+id/ivMastercard"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="@id/ivMastercard" />
+
+    <View
+        android:id="@+id/vLine2"
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:layout_marginTop="21dp"
+        android:alpha="0.5"
+        android:background="#BFBFBF"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/tvPaymentMethod" />
+
+    <TextView
+        android:id="@+id/tvStatusLabel"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginVertical="21dp"
+        android:layout_marginStart="21dp"
+        android:fontFamily="sans-serif-black"
+        android:text="Status"
+        android:textColor="#1A1D26"
+        android:textSize="14sp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/vLine2" />
+
+    <androidx.appcompat.widget.AppCompatTextView
+        android:id="@+id/tvStatus"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginVertical="21dp"
+        android:layout_marginEnd="21dp"
+        android:fontFamily="sans-serif"
+        android:text="Confirmed"
+        android:textColor="#4CAF50"
+        android:textSize="14sp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/vLine2" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

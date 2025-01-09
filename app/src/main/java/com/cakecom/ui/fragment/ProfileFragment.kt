@@ -1,23 +1,25 @@
 package com.cakecom.ui.fragment
 
+import android.app.Activity
 import android.content.Intent
 import android.os.Bundle
-import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import androidx.fragment.app.Fragment
 import androidx.lifecycle.ViewModelProvider
-import com.cakecom.R
-import com.cakecom.databinding.FragmentHomeBinding
 import com.cakecom.databinding.FragmentProfileBinding
 import com.cakecom.ui.LoginActivity
+import com.cakecom.ui.OrderActivity
+import com.cakecom.ui.OrderDetailActivity
 import com.cakecom.utils.SharedPreference
+import com.cakecom.utils.showToast
 import com.cakecom.viewModels.LoginViewModel
 
 
 class ProfileFragment : Fragment() {
-    lateinit var model:LoginViewModel
-    lateinit var binding:FragmentProfileBinding
+    lateinit var model: LoginViewModel
+    lateinit var binding: FragmentProfileBinding
 
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -43,22 +45,30 @@ class ProfileFragment : Fragment() {
     }
 
     private fun initControl() {
-        binding.logout.setOnClickListener {
-            model.httpLogout(SharedPreference.get(requireContext()).accessToken)
-
+        binding.apply {
+            logout.setOnClickListener {
+                model.httpLogout(SharedPreference.get(requireContext()).accessToken)
+            }
+            myOrder.setOnClickListener {moveToActivity(OrderDetailActivity::class.java)}
         }
-
     }
-    private fun observer(){
-        model.responseLogout.observe(viewLifecycleOwner){
-            SharedPreference.instance?.loggedIn=""
-            SharedPreference.instance?.loginIN=""
+
+    private fun observer() {
+        model.responseLogout.observe(viewLifecycleOwner) {
+            SharedPreference.instance?.loggedIn = ""
+            SharedPreference.instance?.loginIN = ""
             startActivity(Intent(requireContext(), LoginActivity::class.java))
             requireActivity().finishAffinity()
         }
     }
 
     private fun initView() {
-        model=ViewModelProvider(this)[LoginViewModel::class.java]
+        model = ViewModelProvider(this)[LoginViewModel::class.java]
     }
+
+    private fun moveToActivity(destination: Class<out Activity>) {
+        val intent = Intent(requireContext(), destination)
+        startActivity(intent)
+    }
+
 }
