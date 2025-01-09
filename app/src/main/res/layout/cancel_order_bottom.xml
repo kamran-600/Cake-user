@@ -67,7 +67,7 @@
             android:layout_marginBottom="8dp"
             android:text="Reason 1"
             android:layoutDirection="rtl"
-            android:buttonTint="@color/red"
+            app:buttonTint="@color/red"
             android:paddingStart="0dp"
             android:paddingEnd="8dp"
             android:textSize="16sp" />
@@ -91,7 +91,7 @@
             android:layout_marginBottom="8dp"
             android:text="Reason 3"
             android:layoutDirection="rtl"
-            android:buttonTint="@color/red"
+            app:buttonTint="@color/red"
             android:paddingStart="0dp"
             android:paddingEnd="8dp"
             android:textSize="16sp" />
@@ -103,7 +103,7 @@
             android:layout_marginBottom="8dp"
             android:text="Reason 4"
             android:layoutDirection="rtl"
-            android:buttonTint="@color/red"
+            app:buttonTint="@color/red"
             android:paddingStart="0dp"
             android:paddingEnd="8dp"
             android:textSize="16sp" />
@@ -115,7 +115,7 @@
             android:layout_marginBottom="8dp"
             android:text="Reason 5"
             android:layoutDirection="rtl"
-            android:buttonTint="@color/red"
+            app:buttonTint="@color/red"
             android:paddingStart="0dp"
             android:paddingEnd="8dp"
             android:textSize="16sp" />
@@ -127,7 +127,7 @@
             android:layout_marginBottom="8dp"
             android:text="Other"
             android:layoutDirection="rtl"
-            android:buttonTint="@color/red"
+            app:buttonTint="@color/red"
             android:paddingStart="0dp"
             android:paddingEnd="8dp"
             android:textSize="16sp" />
