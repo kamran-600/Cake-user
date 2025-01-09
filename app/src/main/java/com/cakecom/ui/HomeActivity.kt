@@ -48,9 +48,8 @@ class HomeActivity : AppCompatActivity() {
                 }
 
                 R.id.event -> {
-//                    fragmentOpened = "event"
-//                    replaceFragment(R.id.homeFragment)
-                    showToast("not yet completed")
+                    fragmentOpened = "event"
+                    replaceFragment(R.id.eventFragment)
                 }
 
                 R.id.cart -> {

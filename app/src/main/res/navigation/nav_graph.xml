@@ -20,4 +20,9 @@
         android:name="com.cakecom.ui.fragment.ProfileFragment"
         android:label="fragment_profile"
         tools:layout="@layout/fragment_profile" />
+    <fragment
+        android:id="@+id/eventFragment"
+        android:name="com.cakecom.ui.fragment.EventFragment"
+        android:label="fragment_event"
+        tools:layout="@layout/event_fragment" />
 </navigation>
