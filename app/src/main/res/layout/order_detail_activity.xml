@@ -306,113 +306,19 @@
 
             </androidx.constraintlayout.widget.ConstraintLayout>
 
-
-            <androidx.constraintlayout.widget.ConstraintLayout
+            <androidx.recyclerview.widget.RecyclerView
                 android:id="@+id/consOrderItem"
                 android:layout_width="match_parent"
+                android:padding="@dimen/_12sdp"
+                android:layout_margin="@dimen/_12sdp"
                 android:layout_height="wrap_content"
-                android:padding="16dp"
+                android:background="@drawable/bg_round_white_12_border_ea"
+                tools:listitem="@layout/recycler_order_detail_item"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toBottomOf="@+id/consDeliveryInfo">
 
-                <!-- Item 1 -->
-                <com.makeramen.roundedimageview.RoundedImageView
-                    android:id="@+id/ivItem1"
-                    android:layout_width="80dp"
-                    android:layout_height="80dp"
-                    android:scaleType="centerCrop"
-                    android:src="@drawable/ic_order_item"
-                    app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toTopOf="parent"
-                    app:riv_corner_radius="6dp" />
-
-                <TextView
-                    android:id="@+id/tvItem1Name"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="12dp"
-                    android:fontFamily="@font/nunitosansbold"
-                    android:text="Mini Standard"
-                    android:textColor="@color/black"
-                    android:textSize="14sp"
-                    app:layout_constraintEnd_toStartOf="@id/tvItem1Price"
-                    app:layout_constraintStart_toEndOf="@id/ivItem1"
-                    app:layout_constraintTop_toTopOf="@id/ivItem1" />
-
-                <TextView
-                    android:id="@+id/tvItem1Variant"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="12dp"
-                    android:layout_marginTop="4dp"
-                    android:text="Vanilla • Qty - 1"
-                    android:textColor="#808080"
-                    android:textSize="12sp"
-                    app:layout_constraintStart_toEndOf="@id/ivItem1"
-                    app:layout_constraintTop_toBottomOf="@id/tvItem1Name" />
-
-                <TextView
-                    android:id="@+id/tvItem1Price"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:fontFamily="@font/nunitosansbold"
-                    android:text="BHD 28"
-                    android:textColor="#FF0000"
-                    android:textSize="14sp"
-                    app:layout_constraintEnd_toEndOf="parent"
-                    app:layout_constraintTop_toTopOf="@id/ivItem1" />
-
-
-                <!-- Item 2 -->
-                <com.makeramen.roundedimageview.RoundedImageView
-                    android:id="@+id/ivItem2"
-                    android:layout_width="80dp"
-                    android:layout_height="80dp"
-                    android:layout_marginTop="16dp"
-                    android:scaleType="centerCrop"
-                    android:src="@drawable/ic_order_item"
-                    app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toBottomOf="@id/ivItem1"
-                    app:riv_corner_radius="6dp" />
-
-                <TextView
-                    android:id="@+id/tvItem2Name"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="12dp"
-                    android:fontFamily="@font/nunitosansbold"
-                    android:text="Red Rose Bunch"
-                    android:textColor="@color/black"
-                    android:textSize="14sp"
-                    app:layout_constraintEnd_toStartOf="@id/tvItem2Price"
-                    app:layout_constraintStart_toEndOf="@id/ivItem2"
-                    app:layout_constraintTop_toTopOf="@id/ivItem2" />
-
-                <TextView
-                    android:id="@+id/tvItem2Qty"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="12dp"
-                    android:layout_marginTop="4dp"
-                    android:text="Qty - 1"
-                    android:textColor="#808080"
-                    android:textSize="12sp"
-                    app:layout_constraintStart_toEndOf="@id/ivItem2"
-                    app:layout_constraintTop_toBottomOf="@id/tvItem2Name" />
-
-                <TextView
-                    android:id="@+id/tvItem2Price"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:fontFamily="@font/nunitosansbold"
-                    android:text="BHD 28"
-                    android:textColor="#FF0000"
-                    android:textSize="14sp"
-                    app:layout_constraintEnd_toEndOf="parent"
-                    app:layout_constraintTop_toTopOf="@id/ivItem2" />
-
-            </androidx.constraintlayout.widget.ConstraintLayout>
+            </androidx.recyclerview.widget.RecyclerView>
 
 
             <androidx.constraintlayout.widget.ConstraintLayout
@@ -439,8 +345,8 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="@dimen/_7sdp"
-                    android:padding="12dp"
                     android:background="@drawable/bg_pink_red_dash"
+                    android:padding="12dp"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toBottomOf="@+id/tvMessageTitle">
@@ -470,8 +376,8 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="12dp"
-                        android:textColor="#1A1D26"
                         android:text="Message : Happy Birthday"
+                        android:textColor="#1A1D26"
                         android:textSize="12sp"
                         app:layout_constraintTop_toBottomOf="@id/tvTo" />
                 </androidx.constraintlayout.widget.ConstraintLayout>
