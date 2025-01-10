@@ -56,7 +56,7 @@ class OrderDetailActivity : AppCompatActivity() {
 
     @RequiresApi(Build.VERSION_CODES.O)
     private fun initViews() {
-        val stringList = listOf("Item 1", "Item 2", "Item 3", "Item 4", "Item 5")
+        val stringList = listOf("Item 1", "Item 2")
         adapter = OrderDeatilAdapter(stringList, object : OrderDeatilAdapter.Click {
             override fun clickItem(position: Int) {
                 TODO("Not yet implemented")
@@ -70,11 +70,8 @@ class OrderDetailActivity : AppCompatActivity() {
 
     @RequiresApi(Build.VERSION_CODES.O)
     fun showBottomSheet() {
-        // Initialize the BottomSheetDialog
         val bottomSheetDialog = BottomSheetDialog(this, R.style.AppBottomSheetDialogTheme)
         val binding = CancelOrderBottomBinding.inflate(LayoutInflater.from(this))
-
-        // Configure the dialog properties
         bottomSheetDialog.apply {
             window?.setBackgroundDrawable(ColorDrawable(Color.TRANSPARENT))
             setContentView(binding.root)
@@ -85,13 +82,9 @@ class OrderDetailActivity : AppCompatActivity() {
             setCanceledOnTouchOutside(false)
             show()
         }
-
-        // Close button functionality
         binding.backButton.setOnClickListener {
             bottomSheetDialog.dismiss()
         }
-
-        // Confirm button functionality
         binding.confirmButton.setOnClickListener {
             showCancelOrderSuccess()
         }
