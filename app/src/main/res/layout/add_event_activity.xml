@@ -180,11 +180,11 @@
                     android:id="@+id/tvdate"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
+                    android:text="16 Oct 2024"
                     android:textSize="16sp"
-                    app:fontFamily="@font/nunitosansbold"                    android:text="16 Oct 2024"
+                    app:fontFamily="@font/nunitosansbold"
                     app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toTopOf="parent">
-                </androidx.appcompat.widget.AppCompatTextView>
+                    app:layout_constraintTop_toTopOf="parent"></androidx.appcompat.widget.AppCompatTextView>
 
                 <EditText
                     android:id="@+id/etFlatNumber"
@@ -192,6 +192,10 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="@dimen/_12sdp"
                     android:background="@drawable/bg_outline_red33"
+                    android:drawableEnd="@drawable/location_dd"
+                    android:drawablePadding="8dp"
+                    android:focusable="false"
+                    android:clickable="true"
                     android:fontFamily="@font/nunitosanssemibold"
                     android:gravity="start|center_vertical"
                     android:hint="Select Event Type"
@@ -199,10 +203,8 @@
                     android:singleLine="true"
                     android:textColor="@color/black"
                     android:textSize="12sp"
-                    android:drawableEnd="@drawable/location_dd"
-                android:drawablePadding="8dp"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@+id/tvdate" />
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/tvdate" />
 
                 <EditText
                     android:id="@+id/etStreet"
@@ -225,14 +227,13 @@
                     android:id="@+id/tvmesage"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/_12sdp"
                     android:fontFamily="@font/nunitosansbold"
                     android:text="Message"
                     android:textSize="16sp"
                     app:fontFamily="@font/nunitosansbold"
-                    android:layout_marginTop="@dimen/_12sdp"
-                    app:layout_constraintTop_toBottomOf="@+id/etStreet"
-                    app:layout_constraintStart_toStartOf="parent">
-                </androidx.appcompat.widget.AppCompatTextView>
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/etStreet"></androidx.appcompat.widget.AppCompatTextView>
 
 
                 <EditText
@@ -262,12 +263,9 @@
                     android:textColor="@color/white"
                     android:textSize="16sp"
                     app:cornerRadius="8dp"
-                    app:layout_constraintTop_toBottomOf="@+id/otherReasonEditText"
                     app:layout_constraintEnd_toEndOf="parent"
-                    app:layout_constraintStart_toStartOf="parent" />
-
-
-
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/otherReasonEditText" />
 
 
             </androidx.constraintlayout.widget.ConstraintLayout>

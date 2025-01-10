@@ -7,6 +7,7 @@ import android.os.Build
 import android.os.Bundle
 import android.view.View
 import android.widget.LinearLayout
+import android.widget.PopupMenu
 import android.widget.TextView
 import androidx.annotation.RequiresApi
 import androidx.appcompat.app.AppCompatActivity
@@ -56,6 +57,16 @@ class AddEventActivitity : AppCompatActivity() {
     private fun initControll() {
         binding.apply {
             ivBack.setOnClickListener { onBackPressedDispatcher.onBackPressed() }
+        }
+        binding.etFlatNumber.setOnClickListener {
+            val popupMenu = PopupMenu(this, binding.etFlatNumber)
+            popupMenu.menu.add("Birthday Anniversary")
+            popupMenu.menu.add("Marriage Anniversary")
+            popupMenu.setOnMenuItemClickListener { menuItem ->
+               binding.etFlatNumber.setText(menuItem.title)
+                true
+            }
+            popupMenu.show()
         }
     }
 
