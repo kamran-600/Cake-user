@@ -67,7 +67,7 @@
             android:layout_marginBottom="8dp"
             android:layoutDirection="rtl"
             android:paddingStart="0dp"
-            android:fontFamily="sans-serif-medium"
+            android:fontFamily="sans-serif"
             android:paddingEnd="8dp"
             android:text="All Orders"
             android:textSize="16sp"
@@ -80,7 +80,7 @@
             android:layout_marginBottom="8dp"
             android:layoutDirection="rtl"
             android:paddingStart="0dp"
-            android:fontFamily="sans-serif-medium"
+            android:fontFamily="sans-serif"
             android:paddingEnd="8dp"
             android:text="Ongoing"
             android:textSize="16sp"
@@ -94,7 +94,7 @@
             android:layoutDirection="rtl"
             android:paddingStart="0dp"
             android:paddingEnd="8dp"
-            android:fontFamily="sans-serif-medium"
+            android:fontFamily="sans-serif"
             android:text="Delivered"
             android:textSize="16sp"
             app:buttonTint="@color/red" />
@@ -108,7 +108,7 @@
             android:paddingStart="0dp"
             android:paddingEnd="8dp"
             android:text="Cancelled"
-            android:fontFamily="sans-serif-medium"
+            android:fontFamily="sans-serif"
             android:textSize="16sp"
             app:buttonTint="@color/red" />
 
