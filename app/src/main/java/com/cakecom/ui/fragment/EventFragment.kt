@@ -1,5 +1,6 @@
 package com.cakecom.ui.fragment
 
+import CustomDialogFragment
 import android.app.Activity
 import android.content.Intent
 import android.graphics.Color
@@ -17,6 +18,7 @@ import com.cakecom.R
 import com.cakecom.databinding.EventFragmentBinding
 import com.cakecom.databinding.Example1CalendarDayBinding
 import com.cakecom.ui.AddEventActivitity
+import com.cakecom.ui.adapters.EventAdapter
 import com.cakecom.utils.setTextColorRes
 import com.cakecom.utils.showToast
 import com.cakecom.viewModels.CartViewModel
@@ -38,6 +40,9 @@ class EventFragment : Fragment() {
     lateinit var monthCalendarView: com.kizitonwose.calendar.view.CalendarView
     private val selectedDates = mutableListOf<LocalDate>()
     private val autoSelectedDates = mutableSetOf<LocalDate>()
+    var adapter: EventAdapter? = null
+    var dialog: CustomDialogFragment? = null
+
 
     @RequiresApi(Build.VERSION_CODES.O)
     private var today = LocalDate.now()
@@ -72,7 +77,7 @@ class EventFragment : Fragment() {
 
     private fun initControl() {
         binding.apply {
-            ivaddEvent.setOnClickListener { moveToActivity(AddEventActivitity::class.java)}
+            ivaddEvent.setOnClickListener { moveToActivity(AddEventActivitity::class.java) }
         }
     }
 
@@ -81,22 +86,18 @@ class EventFragment : Fragment() {
 
     @RequiresApi(Build.VERSION_CODES.O)
     private fun initViews() {
-        var timeSlot = ""
-        //var timeSlotList= listOf("10:00 AM - 11:00 AM","11:00 AM - 12:00 PM","12:00 PM - 01:00 PM","01:00 PM - 02:00 PM","02:00 PM - 03:00 PM","03:00 PM - 04:00 PM","04:00 PM - 05:00 PM","05:00 PM - 06:00 PM","06:00 PM - 07:00 PM","07:00 PM - 08:00 PM","08:00 PM - 09:00 PM","09:00 PM - 10:00 PM")
-        var timeSlotList = listOf(
-            "10:00 AM-11:00 AM",
-            "11:00 AM-12:00 PM",
-            "12:00 PM-01:00 PM",
-            "01:00 PM-02:00 PM",
-            "02:00 PM-03:00 PM",
-            "03:00 PM-04:00 PM",
-            "04:00 PM-05:00 PM",
-            "05:00 PM-06:00 PM",
-            "06:00 PM-07:00 PM",
-            "07:00 PM-08:00 PM",
-            "08:00 PM-09:00 PM",
-            "09:00 PM-10:00 PM"
-        )
+        val stringList = listOf("Item 1", "Item 2", "Item 3", "Item 4", "Item 5")
+        adapter = EventAdapter(stringList, object : EventAdapter.Click {
+            override fun clickDelete(position: Int) {
+                openDeleteEventPopup()
+            }
+
+            override fun clickEdit(position: Int) {
+                moveToActivity(AddEventActivitity::class.java)
+            }
+
+        })
+        binding.rcEvent.adapter = adapter
         monthCalendarView = binding.exOneCalendar
         customCalender()
     }
@@ -259,5 +260,25 @@ class EventFragment : Fragment() {
         val intent = Intent(requireContext(), destination)
         startActivity(intent)
     }
+
+    private fun openDeleteEventPopup() {
+        dialog = CustomDialogFragment(
+            R.drawable.delete_account,
+            "Do you want to delete the event?",
+            "This action cannot be undone. Do you want to delete the event?",
+            object : CustomDialogFragment.OnPermissionCheck {
+                override fun notAllowPermission(isPermissonAllow: String) {
+                    showToast("Permission not allowed")
+                }
+
+                override fun tAllowPermission(isPermissonAllow: String) {
+                    showToast("Permission allowed")
+                }
+            }
+        )
+        dialog?.show(childFragmentManager, "CustomDialogFragment")
+
+    }
+
 
 }

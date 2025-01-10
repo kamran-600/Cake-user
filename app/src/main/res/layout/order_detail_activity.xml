@@ -106,6 +106,7 @@
                     android:id="@+id/dot1"
                     android:layout_width="12dp"
                     android:layout_height="12dp"
+                    android:layout_marginStart="@dimen/_10sdp"
                     android:background="@drawable/ic_red_dot"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toTopOf="parent" />
@@ -132,7 +133,7 @@
                     android:id="@+id/dot4"
                     android:layout_width="12dp"
                     android:layout_height="12dp"
-                    android:background="@drawable/ic_red_dot"
+                    android:background="@drawable/ic_ellipse"
                     app:layout_constraintEnd_toStartOf="@id/dot5"
                     app:layout_constraintStart_toEndOf="@id/dot3"
                     app:layout_constraintTop_toTopOf="parent" />
@@ -141,7 +142,8 @@
                     android:id="@+id/dot5"
                     android:layout_width="12dp"
                     android:layout_height="12dp"
-                    android:background="@drawable/ic_red_dot"
+                    android:layout_marginEnd="@dimen/_10sdp"
+                    android:background="@drawable/ic_ellipse"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintTop_toTopOf="parent" />
 
@@ -153,8 +155,7 @@
                     android:text="Accepted"
                     android:textColor="@color/black"
                     android:textSize="12sp"
-                    app:layout_constraintEnd_toEndOf="@id/dot1"
-                    app:layout_constraintStart_toStartOf="@id/dot1"
+                    app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toBottomOf="@id/dot1" />
 
                 <TextView
@@ -197,8 +198,7 @@
                     android:text="Delivered"
                     android:textColor="#808080"
                     android:textSize="12sp"
-                    app:layout_constraintEnd_toEndOf="@id/dot5"
-                    app:layout_constraintStart_toStartOf="@id/dot5"
+                    app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintTop_toBottomOf="@id/dot5" />
 
             </androidx.constraintlayout.widget.ConstraintLayout>
@@ -309,11 +309,12 @@
             <androidx.recyclerview.widget.RecyclerView
                 android:id="@+id/consOrderItem"
                 android:layout_width="match_parent"
-                android:padding="@dimen/_12sdp"
-                android:layout_margin="@dimen/_12sdp"
                 android:layout_height="wrap_content"
+                android:paddingBottom="@dimen/_10sdp"
+                android:layout_marginHorizontal="@dimen/_12sdp"
                 android:background="@drawable/bg_round_white_12_border_ea"
                 tools:listitem="@layout/recycler_order_detail_item"
+                app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toBottomOf="@+id/consDeliveryInfo">
@@ -400,7 +401,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:fontFamily="@font/nunitosansextrabold"
-                    android:text="Payment Detail"
+                    android:text="Payment Details"
                     android:textColor="@color/black"
                     android:textSize="16sp"
                     app:layout_constraintStart_toStartOf="parent"

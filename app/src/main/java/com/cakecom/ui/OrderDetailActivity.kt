@@ -1,6 +1,5 @@
 package com.cakecom.ui
 
-import android.content.Intent
 import android.graphics.Color
 import android.graphics.drawable.ColorDrawable
 import android.os.Build
@@ -16,8 +15,7 @@ import com.cakecom.R
 import com.cakecom.databinding.CancelOrderBottomBinding
 import com.cakecom.databinding.OrderDetailActivityBinding
 import com.cakecom.databinding.PopupLayoutBinding
-import com.cakecom.databinding.SucsessDialogBinding
-import com.cakecom.ui.savedAddress.SavedAddressActivity
+import com.cakecom.ui.adapters.OrderDeatilAdapter
 import com.cakecom.utils.showToast
 import com.cakecom.utils.statusBarTransparent
 import com.cakecom.viewModels.M5ViewModal
@@ -27,6 +25,7 @@ import com.google.android.material.bottomsheet.BottomSheetDialog
 
 class OrderDetailActivity : AppCompatActivity() {
     lateinit var viewModel: M5ViewModal
+    var adapter: OrderDeatilAdapter? = null
     lateinit var binding: OrderDetailActivityBinding
     var dialog: BottomSheetDialog? = null
     lateinit var bindingBottomDate: CancelOrderBottomBinding
@@ -53,7 +52,16 @@ class OrderDetailActivity : AppCompatActivity() {
         }
     }
 
+    @RequiresApi(Build.VERSION_CODES.O)
     private fun initViews() {
+        val stringList = listOf("Item 1", "Item 2", "Item 3", "Item 4", "Item 5")
+        adapter = OrderDeatilAdapter(stringList, object : OrderDeatilAdapter.Click {
+            override fun clickItem(position: Int) {
+                TODO("Not yet implemented")
+            }
+
+        })
+        binding.consOrderItem.adapter = adapter
         viewModel = ViewModelProvider(this).get(M5ViewModal::class.java)
     }
 
@@ -83,21 +91,29 @@ class OrderDetailActivity : AppCompatActivity() {
 
         // Confirm button functionality
         binding.confirmButton.setOnClickListener {
-            addSuccessful()
+            showCancelOrderSuccess()
         }
     }
 
 
-    private fun addSuccessful() {
+    private fun showCancelOrderSuccess() {
         val dialogBuilder = AlertDialog.Builder(this)
-        val popBinding: SucsessDialogBinding = SucsessDialogBinding.inflate(layoutInflater)
+        var popBinding: PopupLayoutBinding =
+            PopupLayoutBinding.inflate(layoutInflater)
         dialogBuilder.setView(popBinding.root)
         dialogBuilder.setCancelable(false)
+        // Create and show the AlertDialog
         val alertDialog = dialogBuilder.create()
         alertDialog.show()
-        popBinding.root.postDelayed({
+        // Customize the AlertDialog's background
+        popBinding.tvPermissionHeading.text = "Order Cancelled Successfully"
+        popBinding.tvArabic.isVisible = false
+        popBinding.popupImageView.setImageDrawable(this.getDrawable(R.drawable.success))
+        Handler().postDelayed(Runnable {
             alertDialog.dismiss()
+            onBackPressedDispatcher.onBackPressed()
         }, 2000)
+
     }
 
 }

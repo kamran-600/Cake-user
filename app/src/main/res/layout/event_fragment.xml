@@ -17,7 +17,7 @@
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginVertical="@dimen/_20sdp"
+            android:layout_marginVertical="@dimen/_18sdp"
             android:fontFamily="@font/nunitosansbold"
             android:text="Event"
             android:textColor="@color/black"
@@ -47,7 +47,6 @@
                 android:id="@+id/calendarLayout"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginHorizontal="16dp"
                 android:layout_marginTop="20dp"
                 android:clickable="true"
                 android:focusable="true"
@@ -165,9 +164,11 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     app:layout_constraintEnd_toEndOf="parent"
+                    app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toBottomOf="@+id/tvdate"
-                    tools:listitem="@layout/event_recyclerview_item"></androidx.recyclerview.widget.RecyclerView>
+                    tools:listitem="@layout/event_recyclerview_item">
+                </androidx.recyclerview.widget.RecyclerView>
 
             </androidx.constraintlayout.widget.ConstraintLayout>
         </androidx.constraintlayout.widget.ConstraintLayout>
@@ -175,9 +176,9 @@
 
     <androidx.appcompat.widget.AppCompatImageView
         android:id="@+id/ivaddEvent"
-        android:layout_width="@dimen/_54sdp"
-        android:layout_height="@dimen/_54sdp"
-        android:layout_marginEnd="@dimen/_20sdp"
+        android:layout_width="@dimen/_46sdp"
+        android:layout_height="@dimen/_46sdp"
+        android:layout_marginEnd="@dimen/_18sdp"
         android:layout_marginBottom="@dimen/_20sdp"
         android:src="@drawable/add"
         app:layout_constraintBottom_toBottomOf="parent"

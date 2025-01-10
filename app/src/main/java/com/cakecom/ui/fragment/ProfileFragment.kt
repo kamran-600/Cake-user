@@ -49,7 +49,7 @@ class ProfileFragment : Fragment() {
             logout.setOnClickListener {
                 model.httpLogout(SharedPreference.get(requireContext()).accessToken)
             }
-            myOrder.setOnClickListener {moveToActivity(OrderDetailActivity::class.java)}
+            myOrder.setOnClickListener {moveToActivity(OrderActivity::class.java)}
         }
     }
 

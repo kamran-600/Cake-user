@@ -4,7 +4,6 @@
     android:id="@+id/consOrderItem"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:paddingVertical="@dimen/_2sdp"
     app:layout_constraintEnd_toEndOf="parent"
     app:layout_constraintStart_toStartOf="parent"
     app:layout_constraintTop_toTopOf="parent">
@@ -12,9 +11,10 @@
     <!-- Item 1 -->
     <com.makeramen.roundedimageview.RoundedImageView
         android:id="@+id/ivItem1"
-        android:layout_width="80dp"
-        android:layout_height="80dp"
+        android:layout_width="60dp"
+        android:layout_height="60dp"
         android:scaleType="centerCrop"
+        android:layout_margin="@dimen/_8sdp"
         android:src="@drawable/ic_order_item"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
@@ -29,6 +29,7 @@
         android:text="Mini Standard"
         android:textColor="@color/black"
         android:textSize="14sp"
+        android:layout_marginTop="@dimen/_10sdp"
         app:layout_constraintEnd_toStartOf="@id/tvItem1Price"
         app:layout_constraintStart_toEndOf="@id/ivItem1"
         app:layout_constraintTop_toTopOf="@id/ivItem1" />
@@ -51,7 +52,9 @@
         android:layout_height="wrap_content"
         android:fontFamily="@font/nunitosansbold"
         android:text="BHD 28"
-        android:textColor="#FF0000"
+        android:layout_marginEnd="@dimen/_10sdp"
+        android:layout_marginTop="@dimen/_10sdp"
+        android:textColor="#D30000"
         android:textSize="14sp"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintTop_toTopOf="@id/ivItem1" />
