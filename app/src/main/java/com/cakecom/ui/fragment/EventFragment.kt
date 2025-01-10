@@ -19,6 +19,7 @@ import com.cakecom.databinding.EventFragmentBinding
 import com.cakecom.databinding.Example1CalendarDayBinding
 import com.cakecom.ui.AddEventActivitity
 import com.cakecom.ui.adapters.EventAdapter
+import com.cakecom.ui.dialogues.CustomDialogWithButtons
 import com.cakecom.utils.setTextColorRes
 import com.cakecom.utils.showToast
 import com.cakecom.viewModels.CartViewModel
@@ -41,7 +42,7 @@ class EventFragment : Fragment() {
     private val selectedDates = mutableListOf<LocalDate>()
     private val autoSelectedDates = mutableSetOf<LocalDate>()
     var adapter: EventAdapter? = null
-    var dialog: CustomDialogFragment? = null
+    var dialog: CustomDialogWithButtons? = null
 
 
     @RequiresApi(Build.VERSION_CODES.O)
@@ -77,7 +78,7 @@ class EventFragment : Fragment() {
 
     private fun initControl() {
         binding.apply {
-            ivaddEvent.setOnClickListener { moveToActivity(AddEventActivitity::class.java) }
+            ivaddEvent.setOnClickListener { moveToActivity(AddEventActivitity::class.java,false) }
         }
     }
 
@@ -93,7 +94,7 @@ class EventFragment : Fragment() {
             }
 
             override fun clickEdit(position: Int) {
-                moveToActivity(AddEventActivitity::class.java)
+                moveToActivity(AddEventActivitity::class.java,true)
             }
 
         })
@@ -256,17 +257,17 @@ class EventFragment : Fragment() {
         return this.getDisplayName(TextStyle.SHORT, Locale.ENGLISH)
     }
 
-    private fun moveToActivity(destination: Class<out Activity>) {
-        val intent = Intent(requireContext(), destination)
+    private fun moveToActivity(destination: Class<out Activity>, isFromEdit: Boolean) {
+        val intent = Intent(requireContext(), destination).apply {
+            putExtra("isFromEdit", isFromEdit)
+        }
         startActivity(intent)
     }
 
+
     private fun openDeleteEventPopup() {
-        dialog = CustomDialogFragment(
-            R.drawable.delete_account,
-            "Do you want to delete the event?",
-            "This action cannot be undone. Do you want to delete the event?",
-            object : CustomDialogFragment.OnPermissionCheck {
+        dialog = CustomDialogWithButtons(
+            object : CustomDialogWithButtons.OnPermissionCheck {
                 override fun notAllowPermission(isPermissonAllow: String) {
                     showToast("Permission not allowed")
                 }
@@ -279,6 +280,4 @@ class EventFragment : Fragment() {
         dialog?.show(childFragmentManager, "CustomDialogFragment")
 
     }
-
-
 }

@@ -7,11 +7,13 @@ import android.os.Build
 import android.os.Bundle
 import android.os.Handler
 import android.view.LayoutInflater
+import android.widget.FrameLayout
 import androidx.annotation.RequiresApi
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
 import androidx.core.view.isVisible
+import androidx.core.view.marginStart
 import androidx.lifecycle.ViewModelProvider
 import com.cakecom.R
 import com.cakecom.databinding.CancelOrderBottomBinding
@@ -49,7 +51,6 @@ class OrderDetailActivity : AppCompatActivity() {
     private fun initControll() {
         binding.apply {
             ivBack.setOnClickListener { onBackPressedDispatcher.onBackPressed() }
-            ivFilter.setOnClickListener { showToast("working") }
             btnCancelOrder.setOnClickListener { showBottomSheet() }
         }
     }
@@ -94,22 +95,23 @@ class OrderDetailActivity : AppCompatActivity() {
     private fun showCancelOrderSuccess() {
         val dialogBuilder = AlertDialog.Builder(this)
         val popBinding: PopupLayoutBinding = PopupLayoutBinding.inflate(layoutInflater)
-        dialogBuilder.setView(popBinding.root)
+        val frameLayout = FrameLayout(this)
+        frameLayout.setPadding(40, 40, 40, 40)
+        frameLayout.addView(popBinding.root)
+        dialogBuilder.setView(frameLayout)
         dialogBuilder.setCancelable(false)
         val alertDialog = dialogBuilder.create()
+        alertDialog.window?.setBackgroundDrawableResource(R.drawable.bg_outline_grey_with_large_radius)
         alertDialog.show()
-        val circularBackground = GradientDrawable()
-        circularBackground.shape = GradientDrawable.OVAL
-        circularBackground.setColor(ContextCompat.getColor(this, R.color.white)) // Set color
-        circularBackground.setStroke(2, ContextCompat.getColor(this, R.color.black)) // Optional border
-        popBinding.root.background = circularBackground
         popBinding.tvPermissionHeading.text = "Order Cancelled Successfully"
         popBinding.tvArabic.isVisible = false
         popBinding.popupImageView.setImageDrawable(this.getDrawable(R.drawable.success))
         Handler().postDelayed({
             alertDialog.dismiss()
             onBackPressedDispatcher.onBackPressed()
-        }, 2000)
+        }, 1000)
     }
+
+
 }
 
