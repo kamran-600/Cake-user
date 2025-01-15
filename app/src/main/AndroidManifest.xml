@@ -97,7 +97,9 @@
 
         <activity
             android:name=".ui.AddEventActivitity"
-            android:exported="false" />
+            android:exported="false"
+            android:windowSoftInputMode="adjustPan"/>
+
         <activity
             android:name=".ui.HomeActivity"
             android:exported="true">

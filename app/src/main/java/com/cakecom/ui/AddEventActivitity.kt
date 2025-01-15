@@ -16,7 +16,11 @@ import androidx.lifecycle.ViewModelProvider
 import com.cakecom.R
 import com.cakecom.databinding.AddEventActivityBinding
 import com.cakecom.databinding.Example1CalendarDayBinding
+import com.cakecom.request.EventRequest
+import com.cakecom.response.EventResponseByID
+import com.cakecom.utils.SharedPreference
 import com.cakecom.utils.setTextColorRes
+import com.cakecom.utils.showToast
 import com.cakecom.utils.statusBarTransparent
 import com.cakecom.viewModels.M5ViewModal
 import com.kizitonwose.calendar.core.CalendarDay
@@ -24,6 +28,8 @@ import com.kizitonwose.calendar.core.DayPosition
 import com.kizitonwose.calendar.core.daysOfWeek
 import com.kizitonwose.calendar.view.MonthDayBinder
 import com.kizitonwose.calendar.view.ViewContainer
+import com.user.busbooking.utils.ErrorUtil
+import com.user.chor.utils.ProgressDialogUtils
 import java.time.DayOfWeek
 import java.time.LocalDate
 import java.time.Month
@@ -38,6 +44,7 @@ class AddEventActivitity : AppCompatActivity() {
     private val selectedDates = mutableListOf<LocalDate>()
     private val autoSelectedDates = mutableSetOf<LocalDate>()
     private var isFromEdit: Boolean = false // Global variable
+    private var eventKey: String = "" // Global variable
 
     @RequiresApi(Build.VERSION_CODES.O)
     private var today = LocalDate.now()
@@ -49,27 +56,146 @@ class AddEventActivitity : AppCompatActivity() {
         setContentView(binding.root)
         statusBarTransparent()
         isFromEdit = intent.getBooleanExtra("isFromEdit", false)
+        eventKey = intent.getStringExtra("eventID").toString()
         initViews()
         initControll()
         observer()
     }
 
-    private fun observer() {}
+    private fun observer() {
+        viewModel.createEventResponse.observe(this) {
+            it.data?.let {
+                showToast("Event created successfully")
+                onBackPressedDispatcher.onBackPressed()
+            }
+        }
+        viewModel.progress.observe(this) {
+            if (it) {
+                ProgressDialogUtils.getInstance().hideProgress()
+                ProgressDialogUtils.getInstance().showProgress(this, false)
+            } else {
+                ProgressDialogUtils.getInstance().hideProgress()
+            }
+        }
+        viewModel.error.observe(this) {
+            ErrorUtil.showError(this, it)
+        }
+
+
+        viewModel.updateEventResponse.observe(this) {
+            it.data?.let {
+                showToast("Event updated successfully")
+                onBackPressedDispatcher.onBackPressed()
+            }
+        }
+
+        viewModel.eventResponseByID.observe(this) {
+            if (it!=null) {
+               setTheEventDetail(it)
+            } else {
+                if (it != null) {
+                    showToast(it.message)
+                }
+            }
+        }
+    }
+
+    private fun setTheEventDetail(event: EventResponseByID) {
+        binding.apply {
+            etEventType.setText(event.data.eventType)
+            etEventName.setText(event.data.title)
+            otherReasonEditText.setText(event.data.message)
+        }
+    }
 
     private fun initControll() {
         binding.apply {
             ivBack.setOnClickListener { onBackPressedDispatcher.onBackPressed() }
         }
-        binding.etFlatNumber.setOnClickListener {
-            val popupMenu = PopupMenu(this, binding.etFlatNumber)
+        binding.etEventType.setOnClickListener {
+            val popupMenu = PopupMenu(this, binding.etEventType)
             popupMenu.menu.add("Birthday Anniversary")
             popupMenu.menu.add("Marriage Anniversary")
             popupMenu.setOnMenuItemClickListener { menuItem ->
-               binding.etFlatNumber.setText(menuItem.title)
+                binding.etEventType.setText(menuItem.title)
                 true
             }
             popupMenu.show()
         }
+
+        binding.confirmButton.setOnClickListener {
+            if (!isFromEdit) {
+                val eventType = binding.etEventType.text.toString().trim()
+                val eventName = binding.etEventName.text.toString().trim()
+                val message =
+                    binding.otherReasonEditText.text.toString().trim().takeIf { it.isNotEmpty() }
+                        ?: "-"
+                if (selectedDates.isNullOrEmpty()) {
+                    showToast("Please select at least one date")
+                    return@setOnClickListener
+                }
+
+                // Check if the event type is empty
+                if (eventType.isEmpty()) {
+                    showToast("Please select an event type")
+                    return@setOnClickListener
+                }
+
+                // Check if the event name is empty
+                if (eventName.isEmpty()) {
+                    showToast("Please enter the event name")
+                    return@setOnClickListener
+                }
+                // Check if dates are selected
+                val createEventBody = EventRequest(
+                    eventDate = selectedDates[0].toString(),
+                    eventType = eventType,
+                    title = eventName,
+                    message = message,
+                    recurring = null,
+                    recurrencePattern = null
+                )
+                viewModel.createEvent(SharedPreference.get(this).accessToken, createEventBody)
+            } else {
+                val eventType = binding.etEventType.text.toString().trim()
+                val eventName = binding.etEventName.text.toString().trim()
+                val message =
+                    binding.otherReasonEditText.text.toString().trim().takeIf { it.isNotEmpty() }
+                        ?: "-"
+                if (selectedDates.isNullOrEmpty()) {
+                    showToast("Please select at least one date")
+                    return@setOnClickListener
+                }
+
+                // Check if the event type is empty
+                if (eventType.isEmpty()) {
+                    showToast("Please select an event type")
+                    return@setOnClickListener
+                }
+
+                // Check if the event name is empty
+                if (eventName.isEmpty()) {
+                    showToast("Please enter the event name")
+                    return@setOnClickListener
+                }
+                // Check if dates are selected
+                val updateRequest = EventRequest(
+                    eventDate = selectedDates[0].toString(),
+                    eventType = eventType,
+                    title = eventName,
+                    message = message,
+                    recurring = null,
+                    recurrencePattern = null
+                )
+                viewModel.updateEvent(
+                    SharedPreference.get(this).accessToken,
+                    eventKey,
+                    updateRequest
+                )
+            }
+
+        }
+
     }
 
 
@@ -95,6 +221,7 @@ class AddEventActivitity : AppCompatActivity() {
         )
         monthCalendarView = binding.exOneCalendar
         customCalender()
+        getEventByID()
     }
 
     @RequiresApi(Build.VERSION_CODES.O)
@@ -256,5 +383,11 @@ class AddEventActivitity : AppCompatActivity() {
         startActivity(intent)
     }
 
+    private fun getEventByID() {
+        viewModel.getEventByID(
+            accessToken = SharedPreference.get(this).accessToken,
+            eventId = eventKey,
+        )
+    }
 
 }

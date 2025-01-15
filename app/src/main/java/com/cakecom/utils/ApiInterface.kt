@@ -1,3 +1,4 @@
+import com.cakecom.request.EventRequest
 import com.cakecom.request.LoginRequest
 import com.cakecom.request.OtpResquest
 import com.cakecom.request.ReadNotificationRequest
@@ -9,7 +10,12 @@ import com.cakecom.response.ColourResponse
 import com.cakecom.response.CombinationImageResponse
 import com.cakecom.response.CreateAddressRequest
 import com.cakecom.response.CreateAddressResponse
+import com.cakecom.response.CreateEventResponse
 import com.cakecom.response.DeleteCartItemById
+import com.cakecom.response.DeleteEventResponse
+import com.cakecom.response.Event
+import com.cakecom.response.EventResponse
+import com.cakecom.response.EventResponseByID
 import com.cakecom.response.FavouriteResponse
 import com.cakecom.response.FlavoursResponse
 import com.cakecom.response.GetAddressByIdResponse
@@ -38,6 +44,7 @@ import com.cakecom.response.ResponseOrderPlace
 import com.cakecom.response.ShapesResponse
 import com.cakecom.response.ToppingsCategoryResponse
 import com.cakecom.response.ToppingsResponse
+import com.cakecom.response.UpdateEventResponse
 import com.cakecom.response.UpdateToCartRequest
 import com.cakecom.response.UploadFileResponse
 import com.cakecom.response.WishListDataResponse
@@ -53,6 +60,7 @@ import retrofit2.http.Header
 import retrofit2.http.Multipart
 import retrofit2.http.PATCH
 import retrofit2.http.POST
+import retrofit2.http.PUT
 import retrofit2.http.Part
 import retrofit2.http.Path
 import retrofit2.http.Query
@@ -223,18 +231,19 @@ interface ApiInterface {
     @GET(ConstantsUtil.notificationList)
     fun notificationList(
         @Header("accesstoken") accessToken: String,
-        ): Observable<NotificationListRespone>
+    ): Observable<NotificationListRespone>
 
     @GET(ConstantsUtil.notificationCount)
     fun notificationCount(
         @Header("accesstoken") accessToken: String,
-        ): Observable<NotificationCountResponse>
+    ): Observable<NotificationCountResponse>
 
     @POST(ConstantsUtil.addToCart)
     fun addToCart(
         @Header("accesstoken") accessToken: String,
         @Body request: AddToCartRequest,
     ): Observable<AddToCartResponse>
+
     @POST(ConstantsUtil.readNotification)
     fun readNotification(
         @Header("accesstoken") accesstoken: String,
@@ -286,9 +295,42 @@ interface ApiInterface {
     @POST("api/v1/user/auth/logout")
     fun logout(
         @Header("accesstoken") accessToken: String,
-    ):Observable<MessageModel>
+    ): Observable<MessageModel>
+
     @GET("api/v1/user/getActiveTabs")
     fun getActiveTabs(
         @Header("accesstoken") accessToken: String,
-    ):Observable<ResponseActiveTabs>
+    ): Observable<ResponseActiveTabs>
+
+
+    @GET("api/v1/user/events")
+    fun getEvents(
+        @Header("accesstoken") accessToken: String,
+    ): Observable<EventResponse>
+
+
+    @POST("api/v1/user/events/")
+    fun createEvent(
+        @Header("accesstoken") accessToken: String,
+        @Body request: EventRequest,
+    ): Observable<CreateEventResponse>
+
+    @DELETE("api/v1/user/events/{eventId}")
+    fun deleteEvent(
+        @Header("accesstoken") accessToken: String,
+        @Path("eventId") eventId: String,
+    ): Observable<DeleteEventResponse>
+
+    @PUT("api/v1/user/events/{eventId}")
+    fun updateEvent(
+        @Header("accesstoken") accessToken: String,
+        @Path("eventId") eventId: String,
+        @Body request: EventRequest,
+    ): Observable<UpdateEventResponse>
+
+    @GET("api/v1/user/events/{eventId}")
+    fun getEventById(
+        @Header("accesstoken") accessToken: String,
+        @Path("eventId") eventId: String,
+    ): Observable<EventResponseByID>
 }

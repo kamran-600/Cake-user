@@ -153,7 +153,9 @@
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:fontFamily="@font/nunitosansbold"
-                    android:text="16 Oct 2024"
+                    android:text="Here’s your event(s)"
+                    android:textColor="#1A1D26"
+                    android:textSize="16sp"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toTopOf="parent">
 

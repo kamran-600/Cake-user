@@ -1,6 +1,5 @@
 package com.cakecom.ui.fragment
 
-import CustomDialogFragment
 import android.app.Activity
 import android.content.Intent
 import android.graphics.Color
@@ -14,32 +13,43 @@ import android.widget.TextView
 import androidx.annotation.RequiresApi
 import androidx.core.view.children
 import androidx.fragment.app.Fragment
+import androidx.lifecycle.ViewModelProvider
 import com.cakecom.R
 import com.cakecom.databinding.EventFragmentBinding
 import com.cakecom.databinding.Example1CalendarDayBinding
+import com.cakecom.request.DeleteEventRequest
+import com.cakecom.response.Event
 import com.cakecom.ui.AddEventActivitity
 import com.cakecom.ui.adapters.EventAdapter
 import com.cakecom.ui.dialogues.CustomDialogWithButtons
+import com.cakecom.utils.SharedPreference
+import com.cakecom.utils.checkInternet
 import com.cakecom.utils.setTextColorRes
 import com.cakecom.utils.showToast
-import com.cakecom.viewModels.CartViewModel
+import com.cakecom.viewModels.M5ViewModal
 import com.kizitonwose.calendar.core.CalendarDay
 import com.kizitonwose.calendar.core.DayPosition
 import com.kizitonwose.calendar.core.daysOfWeek
 import com.kizitonwose.calendar.view.MonthDayBinder
 import com.kizitonwose.calendar.view.ViewContainer
+import com.user.busbooking.utils.ErrorUtil
+import com.user.chor.utils.NetworkUtil
+import com.user.chor.utils.ProgressDialogUtils
+import java.text.SimpleDateFormat
 import java.time.DayOfWeek
 import java.time.LocalDate
 import java.time.Month
 import java.time.YearMonth
 import java.time.format.TextStyle
 import java.util.Locale
+import java.util.TimeZone
 
 class EventFragment : Fragment() {
     lateinit var binding: EventFragmentBinding
-    private lateinit var viewModel: CartViewModel
+    private lateinit var viewModel: M5ViewModal
     lateinit var monthCalendarView: com.kizitonwose.calendar.view.CalendarView
     private val selectedDates = mutableListOf<LocalDate>()
+    private val eventList = ArrayList<Event>()
     private val autoSelectedDates = mutableSetOf<LocalDate>()
     var adapter: EventAdapter? = null
     var dialog: CustomDialogWithButtons? = null
@@ -67,40 +77,79 @@ class EventFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         initViews()
-        initAdapter()
         initControl()
         observer()
 
     }
 
     private fun observer() {
+        viewModel.eventResponse.observe(viewLifecycleOwner) {
+            val events = it.data ?: emptyList()
+            if (events.isNotEmpty()) {
+                eventList.clear()
+                events.sortedBy { getTimestampFromIsoDate(it.createdAt) }
+                eventList.addAll(events)
+                initAdapter()
+            } else {
+                showToast(it.message)
+            }
+        }
+
+        viewModel.deleteEventResponse.observe(viewLifecycleOwner) {
+            if (it.message=="Event deleted successfully"){
+                getAllEvent()
+                showToast("Event deleted successfully")
+            } else {
+                showToast(it.message)
+            }
+        }
+
+        viewModel.progress.observe(viewLifecycleOwner) {
+            if (it) {
+                ProgressDialogUtils.getInstance().hideProgress()
+                ProgressDialogUtils.getInstance().showProgress(requireContext(), false)
+            } else {
+                ProgressDialogUtils.getInstance().hideProgress()
+            }
+        }
+
+        viewModel.error.observe(viewLifecycleOwner) {
+            ErrorUtil.showError(requireContext(), it)
+        }
     }
+
 
     private fun initControl() {
         binding.apply {
-            ivaddEvent.setOnClickListener { moveToActivity(AddEventActivitity::class.java,false) }
+            ivaddEvent.setOnClickListener { moveToActivity(AddEventActivitity::class.java, false,"") }
         }
     }
 
     private fun initAdapter() {
-    }
-
-    @RequiresApi(Build.VERSION_CODES.O)
-    private fun initViews() {
-        val stringList = listOf("Item 1", "Item 2", "Item 3", "Item 4", "Item 5")
-        adapter = EventAdapter(stringList, object : EventAdapter.Click {
-            override fun clickDelete(position: Int) {
-                openDeleteEventPopup()
+        adapter = EventAdapter(eventList, object : EventAdapter.Click {
+            override fun clickDelete(
+                position: Int,
+                eventId: String,
+                eventDate: String,
+                eventType: String
+            ) {
+                openDeleteEventPopup( eventId = eventId)
             }
 
-            override fun clickEdit(position: Int) {
-                moveToActivity(AddEventActivitity::class.java,true)
+            override fun clickEdit(position: Int,eventId: String) {
+                moveToActivity(AddEventActivitity::class.java, true,eventId)
             }
 
         })
         binding.rcEvent.adapter = adapter
+    }
+
+    @RequiresApi(Build.VERSION_CODES.O)
+    private fun initViews() {
+        viewModel = ViewModelProvider(this)[M5ViewModal::class.java]
         monthCalendarView = binding.exOneCalendar
         customCalender()
+        getAllEvent()
     }
 
     @RequiresApi(Build.VERSION_CODES.O)
@@ -257,27 +306,59 @@ class EventFragment : Fragment() {
         return this.getDisplayName(TextStyle.SHORT, Locale.ENGLISH)
     }
 
-    private fun moveToActivity(destination: Class<out Activity>, isFromEdit: Boolean) {
+    private fun moveToActivity(destination: Class<out Activity>, isFromEdit: Boolean,eventKey:String) {
         val intent = Intent(requireContext(), destination).apply {
             putExtra("isFromEdit", isFromEdit)
+            putExtra("eventID", eventKey)
         }
         startActivity(intent)
     }
 
 
-    private fun openDeleteEventPopup() {
+    private fun openDeleteEventPopup(
+        eventId: String,
+    ) {
         dialog = CustomDialogWithButtons(
             object : CustomDialogWithButtons.OnPermissionCheck {
                 override fun notAllowPermission(isPermissonAllow: String) {
-                    showToast("Permission not allowed")
                 }
 
                 override fun tAllowPermission(isPermissonAllow: String) {
-                    showToast("Permission allowed")
+                    viewModel.deleteEvent(
+                        accessToken = SharedPreference.get(requireContext()).accessToken,
+                        eventId = eventId,
+                    )
                 }
             }
         )
         dialog?.show(childFragmentManager, "CustomDialogFragment")
 
     }
+
+
+    private fun getAllEvent() {
+        if (NetworkUtil.isConnectionAvailable(requireContext())) {
+            viewModel.getEvent(SharedPreference.get(requireContext()).accessToken)
+        } else {
+            checkInternet()
+        }
+    }
+
+    override fun onResume() {
+        super.onResume()
+        getAllEvent()
+    }
+
+    fun getTimestampFromIsoDate(dateString: String): Long {
+        return try {
+            val inputFormat = SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss.SSS'Z'", Locale.getDefault())
+            inputFormat.timeZone = TimeZone.getTimeZone("UTC") // Ensure UTC timezone
+            val date = inputFormat.parse(dateString) // Parse the string into a Date object
+            date?.time ?: 0L // Return the timestamp, or 0 if parsing fails
+        } catch (e: Exception) {
+            e.printStackTrace()
+            0L // Return 0 if an exception occurs
+        }
+    }
+
 }
