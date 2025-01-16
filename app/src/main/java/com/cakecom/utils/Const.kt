@@ -1,6 +1,5 @@
-
-
 import android.content.Context
+import android.location.Geocoder
 import android.widget.Toast
 import java.text.SimpleDateFormat
 import java.util.Calendar
@@ -67,7 +66,79 @@ object Const {
             e.printStackTrace()
             ""  // Return an empty string in case of an error
         }
-
-
     }
+
+    fun combinationOfDateAndTime(inputDate: String, inputTime: String): String {
+        return try {
+            // Define input and output date formats
+            val inputDateFormat = SimpleDateFormat("dd/MM/yyyy", Locale.getDefault())
+            val outputDateFormat = SimpleDateFormat("MMM dd, yyyy", Locale.getDefault())
+
+            // Parse the input date
+            val date = inputDateFormat.parse(inputDate)
+            val formattedDate = if (date != null) outputDateFormat.format(date) else "Invalid date"
+
+            // Process the input time
+            val timeParts = inputTime.split("-")
+            if (timeParts.size == 2) {
+                val startTime = timeParts[0].trim()
+                val endTime = timeParts[1].trim()
+
+                val inputTimeFormat = SimpleDateFormat("hh:mm a", Locale.getDefault())
+                val outputTimeFormat = SimpleDateFormat("ha", Locale.getDefault())
+
+                val formattedStartTime =
+                    inputTimeFormat.parse(startTime)?.let { outputTimeFormat.format(it) }
+                val formattedEndTime =
+                    inputTimeFormat.parse(endTime)?.let { outputTimeFormat.format(it) }
+
+                if (formattedStartTime != null && formattedEndTime != null) {
+                    "$formattedDate | $formattedStartTime to $formattedEndTime"
+                } else {
+                    "Invalid time"
+                }
+            } else {
+                "Invalid time format"
+            }
+        } catch (e: Exception) {
+            "Invalid input"
+        }
+    }
+
+    fun getAddressFromLatLong(context: Context, latitude: Double, longitude: Double): String {
+        return try {
+            val geocoder = Geocoder(context, Locale.getDefault())
+            val addresses: MutableList<android.location.Address>? =
+                geocoder.getFromLocation(latitude, longitude, 1)
+
+            if (!addresses.isNullOrEmpty()) {
+                val address = addresses[0]
+                // Combine the address lines into a single string
+                address.getAddressLine(0) ?: "Address not available"
+            } else {
+                "Address not found"
+            }
+        } catch (e: Exception) {
+            e.printStackTrace()
+            "Unable to fetch address"
+        }
+    }
+
+    fun getStatusByValue(statusValue: Int): String {
+        val statusMap = mapOf(
+            0 to "PENDING",
+            1 to "CONFIRM",
+            2 to "PREPARING",
+            3 to "PREPARED",
+            4 to "ASSIGNED",
+            5 to "SHIPPED",
+            6 to "PICKED_UP",
+            7 to "DELIVERED",
+            8 to "CANCELLED",
+            9 to "REJECTED",
+            10 to "GOING_TO_PICK"
+        )
+        return statusMap[statusValue] ?: "UNKNOWN STATUS"
+    }
+
 }

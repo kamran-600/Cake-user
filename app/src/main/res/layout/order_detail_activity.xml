@@ -297,12 +297,25 @@
                     android:layout_height="wrap_content"
                     android:layout_marginStart="12dp"
                     android:layout_marginTop="4dp"
-                    android:text="Abdulaziz road, Saudi Arabia\nPhone Number : 973-87945657"
+                    android:text="Abdulaziz road, Saudi Arabia"
                     android:textColor="#808080"
                     android:textSize="12sp"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintStart_toEndOf="@id/ivLocation"
                     app:layout_constraintTop_toBottomOf="@id/tvRecipientName" />
+                <TextView
+                    android:id="@+id/tvPhoneNumber"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="12dp"
+                    android:layout_marginTop="4dp"
+                    android:text="Phone Number : 973-87945657"
+                    android:textColor="#808080"
+                    android:textSize="12sp"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toEndOf="@id/ivLocation"
+                    app:layout_constraintTop_toBottomOf="@id/tvAddress" />
+
 
             </androidx.constraintlayout.widget.ConstraintLayout>
 
@@ -352,35 +365,76 @@
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toBottomOf="@+id/tvMessageTitle">
 
+                    <!-- Label: To -->
                     <TextView
-                        android:id="@+id/tvTo"
+                        android:id="@+id/tvToLabel"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="To : Salim"
+                        android:text="To:"
                         android:textColor="#1A1D26"
                         android:textSize="12sp"
                         app:layout_constraintStart_toStartOf="parent"
                         app:layout_constraintTop_toTopOf="parent" />
 
+                    <!-- Value: To -->
                     <TextView
-                        android:id="@+id/tvFrom"
+                        android:id="@+id/tvToValue"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="From : Tahir"
+                        android:layout_marginStart="4dp"
+                        android:text="Salim"
+                        android:textColor="#1A1D26"
+                        android:textSize="12sp"
+                        app:layout_constraintStart_toEndOf="@id/tvToLabel"
+                        app:layout_constraintTop_toTopOf="parent" />
+
+                    <!-- Label: From -->
+                    <TextView
+                        android:id="@+id/tvFromLabel"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="From:"
+                        android:textColor="#1A1D26"
+                        android:textSize="12sp"
+                        app:layout_constraintEnd_toStartOf="@id/tvFromValue"
+                        app:layout_constraintTop_toTopOf="parent" />
+
+                    <!-- Value: From -->
+                    <TextView
+                        android:id="@+id/tvFromValue"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="4dp"
+                        android:text="Tahir"
                         android:textColor="#1A1D26"
                         android:textSize="12sp"
                         app:layout_constraintEnd_toEndOf="parent"
                         app:layout_constraintTop_toTopOf="parent" />
 
+                    <!-- Label: Message -->
                     <TextView
-                        android:id="@+id/tvMessage"
-                        android:layout_width="match_parent"
+                        android:id="@+id/tvMessageLabel"
+                        android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="12dp"
-                        android:text="Message : Happy Birthday"
+                        android:text="Message:"
                         android:textColor="#1A1D26"
                         android:textSize="12sp"
-                        app:layout_constraintTop_toBottomOf="@id/tvTo" />
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@id/tvToLabel" />
+
+                    <!-- Value: Message -->
+                    <TextView
+                        android:id="@+id/tvMessageValue"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp"
+                        android:layout_marginStart="4dp"
+                        android:text="Happy Birthday"
+                        android:textColor="#1A1D26"
+                        android:textSize="12sp"
+                        app:layout_constraintStart_toEndOf="@id/tvMessageLabel"
+                        app:layout_constraintTop_toBottomOf="@id/tvToValue" />
                 </androidx.constraintlayout.widget.ConstraintLayout>
 
 

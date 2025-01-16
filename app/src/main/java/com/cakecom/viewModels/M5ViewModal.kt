@@ -1,13 +1,15 @@
 package com.cakecom.viewModels
 
 import androidx.lifecycle.MutableLiveData
+import com.cakecom.request.DeleteOrderRequest
 import com.cakecom.request.EventRequest
+import com.cakecom.response.CancelOrderResponse
 import com.cakecom.response.CreateEventResponse
 import com.cakecom.response.DeleteEventResponse
-import com.cakecom.response.Event
 import com.cakecom.response.EventResponse
 import com.cakecom.response.EventResponseByID
 import com.cakecom.response.MessageModel
+import com.cakecom.response.OrderDetailResponse
 import com.cakecom.response.UpdateEventResponse
 import com.user.chor.base.BaseViewModel
 import io.reactivex.android.schedulers.AndroidSchedulers
@@ -24,6 +26,8 @@ class M5ViewModal : BaseViewModel() {
     val updateEventResponse = MutableLiveData<UpdateEventResponse>()
     val deleteEventResponse = MutableLiveData<DeleteEventResponse>()
     val eventResponseByID = MutableLiveData<EventResponseByID>()
+    val orderDetailResponse = MutableLiveData<OrderDetailResponse>()
+    val cancelOrderResponse = MutableLiveData<CancelOrderResponse>()
 
     fun getEvent(
         accessToken: String,
@@ -149,4 +153,52 @@ class M5ViewModal : BaseViewModel() {
             })
     }
 
+
+    fun getOrderByID(
+        accessToken: String,
+        orderId: String,
+    ) {
+        disposable = api.getOrderById(
+            accessToken = accessToken,
+            orderId = orderId
+        )
+            .subscribeOn(Schedulers.io())
+            .observeOn(AndroidSchedulers.mainThread())
+            .doOnSubscribe {
+                progress.value = true // Show progress
+            }
+            .doOnTerminate {
+                progress.value = false // Hide progress
+            }
+            .subscribe({ response ->
+                // Handle success
+                orderDetailResponse.value = response
+            }, { throwable ->
+                // Handle error
+                error.value = throwable
+            })
+    }
+
+    fun cancelOrder(
+        accessToken: String,
+        orderId: String,
+        request: DeleteOrderRequest
+    ) {
+        disposable =
+            api.deleteOrder(accessToken = accessToken, orderId = orderId, request = request)
+                .subscribeOn(Schedulers.io())
+                .observeOn(AndroidSchedulers.mainThread())
+                .doOnSubscribe {
+                    progress.value = true
+                }.doOnTerminate {
+                    progress.value = false
+                }
+                .subscribe({ response ->
+                    // Handle success
+                    cancelOrderResponse.value = response
+                }, { throwable ->
+                    // Handle error
+                    error.value = throwable
+                })
+    }
 }

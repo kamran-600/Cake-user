@@ -14,3 +14,6 @@ data class DeleteEventRequest(
     val eventType: String,            // Type of the event
 )
 
+data class DeleteOrderRequest(
+    val canceledReason: String
+)

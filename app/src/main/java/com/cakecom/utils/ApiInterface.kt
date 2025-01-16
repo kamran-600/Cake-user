@@ -1,3 +1,4 @@
+import com.cakecom.request.DeleteOrderRequest
 import com.cakecom.request.EventRequest
 import com.cakecom.request.LoginRequest
 import com.cakecom.request.OtpResquest
@@ -6,6 +7,7 @@ import com.cakecom.request.completeProfileRequest
 import com.cakecom.response.AddToCartRequest
 import com.cakecom.response.AddToCartResponse
 import com.cakecom.response.BannerResponse
+import com.cakecom.response.CancelOrderResponse
 import com.cakecom.response.ColourResponse
 import com.cakecom.response.CombinationImageResponse
 import com.cakecom.response.CreateAddressRequest
@@ -13,7 +15,6 @@ import com.cakecom.response.CreateAddressResponse
 import com.cakecom.response.CreateEventResponse
 import com.cakecom.response.DeleteCartItemById
 import com.cakecom.response.DeleteEventResponse
-import com.cakecom.response.Event
 import com.cakecom.response.EventResponse
 import com.cakecom.response.EventResponseByID
 import com.cakecom.response.FavouriteResponse
@@ -26,6 +27,7 @@ import com.cakecom.response.LoginResponse
 import com.cakecom.response.MessageModel
 import com.cakecom.response.NotificationCountResponse
 import com.cakecom.response.NotificationListRespone
+import com.cakecom.response.OrderDetailResponse
 import com.cakecom.response.OtpResponse
 import com.cakecom.response.ProductByIDResponse
 import com.cakecom.response.ProductBySubCategory
@@ -333,4 +335,18 @@ interface ApiInterface {
         @Header("accesstoken") accessToken: String,
         @Path("eventId") eventId: String,
     ): Observable<EventResponseByID>
+
+    @GET("api/v1/user/order/{orderId}")
+    fun getOrderById(
+        @Header("accesstoken") accessToken: String,
+        @Path("orderId") orderId: String,
+    ): Observable<OrderDetailResponse>
+
+    @PUT("api/v1/user/order/cancel/{orderId}")
+    fun deleteOrder(
+        @Header("accesstoken") accessToken: String,
+        @Path("orderId") orderId: String,
+        @Body request: DeleteOrderRequest,
+    ): Observable<CancelOrderResponse>
+
 }
