@@ -17,7 +17,6 @@ import androidx.lifecycle.ViewModelProvider
 import com.cakecom.R
 import com.cakecom.databinding.EventFragmentBinding
 import com.cakecom.databinding.Example1CalendarDayBinding
-import com.cakecom.request.DeleteEventRequest
 import com.cakecom.response.Event
 import com.cakecom.ui.AddEventActivitity
 import com.cakecom.ui.adapters.EventAdapter
@@ -49,7 +48,7 @@ class EventFragment : Fragment() {
     private lateinit var viewModel: M5ViewModal
     lateinit var monthCalendarView: com.kizitonwose.calendar.view.CalendarView
     private val selectedDates = mutableListOf<LocalDate>()
-    private val eventList = ArrayList<Event>()
+    private val eventList: ArrayList<Event> = ArrayList()
     private val autoSelectedDates = mutableSetOf<LocalDate>()
     var adapter: EventAdapter? = null
     var dialog: CustomDialogWithButtons? = null
@@ -86,17 +85,20 @@ class EventFragment : Fragment() {
         viewModel.eventResponse.observe(viewLifecycleOwner) {
             val events = it.data ?: emptyList()
             if (events.isNotEmpty()) {
+                binding.tvdate.text = "Here’s your event(s)"
                 eventList.clear()
                 events.sortedBy { getTimestampFromIsoDate(it.createdAt) }
                 eventList.addAll(events)
                 initAdapter()
             } else {
-                showToast(it.message)
+                binding.tvdate.text = "No Events Found"
+                eventList.clear()
+                initAdapter()
             }
         }
 
         viewModel.deleteEventResponse.observe(viewLifecycleOwner) {
-            if (it.message=="Event deleted successfully"){
+            if (it.message == "Event deleted successfully") {
                 getAllEvent()
                 showToast("Event deleted successfully")
             } else {
@@ -121,7 +123,13 @@ class EventFragment : Fragment() {
 
     private fun initControl() {
         binding.apply {
-            ivaddEvent.setOnClickListener { moveToActivity(AddEventActivitity::class.java, false,"") }
+            ivaddEvent.setOnClickListener {
+                moveToActivity(
+                    AddEventActivitity::class.java,
+                    false,
+                    ""
+                )
+            }
         }
     }
 
@@ -133,11 +141,11 @@ class EventFragment : Fragment() {
                 eventDate: String,
                 eventType: String
             ) {
-                openDeleteEventPopup( eventId = eventId)
+                openDeleteEventPopup(eventId = eventId)
             }
 
-            override fun clickEdit(position: Int,eventId: String) {
-                moveToActivity(AddEventActivitity::class.java, true,eventId)
+            override fun clickEdit(position: Int, eventId: String) {
+                moveToActivity(AddEventActivitity::class.java, true, eventId)
             }
 
         })
@@ -306,7 +314,11 @@ class EventFragment : Fragment() {
         return this.getDisplayName(TextStyle.SHORT, Locale.ENGLISH)
     }
 
-    private fun moveToActivity(destination: Class<out Activity>, isFromEdit: Boolean,eventKey:String) {
+    private fun moveToActivity(
+        destination: Class<out Activity>,
+        isFromEdit: Boolean,
+        eventKey: String
+    ) {
         val intent = Intent(requireContext(), destination).apply {
             putExtra("isFromEdit", isFromEdit)
             putExtra("eventID", eventKey)

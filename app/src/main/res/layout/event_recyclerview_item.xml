@@ -11,7 +11,7 @@
     <!-- Date Header -->
     <TextView
         android:id="@+id/tvDateHeader"
-        android:layout_width="wrap_content"
+        android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:fontFamily="sans-serif-medium"
         android:textColor="#333333"
@@ -37,16 +37,16 @@
     <!-- Event Type Value -->
     <TextView
         android:id="@+id/tvEventTypeValue"
-        android:layout_width="0dp"
+        android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginStart="32dp"
-        android:gravity="center"
         android:textColor="#1A1D26"
         android:textSize="14sp"
+        android:layout_marginEnd="@dimen/_12sdp"
         android:fontFamily="@font/nunitosansbold"
         app:layout_constraintBaseline_toBaselineOf="@id/tvEventTypeLabel"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toEndOf="@id/tvEventTypeLabel"
+        app:layout_constraintTop_toTopOf="@+id/tvEventTypeLabel"
+        app:layout_constraintBottom_toBottomOf="@id/tvEventTypeLabel"
         tools:text="BirthDay" />
 
 
@@ -77,16 +77,16 @@
     <!-- Title Value -->
     <TextView
         android:id="@+id/tvTitleValue"
-        android:layout_width="0dp"
+        android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginStart="32dp"
-        android:gravity="center"
         android:textColor="#1A1D26"
+        android:layout_marginEnd="@dimen/_12sdp"
         android:fontFamily="@font/nunitosanssemibold"
         android:textSize="14sp"
         app:layout_constraintBaseline_toBaselineOf="@id/tvTitleLabel"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toEndOf="@id/tvTitleLabel"
+        app:layout_constraintTop_toTopOf="@+id/tvTitleLabel"
+        app:layout_constraintBottom_toBottomOf="@id/tvTitleLabel"
         tools:text="Mayank's Birthday" />
 
 
@@ -116,16 +116,16 @@
     <!-- Date Value -->
     <TextView
         android:id="@+id/tvDateValue"
-        android:layout_width="0dp"
+        android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginStart="32dp"
-        android:gravity="center"
         android:fontFamily="@font/nunitosanssemibold"
         android:textColor="#1A1D26"
         android:textSize="14sp"
+        android:layout_marginEnd="@dimen/_12sdp"
         app:layout_constraintBaseline_toBaselineOf="@id/tvDateLabel"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toEndOf="@id/tvDateLabel"
+        app:layout_constraintTop_toTopOf="@+id/tvDateLabel"
+        app:layout_constraintBottom_toBottomOf="@id/tvDateLabel"
         tools:text="16th October" />
 
 
@@ -154,16 +154,16 @@
     <!-- Message Value -->
     <TextView
         android:id="@+id/tvMessageValue"
-        android:layout_width="0dp"
+        android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginStart="32dp"
-        android:gravity="center"
         android:textColor="#1A1D26"
         android:fontFamily="@font/nunitosanssemibold"
         android:textSize="14sp"
+        android:layout_marginEnd="@dimen/_12sdp"
         app:layout_constraintBaseline_toBaselineOf="@id/tvMessageLabel"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toEndOf="@id/tvMessageLabel"
+        app:layout_constraintTop_toTopOf="@+id/tvMessageLabel"
+        app:layout_constraintBottom_toBottomOf="@id/tvMessageLabel"
         tools:text="Lorem Ipsum" />
 
 

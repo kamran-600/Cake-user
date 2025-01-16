@@ -89,19 +89,17 @@ class AddEventActivitity : AppCompatActivity() {
             }
         }
 
-        viewModel.eventResponseByID.observe(this) {
-            if (it!=null) {
-               setTheEventDetail(it)
-            } else {
-                if (it != null) {
-                    showToast(it.message)
-                }
-            }
+        viewModel.eventResponseByID.observe(this) { response ->
+            response?.let {
+                setTheEventDetail(it)
+            } ?: showToast(response.message)
         }
+
     }
 
     private fun setTheEventDetail(event: EventResponseByID) {
         binding.apply {
+            autoSelectedDates
             etEventType.setText(event.data.eventType)
             etEventName.setText(event.data.title)
             otherReasonEditText.setText(event.data.message)
@@ -129,7 +127,7 @@ class AddEventActivitity : AppCompatActivity() {
                 val eventName = binding.etEventName.text.toString().trim()
                 val message =
                     binding.otherReasonEditText.text.toString().trim().takeIf { it.isNotEmpty() }
-                        ?: "-"
+                        ?: " "
                 if (selectedDates.isNullOrEmpty()) {
                     showToast("Please select at least one date")
                     return@setOnClickListener
@@ -389,5 +387,4 @@ class AddEventActivitity : AppCompatActivity() {
             eventId = eventKey,
         )
     }
-
 }
