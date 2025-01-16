@@ -1,5 +1,6 @@
 package com.cakecom.ui
 
+import Const
 import android.app.Activity
 import android.content.Intent
 import android.graphics.Color
@@ -45,6 +46,7 @@ class AddEventActivitity : AppCompatActivity() {
     private val autoSelectedDates = mutableSetOf<LocalDate>()
     private var isFromEdit: Boolean = false // Global variable
     private var eventKey: String = "" // Global variable
+    private var eventDate: String = "" // Global variable
 
     @RequiresApi(Build.VERSION_CODES.O)
     private var today = LocalDate.now()
@@ -62,6 +64,7 @@ class AddEventActivitity : AppCompatActivity() {
         observer()
     }
 
+    @RequiresApi(Build.VERSION_CODES.O)
     private fun observer() {
         viewModel.createEventResponse.observe(this) {
             it.data?.let {
@@ -91,15 +94,27 @@ class AddEventActivitity : AppCompatActivity() {
 
         viewModel.eventResponseByID.observe(this) { response ->
             response?.let {
+                eventDate=Const.formatEventDateTODDMMYY(it.data.eventDate)
                 setTheEventDetail(it)
             } ?: showToast(response.message)
         }
 
     }
 
+    @RequiresApi(Build.VERSION_CODES.O)
     private fun setTheEventDetail(event: EventResponseByID) {
+        monthCalendarView = binding.exOneCalendar
+        customCalender()
+        if (isFromEdit) {
+            if (eventDate.isNotEmpty()) {
+                val parsedDate = LocalDate.parse(eventDate) // Parse the date string to LocalDate
+                selectedDates.clear()
+                selectedDates.add(parsedDate)
+                val eventYearMonth = YearMonth.of(parsedDate.year, parsedDate.month)
+                monthCalendarView.scrollToMonth(eventYearMonth)
+            }
+        }
         binding.apply {
-            autoSelectedDates
             etEventType.setText(event.data.eventType)
             etEventName.setText(event.data.title)
             otherReasonEditText.setText(event.data.message)
@@ -201,24 +216,17 @@ class AddEventActivitity : AppCompatActivity() {
     private fun initViews() {
         binding.tvScreenName.text = if (isFromEdit) "Edit Event" else "Add Event"
         viewModel = ViewModelProvider(this).get(M5ViewModal::class.java)
-        var timeSlot = ""
-        //var timeSlotList= listOf("10:00 AM - 11:00 AM","11:00 AM - 12:00 PM","12:00 PM - 01:00 PM","01:00 PM - 02:00 PM","02:00 PM - 03:00 PM","03:00 PM - 04:00 PM","04:00 PM - 05:00 PM","05:00 PM - 06:00 PM","06:00 PM - 07:00 PM","07:00 PM - 08:00 PM","08:00 PM - 09:00 PM","09:00 PM - 10:00 PM")
-        var timeSlotList = listOf(
-            "10:00 AM-11:00 AM",
-            "11:00 AM-12:00 PM",
-            "12:00 PM-01:00 PM",
-            "01:00 PM-02:00 PM",
-            "02:00 PM-03:00 PM",
-            "03:00 PM-04:00 PM",
-            "04:00 PM-05:00 PM",
-            "05:00 PM-06:00 PM",
-            "06:00 PM-07:00 PM",
-            "07:00 PM-08:00 PM",
-            "08:00 PM-09:00 PM",
-            "09:00 PM-10:00 PM"
-        )
         monthCalendarView = binding.exOneCalendar
         customCalender()
+        if (isFromEdit) {
+            if (eventDate.isNotEmpty()) {
+                val parsedDate = LocalDate.parse(eventDate) // Parse the date string to LocalDate
+                selectedDates.clear()
+                selectedDates.add(parsedDate)
+                val eventYearMonth = YearMonth.of(parsedDate.year, parsedDate.month)
+                monthCalendarView.scrollToMonth(eventYearMonth)
+            }
+        }
         getEventByID()
     }
 
