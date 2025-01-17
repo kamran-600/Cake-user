@@ -1,6 +1,5 @@
 package com.cakecom.response
 
-
 data class OrderDetailResponse(
     val success: Boolean,
     val message: String,
@@ -18,15 +17,15 @@ data class OrderDetaiOrderData(
     val deliveryDate: String,
     val timeSlot: String,
     val promoCode: String?,
-    val promoDiscount: Int,
-    val price: Int,
-    val deliveryFee: Int,
+    val promoDiscount: Double,
+    val price: Double,
+    val deliveryFee: Double,
     val transactionId: String,
     val paymentOption: String,
     val isRefunded: Boolean,
     val isRated: Boolean,
     val status: Int,
-    val paymentResponse: List<Any>, // Update if response structure is known
+    val paymentResponse: List<Any>, // Define structure if known
     val createdAt: String,
     val updatedAt: String,
     val orderId: String,
@@ -71,17 +70,17 @@ data class OrderDetailLocation(
 data class OrderDetailCartItem(
     val _id: String,
     val user: String,
-    val product: OrderDetailProduct,
-    val shape: OrderDetailShape,
-    val flavour: OrderDetailFlavour,
-    val colour: OrderDetailColour,
+    val product: OrderDetailProduct?, // Nullable as per JSON
+    val shape: OrderDetailShape?,
+    val flavour: OrderDetailFlavour?,
+    val colour: OrderDetailColour?,
     val toppings: List<OrderDetailTopping>,
-    val writeOnCake: String,
-    val printOnCake: String,
+    val writeOnCake: String?,
+    val printOnCake: String?,
     val quantity: Int,
     val orderPlaced: Boolean,
-    val unitPrice: Int,
-    val totalPrice: Int,
+    val unitPrice: Double,
+    val totalPrice: Double,
     val createdAt: String,
     val updatedAt: String
 )
@@ -93,7 +92,7 @@ data class OrderDetailProduct(
     val titleAr: String,
     val descriptionEn: String,
     val descriptionAr: String,
-    val price: Int,
+    val price: Double,
     val discount: Int,
     val images: List<String>,
     val category: String,
@@ -101,8 +100,15 @@ data class OrderDetailProduct(
     val inStock: Boolean,
     val skuLimit: Int,
     val availableQuantity: Int,
-    val averageRating: Int,
-    val ratings: List<Any> // Update if response structure is known
+    val averageRating: Double,
+    val ratings: List<OrderDetailRating> // Replace with a defined class
+)
+
+data class OrderDetailRating(
+    val userId: String,
+    val rating: Double,
+    val review: String,
+    val _id: String
 )
 
 data class OrderDetailShape(
@@ -113,7 +119,7 @@ data class OrderDetailShape(
     val image: String,
     val nameEn: String,
     val nameAr: String,
-    val price: Int
+    val price: Double
 )
 
 data class OrderDetailDimensions(
@@ -127,7 +133,7 @@ data class OrderDetailFlavour(
     val image: String,
     val nameEn: String,
     val nameAr: String,
-    val price: Int
+    val price: Double
 )
 
 data class OrderDetailColour(
@@ -141,11 +147,11 @@ data class OrderDetailTopping(
     val nameEn: String,
     val nameAr: String,
     val category: String,
-    val price: Int
+    val price: Double
 )
+
 data class CancelOrderResponse(
     val success: Boolean,
     val message: String,
-    val data: List<Any>
+    val data: List<Any> // Update structure if known
 )
-

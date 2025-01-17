@@ -50,21 +50,34 @@ object Const {
 
     fun formatEventDateTODDMMYY(eventDate: String): String {
         return try {
-            // Define the input date format (ISO 8601)
-            val inputFormat = SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss.SSS'Z'", Locale.getDefault())
-            inputFormat.timeZone = TimeZone.getTimeZone("UTC")  // Ensure the time is in UTC
+            // List of possible input formats
+            val inputFormats = listOf(
+                SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss.SSS'Z'", Locale.getDefault()).apply {
+                    timeZone = TimeZone.getTimeZone("UTC")
+                },
+                SimpleDateFormat("dd/MM/yyyy", Locale.getDefault()),
+                SimpleDateFormat("dd/MM/yyyy HH:mm", Locale.getDefault())
+            )
 
-            // Parse the input date string
-            val parsedDate: Date = inputFormat.parse(eventDate) ?: return ""
+            // Attempt to parse the date with each format
+            val parsedDate = inputFormats.asSequence()
+                .mapNotNull { format ->
+                    try {
+                        format.parse(eventDate)
+                    } catch (e: Exception) {
+                        null // Return null for failed formats
+                    }
+                }
+                .firstOrNull() ?: return "" // Return empty string if no format matches
 
-            // Define the output format (simple date)
+            // Define the output format
             val outputFormat = SimpleDateFormat("yyyy-MM-dd", Locale.getDefault())
 
             // Format the parsed date to the desired format
             outputFormat.format(parsedDate)
         } catch (e: Exception) {
             e.printStackTrace()
-            ""  // Return an empty string in case of an error
+            "" // Return an empty string in case of an error
         }
     }
 

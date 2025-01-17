@@ -34,6 +34,7 @@
             android:text="Order ID - #54678"
             android:textColor="@color/black"
             android:textSize="16sp"
+            android:id="@+id/orderId"
             app:layout_constraintBottom_toBottomOf="@+id/ivBack"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
@@ -55,8 +56,6 @@
             app:layout_constraintTop_toTopOf="parent" />
 
     </androidx.constraintlayout.widget.ConstraintLayout>
-
-
     <androidx.core.widget.NestedScrollView
         android:id="@+id/scv"
         android:layout_width="match_parent"
@@ -71,6 +70,12 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content">
 
+
+
+
+
+
+
             <androidx.constraintlayout.widget.ConstraintLayout
                 android:id="@+id/consTrac"
                 android:layout_width="match_parent"
@@ -80,6 +85,7 @@
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toTopOf="parent">
 
+                <!-- Grey progress line -->
                 <View
                     android:id="@+id/statusLine"
                     android:layout_width="0dp"
@@ -87,26 +93,39 @@
                     android:layout_marginHorizontal="4dp"
                     android:background="#E0E0E0"
                     app:layout_constraintBottom_toBottomOf="@id/dot1"
-                    app:layout_constraintEnd_toStartOf="@id/dot5"
+                    app:layout_constraintEnd_toStartOf="@id/dot4"
                     app:layout_constraintStart_toEndOf="@id/dot1"
                     app:layout_constraintTop_toTopOf="@id/dot1" />
 
-                <View
-                    android:id="@+id/statusLineProgress"
+                <!-- SeekBar for progress -->
+                <SeekBar
+                    android:id="@+id/statusSeekBar"
                     android:layout_width="0dp"
-                    android:layout_height="2dp"
+                    android:layout_height="wrap_content"
                     android:layout_marginHorizontal="4dp"
-                    android:background="#FF0000"
+                    android:layout_marginTop="-8dp"
+                    android:layout_marginBottom="-8dp"
+                    android:max="3"
+                    android:progress="0"
+                    android:progressDrawable="@drawable/custom_seekba"
+                    android:thumb="@drawable/ic_thumb"
+                    android:thumbTint="@android:color/transparent"
+                    android:splitTrack="false"
+                    android:focusable="false"
+                    android:clickable="false"
+                    android:paddingStart="8dp"
+                    android:paddingEnd="8dp"
                     app:layout_constraintBottom_toBottomOf="@id/dot1"
-                    app:layout_constraintEnd_toStartOf="@id/dot3"
+                    app:layout_constraintEnd_toStartOf="@id/dot4"
                     app:layout_constraintStart_toEndOf="@id/dot1"
                     app:layout_constraintTop_toTopOf="@id/dot1" />
 
+                <!-- Dots -->
                 <View
                     android:id="@+id/dot1"
                     android:layout_width="12dp"
                     android:layout_height="12dp"
-                    android:layout_marginStart="@dimen/_10sdp"
+                    android:layout_marginStart="8dp"
                     android:background="@drawable/ic_red_dot"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toTopOf="parent" />
@@ -115,7 +134,7 @@
                     android:id="@+id/dot2"
                     android:layout_width="12dp"
                     android:layout_height="12dp"
-                    android:background="@drawable/ic_red_dot"
+                    android:background="@drawable/ic_ellipse"
                     app:layout_constraintEnd_toStartOf="@id/dot3"
                     app:layout_constraintStart_toEndOf="@id/dot1"
                     app:layout_constraintTop_toTopOf="parent" />
@@ -124,7 +143,7 @@
                     android:id="@+id/dot3"
                     android:layout_width="12dp"
                     android:layout_height="12dp"
-                    android:background="@drawable/ic_red_dot"
+                    android:background="@drawable/ic_ellipse"
                     app:layout_constraintEnd_toStartOf="@id/dot4"
                     app:layout_constraintStart_toEndOf="@id/dot2"
                     app:layout_constraintTop_toTopOf="parent" />
@@ -133,20 +152,12 @@
                     android:id="@+id/dot4"
                     android:layout_width="12dp"
                     android:layout_height="12dp"
-                    android:background="@drawable/ic_ellipse"
-                    app:layout_constraintEnd_toStartOf="@id/dot5"
-                    app:layout_constraintStart_toEndOf="@id/dot3"
-                    app:layout_constraintTop_toTopOf="parent" />
-
-                <View
-                    android:id="@+id/dot5"
-                    android:layout_width="12dp"
-                    android:layout_height="12dp"
-                    android:layout_marginEnd="@dimen/_10sdp"
+                    android:layout_marginEnd="8dp"
                     android:background="@drawable/ic_ellipse"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintTop_toTopOf="parent" />
 
+                <!-- Status Text -->
                 <TextView
                     android:id="@+id/tvAccepted"
                     android:layout_width="wrap_content"
@@ -155,7 +166,7 @@
                     android:text="Accepted"
                     android:textColor="@color/black"
                     android:textSize="12sp"
-                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintStart_toStartOf="@id/dot1"
                     app:layout_constraintTop_toBottomOf="@id/dot1" />
 
                 <TextView
@@ -173,8 +184,8 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="8dp"
-                    android:text="Dispatched"
-                    android:textColor="@color/black"
+                    android:text="Shipped"
+                    android:textColor="#808080"
                     android:textSize="12sp"
                     app:layout_constraintEnd_toEndOf="@id/dot3"
                     app:layout_constraintStart_toStartOf="@id/dot3"
@@ -184,24 +195,27 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="8dp"
-                    android:text="Shipped"
+                    android:text="Delivered"
                     android:textColor="#808080"
                     android:textSize="12sp"
                     app:layout_constraintEnd_toEndOf="@id/dot4"
                     app:layout_constraintStart_toStartOf="@id/dot4"
                     app:layout_constraintTop_toBottomOf="@id/dot4" />
 
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="8dp"
-                    android:text="Delivered"
-                    android:textColor="#808080"
-                    android:textSize="12sp"
-                    app:layout_constraintEnd_toEndOf="parent"
-                    app:layout_constraintTop_toBottomOf="@id/dot5" />
-
             </androidx.constraintlayout.widget.ConstraintLayout>
+
+
+
+
+
+
+
+
+
+
+
+
+
 
             <View
                 android:id="@+id/vLineRed"
@@ -219,6 +233,7 @@
                 android:layout_height="wrap_content"
                 android:padding="16dp"
                 app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintHorizontal_bias="0.0"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toBottomOf="@+id/vLineRed">
 
@@ -303,6 +318,7 @@
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintStart_toEndOf="@id/ivLocation"
                     app:layout_constraintTop_toBottomOf="@id/tvRecipientName" />
+
                 <TextView
                     android:id="@+id/tvPhoneNumber"
                     android:layout_width="0dp"
