@@ -9,6 +9,7 @@ import android.os.Handler
 import android.view.LayoutInflater
 import android.view.View
 import android.widget.FrameLayout
+import android.widget.Toast
 import androidx.annotation.RequiresApi
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
@@ -75,7 +76,6 @@ class OrderDetailActivity : AppCompatActivity() {
         viewModel.cancelOrderResponse.observe(this) {
             if (it.success) {
                 showCancelOrderSuccess()
-                onBackPressedDispatcher.onBackPressed()
             } else {
                 showToast(it.message)
             }
@@ -193,9 +193,17 @@ class OrderDetailActivity : AppCompatActivity() {
             bottomSheetDialog.dismiss()
         }
         binding.confirmButton.setOnClickListener {
-            selectedReason?.let { it1 -> cancelOrder(it1) }
-            bottomSheetDialog?.dismiss()
+            if (selectedReason.isNullOrEmpty()) {
+                // Show an error message or prompt the user to select a reason
+                Toast.makeText(this, "Please select a reason", Toast.LENGTH_SHORT).show()
+            } else {
+                selectedReason?.let { it1 ->
+                    cancelOrder(it1)
+                }
+                bottomSheetDialog?.dismiss()
+            }
         }
+
         binding.reason1.setOnClickListener {
             selectedReason = "reason1"
         }

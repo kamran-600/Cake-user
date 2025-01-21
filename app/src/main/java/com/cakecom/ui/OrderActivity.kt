@@ -114,11 +114,18 @@ class OrderActivity : AppCompatActivity() {
                 bottomSheetDialog.dismiss()
             }
             confirmButton.setOnClickListener {
-                bottomSheetDialog.dismiss()
-                selectedReason?.let {
-                    getFilteredOrder(selectedReason!!)
+                if (selectedReason == null) {
+                    // Show an error message or prompt the user to select a reason
+                    Toast.makeText(this@OrderActivity, "Please select a reason", Toast.LENGTH_SHORT)
+                        .show()
+                } else {
+                    bottomSheetDialog.dismiss()
+                    selectedReason?.let {
+                        getFilteredOrder(it)
+                    }
                 }
             }
+
             reason2.setOnClickListener {
                 selectedReason = 2
             }
@@ -160,6 +167,12 @@ class OrderActivity : AppCompatActivity() {
         } else {
             checkInternet()
         }
+    }
+
+    override fun onResume() {
+        super.onResume()
+        getAllOrder(null)
+
     }
 }
 
