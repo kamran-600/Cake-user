@@ -3,12 +3,13 @@ package com.cakecom.viewModels
 import androidx.lifecycle.MutableLiveData
 import com.cakecom.request.DeleteOrderRequest
 import com.cakecom.request.EventRequest
-import com.cakecom.response.CancelOrderResponse
+import com.cakecom.response.AllOrderOrderResponse
 import com.cakecom.response.CreateEventResponse
 import com.cakecom.response.DeleteEventResponse
 import com.cakecom.response.EventResponse
 import com.cakecom.response.EventResponseByID
 import com.cakecom.response.MessageModel
+import com.cakecom.response.OrderCancelResponse
 import com.cakecom.response.OrderDetailResponse
 import com.cakecom.response.UpdateEventResponse
 import com.user.chor.base.BaseViewModel
@@ -27,7 +28,9 @@ class M5ViewModal : BaseViewModel() {
     val deleteEventResponse = MutableLiveData<DeleteEventResponse>()
     val eventResponseByID = MutableLiveData<EventResponseByID>()
     val orderDetailResponse = MutableLiveData<OrderDetailResponse>()
-    val cancelOrderResponse = MutableLiveData<CancelOrderResponse>()
+    val cancelOrderResponse = MutableLiveData<OrderCancelResponse>()
+    val allUserOrders = MutableLiveData<AllOrderOrderResponse>()
+
 
     fun getEvent(
         accessToken: String,
@@ -196,6 +199,27 @@ class M5ViewModal : BaseViewModel() {
                 .subscribe({ response ->
                     // Handle success
                     cancelOrderResponse.value = response
+                }, { throwable ->
+                    // Handle error
+                    error.value = throwable
+                })
+    }
+
+    fun getAllOrders(
+        accessToken: String, status: Int?
+    ) {
+        disposable =
+            api.getAllOrders(accessToken, status)
+                .subscribeOn(Schedulers.io())
+                .observeOn(AndroidSchedulers.mainThread())
+                .doOnSubscribe {
+                    progress.value = true
+                }.doOnTerminate {
+                    progress.value = false
+                }
+                .subscribe({ response ->
+                    // Handle success
+                    allUserOrders.value = response
                 }, { throwable ->
                     // Handle error
                     error.value = throwable

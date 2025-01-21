@@ -1,7 +1,7 @@
 <androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
-    android:id="@+id/main"
+    android:id="@+id/clmain"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/white"
@@ -28,13 +28,13 @@
             app:layout_constraintTop_toTopOf="parent" />
 
         <TextView
+            android:id="@+id/orderId"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:fontFamily="@font/nunitosansbold"
-            android:text="Order ID - #54678"
+            android:text="Order ID - ######"
             android:textColor="@color/black"
             android:textSize="16sp"
-            android:id="@+id/orderId"
             app:layout_constraintBottom_toBottomOf="@+id/ivBack"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
@@ -56,25 +56,22 @@
             app:layout_constraintTop_toTopOf="parent" />
 
     </androidx.constraintlayout.widget.ConstraintLayout>
+
     <androidx.core.widget.NestedScrollView
         android:id="@+id/scv"
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:fillViewport="true"
+        android:visibility="gone"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/constTops">
+        app:layout_constraintTop_toBottomOf="@+id/constTops"
+        tools:visibility="visible">
 
         <androidx.constraintlayout.widget.ConstraintLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content">
-
-
-
-
-
-
 
             <androidx.constraintlayout.widget.ConstraintLayout
                 android:id="@+id/consTrac"
@@ -101,20 +98,20 @@
                 <SeekBar
                     android:id="@+id/statusSeekBar"
                     android:layout_width="0dp"
-                    android:layout_height="wrap_content"
+                    android:layout_height="3dp"
                     android:layout_marginHorizontal="4dp"
                     android:layout_marginTop="-8dp"
                     android:layout_marginBottom="-8dp"
-                    android:max="3"
-                    android:progress="0"
-                    android:progressDrawable="@drawable/custom_seekba"
-                    android:thumb="@drawable/ic_thumb"
-                    android:thumbTint="@android:color/transparent"
-                    android:splitTrack="false"
-                    android:focusable="false"
                     android:clickable="false"
+                    android:focusable="false"
+                    android:max="75"
                     android:paddingStart="8dp"
                     android:paddingEnd="8dp"
+                    android:progress="0"
+                    android:progressDrawable="@drawable/custom_seekba"
+                    android:splitTrack="false"
+                    android:thumb="@drawable/ic_thumb"
+                    android:thumbTint="@android:color/transparent"
                     app:layout_constraintBottom_toBottomOf="@id/dot1"
                     app:layout_constraintEnd_toStartOf="@id/dot4"
                     app:layout_constraintStart_toEndOf="@id/dot1"
@@ -199,22 +196,9 @@
                     android:textColor="#808080"
                     android:textSize="12sp"
                     app:layout_constraintEnd_toEndOf="@id/dot4"
-                    app:layout_constraintStart_toStartOf="@id/dot4"
                     app:layout_constraintTop_toBottomOf="@id/dot4" />
 
             </androidx.constraintlayout.widget.ConstraintLayout>
-
-
-
-
-
-
-
-
-
-
-
-
 
 
             <View
@@ -339,14 +323,14 @@
                 android:id="@+id/consOrderItem"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:paddingBottom="@dimen/_10sdp"
                 android:layout_marginHorizontal="@dimen/_12sdp"
                 android:background="@drawable/bg_round_white_12_border_ea"
-                tools:listitem="@layout/recycler_order_detail_item"
+                android:paddingBottom="@dimen/_10sdp"
                 app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@+id/consDeliveryInfo">
+                app:layout_constraintTop_toBottomOf="@+id/consDeliveryInfo"
+                tools:listitem="@layout/recycler_order_detail_item">
 
             </androidx.recyclerview.widget.RecyclerView>
 
@@ -444,8 +428,8 @@
                         android:id="@+id/tvMessageValue"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="12dp"
                         android:layout_marginStart="4dp"
+                        android:layout_marginTop="12dp"
                         android:text="Happy Birthday"
                         android:textColor="#1A1D26"
                         android:textSize="12sp"
@@ -547,6 +531,8 @@
                 android:layout_margin="16dp"
                 android:backgroundTint="#FEF4F8"
                 android:padding="16dp"
+                android:visibility="gone"
+                tools:visibility="visible"
                 android:text="Cancel Order"
                 android:textAllCaps="false"
                 android:textColor="#D30000"

@@ -25,14 +25,14 @@
 
     <TextView
         android:id="@+id/tvDateTime"
-        android:layout_width="0dp"
+        android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginStart="21dp"
         android:layout_marginTop="8dp"
         android:fontFamily="@font/nunitosanssemibold"
         android:text="14th August 2024  10 AM"
         android:textColor="#6D6D6D"
-        android:textSize="12sp"
+        android:textSize="10sp"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/tvOrderNumber" />
 

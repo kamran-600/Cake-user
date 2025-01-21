@@ -1,5 +1,6 @@
 package com.cakecom.response
 
+
 data class OrderDetailResponse(
     val success: Boolean,
     val message: String,
@@ -70,17 +71,17 @@ data class OrderDetailLocation(
 data class OrderDetailCartItem(
     val _id: String,
     val user: String,
-    val product: OrderDetailProduct?, // Nullable as per JSON
-    val shape: OrderDetailShape?,
-    val flavour: OrderDetailFlavour?,
-    val colour: OrderDetailColour?,
+    val product: OrderDetailProduct,
+    val shape: OrderDetailShape,
+    val flavour: OrderDetailFlavour,
+    val colour: OrderDetailColour,
     val toppings: List<OrderDetailTopping>,
-    val writeOnCake: String?,
-    val printOnCake: String?,
+    val writeOnCake: String,
+    val printOnCake: String,
     val quantity: Int,
     val orderPlaced: Boolean,
-    val unitPrice: Double,
-    val totalPrice: Double,
+    val unitPrice: Int,
+    val totalPrice: Int,
     val createdAt: String,
     val updatedAt: String
 )
@@ -92,7 +93,7 @@ data class OrderDetailProduct(
     val titleAr: String,
     val descriptionEn: String,
     val descriptionAr: String,
-    val price: Double,
+    val price: Int,
     val discount: Int,
     val images: List<String>,
     val category: String,
@@ -101,14 +102,7 @@ data class OrderDetailProduct(
     val skuLimit: Int,
     val availableQuantity: Int,
     val averageRating: Double,
-    val ratings: List<OrderDetailRating> // Replace with a defined class
-)
-
-data class OrderDetailRating(
-    val userId: String,
-    val rating: Double,
-    val review: String,
-    val _id: String
+    val ratings: List<Any> // Update if response structure is known
 )
 
 data class OrderDetailShape(
@@ -119,7 +113,7 @@ data class OrderDetailShape(
     val image: String,
     val nameEn: String,
     val nameAr: String,
-    val price: Double
+    val price: Int
 )
 
 data class OrderDetailDimensions(
@@ -133,7 +127,7 @@ data class OrderDetailFlavour(
     val image: String,
     val nameEn: String,
     val nameAr: String,
-    val price: Double
+    val price: Int
 )
 
 data class OrderDetailColour(
@@ -147,11 +141,6 @@ data class OrderDetailTopping(
     val nameEn: String,
     val nameAr: String,
     val category: String,
-    val price: Double
+    val price: Int
 )
 
-data class CancelOrderResponse(
-    val success: Boolean,
-    val message: String,
-    val data: List<Any> // Update structure if known
-)

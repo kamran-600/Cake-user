@@ -66,6 +66,7 @@
             android:layout_height="wrap_content"
             android:layout_marginBottom="8dp"
             android:layoutDirection="rtl"
+            android:visibility="gone"
             android:paddingStart="0dp"
             android:fontFamily="sans-serif"
             android:paddingEnd="8dp"
@@ -111,6 +112,44 @@
             android:fontFamily="sans-serif"
             android:textSize="16sp"
             app:buttonTint="@color/red" />
+        <com.google.android.material.radiobutton.MaterialRadioButton
+            android:id="@+id/reason5"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="8dp"
+            android:layoutDirection="rtl"
+            android:paddingStart="0dp"
+            android:paddingEnd="8dp"
+            android:text="Assigned"
+            android:fontFamily="sans-serif"
+            android:textSize="16sp"
+            app:buttonTint="@color/red" />
+        <com.google.android.material.radiobutton.MaterialRadioButton
+            android:id="@+id/reason6"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="8dp"
+            android:layoutDirection="rtl"
+            android:paddingStart="0dp"
+            android:paddingEnd="8dp"
+            android:text="Pending"
+            android:fontFamily="sans-serif"
+            android:textSize="16sp"
+            app:buttonTint="@color/red" />
+        <com.google.android.material.radiobutton.MaterialRadioButton
+            android:id="@+id/reson7"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="8dp"
+            android:layoutDirection="rtl"
+            android:paddingStart="0dp"
+            android:paddingEnd="8dp"
+            android:text="Rejected"
+            android:fontFamily="sans-serif"
+            android:textSize="16sp"
+            app:buttonTint="@color/red" />
+
+
 
     </RadioGroup>
 

@@ -21,6 +21,7 @@ import com.cakecom.databinding.OrderDetailActivityBinding
 import com.cakecom.databinding.PopupLayoutBinding
 import com.cakecom.request.DeleteOrderRequest
 import com.cakecom.response.OrderDetaiOrderData
+import com.cakecom.response.OrderDetailCartItem
 import com.cakecom.ui.adapters.OrderDeatilAdapter
 import com.cakecom.utils.SharedPreference
 import com.cakecom.utils.checkInternet
@@ -40,6 +41,8 @@ class OrderDetailActivity : AppCompatActivity() {
     lateinit var binding: OrderDetailActivityBinding
     var dialog: BottomSheetDialog? = null
     lateinit var bindingBottomDate: CancelOrderBottomBinding
+    private var orderID: String = ""  // Global variable to store orderID
+
 
     @RequiresApi(Build.VERSION_CODES.O)
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -50,19 +53,22 @@ class OrderDetailActivity : AppCompatActivity() {
         initViews()
         initControll()
         observer()
-        initAdapter()
     }
 
-    private fun initAdapter() {
+    private fun initAdapter(data: OrderDetaiOrderData) {
+        adapter?.updateOrders(data.cartItems)
     }
 
     private fun observer() {
-        updateOrderStatus(1)
-        viewModel.orderDetailResponse.observe(this) {
-            if (it.message == "Order fetched successfully.") {
-                setTheOrderDetail(it.data)
+        viewModel.orderDetailResponse.observe(this) { response ->
+            if (response.message == "Order fetched successfully.") {
+                binding.scv.visibility = View.VISIBLE
+                updateOrderStatus(response.data.status)
+                setTheOrderDetail(response.data)
+                initAdapter(response.data)
             } else {
-                showToast(it.message)
+                binding.scv.visibility = View.GONE
+                showToast(response.message)
             }
         }
 
@@ -92,13 +98,14 @@ class OrderDetailActivity : AppCompatActivity() {
 
     private fun setTheOrderDetail(data: OrderDetaiOrderData) {
         binding.apply {
-            if (data.status == 2) {
+            if (data.status == 7) {
                 binding.apply {
                     consTrac.isVisible = false
+                    vLineRed.isVisible = false
                     tvPaymentMethod.isVisible = false
                     ivCard.isVisible = false
                     tvDebitCard.isVisible = false
-                    btnCancelOrder.text = "Rate Delivery Boy"
+                    btnCancelOrder.text = "Lets see you in M7"
                     btnCancelOrder.setTextColor(
                         ContextCompat.getColor(
                             this@OrderDetailActivity,
@@ -113,11 +120,12 @@ class OrderDetailActivity : AppCompatActivity() {
                     )
                 }
             }
-            if (data.status == 8) {
-                btnCancelOrder.isVisible = false
+            if (data.status == 0 || data.status == 1) {
+                btnCancelOrder.isVisible = true
             }
             orderId.text = "Order ID - #${data.orderId}"
-            tvDeliveryTime.text = Const.combinationOfDateAndTime(data.deliveryDate, data.timeSlot)
+            tvDeliveryTime.text =
+                Const.combinationOfDateAndTime(data.deliveryDate, data.timeSlot)
             tvRecipientName.text = data.address.recipientName
             tvPhoneNumber.text =
                 "Phone Number: ${data.address.countryCode} -${data.address.mobileNumber}"
@@ -126,11 +134,14 @@ class OrderDetailActivity : AppCompatActivity() {
                 data.address.latitude,
                 data.address.longitude
             )
-            tvToValue.text = data.cardMessage.to
-            tvFromValue.text = data.cardMessage.from
-            tvMessageValue.text = data.cardMessage.additionalMessage
-            tvMessageValue.text = data.cardMessage.additionalMessage
-            tvDebitCard.text = data.paymentOption
+            tvToValue.text = if (data.cardMessage.to.isNullOrBlank()) "NA" else data.cardMessage.to
+            tvFromValue.text =
+                if (data.cardMessage.from.isNullOrBlank()) "NA" else data.cardMessage.from
+            tvMessageValue.text =
+                if (data.cardMessage.additionalMessage.isNullOrBlank()) "NA" else data.cardMessage.additionalMessage
+            tvDebitCard.text = if (data.paymentOption.isNullOrBlank()) "NA" else data.paymentOption
+            tvAmount.text =
+                if (data.price == null || data.price == 0.0) "NA" else "KWD ${data.price.toInt()}"
         }
     }
 
@@ -151,16 +162,15 @@ class OrderDetailActivity : AppCompatActivity() {
 
     @RequiresApi(Build.VERSION_CODES.O)
     private fun initViews() {
-        val stringList = listOf("Item 1", "Item 2")
-        adapter = OrderDeatilAdapter(stringList, object : OrderDeatilAdapter.Click {
-            override fun clickItem(position: Int) {
-                TODO("Not yet implemented")
-            }
+        val initialList = emptyList<OrderDetailCartItem>()
+        adapter = OrderDeatilAdapter(initialList, object : OrderDeatilAdapter.Click {
+            override fun clickItem(position: Int) {}
 
         })
         binding.consOrderItem.adapter = adapter
         viewModel = ViewModelProvider(this).get(M5ViewModal::class.java)
-        getOrderDetailByID("67723a1959715d64b5eef3fc")
+        orderID = intent.getStringExtra("ORDER_ID") ?: ""
+        getOrderDetailByID(orderID)
     }
 
 
@@ -178,13 +188,27 @@ class OrderDetailActivity : AppCompatActivity() {
             setCanceledOnTouchOutside(false)
             show()
         }
+        var selectedReason: String? = null
         binding.backButton.setOnClickListener {
             bottomSheetDialog.dismiss()
         }
         binding.confirmButton.setOnClickListener {
-            cancelOrder()
+            selectedReason?.let { it1 -> cancelOrder(it1) }
             bottomSheetDialog?.dismiss()
         }
+        binding.reason1.setOnClickListener {
+            selectedReason = "reason1"
+        }
+        binding.reason2.setOnClickListener {
+            selectedReason = "reason2"
+        }
+        binding.reason3.setOnClickListener {
+            selectedReason = "reason3"
+        }
+        binding.reason4.setOnClickListener {
+            selectedReason = "reason4"
+        }
+
     }
 
 
@@ -212,19 +236,19 @@ class OrderDetailActivity : AppCompatActivity() {
         if (NetworkUtil.isConnectionAvailable(this)) {
             viewModel.getOrderByID(
                 SharedPreference.get(this).accessToken,
-                "675bdfb99077cb821c73bb4d"
+                orderId
             )
         } else {
             checkInternet()
         }
     }
 
-    private fun cancelOrder() {
+    private fun cancelOrder(reason: String) {
         if (NetworkUtil.isConnectionAvailable(this)) {
-            val request = DeleteOrderRequest("changes my mind")
+            val request = DeleteOrderRequest(reason)
             viewModel.cancelOrder(
                 SharedPreference.get(this).accessToken,
-                "67724f0759715d64b5eef86d",
+                orderID,
                 request
             )
         } else {
@@ -233,43 +257,39 @@ class OrderDetailActivity : AppCompatActivity() {
     }
 
 
-
-    fun updateOrderStatus(status: Int) {
+    private fun updateOrderStatus(status: Int) {
         val dotDrawables = listOf(
             R.drawable.ic_red_dot, // Filled dot for active statuses
             R.drawable.ic_ellipse  // Empty dot for inactive statuses
         )
 
         binding.apply {
-            // Reset all dots to inactive
+            // Update dot backgrounds
             val dots = listOf(dot1, dot2, dot3, dot4)
-            dots.forEach { it.setBackgroundResource(dotDrawables[1]) }
-
-            // Activate dots based on the status
-            for (i in 0 until status) {
-                dots[i].setBackgroundResource(dotDrawables[0])
+            dots.forEach { it.setBackgroundResource(dotDrawables[1]) } // Set all to inactive
+            for (i in 0 until status.coerceAtMost(dots.size)) {
+                dots[i].setBackgroundResource(dotDrawables[0]) // Activate dots based on status
             }
 
-            // Update SeekBar progress based on the status
-            // Assuming 4 total statuses and status is 1-indexed (1 to 4)
+            // Determine progress based on specific statuses
             val progress = when (status) {
-                1 -> 25 // 25% for 1st status
-                2 -> 50 // 50% for 2nd status
-                3 -> 75 // 75% for 3rd status
-                4 -> 100 // 100% for 4th status
-                else -> 0 // Default to 0 if no valid status
+                1, 3 -> 0      // Set to 0 for status 1 or 3
+                5 -> 50        // Set to 50 for status 5
+                7 -> 75        // Set to 75 for status 7
+                else -> 0      // Default to 0 for other statuses
             }
             statusSeekBar.progress = progress
 
-            // Update SeekBar progress color dynamically
-            val progressDrawable = ContextCompat.getDrawable(this@OrderDetailActivity, R.drawable.custom_seekba)?.mutate()
-            val progressColor = if (status > 0) "#FF0000" else "#E0E0E0" // Red for active, grey for inactive
+            // Update SeekBar appearance
+            val progressDrawable = ContextCompat.getDrawable(
+                this@OrderDetailActivity,
+                R.drawable.custom_seekba
+            )?.mutate()
+            val progressColor =
+                if (progress > 0) "#FF0000" else "#E0E0E0" // Red for active, grey for inactive
             progressDrawable?.setTint(Color.parseColor(progressColor))
             statusSeekBar.progressDrawable = progressDrawable
         }
     }
-
-
-
 }
 

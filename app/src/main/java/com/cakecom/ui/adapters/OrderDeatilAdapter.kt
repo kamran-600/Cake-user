@@ -1,12 +1,16 @@
 package com.cakecom.ui.adapters
 
+import android.annotation.SuppressLint
 import android.view.LayoutInflater
+import android.view.View
 import android.view.ViewGroup
-import androidx.core.view.isVisible
 import androidx.recyclerview.widget.RecyclerView
+import com.bumptech.glide.Glide
+import com.cakecom.R
 import com.cakecom.databinding.RecyclerOrderDetailItemBinding
+import com.cakecom.response.OrderDetailCartItem
 
-class OrderDeatilAdapter(private val favouriteList: List<String>, var click: Click) :
+class OrderDeatilAdapter(private var orderList: List<OrderDetailCartItem>, var click: Click) :
     RecyclerView.Adapter<OrderDeatilAdapter.ViewHolder>() {
 
     inner class ViewHolder(val binding: RecyclerOrderDetailItemBinding) :
@@ -23,17 +27,58 @@ class OrderDeatilAdapter(private val favouriteList: List<String>, var click: Cli
     }
 
     override fun getItemCount(): Int {
-        return favouriteList?.size ?: 0
+        return orderList?.size ?: 0
     }
 
     override fun onBindViewHolder(holder: ViewHolder, position: Int) {
+        val cartItem = orderList[position] // Get the current item based on position
         holder.binding.apply {
-            tvItem1Name.text = favouriteList[position]
-            dividerLine.isVisible = position != favouriteList.size-1
+            // Check if the product is not null and its fields are valid
+            val product = cartItem.product
+            if (product != null) {
+                // Set product name and price only if product is not null
+                tvItem1Name.text =
+                    product.titleAr ?: "No Name" // Default value if the titleAr is null
+                tvItem1Price.text =
+                    "BHD ${product.price?.toInt() ?: 0}" // Default to 0 if price is null
+            }
+            // Get the images list for the product
+            val productImages = product?.images.orEmpty()
+
+            if (productImages.isNotEmpty()) {
+                try {
+                    // Load image dynamically using the position (cyclic or sequential display logic)
+                    val imageIndex = position % productImages.size // Ensure no out-of-bounds error
+                    Glide.with(holder.itemView.context)
+                        .load(productImages[imageIndex]) // Load the image based on the position
+                        .placeholder(R.drawable.home_placeholder) // Placeholder image
+                        .into(ivItem1)
+                } catch (e: Exception) {
+                    // Log the error (optional) or set a default image
+                    ivItem1.setImageResource(R.drawable.home_placeholder)
+                }
+            } else {
+                // If no images, show placeholder
+                ivItem1.setImageResource(R.drawable.home_placeholder)
+            }
+
+            // Hide the divider line for the last item
+            if (position == orderList.size - 1) {
+                dividerLine.visibility = View.GONE // Assuming the divider is named 'divider'
+            } else {
+                dividerLine.visibility = View.VISIBLE
+            }
         }
     }
 
+
     interface Click {
         fun clickItem(position: Int)
+    }
+
+    @SuppressLint("NotifyDataSetChanged")
+    fun updateOrders(cartItem: List<OrderDetailCartItem>) {
+        this.orderList = cartItem.filter { it.product != null }
+        notifyDataSetChanged()
     }
 }

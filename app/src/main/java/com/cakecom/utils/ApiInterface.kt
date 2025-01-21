@@ -6,8 +6,8 @@ import com.cakecom.request.ReadNotificationRequest
 import com.cakecom.request.completeProfileRequest
 import com.cakecom.response.AddToCartRequest
 import com.cakecom.response.AddToCartResponse
+import com.cakecom.response.AllOrderOrderResponse
 import com.cakecom.response.BannerResponse
-import com.cakecom.response.CancelOrderResponse
 import com.cakecom.response.ColourResponse
 import com.cakecom.response.CombinationImageResponse
 import com.cakecom.response.CreateAddressRequest
@@ -27,6 +27,7 @@ import com.cakecom.response.LoginResponse
 import com.cakecom.response.MessageModel
 import com.cakecom.response.NotificationCountResponse
 import com.cakecom.response.NotificationListRespone
+import com.cakecom.response.OrderCancelResponse
 import com.cakecom.response.OrderDetailResponse
 import com.cakecom.response.OtpResponse
 import com.cakecom.response.ProductByIDResponse
@@ -347,6 +348,11 @@ interface ApiInterface {
         @Header("accesstoken") accessToken: String,
         @Path("orderId") orderId: String,
         @Body request: DeleteOrderRequest,
-    ): Observable<CancelOrderResponse>
+    ): Observable<OrderCancelResponse>
 
+    @GET("api/v1/user/order")
+    fun getAllOrders(
+        @Header("accesstoken") accessToken: String,
+        @Query("status") status: Int?
+    ): Observable<AllOrderOrderResponse>
 }

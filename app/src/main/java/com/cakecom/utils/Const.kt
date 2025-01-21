@@ -1,4 +1,5 @@
 import android.content.Context
+import android.graphics.Color
 import android.location.Geocoder
 import android.widget.Toast
 import java.text.SimpleDateFormat
@@ -81,42 +82,83 @@ object Const {
         }
     }
 
-    fun combinationOfDateAndTime(inputDate: String, inputTime: String): String {
+    fun combinationOfDateAndTime(inputDate: String?, inputTime: String?): String {
         return try {
             // Define input and output date formats
             val inputDateFormat = SimpleDateFormat("dd/MM/yyyy", Locale.getDefault())
             val outputDateFormat = SimpleDateFormat("MMM dd, yyyy", Locale.getDefault())
 
-            // Parse the input date
-            val date = inputDateFormat.parse(inputDate)
-            val formattedDate = if (date != null) outputDateFormat.format(date) else "Invalid date"
-
-            // Process the input time
-            val timeParts = inputTime.split("-")
-            if (timeParts.size == 2) {
-                val startTime = timeParts[0].trim()
-                val endTime = timeParts[1].trim()
-
-                val inputTimeFormat = SimpleDateFormat("hh:mm a", Locale.getDefault())
-                val outputTimeFormat = SimpleDateFormat("ha", Locale.getDefault())
-
-                val formattedStartTime =
-                    inputTimeFormat.parse(startTime)?.let { outputTimeFormat.format(it) }
-                val formattedEndTime =
-                    inputTimeFormat.parse(endTime)?.let { outputTimeFormat.format(it) }
-
-                if (formattedStartTime != null && formattedEndTime != null) {
-                    "$formattedDate | $formattedStartTime to $formattedEndTime"
-                } else {
-                    "Invalid time"
+            // Format the date if provided
+            val formattedDate = if (!inputDate.isNullOrBlank()) {
+                try {
+                    val date = inputDateFormat.parse(inputDate)
+                    if (date != null) outputDateFormat.format(date) else null
+                } catch (e: Exception) {
+                    null
                 }
             } else {
-                "Invalid time format"
+                null
+            }
+
+            // Normalize and process the time if provided
+            val formattedTime = if (!inputTime.isNullOrBlank()) {
+                val normalizedInputTime = inputTime.replace("\\s+".toRegex(), " ").trim() // Normalize spaces
+                val timeParts = normalizedInputTime.split("-").map { it.trim() } // Split by "-" and trim spaces
+
+                if (timeParts.size == 2) {
+                    val startTime = timeParts[0]
+                    val endTime = timeParts[1]
+
+                    // Input and output time formats
+                    val inputTimeFormats = listOf(
+                        SimpleDateFormat("h:mm a", Locale.getDefault()), // e.g., 3:30 PM
+                        SimpleDateFormat("h a", Locale.getDefault())     // e.g., 3 PM
+                    )
+                    val outputTimeFormat = SimpleDateFormat("h a", Locale.getDefault()) // Output as "3 PM"
+
+                    // Helper function to parse and format time
+                    fun parseAndFormatTime(time: String): String? {
+                        for (format in inputTimeFormats) {
+                            try {
+                                format.parse(time)?.let {
+                                    return outputTimeFormat.format(it)
+                                }
+                            } catch (e: Exception) {
+                                // Continue trying with the next format
+                            }
+                        }
+                        return null // Return null if parsing fails
+                    }
+
+                    // Parse and format start and end times
+                    val formattedStartTime = parseAndFormatTime(startTime)
+                    val formattedEndTime = parseAndFormatTime(endTime)
+
+                    if (formattedStartTime != null && formattedEndTime != null) {
+                        "$formattedStartTime to $formattedEndTime"
+                    } else {
+                        null
+                    }
+                } else {
+                    null
+                }
+            } else {
+                null
+            }
+
+            // Combine date and time or return the available one
+            when {
+                formattedDate != null && formattedTime != null -> "$formattedDate | $formattedTime"
+                formattedDate != null -> formattedDate
+                formattedTime != null -> formattedTime
+                else -> "Invalid input"
             }
         } catch (e: Exception) {
             "Invalid input"
         }
     }
+
+
 
     fun getAddressFromLatLong(context: Context, latitude: Double, longitude: Double): String {
         return try {
@@ -137,21 +179,24 @@ object Const {
         }
     }
 
-    fun getStatusByValue(statusValue: Int): String {
+    fun getStatusByValue(statusValue: Int): Pair<String, String> {
+        // Map to associate status with their color hex values
         val statusMap = mapOf(
-            0 to "PENDING",
-            1 to "CONFIRM",
-            2 to "PREPARING",
-            3 to "PREPARED",
-            4 to "ASSIGNED",
-            5 to "SHIPPED",
-            6 to "PICKED_UP",
-            7 to "DELIVERED",
-            8 to "CANCELLED",
-            9 to "REJECTED",
-            10 to "GOING_TO_PICK"
+            0 to Pair("PENDING", "#808080"), // Gray color
+            1 to Pair("CONFIRM", "#068639"), // Green color
+            2 to Pair("PREPARING", "#FFA500"), // Orange color
+            3 to Pair("PREPARED", "#FE724C"), // A light orange-red color
+            4 to Pair("ASSIGNED", "#0000FF"), // Blue color
+            5 to Pair("SHIPPED", "#00FFFF"), // Cyan color
+            6 to Pair("PICKED_UP", "#FF00FF"), // Magenta color
+            7 to Pair("DELIVERED", "#068639"), // Green color
+            8 to Pair("CANCELLED", "#D30000"), // Red color
+            9 to Pair("REJECTED", "#D30000"), // Red color
+            10 to Pair("GOING_TO_PICK", "#FF4500") // Orange-red color
         )
-        return statusMap[statusValue] ?: "UNKNOWN STATUS"
+
+        return statusMap[statusValue] ?: Pair("UNKNOWN STATUS", "#000000") // Default to black
     }
+
 
 }
