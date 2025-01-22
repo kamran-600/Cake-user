@@ -258,7 +258,6 @@ class AddEventActivitity : AppCompatActivity() {
 
     }
 
-
     @RequiresApi(Build.VERSION_CODES.O)
     private fun initViews() {
         binding.tvScreenName.text = if (isFromEdit) "Edit Event" else "Add Event"
