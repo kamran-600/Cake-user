@@ -102,6 +102,7 @@ class OrderDetailActivity : AppCompatActivity() {
                 binding.apply {
                     consTrac.isVisible = false
                     vLineRed.isVisible = false
+                    btnCancelOrder.isVisible = true
                     tvPaymentMethod.isVisible = false
                     ivCard.isVisible = false
                     tvDebitCard.isVisible = false
@@ -120,9 +121,10 @@ class OrderDetailActivity : AppCompatActivity() {
                     )
                 }
             }
-            if (data.status == 0 || data.status == 1) {
+            if ((data.status == 0 || data.status == 1)) {
                 btnCancelOrder.isVisible = true
             }
+
             orderId.text = "Order ID - #${data.orderId}"
             tvDeliveryTime.text =
                 Const.combinationOfDateAndTime(data.deliveryDate, data.timeSlot)

@@ -154,11 +154,16 @@ class AddEventActivitity : AppCompatActivity() {
                     return@setOnClickListener
                 }
 
-                // Check if the event name is empty
+                // Check if the event name is empty or too short
                 if (eventName.isEmpty()) {
                     showToast("Please enter the event name")
                     return@setOnClickListener
                 }
+                if (eventName.length < 3) {
+                    showToast("Event name must be at least 3 characters long")
+                    return@setOnClickListener
+                }
+
                 // Check if dates are selected
                 val createEventBody = EventRequest(
                     eventDate = selectedDates[0].toString(),
@@ -186,11 +191,16 @@ class AddEventActivitity : AppCompatActivity() {
                     return@setOnClickListener
                 }
 
-                // Check if the event name is empty
+                // Check if the event name is empty or too short
                 if (eventName.isEmpty()) {
                     showToast("Please enter the event name")
                     return@setOnClickListener
                 }
+                if (eventName.length < 3) {
+                    showToast("Event name must be at least 3 characters long")
+                    return@setOnClickListener
+                }
+
                 // Check if dates are selected
                 val updateRequest = EventRequest(
                     eventDate = selectedDates[0].toString(),
@@ -206,7 +216,6 @@ class AddEventActivitity : AppCompatActivity() {
                     updateRequest
                 )
             }
-
         }
 
     }
