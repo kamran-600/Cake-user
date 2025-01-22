@@ -142,7 +142,11 @@ class OrderDetailActivity : AppCompatActivity() {
             tvMessageValue.text =
                 if (data.cardMessage.additionalMessage.isNullOrBlank()) "NA" else data.cardMessage.additionalMessage
 
-            binding.ivCard.visibility=if (data.paymentOption == "CARD") View.VISIBLE else View.INVISIBLE
+            if (data.paymentOption == "COD") {
+                binding.ivCard.setImageResource(R.drawable.ic_cod)
+            } else {
+                binding.ivCard.setImageResource(R.drawable.ic_visa_card)
+            }
             tvDebitCard.text = if (data.paymentOption.isNullOrBlank()) "NA" else data.paymentOption
             tvAmount.text =
                 if (data.price == null || data.price == 0.0) "NA" else "KWD ${data.price.toInt()}"

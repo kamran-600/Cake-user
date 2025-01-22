@@ -1,17 +1,26 @@
 package com.cakecom.ui
 
 import Const
+import android.annotation.SuppressLint
 import android.app.Activity
 import android.content.Intent
 import android.graphics.Color
+import android.graphics.drawable.ColorDrawable
 import android.os.Build
 import android.os.Bundle
+import android.view.LayoutInflater
 import android.view.View
+import android.view.ViewGroup
+import android.widget.ArrayAdapter
 import android.widget.LinearLayout
+import android.widget.ListPopupWindow
+import android.widget.ListView
 import android.widget.PopupMenu
+import android.widget.PopupWindow
 import android.widget.TextView
 import androidx.annotation.RequiresApi
 import androidx.appcompat.app.AppCompatActivity
+import androidx.appcompat.view.menu.MenuPopupHelper
 import androidx.core.view.children
 import androidx.lifecycle.ViewModelProvider
 import com.cakecom.R
@@ -121,19 +130,48 @@ class AddEventActivitity : AppCompatActivity() {
         }
     }
 
+    @SuppressLint("RestrictedApi", "MissingInflatedId")
     private fun initControll() {
         binding.apply {
             ivBack.setOnClickListener { onBackPressedDispatcher.onBackPressed() }
         }
+
         binding.etEventType.setOnClickListener {
-            val popupMenu = PopupMenu(this, binding.etEventType)
-            popupMenu.menu.add("Birthday Anniversary")
-            popupMenu.menu.add("Marriage Anniversary")
-            popupMenu.setOnMenuItemClickListener { menuItem ->
-                binding.etEventType.setText(menuItem.title)
-                true
+            // Create a custom layout for the popup
+            val popupLayout = LayoutInflater.from(this).inflate(R.layout.custom_popup_layout, null)
+
+            // Create a PopupWindow with the custom layout
+            val popupWindow = PopupWindow(popupLayout, ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT)
+
+            // Set background color of PopupWindow (white)
+            popupWindow.setBackgroundDrawable(ColorDrawable(Color.WHITE))
+
+            // Show the PopupWindow
+            popupWindow.showAsDropDown(binding.etEventType)
+
+            // Get the ListView or RecyclerView inside the custom layout
+            val listView: ListView = popupLayout.findViewById(R.id.customPopupList)
+
+            // Prepare the list of items
+            val items = listOf(
+                "Anniversary",
+                "Birthday",
+                "Party",
+                "Special Celebration",
+                "Social & Casual Gatherings",
+                "Seasonal Events",
+                "Festivals & Religious Events"
+            )
+
+            // Set an adapter for the list
+            val adapter = ArrayAdapter(this, android.R.layout.simple_list_item_1, items)
+            listView.adapter = adapter
+
+            // Set item click listener to change the EditText text when an item is selected
+            listView.setOnItemClickListener { _, _, position, _ ->
+                binding.etEventType.setText(items[position])
+                popupWindow.dismiss()  // Dismiss the popup after selection
             }
-            popupMenu.show()
         }
 
         binding.confirmButton.setOnClickListener {
