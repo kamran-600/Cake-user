@@ -32,7 +32,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:fontFamily="@font/nunitosansbold"
-            android:text="Order ID - ######"
+            android:text="Order ID -"
             android:textColor="@color/black"
             android:textSize="16sp"
             app:layout_constraintBottom_toBottomOf="@+id/ivBack"
@@ -379,10 +379,12 @@
                     <!-- Value: To -->
                     <TextView
                         android:id="@+id/tvToValue"
-                        android:layout_width="wrap_content"
+                        android:layout_width="120dp"
                         android:layout_height="wrap_content"
                         android:layout_marginStart="4dp"
-                        android:text="Salim"
+                        android:text="Salimas"
+                        android:ellipsize="end"
+                        android:maxLines="1"
                         android:textColor="#1A1D26"
                         android:textSize="12sp"
                         app:layout_constraintStart_toEndOf="@id/tvToLabel"
@@ -406,8 +408,12 @@
                         android:layout_height="wrap_content"
                         android:layout_marginStart="4dp"
                         android:text="Tahir"
+                        android:gravity="start"
                         android:textColor="#1A1D26"
                         android:textSize="12sp"
+                        android:maxLines="1"
+                        android:maxLength="12"
+                        android:ellipsize="end"
                         app:layout_constraintEnd_toEndOf="parent"
                         app:layout_constraintTop_toTopOf="parent" />
 
@@ -426,13 +432,16 @@
                     <!-- Value: Message -->
                     <TextView
                         android:id="@+id/tvMessageValue"
-                        android:layout_width="wrap_content"
+                        android:layout_width="300dp"
                         android:layout_height="wrap_content"
                         android:layout_marginStart="4dp"
                         android:layout_marginTop="12dp"
                         android:text="Happy Birthday"
                         android:textColor="#1A1D26"
                         android:textSize="12sp"
+                        android:ellipsize="end"
+                        android:maxLines="1"
+                        app:layout_constraintBottom_toBottomOf="parent"
                         app:layout_constraintStart_toEndOf="@id/tvMessageLabel"
                         app:layout_constraintTop_toBottomOf="@id/tvToValue" />
                 </androidx.constraintlayout.widget.ConstraintLayout>
@@ -502,6 +511,8 @@
                     android:layout_width="24dp"
                     android:layout_height="24dp"
                     android:layout_marginTop="8dp"
+                    android:visibility="invisible"
+                    tools:visibility="visible"
                     android:layout_marginEnd="@dimen/_5sdp"
                     android:src="@drawable/ic_visa_card"
                     app:layout_constraintBottom_toBottomOf="@+id/tvDebitCard"

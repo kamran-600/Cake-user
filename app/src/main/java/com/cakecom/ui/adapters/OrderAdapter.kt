@@ -5,6 +5,7 @@ import android.graphics.Color
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import androidx.core.view.isVisible
 import androidx.recyclerview.widget.RecyclerView
 import com.bumptech.glide.Glide
 import com.bumptech.glide.request.RequestOptions
@@ -36,7 +37,8 @@ class OrderAdapter(private var orderList: List<AllOrderOrderData>, var click: Cl
             mainCl.setOnClickListener {
                 click.clickItem(position, item._id)
             }
-
+            holder.binding.ivMastercard.visibility =
+                if (item.paymentOption == "CARD") View.VISIBLE else View.INVISIBLE
             tvOrderNumber.text = "#${item.orderId}"
             tvDateTime.text = Const.combinationOfDateAndTime(
                 inputDate = item.deliveryDate,

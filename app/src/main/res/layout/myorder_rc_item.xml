@@ -1,12 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    android:layout_width="match_parent"
-    android:layout_gravity="center"
+    xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/mainCl"
-    android:layout_marginBottom="@dimen/_10sdp"
-    android:layout_marginHorizontal="@dimen/_2sdp"
+    android:layout_width="match_parent"
     android:layout_height="wrap_content"
+    android:layout_gravity="center"
+    android:layout_marginHorizontal="@dimen/_2sdp"
+    android:layout_marginBottom="@dimen/_10sdp"
     android:background="@drawable/bg_outline_grey">
 
     <androidx.appcompat.widget.AppCompatTextView
@@ -66,16 +67,16 @@
         android:layout_width="0dp"
         android:layout_height="0dp"
         android:background="@color/transparent"
+        android:fontFamily="@font/nunitosanssemibold"
         android:gravity="center"
         android:text="+2 More"
-        app:riv_corner_radius="6dp"
         android:textColor="#FFFFFF"
         android:textSize="12sp"
-        android:fontFamily="@font/nunitosanssemibold"
         app:layout_constraintBottom_toBottomOf="@id/ivThumbnail2"
         app:layout_constraintEnd_toEndOf="@id/ivThumbnail2"
         app:layout_constraintStart_toStartOf="@id/ivThumbnail2"
-        app:layout_constraintTop_toTopOf="@id/ivThumbnail2" />
+        app:layout_constraintTop_toTopOf="@id/ivThumbnail2"
+        app:riv_corner_radius="6dp" />
 
     <View
         android:id="@+id/vLine"
@@ -106,9 +107,11 @@
         android:layout_marginTop="21dp"
         android:layout_marginEnd="21dp"
         android:src="@drawable/ic_visa_card"
+        android:visibility="invisible"
         app:layout_constraintBottom_toBottomOf="@+id/tvPaymentMethodLabel"
         app:layout_constraintEnd_toStartOf="@+id/tvPaymentMethod"
-        app:layout_constraintTop_toBottomOf="@id/vLine" />
+        app:layout_constraintTop_toBottomOf="@id/vLine"
+        tools:visibility="visible" />
 
     <androidx.appcompat.widget.AppCompatTextView
         android:id="@+id/tvPaymentMethod"

@@ -42,7 +42,7 @@ class OrderDetailActivity : AppCompatActivity() {
     lateinit var binding: OrderDetailActivityBinding
     var dialog: BottomSheetDialog? = null
     lateinit var bindingBottomDate: CancelOrderBottomBinding
-    private var orderID: String = ""  // Global variable to store orderID
+    private var orderID: String = ""
 
 
     @RequiresApi(Build.VERSION_CODES.O)
@@ -141,6 +141,8 @@ class OrderDetailActivity : AppCompatActivity() {
                 if (data.cardMessage.from.isNullOrBlank()) "NA" else data.cardMessage.from
             tvMessageValue.text =
                 if (data.cardMessage.additionalMessage.isNullOrBlank()) "NA" else data.cardMessage.additionalMessage
+
+            binding.ivCard.visibility=if (data.paymentOption == "CARD") View.VISIBLE else View.INVISIBLE
             tvDebitCard.text = if (data.paymentOption.isNullOrBlank()) "NA" else data.paymentOption
             tvAmount.text =
                 if (data.price == null || data.price == 0.0) "NA" else "KWD ${data.price.toInt()}"
