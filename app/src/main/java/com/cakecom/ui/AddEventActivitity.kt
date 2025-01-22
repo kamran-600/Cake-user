@@ -5,22 +5,15 @@ import android.annotation.SuppressLint
 import android.app.Activity
 import android.content.Intent
 import android.graphics.Color
-import android.graphics.drawable.ColorDrawable
 import android.os.Build
 import android.os.Bundle
-import android.view.LayoutInflater
+import android.text.InputFilter
 import android.view.View
-import android.view.ViewGroup
-import android.widget.ArrayAdapter
 import android.widget.LinearLayout
-import android.widget.ListPopupWindow
-import android.widget.ListView
 import android.widget.PopupMenu
-import android.widget.PopupWindow
 import android.widget.TextView
 import androidx.annotation.RequiresApi
 import androidx.appcompat.app.AppCompatActivity
-import androidx.appcompat.view.menu.MenuPopupHelper
 import androidx.core.view.children
 import androidx.lifecycle.ViewModelProvider
 import com.cakecom.R
@@ -103,7 +96,7 @@ class AddEventActivitity : AppCompatActivity() {
 
         viewModel.eventResponseByID.observe(this) { response ->
             response?.let {
-                eventDate=Const.formatEventDateTODDMMYY(it.data.eventDate)
+                eventDate = Const.formatEventDateTODDMMYY(it.data.eventDate)
                 setTheEventDetail(it)
             } ?: showToast(response.message)
         }
@@ -135,74 +128,92 @@ class AddEventActivitity : AppCompatActivity() {
         binding.apply {
             ivBack.setOnClickListener { onBackPressedDispatcher.onBackPressed() }
         }
-
         binding.etEventType.setOnClickListener {
-            // Create a custom layout for the popup
-            val popupLayout = LayoutInflater.from(this).inflate(R.layout.custom_popup_layout, null)
-
-            // Create a PopupWindow with the custom layout
-            val popupWindow = PopupWindow(popupLayout, ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT)
-
-            // Set background color of PopupWindow (white)
-            popupWindow.setBackgroundDrawable(ColorDrawable(Color.WHITE))
-
-            // Show the PopupWindow
-            popupWindow.showAsDropDown(binding.etEventType)
-
-            // Get the ListView or RecyclerView inside the custom layout
-            val listView: ListView = popupLayout.findViewById(R.id.customPopupList)
-
-            // Prepare the list of items
-            val items = listOf(
-                "Anniversary",
-                "Birthday",
-                "Party",
-                "Special Celebration",
-                "Social & Casual Gatherings",
-                "Seasonal Events",
-                "Festivals & Religious Events"
-            )
-
-            // Set an adapter for the list
-            val adapter = ArrayAdapter(this, android.R.layout.simple_list_item_1, items)
-            listView.adapter = adapter
-
-            // Set item click listener to change the EditText text when an item is selected
-            listView.setOnItemClickListener { _, _, position, _ ->
-                binding.etEventType.setText(items[position])
-                popupWindow.dismiss()  // Dismiss the popup after selection
+            val popupMenu = PopupMenu(this, binding.etEventType)
+            popupMenu.menu.add("Anniversary")
+            popupMenu.menu.add("Birthday")
+            popupMenu.menu.add("Party")
+            popupMenu.menu.add("Special Celebration")
+            popupMenu.menu.add("Social & Casual Gatherings")
+            popupMenu.menu.add("Seasonal Events")
+            popupMenu.menu.add("Festivals & Religious Events")
+            popupMenu.setOnMenuItemClickListener { menuItem ->
+                binding.etEventType.setText(menuItem.title)
+                true
             }
+            popupMenu.show()
         }
+        val nameInputFilter = InputFilter { source, start, _, dest, dStart, dEnd ->
+            // Check if the resulting text will exceed the maximum length of 25 characters
+            val maxLength = 25
+            val newTextLength = dest.length - (dEnd - dStart) + (source.length - start)
+
+            if (newTextLength > maxLength) {
+                return@InputFilter "" // Reject the input that exceeds max length
+            }
+
+            // If the text is empty and the user tries to enter a space at the start, reject it
+            if (dest.isEmpty() && source.startsWith(" ")) {
+                return@InputFilter "" // Reject the space
+            }
+
+            // Allow space after the first character
+            if (dStart == 0 && source == " ") {
+                return@InputFilter "" // Reject space at the beginning of the text
+            }
+
+            // If there's already a space at the end of the text, and the user is entering another space
+            if (dest.isNotEmpty() && dest[dEnd - 1] == ' ' && source == " ") {
+                return@InputFilter "" // Reject consecutive spaces
+            }
+
+            // Allow only alphabetic characters (both uppercase and lowercase) and space
+            val allowedChars = Regex("^[a-zA-Z ]+$")
+
+            // If the source matches allowed characters (either alphabets or space), accept it
+            if (allowedChars.matches(source)) {
+                return@InputFilter null
+            }
+
+            // Reject anything else (non-alphabetic and non-space characters)
+            ""
+        }
+        binding.etEventName.filters = arrayOf(nameInputFilter)
 
         binding.confirmButton.setOnClickListener {
+            val eventType = binding.etEventType.text.toString().trim()
+            val eventName = binding.etEventName.text.toString().trim()
+            val message = binding.otherReasonEditText.text.toString().trim().takeIf { it.isNotEmpty() } ?: " "
+
+            // Check if the event name starts with a space (using the updated input filter logic)
+            if (eventName.isEmpty() || eventName.startsWith(" ")) {
+                showToast("Event name cannot start with a space")
+                return@setOnClickListener
+            }
+
+            // Check if the event name is empty or too short
+            if (eventName.isEmpty()) {
+                showToast("Please enter the event name")
+                return@setOnClickListener
+            }
+            if (eventName.length < 3) {
+                showToast("Event name must be at least 3 characters long")
+                return@setOnClickListener
+            }
+
+            if (selectedDates.isNullOrEmpty()) {
+                showToast("Please select at least one date")
+                return@setOnClickListener
+            }
+
+            // Check if the event type is empty
+            if (eventType.isEmpty()) {
+                showToast("Please select an event type")
+                return@setOnClickListener
+            }
+
+            // Proceed with creating or updating the event based on whether it's from edit or new
             if (!isFromEdit) {
-                val eventType = binding.etEventType.text.toString().trim()
-                val eventName = binding.etEventName.text.toString().trim()
-                val message =
-                    binding.otherReasonEditText.text.toString().trim().takeIf { it.isNotEmpty() }
-                        ?: " "
-                if (selectedDates.isNullOrEmpty()) {
-                    showToast("Please select at least one date")
-                    return@setOnClickListener
-                }
-
-                // Check if the event type is empty
-                if (eventType.isEmpty()) {
-                    showToast("Please select an event type")
-                    return@setOnClickListener
-                }
-
-                // Check if the event name is empty or too short
-                if (eventName.isEmpty()) {
-                    showToast("Please enter the event name")
-                    return@setOnClickListener
-                }
-                if (eventName.length < 3) {
-                    showToast("Event name must be at least 3 characters long")
-                    return@setOnClickListener
-                }
-
-                // Check if dates are selected
                 val createEventBody = EventRequest(
                     eventDate = selectedDates[0].toString(),
                     eventType = eventType,
@@ -213,33 +224,6 @@ class AddEventActivitity : AppCompatActivity() {
                 )
                 viewModel.createEvent(SharedPreference.get(this).accessToken, createEventBody)
             } else {
-                val eventType = binding.etEventType.text.toString().trim()
-                val eventName = binding.etEventName.text.toString().trim()
-                val message =
-                    binding.otherReasonEditText.text.toString().trim().takeIf { it.isNotEmpty() }
-                        ?: "-"
-                if (selectedDates.isNullOrEmpty()) {
-                    showToast("Please select at least one date")
-                    return@setOnClickListener
-                }
-
-                // Check if the event type is empty
-                if (eventType.isEmpty()) {
-                    showToast("Please select an event type")
-                    return@setOnClickListener
-                }
-
-                // Check if the event name is empty or too short
-                if (eventName.isEmpty()) {
-                    showToast("Please enter the event name")
-                    return@setOnClickListener
-                }
-                if (eventName.length < 3) {
-                    showToast("Event name must be at least 3 characters long")
-                    return@setOnClickListener
-                }
-
-                // Check if dates are selected
                 val updateRequest = EventRequest(
                     eventDate = selectedDates[0].toString(),
                     eventType = eventType,
