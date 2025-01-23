@@ -106,7 +106,7 @@ class OrderDetailActivity : AppCompatActivity() {
                     tvPaymentMethod.isVisible = true
                     ivCard.isVisible = false
                     tvDebitCard.isVisible = false
-                    btnCancelOrder.text = "Lets see you in M7"
+                    btnCancelOrder.text = "Rate Delivery Boy"
                     btnCancelOrder.setTextColor(
                         ContextCompat.getColor(
                             this@OrderDetailActivity,
@@ -162,7 +162,7 @@ class OrderDetailActivity : AppCompatActivity() {
                 if (binding.btnCancelOrder.text == "Cancel Order") {
                     showBottomSheet()
                 } else {
-                    showToast("opening Rating bottom sheet")
+                    showToast("Will see you  in M7")
                 }
             }
         }

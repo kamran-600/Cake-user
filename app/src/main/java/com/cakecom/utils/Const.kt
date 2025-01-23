@@ -196,4 +196,23 @@ object Const {
         )
         return statusMap[statusValue] ?: Pair("UNKNOWN STATUS", "#000000") // Default to black
     }
+
+
+    fun getStatusByValueUpdated(statusValue: Int): Pair<String, String> {
+        // Map to associate status with their color hex values
+        val statusMap = mapOf(
+            0 to Pair("ONGOING", "#FF4500"), // Gray color
+            1 to Pair("ONGOING", "#FF4500"), // Green color
+            2 to Pair("ONGOING", "#FF4500"), // Orange color
+            3 to Pair("ONGOING", "#FF4500"), // A light orange-red color
+            4 to Pair("ONGOING", "#FF4500"), // Blue color
+            5 to Pair("ONGOING", "#FF4500"), // Cyan color
+            6 to Pair("ONGOING", "#FF4500"), // Magenta color
+            7 to Pair("DELIVERED", "#068639"), // Green color
+            8 to Pair("CANCELLED", "#D30000"), // Red color
+            9 to Pair("REJECTED", "#D30000"), // Red color
+            10 to Pair("ONGOING", "#FF4500") // Orange-red color
+        )
+        return statusMap[statusValue] ?: Pair("UNKNOWN STATUS", "#000000") // Default to black
+    }
 }

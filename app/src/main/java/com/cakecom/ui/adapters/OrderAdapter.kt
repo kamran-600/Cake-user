@@ -50,7 +50,7 @@ class OrderAdapter(private var orderList: List<AllOrderOrderData>, var click: Cl
                 inputTime = item.timeSlot
             )
             tvPaymentMethod.text = item.paymentOption
-            val (statusText, statusColor) = Const.getStatusByValue(item.status)
+            val (statusText, statusColor) = Const.getStatusByValueUpdated(item.status)
             tvStatus.text = statusText
             tvStatus.setTextColor(Color.parseColor(statusColor))
 
