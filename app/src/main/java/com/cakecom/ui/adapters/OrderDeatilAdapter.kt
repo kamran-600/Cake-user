@@ -11,7 +11,8 @@ import com.cakecom.R
 import com.cakecom.databinding.RecyclerOrderDetailItemBinding
 import com.cakecom.response.OrderDetailCartItem
 
-class OrderDeatilAdapter(private var orderList: List<OrderDetailCartItem>, var click: Click) :
+class OrderDeatilAdapter(private var orderList: List<OrderDetailCartItem>, var click: Click,
+                         var status:Boolean) :
     RecyclerView.Adapter<OrderDeatilAdapter.ViewHolder>() {
 
     inner class ViewHolder(val binding: RecyclerOrderDetailItemBinding) :
@@ -41,10 +42,11 @@ class OrderDeatilAdapter(private var orderList: List<OrderDetailCartItem>, var c
                 tvItem1Name.text =
                     product.titleAr ?: "No Name" // Default value if the titleAr is null
                 tvItem1Price.text =
-                    "BHD ${product.price?.toInt() ?: 0}" // Default to 0 if price is null
+                    "KWD ${product.price?.toInt() ?: 0}" // Default to 0 if price is null
                 holder.binding.tvItem1Variant.isVisible = product.type=="cake"
-                holder.binding.tvItem1Variant.text="${cartItem.flavour.nameEn}.Qty-${cartItem.quantity}"
-
+                holder.binding.tvItem1Variant.text =
+                    "${cartItem.flavour?.nameEn ?: "Unknown"}. Qty-${cartItem.quantity ?: 0}"
+                holder.binding.ivRate.isVisible =status
             }
             // Get the images list for the product
             val productImages = product?.images.orEmpty()
@@ -81,8 +83,9 @@ class OrderDeatilAdapter(private var orderList: List<OrderDetailCartItem>, var c
     }
 
     @SuppressLint("NotifyDataSetChanged")
-    fun updateOrders(cartItem: List<OrderDetailCartItem>) {
+    fun updateOrders(cartItem: List<OrderDetailCartItem>, status: Int) {
         this.orderList = cartItem.filter { it.product != null }
+        this.status=status==7
         notifyDataSetChanged()
     }
 }

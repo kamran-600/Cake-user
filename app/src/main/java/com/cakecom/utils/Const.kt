@@ -1,7 +1,7 @@
 import android.content.Context
-import android.graphics.Color
 import android.location.Geocoder
 import android.widget.Toast
+import com.cakecom.response.AllOrderOrderData
 import java.text.SimpleDateFormat
 import java.util.Calendar
 import java.util.Date
@@ -102,8 +102,10 @@ object Const {
 
             // Normalize and process the time if provided
             val formattedTime = if (!inputTime.isNullOrBlank()) {
-                val normalizedInputTime = inputTime.replace("\\s+".toRegex(), " ").trim() // Normalize spaces
-                val timeParts = normalizedInputTime.split("-").map { it.trim() } // Split by "-" and trim spaces
+                val normalizedInputTime =
+                    inputTime.replace("\\s+".toRegex(), " ").trim() // Normalize spaces
+                val timeParts =
+                    normalizedInputTime.split("-").map { it.trim() } // Split by "-" and trim spaces
 
                 if (timeParts.size == 2) {
                     val startTime = timeParts[0]
@@ -114,7 +116,8 @@ object Const {
                         SimpleDateFormat("h:mm a", Locale.getDefault()), // e.g., 3:30 PM
                         SimpleDateFormat("h a", Locale.getDefault())     // e.g., 3 PM
                     )
-                    val outputTimeFormat = SimpleDateFormat("h a", Locale.getDefault()) // Output as "3 PM"
+                    val outputTimeFormat =
+                        SimpleDateFormat("h a", Locale.getDefault()) // Output as "3 PM"
 
                     // Helper function to parse and format time
                     fun parseAndFormatTime(time: String): String? {
@@ -159,7 +162,6 @@ object Const {
     }
 
 
-
     fun getAddressFromLatLong(context: Context, latitude: Double, longitude: Double): String {
         return try {
             val geocoder = Geocoder(context, Locale.getDefault())
@@ -198,21 +200,42 @@ object Const {
     }
 
 
-    fun getStatusByValueUpdated(statusValue: Int): Pair<String, String> {
-        // Map to associate status with their color hex values
+
+
+
+    fun filterOrdersByDate(
+        orders: List<AllOrderOrderData>,
+        dateString: String
+    ): List<AllOrderOrderData> {
+        // Parse the given date string into a Date object
+        val format = SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss.SSS'Z'", Locale.getDefault())
+        val givenDate = format.parse(dateString)
+
+        // Filter orders based on whether their date is after or before the given date
+        val filteredOrders = orders.filter { order ->
+            val orderDate =
+                format.parse(order.createdAt) // Assuming the order has a 'date' field of type String
+            orderDate != null && orderDate.after(givenDate)
+        }
+
+        return filteredOrders
+    }
+
+
+    fun getStatusByValueUpdatedInLast(statusValue: Int): Pair<String, String> {
         val statusMap = mapOf(
-            0 to Pair("ONGOING", "#FF4500"), // Gray color
-            1 to Pair("ONGOING", "#FF4500"), // Green color
-            2 to Pair("ONGOING", "#FF4500"), // Orange color
-            3 to Pair("ONGOING", "#FF4500"), // A light orange-red color
-            4 to Pair("ONGOING", "#FF4500"), // Blue color
-            5 to Pair("ONGOING", "#FF4500"), // Cyan color
-            6 to Pair("ONGOING", "#FF4500"), // Magenta color
+            0 to Pair("PENDING", "#D30000"), // Gray color
+            1 to Pair("CONFIRM", "#068639"), // Green color
+            2 to Pair("PREPARING", "#FFA500"), // Orange color
+            3 to Pair("PREPARED", "#FE724C"), // A light orange-red color
+            4 to Pair("ASSIGNED", "#0000FF"), // Blue color
+            5 to Pair("SHIPPED", "#00FFFF"),// Cyan color
+            6 to Pair("PICKED_UP", "#D30000"), // Magenta color
             7 to Pair("DELIVERED", "#068639"), // Green color
             8 to Pair("CANCELLED", "#D30000"), // Red color
             9 to Pair("REJECTED", "#D30000"), // Red color
-            10 to Pair("ONGOING", "#FF4500") // Orange-red color
+            10 to Pair("GOING_TO_PICK", "#D30000") // Orange-red color
         )
-        return statusMap[statusValue] ?: Pair("UNKNOWN STATUS", "#000000") // Default to black
+        return statusMap[statusValue] ?: Pair("UNKNOWN STATUS", "#D30000") // Default to black
     }
 }

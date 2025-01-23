@@ -133,7 +133,7 @@ class AddEventActivitity : AppCompatActivity() {
             popupMenu.menu.add("Anniversary")
             popupMenu.menu.add("Birthday")
             popupMenu.menu.add("Party")
-            popupMenu.menu.add("Special Celebration")
+            popupMenu.menu.add("Special Celebrations")
             popupMenu.menu.add("Social & Casual Gatherings")
             popupMenu.menu.add("Seasonal Events")
             popupMenu.menu.add("Festivals & Religious Events")

@@ -43,6 +43,7 @@ class OrderDetailActivity : AppCompatActivity() {
     var dialog: BottomSheetDialog? = null
     lateinit var bindingBottomDate: CancelOrderBottomBinding
     private var orderID: String = ""
+    private var status: Boolean = false
 
 
     @RequiresApi(Build.VERSION_CODES.O)
@@ -57,13 +58,14 @@ class OrderDetailActivity : AppCompatActivity() {
     }
 
     private fun initAdapter(data: OrderDetaiOrderData) {
-        adapter?.updateOrders(data.cartItems)
+        adapter?.updateOrders(data.cartItems,data.status)
     }
 
     private fun observer() {
         viewModel.orderDetailResponse.observe(this) { response ->
             if (response.message == "Order fetched successfully.") {
                 binding.scv.visibility = View.VISIBLE
+                status = response.data.status==7
                 updateOrderStatus(response.data.status)
                 setTheOrderDetail(response.data)
                 initAdapter(response.data)
@@ -160,7 +162,8 @@ class OrderDetailActivity : AppCompatActivity() {
             ivBack.setOnClickListener { onBackPressedDispatcher.onBackPressed() }
             btnCancelOrder.setOnClickListener {
                 if (binding.btnCancelOrder.text == "Cancel Order") {
-                    showBottomSheet()
+//                    showBottomSheet()
+                    showToast("in m7")
                 } else {
                     showToast("Will see you  in M7")
                 }
@@ -174,7 +177,7 @@ class OrderDetailActivity : AppCompatActivity() {
         adapter = OrderDeatilAdapter(initialList, object : OrderDeatilAdapter.Click {
             override fun clickItem(position: Int) {}
 
-        })
+        },status = status)
         binding.consOrderItem.adapter = adapter
         viewModel = ViewModelProvider(this).get(M5ViewModal::class.java)
         orderID = intent.getStringExtra("ORDER_ID") ?: ""

@@ -146,6 +146,7 @@
             android:layoutDirection="rtl"
             android:paddingStart="0dp"
             android:paddingEnd="8dp"
+            android:visibility="visible"
             android:text="Rejected"
             android:fontFamily="sans-serif"
             android:textSize="16sp"

@@ -30,6 +30,7 @@ class OrderActivity : AppCompatActivity() {
     lateinit var viewModel: M5ViewModal
     lateinit var binding: OrderActivityBinding
     var adapter: OrderAdapter? = null
+    private var allOrders: List<AllOrderOrderData> = mutableListOf()
 
     @RequiresApi(Build.VERSION_CODES.O)
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -45,8 +46,8 @@ class OrderActivity : AppCompatActivity() {
     private fun observer() {
         viewModel.allUserOrders.observe(this) {
             if (it.success) {
-                val cardMessages = it.data
-                adapter?.updateOrders(cardMessages)
+                allOrders = it.data
+                adapter?.updateOrders(allOrders)
             } else {
                 Toast.makeText(this@OrderActivity, "Error", Toast.LENGTH_SHORT).show()
             }
@@ -70,7 +71,9 @@ class OrderActivity : AppCompatActivity() {
     private fun initControll() {
         binding.apply {
             ivBack.setOnClickListener { onBackPressedDispatcher.onBackPressed() }
-            ivFilter.setOnClickListener { showBottomSheet() }
+            ivFilter.setOnClickListener {
+                showBottomSheet()
+            }
         }
     }
 
@@ -114,26 +117,47 @@ class OrderActivity : AppCompatActivity() {
                 bottomSheetDialog.dismiss()
             }
             confirmButton.setOnClickListener {
-                if (selectedReason != 25) {
-                    if (selectedReason == null) {
-                        // Show an error message or prompt the user to select a reason
+                when (selectedReason) {
+                    null -> {
+                        // Show an error message if no reason is selected
                         Toast.makeText(
                             this@OrderActivity,
                             "Please select a reason",
                             Toast.LENGTH_SHORT
-                        )
-                            .show()
-                    } else {
-                        bottomSheetDialog.dismiss()
-                        selectedReason?.let {
-                            getFilteredOrder(it)
-                        }
+                        ).show()
                     }
-                } else {
-                    getAllOrder(null)
-                    bottomSheetDialog.dismiss()
+
+                    2 -> {
+                        // ongoing
+                        // Handle the specific case for reason 2
+                        //getAllOrder(null)
+                        filterData(2)
+                        bottomSheetDialog.dismiss()
+                    }
+
+                    25 -> {
+                        // Handle the specific case for reason 25
+                        getAllOrder(null)
+                        bottomSheetDialog.dismiss()
+                    }
+                       //delivered
+                    7 -> {
+                        filterData(3)
+                        bottomSheetDialog.dismiss()
+                    }
+                       //cancelled
+                    8 -> {
+                        filterData(4)
+                        bottomSheetDialog.dismiss()
+                    }
+                    //Rejected
+                    9 -> {
+                        filterData(5)
+                        bottomSheetDialog.dismiss()
+                    }
                 }
             }
+
             reason1.setOnClickListener {
                 selectedReason = 25
             }
@@ -146,14 +170,43 @@ class OrderActivity : AppCompatActivity() {
             reason4.setOnClickListener {
                 selectedReason = 8
             }
-            reason6.setOnClickListener {
-                selectedReason = 0
-            }
             reson7.setOnClickListener {
                 selectedReason = 9
             }
         }
+    }
 
+    private fun filterData(type: Int) {
+        val filteredOrders =
+            when(type){
+                0-> {
+                    allOrders
+                }
+                2-> {
+                    allOrders.filter { order ->
+                        (order.status == 0 || order.status == 1 || order.status == 2 || order.status == 3 || order.status == 4 || order.status == 5 || order.status == 6)
+                    }
+                }
+                3->{
+                        allOrders.filter { order ->
+                            (order.status==7)
+                }
+            }
+                4->{
+                    allOrders.filter { order ->
+                        (order.status==8)
+                    }
+                }
+                5->{
+                    allOrders.filter { order ->
+                        (order.status==9)
+                    }
+                }
+                else -> {
+                    arrayListOf<AllOrderOrderData>()
+                }
+            }
+        adapter?.updateOrders(filteredOrders)
     }
 
 
