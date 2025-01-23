@@ -100,10 +100,10 @@ class OrderDetailActivity : AppCompatActivity() {
         binding.apply {
             if (data.status == 7) {
                 binding.apply {
-                    consTrac.isVisible = false
-                    vLineRed.isVisible = false
+                    consTrac.isVisible = true
+                    vLineRed.isVisible = true
                     btnCancelOrder.isVisible = true
-                    tvPaymentMethod.isVisible = false
+                    tvPaymentMethod.isVisible = true
                     ivCard.isVisible = false
                     tvDebitCard.isVisible = false
                     btnCancelOrder.text = "Lets see you in M7"
@@ -281,31 +281,59 @@ class OrderDetailActivity : AppCompatActivity() {
 
         binding.apply {
             // Update dot backgrounds
-            val dots = listOf(dot1, dot2, dot3, dot4)
-            dots.forEach { it.setBackgroundResource(dotDrawables[1]) } // Set all to inactive
-            for (i in 0 until status.coerceAtMost(dots.size)) {
-                dots[i].setBackgroundResource(dotDrawables[0]) // Activate dots based on status
+            val dots = listOf(dot1, dot2, dot3, dot4, dot5)
+            dots.forEach { it.setBackgroundResource(dotDrawables[1]) } // Set all dots to inactive
+
+            // Determine progress level and active dots based on status
+            val (progress, activeDots) = when (status) {
+                0 -> Pair(0, 1) // Pending
+                1, 2 -> Pair(25, 2) // Confirm or Preparing
+                3, 4, 10 -> Pair(50, 3) // Prepared, Assigned, Going to Pick
+                5, 6 -> Pair(75, 4) // Shipped or Picked Up
+                7 -> Pair(100, 5) // Delivered
+                8, 9 -> Pair(0, 0) // Cancelled or Rejected (no progress)
+                else -> Pair(0, 1) // Default to Pending
             }
 
-            // Determine progress based on specific statuses
-            val progress = when (status) {
-                1, 3 -> 0      // Set to 0 for status 1 or 3
-                5 -> 50        // Set to 50 for status 5
-                7 -> 75        // Set to 75 for status 7
-                else -> 0      // Default to 0 for other statuses
+            // Activate dots up to the current progress level
+            for (i in 0 until activeDots) {
+                dots[i].setBackgroundResource(dotDrawables[0])
             }
-            statusSeekBar.progress = progress
+
+            // Update SeekBar progress based on active dots
+            val progressPercentage = activeDots * 20 // Each dot represents 20% progress
+//            statusSeekBar.progress = progressPercentage
 
             // Update SeekBar appearance
-            val progressDrawable = ContextCompat.getDrawable(
-                this@OrderDetailActivity,
-                R.drawable.custom_seekba
-            )?.mutate()
-            val progressColor =
-                if (progress > 0) "#FF0000" else "#E0E0E0" // Red for active, grey for inactive
-            progressDrawable?.setTint(Color.parseColor(progressColor))
-            statusSeekBar.progressDrawable = progressDrawable
+//            val progressDrawable = ContextCompat.getDrawable(
+//                this@OrderDetailActivity,
+//                R.drawable.custom_seekba
+//            )?.mutate()
+//            progressDrawable?.setTint(Color.parseColor(getStatusByValue(status).second))
+//            statusSeekBar.progressDrawable = progressDrawable
+              statusSeekBar.progress=progressPercentage
         }
     }
+
+
+
+    // Helper method to retrieve status and color (already provided)
+    fun getStatusByValue(statusValue: Int): Pair<String, String> {
+        val statusMap = mapOf(
+            0 to Pair("PENDING", "#D30000"), // Gray color
+            1 to Pair("CONFIRM", "#D30000"), // Green color
+            2 to Pair("PREPARING", "#D30000"), // Orange color
+            3 to Pair("PREPARED", "#D30000"), // A light orange-red color
+            4 to Pair("ASSIGNED", "#D30000"), // Blue color
+            5 to Pair("SHIPPED", "#D30000"), // Cyan color
+            6 to Pair("PICKED_UP", "#D30000"), // Magenta color
+            7 to Pair("DELIVERED", "#D30000"), // Green color
+            8 to Pair("CANCELLED", "#D30000"), // Red color
+            9 to Pair("REJECTED", "#D30000"), // Red color
+            10 to Pair("GOING_TO_PICK", "#D30000") // Orange-red color
+        )
+        return statusMap[statusValue] ?: Pair("UNKNOWN STATUS", "#D30000") // Default to black
+    }
+
 }
 

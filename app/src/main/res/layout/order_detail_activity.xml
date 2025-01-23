@@ -89,31 +89,29 @@
                     android:layout_height="2dp"
                     android:layout_marginHorizontal="4dp"
                     android:background="#E0E0E0"
+                    android:visibility="gone"
                     app:layout_constraintBottom_toBottomOf="@id/dot1"
-                    app:layout_constraintEnd_toStartOf="@id/dot4"
+                    app:layout_constraintEnd_toStartOf="@id/dot5"
                     app:layout_constraintStart_toEndOf="@id/dot1"
                     app:layout_constraintTop_toTopOf="@id/dot1" />
 
                 <!-- SeekBar for progress -->
                 <SeekBar
                     android:id="@+id/statusSeekBar"
-                    android:layout_width="0dp"
+                    android:layout_width="match_parent"
                     android:layout_height="3dp"
-                    android:layout_marginHorizontal="4dp"
                     android:layout_marginTop="-8dp"
                     android:layout_marginBottom="-8dp"
                     android:clickable="false"
                     android:focusable="false"
-                    android:max="75"
-                    android:paddingStart="8dp"
-                    android:paddingEnd="8dp"
+                    android:max="100"
                     android:progress="0"
                     android:progressDrawable="@drawable/custom_seekba"
                     android:splitTrack="false"
                     android:thumb="@drawable/ic_thumb"
                     android:thumbTint="@android:color/transparent"
                     app:layout_constraintBottom_toBottomOf="@id/dot1"
-                    app:layout_constraintEnd_toStartOf="@id/dot4"
+                    app:layout_constraintEnd_toStartOf="@id/dot5"
                     app:layout_constraintStart_toEndOf="@id/dot1"
                     app:layout_constraintTop_toTopOf="@id/dot1" />
 
@@ -149,6 +147,15 @@
                     android:id="@+id/dot4"
                     android:layout_width="12dp"
                     android:layout_height="12dp"
+                    android:background="@drawable/ic_ellipse"
+                    app:layout_constraintEnd_toStartOf="@id/dot5"
+                    app:layout_constraintStart_toEndOf="@id/dot3"
+                    app:layout_constraintTop_toTopOf="parent" />
+
+                <View
+                    android:id="@+id/dot5"
+                    android:layout_width="12dp"
+                    android:layout_height="12dp"
                     android:layout_marginEnd="8dp"
                     android:background="@drawable/ic_ellipse"
                     app:layout_constraintEnd_toEndOf="parent"
@@ -156,48 +163,60 @@
 
                 <!-- Status Text -->
                 <TextView
-                    android:id="@+id/tvAccepted"
+                    android:id="@+id/tvPending"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="8dp"
-                    android:text="Accepted"
+                    android:text="Pending"
                     android:textColor="@color/black"
                     android:textSize="12sp"
+                    android:layout_marginEnd="@dimen/_20sdp"
                     app:layout_constraintStart_toStartOf="@id/dot1"
                     app:layout_constraintTop_toBottomOf="@id/dot1" />
 
                 <TextView
+                    android:id="@+id/tvAccepted"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="8dp"
+                    android:text="Accepted"
+                    android:textColor="@color/black"
+                    android:textSize="12sp"
+                    app:layout_constraintStart_toStartOf="@id/dot2"
+                    app:layout_constraintTop_toBottomOf="@id/dot2"
+                    app:layout_constraintEnd_toEndOf="@id/dot2" />
+
+                <TextView
+                    android:id="@+id/tvPacked"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
                     android:text="Packed"
                     android:textColor="@color/black"
                     android:textSize="12sp"
-                    app:layout_constraintEnd_toEndOf="@id/dot2"
-                    app:layout_constraintStart_toStartOf="@id/dot2"
-                    app:layout_constraintTop_toBottomOf="@id/dot2" />
+                    app:layout_constraintStart_toStartOf="@id/dot3"
+                    app:layout_constraintTop_toBottomOf="@id/dot3"
+                    app:layout_constraintEnd_toEndOf="@id/dot3" />
 
                 <TextView
+                    android:id="@+id/tvDispatched"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="8dp"
-                    android:text="Shipped"
+                    android:text="Dispatched"
                     android:textColor="#808080"
                     android:textSize="12sp"
-                    app:layout_constraintEnd_toEndOf="@id/dot3"
-                    app:layout_constraintStart_toStartOf="@id/dot3"
-                    app:layout_constraintTop_toBottomOf="@id/dot3" />
+                    app:layout_constraintStart_toStartOf="@id/dot4"
+                    app:layout_constraintTop_toBottomOf="@id/dot4"
+                    app:layout_constraintEnd_toEndOf="@id/dot4" />
 
                 <TextView
+                    android:id="@+id/tvDelivered"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="8dp"
                     android:text="Delivered"
                     android:textColor="#808080"
                     android:textSize="12sp"
-                    app:layout_constraintEnd_toEndOf="@id/dot4"
-                    app:layout_constraintTop_toBottomOf="@id/dot4" />
-
+                    android:layout_marginStart="@dimen/_10sdp"
+                    app:layout_constraintStart_toEndOf="@id/tvDispatched"
+                    app:layout_constraintTop_toBottomOf="@id/dot5"
+                    app:layout_constraintEnd_toEndOf="@id/dot5" />
             </androidx.constraintlayout.widget.ConstraintLayout>
 
 

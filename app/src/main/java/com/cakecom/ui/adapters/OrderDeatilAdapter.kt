@@ -4,6 +4,7 @@ import android.annotation.SuppressLint
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import androidx.core.view.isVisible
 import androidx.recyclerview.widget.RecyclerView
 import com.bumptech.glide.Glide
 import com.cakecom.R
@@ -41,6 +42,9 @@ class OrderDeatilAdapter(private var orderList: List<OrderDetailCartItem>, var c
                     product.titleAr ?: "No Name" // Default value if the titleAr is null
                 tvItem1Price.text =
                     "BHD ${product.price?.toInt() ?: 0}" // Default to 0 if price is null
+                holder.binding.tvItem1Variant.isVisible = product.type=="cake"
+                holder.binding.tvItem1Variant.text="${cartItem.flavour.nameEn}.Qty-${cartItem.quantity}"
+
             }
             // Get the images list for the product
             val productImages = product?.images.orEmpty()

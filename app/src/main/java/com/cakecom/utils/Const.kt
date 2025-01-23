@@ -180,13 +180,14 @@ object Const {
     }
 
     fun getStatusByValue(statusValue: Int): Pair<String, String> {
+        // Map to associate status with their color hex values
         val statusMap = mapOf(
             0 to Pair("PENDING", "#808080"), // Gray color
-            1 to Pair("ONGOING", "#FF4500"), // Green color
-            2 to Pair("ONGOING", "#FF4500"), // Orange color
-            3 to Pair("ONGOING", "#FF4500"), // A light orange-red color
-            4 to Pair("ONGOING", "#FF4500"), // Blue color
-            5 to Pair("ONGOING", "#FF4500"), // Cyan color
+            1 to Pair("CONFIRM", "#068639"), // Green color
+            2 to Pair("PREPARING", "#FFA500"), // Orange color
+            3 to Pair("PREPARED", "#FE724C"), // A light orange-red color
+            4 to Pair("ASSIGNED", "#0000FF"), // Blue color
+            5 to Pair("SHIPPED", "#00FFFF"), // Cyan color
             6 to Pair("PICKED_UP", "#FF00FF"), // Magenta color
             7 to Pair("DELIVERED", "#068639"), // Green color
             8 to Pair("CANCELLED", "#D30000"), // Red color

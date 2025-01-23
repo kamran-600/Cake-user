@@ -5,6 +5,7 @@
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     app:layout_constraintEnd_toEndOf="parent"
+    xmlns:tools="http://schemas.android.com/tools"
     app:layout_constraintStart_toStartOf="parent"
     app:layout_constraintTop_toTopOf="parent">
 
@@ -42,6 +43,8 @@
         android:layout_marginTop="4dp"
         android:text="Vanilla • Qty - 1"
         android:textColor="#808080"
+        android:visibility="gone"
+        tools:visibility="visible"
         android:textSize="12sp"
         app:layout_constraintStart_toEndOf="@id/ivItem1"
         app:layout_constraintTop_toBottomOf="@id/tvItem1Name" />
