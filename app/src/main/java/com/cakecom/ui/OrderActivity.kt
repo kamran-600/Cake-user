@@ -114,18 +114,29 @@ class OrderActivity : AppCompatActivity() {
                 bottomSheetDialog.dismiss()
             }
             confirmButton.setOnClickListener {
-                if (selectedReason == null) {
-                    // Show an error message or prompt the user to select a reason
-                    Toast.makeText(this@OrderActivity, "Please select a reason", Toast.LENGTH_SHORT)
-                        .show()
-                } else {
-                    bottomSheetDialog.dismiss()
-                    selectedReason?.let {
-                        getFilteredOrder(it)
+                if (selectedReason != 25) {
+                    if (selectedReason == null) {
+                        // Show an error message or prompt the user to select a reason
+                        Toast.makeText(
+                            this@OrderActivity,
+                            "Please select a reason",
+                            Toast.LENGTH_SHORT
+                        )
+                            .show()
+                    } else {
+                        bottomSheetDialog.dismiss()
+                        selectedReason?.let {
+                            getFilteredOrder(it)
+                        }
                     }
+                } else {
+                    getAllOrder(null)
+                    bottomSheetDialog.dismiss()
                 }
             }
-
+            reason1.setOnClickListener {
+                selectedReason = 25
+            }
             reason2.setOnClickListener {
                 selectedReason = 2
             }
@@ -134,9 +145,6 @@ class OrderActivity : AppCompatActivity() {
             }
             reason4.setOnClickListener {
                 selectedReason = 8
-            }
-            reason5.setOnClickListener {
-                selectedReason = 4
             }
             reason6.setOnClickListener {
                 selectedReason = 0
@@ -172,7 +180,6 @@ class OrderActivity : AppCompatActivity() {
     override fun onResume() {
         super.onResume()
         getAllOrder(null)
-
     }
 }
 

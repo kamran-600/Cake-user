@@ -35,12 +35,15 @@ class OrderAdapter(private var orderList: List<AllOrderOrderData>, var click: Cl
             mainCl.setOnClickListener {
                 click.clickItem(position, item._id)
             }
+
+            // Set payment method icon
             if (item.paymentOption == "COD") {
-                holder.binding.ivMastercard.setImageResource(R.drawable.ic_cod)
+                ivMastercard.setImageResource(R.drawable.ic_cod)
             } else {
-                holder.binding.ivMastercard.setImageResource(R.drawable.ic_visa_card)
+                ivMastercard.setImageResource(R.drawable.ic_visa_card)
             }
 
+            // Set order details
             tvOrderNumber.text = "#${item.orderId}"
             tvDateTime.text = Const.combinationOfDateAndTime(
                 inputDate = item.deliveryDate,
@@ -54,33 +57,50 @@ class OrderAdapter(private var orderList: List<AllOrderOrderData>, var click: Cl
             // Filter cartItems to exclude items with null products
             val validCartItems = item.cartItems.filter { it.product != null }
 
-            // List of ImageViews to display product images
+            // ImageViews for the product images
             val imageViews = listOf(ivThumbnail, ivThumbnail2)
-            var moreProducts = 0
 
-            // Loop through valid cart items and load their images
-            for (index in imageViews.indices) {
-                if (index < validCartItems.size) {
-                    val product = validCartItems[index].product
-                    val imageUrl = product?.images?.firstOrNull()
+            // Handle the images based on the number of validCartItems
+            when (validCartItems.size) {
+                0 -> {
+                    ivThumbnail.visibility = View.GONE
+                    ivThumbnail2.visibility = View.GONE
+                }
+                1 -> {
+                    // Only show the second image with the first image gone
+                    val imageUrl = validCartItems[0].product?.images?.firstOrNull()
+                    if (!imageUrl.isNullOrEmpty()) {
+                        Glide.with(holder.itemView.context)
+                            .load(imageUrl)
+                            .into(ivThumbnail2)
+                        ivThumbnail2.visibility = View.VISIBLE
+                    } else {
+                        ivThumbnail2.visibility = View.GONE
+                    }
+                    ivThumbnail.visibility = View.GONE
+                }
+                else -> {
+                    // Show both images
+                    for (index in imageViews.indices) {
+                        val product = validCartItems[index].product
+                        val imageUrl = product?.images?.firstOrNull()
 
-                    Glide.with(holder.itemView.context)
-                        .load(imageUrl)
-                        .placeholder(R.drawable.home_placeholder) // Placeholder while loading
-                        .error(R.drawable.home_placeholder) // Fallback if loading fails
-                        .into(imageViews[index])
-                } else {
-                    // If no product is available for the ImageView, show placeholder
-                    Glide.with(holder.itemView.context)
-                        .load(R.drawable.home_placeholder)
-                        .into(imageViews[index])
+                        if (!imageUrl.isNullOrEmpty()) {
+                            Glide.with(holder.itemView.context)
+                                .load(imageUrl)
+                                .into(imageViews[index])
+                            imageViews[index].visibility = View.VISIBLE
+                        } else {
+                            Glide.with(holder.itemView.context)
+                                .load(R.drawable.home_placeholder)
+                                .into(imageViews[index])
+                            imageViews[index].visibility = View.VISIBLE
+                        }
+                    }
                 }
             }
 
-            // Count remaining products for "+ more" label
-            moreProducts = if (validCartItems.size > 2) validCartItems.size - 2 else 0
-
-            // Show or hide the "+ more" label based on remaining products
+            val moreProducts = if (validCartItems.size > 2) validCartItems.size - 2 else 0
             if (moreProducts > 0) {
                 tvMoreImages.visibility = View.VISIBLE
                 tvMoreImages.text = "+$moreProducts more"
@@ -89,6 +109,8 @@ class OrderAdapter(private var orderList: List<AllOrderOrderData>, var click: Cl
             }
         }
     }
+
+
 
 
     interface Click {

@@ -126,7 +126,7 @@ data class OrderCancelProduct(
     val inStock: Boolean,
     val skuLimit: Int,
     val availableQuantity: Int,
-    val averageRating: Int,
+    val averageRating: Double,
     val ratings: List<Any>
 )
 
