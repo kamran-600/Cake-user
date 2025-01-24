@@ -19,7 +19,6 @@
             android:id="@+id/img"
             android:layout_width="match_parent"
             android:layout_height="87dp"
-            android:scaleType="fitXY"
             android:adjustViewBounds="true"
             android:src="@drawable/birthday_cake"
             app:layout_constraintStart_toStartOf="parent"

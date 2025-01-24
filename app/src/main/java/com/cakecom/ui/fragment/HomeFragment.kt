@@ -56,6 +56,7 @@ import com.google.android.gms.location.Priority
 import com.google.android.gms.maps.model.LatLng
 import com.user.busbooking.utils.ErrorUtil
 import com.user.chor.utils.NetworkUtil
+import com.user.chor.utils.ProgressDialogUtils
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -235,14 +236,16 @@ class HomeFragment : Fragment(), View.OnClickListener {
                 types = "cake"
                 hitCategoryApi(types, "")
                 binding.viewFlower.setBackgroundResource(R.drawable.dark_bg)
+
                 binding.viewCake.setBackgroundResource(R.drawable.bg_outline_red)
             }
 
             R.id.ivFlower -> {
                 types = "flower"
                 hitCategoryApi(types, "")
-                binding.viewFlower.setBackgroundResource(R.drawable.bg_outline_red)
                 binding.viewCake.setBackgroundResource(R.drawable.dark_bg)
+                binding.viewFlower.isVisible = true
+                binding.viewFlower.setBackgroundResource(R.drawable.bg_outline_red)
             }
 
             R.id.ivNotification -> {
@@ -359,6 +362,18 @@ class HomeFragment : Fragment(), View.OnClickListener {
 
             binding.rvCategory.adapter = categoryAdapter
 
+            viewModel.progress.observe(viewLifecycleOwner) {
+                if (it) {
+                    ProgressDialogUtils.getInstance().hideProgress()
+                    ProgressDialogUtils.getInstance().showProgress(requireContext(), false)
+                } else {
+                    ProgressDialogUtils.getInstance().hideProgress()
+                }
+            }
+
+            viewModel.error.observe(viewLifecycleOwner) {
+                ErrorUtil.showError(requireContext(), it)
+            }
 
         }
 
@@ -526,6 +541,8 @@ class HomeFragment : Fragment(), View.OnClickListener {
         viewModel.httpGetActiveTab(SharedPreference.get(requireActivity()).accessToken)
         viewModel.notificationCountApi(SharedPreference.instance?.accessToken ?: "")
         checkGpsAndPromptEnable(requireContext())
+        binding.viewFlower.setBackgroundResource(R.drawable.dark_bg)
+        binding.viewCake.setBackgroundResource(R.drawable.bg_outline_red)
     }
 
     private fun showEnableGpsDialog(context: Context) {
@@ -634,4 +651,6 @@ class HomeFragment : Fragment(), View.OnClickListener {
             return "Unable to get address"
         }
     }
+
+
 }

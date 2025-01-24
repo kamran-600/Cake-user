@@ -308,7 +308,6 @@ class CartFragment : Fragment() {
 
     fun observer() {
         viewModel.responseAddon.observe(viewLifecycleOwner) {
-
             binding.rvAddon.adapter =
                 AddonCatAdapter(it.data ?: arrayListOf(), requireContext(), object : onCLicks {
                     override fun selectCat(id: String) {
