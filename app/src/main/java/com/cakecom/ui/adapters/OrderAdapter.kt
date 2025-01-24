@@ -11,7 +11,7 @@ import com.cakecom.R
 import com.cakecom.databinding.MyorderRcItemBinding
 import com.cakecom.response.AllOrderOrderData
 
-class OrderAdapter(private var orderList: List<AllOrderOrderData>, var click: Click) :
+class OrderAdapter(private var orderList: List<AllOrderOrderData>, var click: Click, var isFromOngoing: Boolean) :
     RecyclerView.Adapter<OrderAdapter.ViewHolder>() {
 
     inner class ViewHolder(val binding: MyorderRcItemBinding) :
@@ -64,7 +64,7 @@ class OrderAdapter(private var orderList: List<AllOrderOrderData>, var click: Cl
             when (validCartItems.size) {
                 0 -> {
                     ivThumbnail.visibility = View.GONE
-                    ivThumbnail2.visibility = View.GONE
+                    ivThumbnail2.visibility = View.INVISIBLE
                 }
                 1 -> {
                     // Only show the second image with the first image gone
@@ -75,7 +75,7 @@ class OrderAdapter(private var orderList: List<AllOrderOrderData>, var click: Cl
                             .into(ivThumbnail2)
                         ivThumbnail2.visibility = View.VISIBLE
                     } else {
-                        ivThumbnail2.visibility = View.GONE
+                        ivThumbnail2.visibility = View.INVISIBLE
                     }
                     ivThumbnail.visibility = View.GONE
                 }
@@ -117,9 +117,10 @@ class OrderAdapter(private var orderList: List<AllOrderOrderData>, var click: Cl
         fun clickItem(position: Int, orderID: String)
     }
 
-    fun updateOrders(newOrders: List<AllOrderOrderData>) {
+    fun updateOrders(newOrders: List<AllOrderOrderData>, isFromOngoing: Boolean) {
         // Filter the list to include only items with non-null products
         this.orderList = newOrders.filter { it.cartItems != null }
+        this.isFromOngoing=isFromOngoing
         notifyDataSetChanged()
     }
 }

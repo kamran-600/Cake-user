@@ -28,6 +28,7 @@ import com.user.chor.utils.ProgressDialogUtils
 
 class OrderActivity : AppCompatActivity() {
     lateinit var viewModel: M5ViewModal
+    private var lastSelectedReasonForFilter: Int? = null
     lateinit var binding: OrderActivityBinding
     var adapter: OrderAdapter? = null
     private var allOrders: List<AllOrderOrderData> = mutableListOf()
@@ -47,7 +48,7 @@ class OrderActivity : AppCompatActivity() {
         viewModel.allUserOrders.observe(this) {
             if (it.success) {
                 allOrders = it.data
-                adapter?.updateOrders(allOrders)
+                adapter?.updateOrders(allOrders, false)
             } else {
                 Toast.makeText(this@OrderActivity, "Error", Toast.LENGTH_SHORT).show()
             }
@@ -85,7 +86,7 @@ class OrderActivity : AppCompatActivity() {
             override fun clickItem(position: Int, orderID: String) {
                 moveToActivity(OrderDetailActivity::class.java, orderID)
             }
-        })
+        }, false)
         binding.rvOrders.adapter = adapter
     }
 
@@ -160,54 +161,60 @@ class OrderActivity : AppCompatActivity() {
 
             reason1.setOnClickListener {
                 selectedReason = 25
+                lastSelectedReasonForFilter=1
             }
             reason2.setOnClickListener {
                 selectedReason = 2
+                lastSelectedReasonForFilter=2
             }
             reason3.setOnClickListener {
                 selectedReason = 7
+                lastSelectedReasonForFilter=3
             }
             reason4.setOnClickListener {
                 selectedReason = 8
+                lastSelectedReasonForFilter=4
             }
             reson7.setOnClickListener {
                 selectedReason = 9
+                lastSelectedReasonForFilter=5
             }
         }
     }
 
     private fun filterData(type: Int) {
-        val filteredOrders =
-            when(type){
-                0-> {
-                    allOrders
-                }
-                2-> {
-                    allOrders.filter { order ->
-                        (order.status == 0 || order.status == 1 || order.status == 2 || order.status == 3 || order.status == 4 || order.status == 5 || order.status == 6)
-                    }
-                }
-                3->{
-                        allOrders.filter { order ->
-                            (order.status==7)
-                }
+        val isTypeTwoSelected = type == 2
+        val filteredOrders = when (type) {
+            0 -> {
+                // Type 0: Return all orders
+                allOrders
             }
-                4->{
-                    allOrders.filter { order ->
-                        (order.status==8)
-                    }
-                }
-                5->{
-                    allOrders.filter { order ->
-                        (order.status==9)
-                    }
-                }
-                else -> {
-                    arrayListOf<AllOrderOrderData>()
-                }
+            2 -> {
+                // Type 2: Filter orders with statuses 0-6
+                val validStatuses = listOf(0, 1, 2, 3, 4, 5, 6)
+                allOrders.filter { order -> validStatuses.contains(order.status) }
             }
-        adapter?.updateOrders(filteredOrders)
+            3 -> {
+                // Type 3: Filter orders with status 7
+                allOrders.filter { order -> order.status == 7 }
+            }
+            4 -> {
+                // Type 4: Filter orders with status 8
+                allOrders.filter { order -> order.status == 8 }
+            }
+            5 -> {
+                // Type 5: Filter orders with status 9
+                allOrders.filter { order -> order.status == 9 }
+            }
+            else -> {
+                // Default case: Return an empty list
+                emptyList()
+            }
+        }
+
+        adapter?.updateOrders(filteredOrders,isTypeTwoSelected)
     }
+
 
 
     private fun getAllOrder(status: Int?) {
@@ -232,7 +239,7 @@ class OrderActivity : AppCompatActivity() {
 
     override fun onResume() {
         super.onResume()
-        getAllOrder(null)
+//        getAllOrder(null)
     }
 }
 
