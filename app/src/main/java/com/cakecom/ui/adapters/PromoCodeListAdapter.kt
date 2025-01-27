@@ -36,7 +36,7 @@ class PromoCodeListAdapter(
         return promocodeList?.size ?: 0
     }
 
-    @RequiresApi(Build.VERSION_CODES.O)
+
     override fun onBindViewHolder(holder: ViewHolder, position: Int) {
         //  val categoryItem = categoryList[position]
         holder.binding.apply {

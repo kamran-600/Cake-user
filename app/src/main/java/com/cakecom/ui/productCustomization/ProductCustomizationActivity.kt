@@ -135,10 +135,12 @@ class ProductCustomizationActivity : AppCompatActivity(), View.OnClickListener {
             selectedFlavourId = intent.getStringExtra("selectedFlavourId").toString()
             binding.tvWroteOnCake.text = intent.getStringExtra("writeOnCake").toString()
             toppingListString.addAll(intent.getStringExtra("toppingListString")?.split(",")?: arrayListOf())
-            mViewModel.getById(
-                SharedPreference.get(this).accessToken,
-                intent.getStringExtra("productId").toString()
-            )
+
+
+//            mViewModel.getById(
+//                SharedPreference.get(this).accessToken,
+//                intent.getStringExtra("productId").toString()
+//            )
             mViewModel.combinationImage(
                 SharedPreference.get(this).accessToken,
                 shape = selectedShapeId,
@@ -147,6 +149,12 @@ class ProductCustomizationActivity : AppCompatActivity(), View.OnClickListener {
                 toppings = intent.getStringExtra("toppingListString").toString()
             )
         }
+
+
+        mViewModel.getById(
+            SharedPreference.get(this).accessToken,
+            intent.getStringExtra("productId").toString()
+        )
 
         mViewModel.getShapes(SharedPreference.get(this).accessToken)
         productId = intent.getStringExtra("productId").toString()
@@ -334,6 +342,13 @@ class ProductCustomizationActivity : AppCompatActivity(), View.OnClickListener {
 
             R.id.ivAddToWishList -> {
                 //Add to WishList
+
+                mViewModel.makefavouriteUnfavourite(
+                    SharedPreference.get(this).accessToken,
+                    intent.getStringExtra("productId").toString()
+                )
+
+
             }
 
             R.id.tvUploadPhoto -> {
@@ -443,7 +458,30 @@ class ProductCustomizationActivity : AppCompatActivity(), View.OnClickListener {
 
     @SuppressLint("NotifyDataSetChanged", "SetTextI18n")
     private fun observer() {
+
+        mViewModel.makeFavouriteResponse.observe(this) {
+            mViewModel.getById(
+                SharedPreference.get(this).accessToken,
+                intent.getStringExtra("productId").toString()
+            )
+
+            if (binding.ivAddToWishList.tag == "unchecked"){
+                showToast("add to Wishlist")
+            }else{
+                showToast("remove from Wishlist")
+            }
+
+        }
+
         mViewModel.getById.observe(this) {
+            if (it.data?.product?.wishlisted == true) {
+                binding.ivAddToWishList.tag = "checked"
+                binding.ivAddToWishList.setImageResource(R.drawable.un_fav)
+            } else {
+                binding.ivAddToWishList.tag = "unchecked"
+                binding.ivAddToWishList.setImageResource(R.drawable.heart)
+            }
+
             totalPrice = it?.data?.product?.price.toString()
             binding.tvPrice.text = it?.data?.product?.discount.toString() + " KWD"
             binding.tvPriceWithoutDiscount.text = it?.data?.product?.price.toString() + " KWD"

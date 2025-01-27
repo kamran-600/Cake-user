@@ -33,6 +33,7 @@
             android:layout_height="wrap_content"
             android:layout_marginEnd="10dp"
             android:padding="@dimen/_5sdp"
+            android:tag="unchecked"
             android:src="@drawable/heart"
             app:layout_constraintBottom_toBottomOf="@+id/ivBack"
             app:layout_constraintEnd_toEndOf="parent"

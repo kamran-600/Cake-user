@@ -40,7 +40,7 @@ class HomeActivity : AppCompatActivity() {
 
     private fun initControl() {
 
-        binding.bottomNavigationView.setOnNavigationItemSelectedListener {
+        binding.bottomNavigationView.setOnItemSelectedListener {
             when (it.itemId) {
                 R.id.home -> {
                     fragmentOpened = "home"
@@ -63,6 +63,11 @@ class HomeActivity : AppCompatActivity() {
                 }
 
             }
+            true
+        }
+
+
+        binding.bottomNavigationView.setOnItemReselectedListener {
             true
         }
 

@@ -140,7 +140,6 @@
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
                     android:orientation="horizontal"
-
                     android:id="@+id/rvAddon"/>
             </androidx.constraintlayout.widget.ConstraintLayout>
 <RelativeLayout
@@ -194,10 +193,11 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:fontFamily="@font/nunitosansregular"
-                    android:hint="There's no card message included  with \nyour order."
+                    android:hint=""
                     android:textColor="@color/black"
                     android:textColorHint="@color/black"
                     android:textSize="12sp"
+                    android:maxLength="25"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toTopOf="parent" />
 
@@ -211,7 +211,7 @@
                     android:text=""
                     android:textColor="@color/black"
                     android:textSize="12sp"
-                    android:visibility="gone"
+                    android:visibility="visible"
                     app:layout_constraintEnd_toStartOf="@+id/btnAddCardMsg"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toBottomOf="@+id/tvToName" />
@@ -222,10 +222,10 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="10dp"
                     android:fontFamily="@font/nunitosansregular"
-
+                    android:text=""
                     android:textColor="@color/black"
                     android:textSize="12sp"
-                    android:visibility="gone"
+                    android:visibility="visible"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toBottomOf="@+id/tvMessage" />
 

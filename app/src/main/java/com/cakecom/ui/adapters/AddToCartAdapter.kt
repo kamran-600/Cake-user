@@ -41,14 +41,14 @@ class AddToCartAdapter(
                 tvCakesName.setCompoundDrawablesRelativeWithIntrinsicBounds(0, 0, R.drawable.editt, 0) // Displays the drawable icon
             }
             tvItemNo.text = list?.get(position)?.quantity.toString()
-            price.text = list?.get(position)?.unitPrice.toString()
+            price.text = list?.get(position)?.unitPrice.toString()+" KWD"
             Glide.with(context).load(list?.get(position)?.product?.images?.get(0)).into(ivCake)
             tvTitle.text = list?.get(position)?.product?.type
-            price.text = list?.get(position)?.totalPrice.toString()+" KWD"
+//            price.text = list?.get(position)?.totalPrice.toString()+" KWD"
             ivRemove.setOnClickListener {
                 if (item >=0) {
                     tvItemNo.text = (--item).toString()
-                    price.text = (list?.get(position)?.unitPrice?.times(item)).toString()+" KWD"
+//                    price.text = (list?.get(position)?.unitPrice?.times(item)).toString()+" KWD"
                     onClickListener.changeQty(position, "remove", item,list?.get(position)!!, list!![position]?._id.toString())
                 }
             }

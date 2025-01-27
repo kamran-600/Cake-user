@@ -40,6 +40,9 @@ class M5ViewModal : BaseViewModel() {
     ) {
         disposable = api.getEvents(
             accessToken = accessToken,
+            date = date,
+            eventType = eventType,
+            recurring = recurring
         )
             .subscribeOn(Schedulers.io())
             .observeOn(AndroidSchedulers.mainThread())

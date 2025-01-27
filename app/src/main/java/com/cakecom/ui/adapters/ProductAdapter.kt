@@ -13,8 +13,8 @@ import com.cakecom.response.ResponseCategoryByType
 
 class ProductAdapter(
     private val context: Context,
-    private val productList: ArrayList<ResponseCategoryByType.Data>,
-    private var click: click,var type:Int?=null
+    var productList: ArrayList<ResponseCategoryByType.Data>,
+    private var click: click, var type:Int?=null
 ) :
     RecyclerView.Adapter<ProductAdapter.ViewHolder>() {
 
@@ -52,7 +52,9 @@ class ProductAdapter(
             }
             tvName.text = productList?.get(position)?.titleEn ?: ""
             tvTitle.text = productList?.get(position)?.type ?: ""
-            price.text = "${productList?.get(position)?.discount.toString()} KWD"
+            val discount = productList?.get(position)?.discount ?: 0
+            val totalAmount = productList?.get(position)?.price?.toIntOrNull() ?: 0
+            price.text = "${totalAmount - discount} KWD"
             tvPriceWithoutDiscount.text = "${productList?.get(position)?.price.toString()} KWD"
             tvPriceWithoutDiscount.paintFlags = tvPriceWithoutDiscount.paintFlags or android.graphics.Paint.STRIKE_THRU_TEXT_FLAG
 

@@ -46,7 +46,6 @@ class OrderDetailActivity : AppCompatActivity() {
     private var status: Boolean = false
 
 
-    @RequiresApi(Build.VERSION_CODES.O)
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         binding = OrderDetailActivityBinding.inflate(layoutInflater)
@@ -156,7 +155,6 @@ class OrderDetailActivity : AppCompatActivity() {
     }
 
 
-    @RequiresApi(Build.VERSION_CODES.O)
     private fun initControll() {
         binding.apply {
             ivBack.setOnClickListener { onBackPressedDispatcher.onBackPressed() }
@@ -171,7 +169,6 @@ class OrderDetailActivity : AppCompatActivity() {
         }
     }
 
-    @RequiresApi(Build.VERSION_CODES.O)
     private fun initViews() {
         val initialList = emptyList<OrderDetailCartItem>()
         adapter = OrderDeatilAdapter(initialList, object : OrderDeatilAdapter.Click {
@@ -185,7 +182,6 @@ class OrderDetailActivity : AppCompatActivity() {
     }
 
 
-    @RequiresApi(Build.VERSION_CODES.O)
     fun showBottomSheet() {
         val bottomSheetDialog = BottomSheetDialog(this, R.style.AppBottomSheetDialogTheme)
         val binding = CancelOrderBottomBinding.inflate(LayoutInflater.from(this))

@@ -10,16 +10,13 @@
         android:layout_width="0dp"
         android:paddingHorizontal="30dp"
         android:layout_height="wrap_content"
-
         android:background="@drawable/corner_round_white"
         android:fontFamily="@font/nunitosanssemibold"
         android:gravity="center"
         android:paddingVertical="10dp"
-
         android:textColor="@color/red"
         android:textSize="12sp"
         app:layout_constraintBottom_toBottomOf="parent"
-
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
 

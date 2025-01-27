@@ -238,8 +238,11 @@ class LocationActivity : BaseActivity(), OnMapReadyCallback,
                 lastLocation = location
                 //  latitude = location.latitude
                 // longitude = location.longitude
-
-                val currentLatLng = LatLng(latitude ?: 0.0, longitude ?: 0.0)
+                val currentLatLng = if (latitude == 0.0 || longitude == 0.0){
+                    LatLng(lastLocation.latitude, lastLocation.longitude)
+                }else{
+                    LatLng(latitude ?: 0.0, longitude ?: 0.0)
+                }
 
                 placeMarkerOnMap(currentLatLng)
                 mMap?.animateCamera(CameraUpdateFactory.newLatLngZoom(currentLatLng, 19f))

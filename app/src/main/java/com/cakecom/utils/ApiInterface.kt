@@ -309,6 +309,9 @@ interface ApiInterface {
     @GET("api/v1/user/events")
     fun getEvents(
         @Header("accesstoken") accessToken: String,
+        @Query("date") date: String? = null,
+        @Query("eventType")  eventType: String? = null,
+        @Query("recurring") recurring: Boolean? = null
     ): Observable<EventResponse>
 
 

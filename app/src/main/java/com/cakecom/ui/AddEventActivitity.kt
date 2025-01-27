@@ -50,10 +50,8 @@ class AddEventActivitity : AppCompatActivity() {
     private var eventKey: String = "" // Global variable
     private var eventDate: String = "" // Global variable
 
-    @RequiresApi(Build.VERSION_CODES.O)
     private var today = LocalDate.now()
 
-    @RequiresApi(Build.VERSION_CODES.O)
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         binding = AddEventActivityBinding.inflate(layoutInflater)
@@ -66,7 +64,6 @@ class AddEventActivitity : AppCompatActivity() {
         observer()
     }
 
-    @RequiresApi(Build.VERSION_CODES.O)
     private fun observer() {
         viewModel.createEventResponse.observe(this) {
             it.data?.let {
@@ -103,7 +100,6 @@ class AddEventActivitity : AppCompatActivity() {
 
     }
 
-    @RequiresApi(Build.VERSION_CODES.O)
     private fun setTheEventDetail(event: EventResponseByID) {
         monthCalendarView = binding.exOneCalendar
         customCalender()
@@ -242,7 +238,6 @@ class AddEventActivitity : AppCompatActivity() {
 
     }
 
-    @RequiresApi(Build.VERSION_CODES.O)
     private fun initViews() {
         binding.tvScreenName.text = if (isFromEdit) "Edit Event" else "Add Event"
         viewModel = ViewModelProvider(this).get(M5ViewModal::class.java)
@@ -260,7 +255,6 @@ class AddEventActivitity : AppCompatActivity() {
         getEventByID()
     }
 
-    @RequiresApi(Build.VERSION_CODES.O)
     fun customCalender() {/*   if (sharedPreference.language.contentEquals("ar")) {
                binding.ivBack.rotation = 180F
                bindingBottomRescheduleVisit.previousMonthButton.rotation = 180F
@@ -296,7 +290,6 @@ class AddEventActivitity : AppCompatActivity() {
     }
 
 
-    @RequiresApi(Build.VERSION_CODES.O)
     fun setupMonthCalendar(
         startMonth: YearMonth,
         endMonth: YearMonth,
@@ -331,7 +324,6 @@ class AddEventActivitity : AppCompatActivity() {
     }
 
 
-    @RequiresApi(Build.VERSION_CODES.O)
     fun isDateSelectable(date: LocalDate): Boolean {
         return date >= today
     }
@@ -349,7 +341,6 @@ class AddEventActivitity : AppCompatActivity() {
     }
 
 
-    @RequiresApi(Build.VERSION_CODES.O)
     fun bindDate(date: LocalDate, textView: TextView, isSelectable: Boolean) {
         textView.text = date.dayOfMonth.toString()
 
@@ -393,7 +384,6 @@ class AddEventActivitity : AppCompatActivity() {
 
     }
 
-    @RequiresApi(Build.VERSION_CODES.O)
     fun updateTitle() {
         val isMonthMode = true
         if (isMonthMode) {
@@ -403,13 +393,11 @@ class AddEventActivitity : AppCompatActivity() {
         }
     }
 
-    @RequiresApi(Build.VERSION_CODES.O)
     fun Month.displayText(short: Boolean = true): String {
         val textStyle = if (short) TextStyle.SHORT else TextStyle.FULL
         return this.getDisplayName(textStyle, Locale.ENGLISH)
     }
 
-    @RequiresApi(Build.VERSION_CODES.O)
     fun DayOfWeek.displayText(): String {
         return this.getDisplayName(TextStyle.SHORT, Locale.ENGLISH)
     }

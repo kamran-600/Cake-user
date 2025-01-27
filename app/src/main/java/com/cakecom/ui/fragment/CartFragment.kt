@@ -7,6 +7,7 @@ import android.graphics.Color
 import android.graphics.drawable.ColorDrawable
 import android.os.Build
 import android.os.Bundle
+import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -90,7 +91,7 @@ class CartFragment : Fragment() {
         "09:00 PM-10:00 PM"
     )
 
-    @RequiresApi(Build.VERSION_CODES.O)
+
     private var today = LocalDate.now()
     private val autoSelectedDates = mutableSetOf<LocalDate>()
     private val selectedDates = mutableListOf<LocalDate>()
@@ -117,7 +118,7 @@ class CartFragment : Fragment() {
         return binding.root
     }
 
-    @RequiresApi(Build.VERSION_CODES.O)
+
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         initViews()
@@ -151,17 +152,20 @@ class CartFragment : Fragment() {
         binding.rvAddOns.adapter = categoryAdapter
     }
 
-    @RequiresApi(Build.VERSION_CODES.O)
+
     fun initViews() {
         viewModel = ViewModelProvider(this)[CartViewModel::class.java]
         //   hitCategoryApi("ballons", "")
         binding.clDateTime.isVisible = false
         binding.clUserAddress.isVisible = false
+        binding.clMain.isVisible = false
         viewModel.getAllCartItems(SharedPreference.get(requireContext()).accessToken)
         childFragmentManager
             .beginTransaction()
             .replace(R.id.mapFragment, SharedMapFragment(requireContext()), "map")
             .commit()
+
+
 
     }
 
@@ -169,7 +173,7 @@ class CartFragment : Fragment() {
         super.onResume()
     }
 
-    @RequiresApi(Build.VERSION_CODES.O)
+
     fun initControl() {
         viewModel.httpCalculateDeliveryCharge(
             SharedPreference.get(requireContext()).accessToken,
@@ -479,7 +483,8 @@ class CartFragment : Fragment() {
                 binding.rvAddOns.isVisible = true
                 categoryGroupList.clear()
                 categoryGroupList.addAll(it.data)
-                categoryAdapter?.notifyItemRangeChanged(0, categoryGroupList.size)
+                categoryAdapter?.productList = categoryGroupList
+                categoryAdapter?.notifyDataSetChanged()
             }
 
         }
@@ -518,6 +523,9 @@ class CartFragment : Fragment() {
                 binding.tvMessage.isVisible = true
                 binding.tvFromName.isVisible = true
                 binding.tvMessage.text = "Message: " + data?.getStringExtra("message")
+                if(binding.tvMessage.text.isNotEmpty()||binding.tvFromName.text.isNotEmpty()||binding.tvToName.text.isNotEmpty()){
+                    binding.btnAddCardMsg.text="+Change"
+                }
                 binding.tvToName.text = "To: " + data?.getStringExtra("to")
                 binding.tvFromName.text = "From: " + data?.getStringExtra("from")
             }
@@ -543,27 +551,30 @@ class CartFragment : Fragment() {
 
     }
 
-    @RequiresApi(Build.VERSION_CODES.O)
+
     fun getAvailableTimeSlots(timeSlotList: List<String>): List<String> {
         val currentTime = LocalTime.now() // Get current time
-        val formatter = DateTimeFormatter.ofPattern("hh:mm a") // Formatter for 12-hour time format
+        val formatter = DateTimeFormatter.ofPattern("hh:mm a", Locale.ENGLISH) // Formatter for 12-hour time format
         val availableSlots = mutableListOf<String>()
 
         for (slot in timeSlotList) {
             // Split the time slot into start and end time
-            val times = slot.split("-")
-            val startTime = LocalTime.parse(times[0], formatter) // Parse start time
+                val times = slot.split("-")
 
-            // Compare current time with start time
-            if (startTime.isAfter(currentTime)) {
-                availableSlots.add(slot) // Add future slots to the list
+                if (times.isNotEmpty()) {
+                    val startTime = LocalTime.parse(times[0].trim(), formatter) // Parse start time
+
+                    // Compare current time with start time
+                    if (startTime.isAfter(currentTime)) {
+                        availableSlots.add(slot) // Add future slots to the list
+                    }
+                }
             }
-        }
 
         return availableSlots
     }
 
-    @RequiresApi(Build.VERSION_CODES.O)
+
     fun CalenderDateBottom() {
         if (dialog != null) {
             dialog?.dismiss()
@@ -620,7 +631,7 @@ class CartFragment : Fragment() {
 
     }
 
-    @RequiresApi(Build.VERSION_CODES.O)
+
     fun customCalender() {/*   if (sharedPreference.language.contentEquals("ar")) {
                binding.ivBack.rotation = 180F
                bindingBottomRescheduleVisit.previousMonthButton.rotation = 180F
@@ -655,7 +666,7 @@ class CartFragment : Fragment() {
 
     }
 
-    @RequiresApi(Build.VERSION_CODES.O)
+
     fun setupMonthCalendar(
         startMonth: YearMonth,
         endMonth: YearMonth,
@@ -689,7 +700,7 @@ class CartFragment : Fragment() {
         monthCalendarView.scrollToMonth(currentMonth)
     }
 
-    @RequiresApi(Build.VERSION_CODES.O)
+
     fun bindDate(date: LocalDate, textView: TextView, isSelectable: Boolean) {
         textView.text = date.dayOfMonth.toString()
 
@@ -733,7 +744,7 @@ class CartFragment : Fragment() {
 
     }
 
-    @RequiresApi(Build.VERSION_CODES.O)
+
     fun isDateSelectable(date: LocalDate): Boolean {
         return date >= today
     }
@@ -750,7 +761,7 @@ class CartFragment : Fragment() {
         monthCalendarView.notifyCalendarChanged()
     }
 
-    @RequiresApi(Build.VERSION_CODES.O)
+
     fun updateTitle() {
         val isMonthMode = true
         if (isMonthMode) {
@@ -760,12 +771,12 @@ class CartFragment : Fragment() {
         }
     }
 
-    @RequiresApi(Build.VERSION_CODES.O)
+
     fun DayOfWeek.displayText(): String {
         return this.getDisplayName(TextStyle.SHORT, Locale.ENGLISH)
     }
 
-    @RequiresApi(Build.VERSION_CODES.O)
+
     fun Month.displayText(short: Boolean = true): String {
         val textStyle = if (short) TextStyle.SHORT else TextStyle.FULL
         return this.getDisplayName(textStyle, Locale.ENGLISH)

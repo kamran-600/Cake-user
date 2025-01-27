@@ -33,7 +33,7 @@ class OrderActivity : AppCompatActivity() {
     var adapter: OrderAdapter? = null
     private var allOrders: List<AllOrderOrderData> = mutableListOf()
 
-    @RequiresApi(Build.VERSION_CODES.O)
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         binding = OrderActivityBinding.inflate(layoutInflater)
@@ -68,7 +68,7 @@ class OrderActivity : AppCompatActivity() {
         }
     }
 
-    @RequiresApi(Build.VERSION_CODES.O)
+
     private fun initControll() {
         binding.apply {
             ivBack.setOnClickListener { onBackPressedDispatcher.onBackPressed() }
@@ -97,7 +97,7 @@ class OrderActivity : AppCompatActivity() {
     }
 
 
-    @RequiresApi(Build.VERSION_CODES.O)
+
     fun showBottomSheet() {
         val bottomSheetDialog = BottomSheetDialog(this, R.style.AppBottomSheetDialogTheme)
         val binding = FilterBottomBinding.inflate(LayoutInflater.from(this))

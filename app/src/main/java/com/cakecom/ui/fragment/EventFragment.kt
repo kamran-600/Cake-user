@@ -39,6 +39,7 @@ import java.time.DayOfWeek
 import java.time.LocalDate
 import java.time.Month
 import java.time.YearMonth
+import java.time.format.DateTimeFormatter
 import java.time.format.TextStyle
 import java.util.Locale
 import java.util.TimeZone
@@ -54,7 +55,7 @@ class EventFragment : Fragment() {
     var dialog: CustomDialogWithButtons? = null
 
 
-    @RequiresApi(Build.VERSION_CODES.O)
+
     private var today = LocalDate.now()
 
 
@@ -70,7 +71,6 @@ class EventFragment : Fragment() {
         return binding.root
     }
 
-    @RequiresApi(Build.VERSION_CODES.O)
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         initViews()
@@ -150,7 +150,7 @@ class EventFragment : Fragment() {
         binding.rcEvent.adapter = adapter
     }
 
-    @RequiresApi(Build.VERSION_CODES.O)
+
     private fun initViews() {
         viewModel = ViewModelProvider(this)[M5ViewModal::class.java]
         monthCalendarView = binding.exOneCalendar
@@ -158,7 +158,7 @@ class EventFragment : Fragment() {
         getAllEvent()
     }
 
-    @RequiresApi(Build.VERSION_CODES.O)
+
     fun customCalender() {/*   if (sharedPreference.language.contentEquals("ar")) {
                binding.ivBack.rotation = 180F
                bindingBottomRescheduleVisit.previousMonthButton.rotation = 180F
@@ -194,7 +194,7 @@ class EventFragment : Fragment() {
     }
 
 
-    @RequiresApi(Build.VERSION_CODES.O)
+
     fun setupMonthCalendar(
         startMonth: YearMonth,
         endMonth: YearMonth,
@@ -205,10 +205,16 @@ class EventFragment : Fragment() {
             lateinit var day: CalendarDay
             val textView = Example1CalendarDayBinding.bind(view).exOneDayText
 
+            val formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd")
+
             init {
                 view.setOnClickListener {
                     if (day.position == DayPosition.MonthDate && isDateSelectable(day.date)) {
                         handleDateSelection(day.date)
+                        val dateString = day.date.format(formatter)
+
+                        viewModel.getEvent(SharedPreference.get(requireContext()).accessToken, dateString)
+
                     }
                 }
             }
@@ -229,7 +235,7 @@ class EventFragment : Fragment() {
     }
 
 
-    @RequiresApi(Build.VERSION_CODES.O)
+
     fun isDateSelectable(date: LocalDate): Boolean {
         return date >= today
     }
@@ -247,7 +253,7 @@ class EventFragment : Fragment() {
     }
 
 
-    @RequiresApi(Build.VERSION_CODES.O)
+
     fun bindDate(date: LocalDate, textView: TextView, isSelectable: Boolean) {
         textView.text = date.dayOfMonth.toString()
 
@@ -291,7 +297,7 @@ class EventFragment : Fragment() {
 
     }
 
-    @RequiresApi(Build.VERSION_CODES.O)
+
     fun updateTitle() {
         val isMonthMode = true
         if (isMonthMode) {
@@ -301,13 +307,13 @@ class EventFragment : Fragment() {
         }
     }
 
-    @RequiresApi(Build.VERSION_CODES.O)
+
     fun Month.displayText(short: Boolean = true): String {
         val textStyle = if (short) TextStyle.SHORT else TextStyle.FULL
         return this.getDisplayName(textStyle, Locale.ENGLISH)
     }
 
-    @RequiresApi(Build.VERSION_CODES.O)
+
     fun DayOfWeek.displayText(): String {
         return this.getDisplayName(TextStyle.SHORT, Locale.ENGLISH)
     }
@@ -356,7 +362,7 @@ class EventFragment : Fragment() {
 
     override fun onResume() {
         super.onResume()
-        getAllEvent()
+//        getAllEvent()
     }
 
     fun getTimestampFromIsoDate(dateString: String): Long {

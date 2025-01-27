@@ -289,7 +289,7 @@ class PaymentMethodActivity : BaseActivity() , SessionDelegate {
 
     }
 
-    @RequiresApi(Build.VERSION_CODES.O)
+
     private fun observer(){
         model.responsePlaceOrder.observe(this){
             showToast(it.message.toString())
@@ -399,7 +399,7 @@ class PaymentMethodActivity : BaseActivity() , SessionDelegate {
        
     }
 
-    @RequiresApi(Build.VERSION_CODES.O)
+
     fun successDialog(data:ResponseOrderPlace.Data) {
 
         var dialog = BottomSheetDialog(this, R.style.AppBottomSheetDialogTheme)

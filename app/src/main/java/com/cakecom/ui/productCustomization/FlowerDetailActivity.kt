@@ -22,12 +22,13 @@ class FlowerDetailActivity : AppCompatActivity() {
     lateinit var binding: ActivityFlowerDetailBinding
     lateinit var model: ProductViewModel
 
-    @RequiresApi(Build.VERSION_CODES.R)
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         binding = ActivityFlowerDetailBinding.inflate(layoutInflater)
         setContentView(binding.root)
-        setStatusBarTextColor(false, R.color.status_bar_color, window.insetsController)
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+            setStatusBarTextColor(false, R.color.status_bar_color, window.insetsController)
+        }
         initView()
         initControl()
         observer()
@@ -75,9 +76,12 @@ class FlowerDetailActivity : AppCompatActivity() {
             if (!it.data?.product?.images.isNullOrEmpty()) {
                 Glide.with(this).load(it.data?.product?.images?.get(0)).into(binding.img)
             }
+
             if (it.data?.product?.wishlisted == true) {
+                binding.fav.tag = "checked"
                 binding.fav.setImageResource(R.drawable.un_fav)
             } else {
+                binding.fav.tag = "unchecked"
                 binding.fav.setImageResource(R.drawable.heart)
             }
             binding.rvFlower.adapter =
@@ -123,6 +127,12 @@ class FlowerDetailActivity : AppCompatActivity() {
                 SharedPreference.get(this@FlowerDetailActivity).accessToken,
                 intent.getStringExtra("productId").toString()
             )
+
+            if (binding.fav.tag == "unchecked"){
+                showToast("add to Wishlist")
+            }else{
+                showToast("remove from Wishlist")
+            }
 
         }
         model.addToCartResponse.observe(this) {
