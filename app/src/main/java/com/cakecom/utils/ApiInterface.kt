@@ -256,7 +256,7 @@ interface ApiInterface {
     @POST("api/v1/user/order/deliveryCharges")
     fun getDeliveryCharge(
         @Header("accesstoken") accessToken: String,
-        @Body request: RequestDeliveryCharge,
+        @Body request: RequestDeliveryCharge
     ): Observable<ResponseDeliveryCharge>
 
     @POST("api/v1/user/order/calculateOrderDetails")
@@ -358,4 +358,6 @@ interface ApiInterface {
         @Header("accesstoken") accessToken: String,
         @Query("status") status: Int?
     ): Observable<AllOrderOrderResponse>
+
+
 }

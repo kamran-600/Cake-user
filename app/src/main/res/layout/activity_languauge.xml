@@ -9,7 +9,6 @@
     tools:context=".ui.LanguaugeActivity">
 
 
-
     <ImageView
         android:id="@+id/ivLogo"
         android:layout_width="60dp"

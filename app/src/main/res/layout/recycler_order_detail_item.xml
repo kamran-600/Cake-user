@@ -62,6 +62,9 @@
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintTop_toTopOf="@id/ivItem1" />
 
+
+
+
     <androidx.appcompat.widget.AppCompatImageView
         android:id="@+id/ivRate"
         android:layout_width="wrap_content"

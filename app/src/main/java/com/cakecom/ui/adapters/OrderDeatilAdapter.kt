@@ -11,7 +11,7 @@ import com.cakecom.R
 import com.cakecom.databinding.RecyclerOrderDetailItemBinding
 import com.cakecom.response.OrderDetailCartItem
 
-class OrderDeatilAdapter(private var orderList: List<OrderDetailCartItem>, var click: Click,
+class OrderDeatilAdapter(private var orderList: List<OrderDetailCartItem>, var onItemClick : (orderId : String) -> Unit,
                          var status:Boolean) :
     RecyclerView.Adapter<OrderDeatilAdapter.ViewHolder>() {
 
@@ -47,6 +47,11 @@ class OrderDeatilAdapter(private var orderList: List<OrderDetailCartItem>, var c
                 holder.binding.tvItem1Variant.text =
                     "${cartItem.flavour?.nameEn ?: "Unknown"}. Qty-${cartItem.quantity ?: 0}"
                 holder.binding.ivRate.isVisible =status
+
+
+                holder.binding.ivRate.setOnClickListener {
+                    onItemClick(cartItem._id)
+                }
             }
             // Get the images list for the product
             val productImages = product?.images.orEmpty()

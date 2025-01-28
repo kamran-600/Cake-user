@@ -294,7 +294,7 @@ class HomeFragment : Fragment(), View.OnClickListener {
         {
             if (it.data?.count!=0) {
                  binding.tvUnreadNotifications.isVisible = true
-                var count=it?.data?.count
+                val count=it?.data?.count
                 if (count != null) {
                     if (count>=99)
                         binding.tvUnreadNotifications.text ="99+"

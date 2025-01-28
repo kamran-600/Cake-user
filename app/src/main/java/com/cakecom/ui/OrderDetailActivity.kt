@@ -45,7 +45,6 @@ class OrderDetailActivity : AppCompatActivity() {
     private var orderID: String = ""
     private var status: Boolean = false
 
-
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         binding = OrderDetailActivityBinding.inflate(layoutInflater)
@@ -160,9 +159,9 @@ class OrderDetailActivity : AppCompatActivity() {
             ivBack.setOnClickListener { onBackPressedDispatcher.onBackPressed() }
             btnCancelOrder.setOnClickListener {
                 if (binding.btnCancelOrder.text == "Cancel Order") {
-//                    showBottomSheet()
+                    showBottomSheet()
                     showToast("in m7")
-                } else {
+                } else { // Rate Delivery Boy
                     showToast("Will see you  in M7")
                 }
             }
@@ -171,9 +170,8 @@ class OrderDetailActivity : AppCompatActivity() {
 
     private fun initViews() {
         val initialList = emptyList<OrderDetailCartItem>()
-        adapter = OrderDeatilAdapter(initialList, object : OrderDeatilAdapter.Click {
-            override fun clickItem(position: Int) {}
-
+        adapter = OrderDeatilAdapter(initialList, onItemClick = {id ->
+            TODO("Show rating Dialog")
         },status = status)
         binding.consOrderItem.adapter = adapter
         viewModel = ViewModelProvider(this).get(M5ViewModal::class.java)
@@ -241,7 +239,7 @@ class OrderDetailActivity : AppCompatActivity() {
         popBinding.tvPermissionHeading.text = "Order Cancelled Successfully"
         popBinding.tvArabic.isVisible = false
         popBinding.popupImageView.setImageDrawable(this.getDrawable(R.drawable.success))
-        Handler().postDelayed({
+        Handler(mainLooper).postDelayed({
             alertDialog.dismiss()
             onBackPressedDispatcher.onBackPressed()
         }, 1000)
@@ -332,6 +330,12 @@ class OrderDetailActivity : AppCompatActivity() {
             10 to Pair("GOING_TO_PICK", "#D30000") // Orange-red color
         )
         return statusMap[statusValue] ?: Pair("UNKNOWN STATUS", "#D30000") // Default to black
+    }
+
+
+
+    private fun showRatingDialog() {
+
     }
 
 }

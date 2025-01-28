@@ -31,12 +31,14 @@ class AllCategoryActivity : BaseActivity(), View.OnClickListener {
     private var subCategoryProductAdapter: SubCategoryProductAdapter? = null
     var productIdd: String? = ""
 
-    @RequiresApi(Build.VERSION_CODES.R)
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         binding = ActivityAllCatgoryBinding.inflate(layoutInflater)
         setContentView(binding.root)
-        setStatusBarTextColor(false, R.color.status_bar_color, window.insetsController)
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+            setStatusBarTextColor(false, R.color.status_bar_color, window.insetsController)
+        }
         initView()
         initControl()
         observer()

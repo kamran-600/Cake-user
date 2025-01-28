@@ -19,12 +19,13 @@ class HomeActivity : AppCompatActivity() {
     private lateinit var navController: NavController
     var fragmentOpened = "home"
 
-    @RequiresApi(Build.VERSION_CODES.R)
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         binding = ActivityHomeBinding.inflate(layoutInflater)
         setContentView(binding.root)
-        setStatusBarTextColor(false, R.color.status_bar_color, window.insetsController)
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+            setStatusBarTextColor(false, R.color.status_bar_color, window.insetsController)
+        }
         SharedPreference.get(this).loggedIn = "true"
         initView()
         getFragment()

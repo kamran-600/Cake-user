@@ -19,7 +19,6 @@ class NotificationActivity : BaseActivity() {
     lateinit var binding: ActivityNotificationBinding
 
     lateinit var model: HomeViewModel
-    @RequiresApi(Build.VERSION_CODES.R)
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         binding = ActivityNotificationBinding.inflate(layoutInflater)
@@ -27,7 +26,9 @@ class NotificationActivity : BaseActivity() {
         initView()
         initControl()
         observer()
-        setStatusBarTextColor(false, R.color.status_bar_color, window.insetsController)
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+            setStatusBarTextColor(false, R.color.status_bar_color, window.insetsController)
+        }
     }
 
     override fun initView() {
@@ -39,13 +40,11 @@ class NotificationActivity : BaseActivity() {
     override fun initControl() {
         binding.ivBack.setOnClickListener { finish() }
 
-
     }
 
     private fun observer() {
 
-        model.notificationListRespone.observe(this)
-        {
+        model.notificationListRespone.observe(this) {
             binding.notificationRecyclerView.adapter =
                 NotificationAdapter(it?.data?.notifications, object : potisionListener {
                     override fun onPotision(position: Int, notId: String, isRead: Boolean) {
@@ -53,8 +52,6 @@ class NotificationActivity : BaseActivity() {
                             model.readNotificationApi(
                                 accesstoken = sharedPreference.accessToken,
                                 request = ReadNotificationRequest(id = notId)
-
-
                             )
 
                         }
@@ -65,8 +62,7 @@ class NotificationActivity : BaseActivity() {
 
 
         }
-        model.readNotificationResponse.observe(this)
-        {
+        model.readNotificationResponse.observe(this) {
             showToast(it?.message.toString())
             model.notificationListApi(accesstoken = sharedPreference.accessToken)
 

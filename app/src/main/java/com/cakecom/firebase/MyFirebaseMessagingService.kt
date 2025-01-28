@@ -24,7 +24,6 @@ class MyFirebaseMessagingService : FirebaseMessagingService() {
         SharedPreference.get(this).deviceToken=deviceToken
     }
 
-    @RequiresApi(Build.VERSION_CODES.M)
     override fun onMessageReceived(p0: RemoteMessage) {
         if (p0.notification != null) {
             val title = p0.notification?.title
