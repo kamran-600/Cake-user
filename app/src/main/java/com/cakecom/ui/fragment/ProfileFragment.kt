@@ -12,6 +12,11 @@ import com.cakecom.databinding.FragmentProfileBinding
 import com.cakecom.ui.LoginActivity
 import com.cakecom.ui.OrderActivity
 import com.cakecom.ui.OrderDetailActivity
+import com.cakecom.ui.SettingActivity
+import com.cakecom.ui.cms.HelpActivity
+import com.cakecom.ui.complainTicket.ComplainTicketActivity
+import com.cakecom.ui.loyaltyPoints.LoyaltyPointsActivity
+import com.cakecom.ui.refunds.RefundManagementActivity
 import com.cakecom.utils.SharedPreference
 import com.cakecom.utils.showToast
 import com.cakecom.viewModels.LoginViewModel
@@ -20,12 +25,6 @@ import com.cakecom.viewModels.LoginViewModel
 class ProfileFragment : Fragment() {
     lateinit var model: LoginViewModel
     lateinit var binding: FragmentProfileBinding
-
-
-    override fun onCreate(savedInstanceState: Bundle?) {
-        super.onCreate(savedInstanceState)
-
-    }
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
@@ -45,11 +44,28 @@ class ProfileFragment : Fragment() {
     }
 
     private fun initControl() {
-        binding.apply {
+        with(binding) {
             logout.setOnClickListener {
                 model.httpLogout(SharedPreference.get(requireContext()).accessToken)
             }
             myOrder.setOnClickListener {moveToActivity(OrderActivity::class.java)}
+
+            clLoyalty.setOnClickListener {
+                moveToActivity(LoyaltyPointsActivity::class.java)
+            }
+            ticket.setOnClickListener {
+                moveToActivity(ComplainTicketActivity::class.java)
+            }
+            refund.setOnClickListener {
+                moveToActivity(RefundManagementActivity::class.java)
+            }
+            getHelp.setOnClickListener {
+                moveToActivity(HelpActivity::class.java)
+            }
+            setting.setOnClickListener {
+                moveToActivity(SettingActivity::class.java)
+            }
+
         }
     }
 

@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:id="@+id/cl_parent"
+    android:background="@drawable/bg_outline_grey_white_solid_bg"
+    android:layout_marginHorizontal="15dp"
+    android:layout_marginBottom="15dp">
+
+
+        <ImageView
+            android:id="@+id/arrowIcon"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:contentDescription="@string/app_name"
+            android:layout_marginEnd="15dp"
+            android:background="@drawable/location_dd"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintBottom_toBottomOf="@id/tvQuestion"
+            app:layout_constraintTop_toTopOf="@id/tvQuestion"
+            />
+
+        <TextView
+            android:id="@+id/tvQuestion"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="10dp"
+            android:fontFamily="@font/nunitosanssemibold"
+            android:textColor="#1A1D26"
+            android:textSize="16sp"
+            android:paddingVertical="10dp"
+            android:layout_marginEnd="10dp"
+            android:text="Lorem ipsum"
+            app:layout_constraintEnd_toStartOf="@id/arrowIcon"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+
+
+    <TextView
+        android:id="@+id/tvAnswer"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="10dp"
+        android:textColor="#6D6D6D"
+        android:textSize="14sp"
+        android:visibility="gone"
+        android:paddingVertical="10dp"
+        android:fontFamily="@font/nunitosanssemibold"
+        android:text="Lorem ipsum"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/tvQuestion" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

@@ -3,14 +3,12 @@ package com.cakecom.ui
 import Const
 import android.graphics.Color
 import android.graphics.drawable.ColorDrawable
-import android.os.Build
 import android.os.Bundle
 import android.os.Handler
 import android.view.LayoutInflater
 import android.view.View
 import android.widget.FrameLayout
 import android.widget.Toast
-import androidx.annotation.RequiresApi
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
@@ -20,6 +18,7 @@ import com.cakecom.R
 import com.cakecom.databinding.CancelOrderBottomBinding
 import com.cakecom.databinding.OrderDetailActivityBinding
 import com.cakecom.databinding.PopupLayoutBinding
+import com.cakecom.databinding.RatingDialogBinding
 import com.cakecom.request.DeleteOrderRequest
 import com.cakecom.response.OrderDetaiOrderData
 import com.cakecom.response.OrderDetailCartItem
@@ -31,6 +30,7 @@ import com.cakecom.utils.statusBarTransparent
 import com.cakecom.viewModels.M5ViewModal
 import com.google.android.material.bottomsheet.BottomSheetBehavior
 import com.google.android.material.bottomsheet.BottomSheetDialog
+import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.user.busbooking.utils.ErrorUtil
 import com.user.chor.utils.NetworkUtil
 import com.user.chor.utils.ProgressDialogUtils
@@ -159,10 +159,10 @@ class OrderDetailActivity : AppCompatActivity() {
             ivBack.setOnClickListener { onBackPressedDispatcher.onBackPressed() }
             btnCancelOrder.setOnClickListener {
                 if (binding.btnCancelOrder.text == "Cancel Order") {
-                    showBottomSheet()
-                    showToast("in m7")
+                    showCancelOrderBottomSheet()
+//                    showToast("in m7")
                 } else { // Rate Delivery Boy
-                    showToast("Will see you  in M7")
+                    showRatingDialog(orderID)
                 }
             }
         }
@@ -170,8 +170,8 @@ class OrderDetailActivity : AppCompatActivity() {
 
     private fun initViews() {
         val initialList = emptyList<OrderDetailCartItem>()
-        adapter = OrderDeatilAdapter(initialList, onItemClick = {id ->
-            TODO("Show rating Dialog")
+        adapter = OrderDeatilAdapter(initialList, onRateClick = { id ->
+            showRatingDialog(id)
         },status = status)
         binding.consOrderItem.adapter = adapter
         viewModel = ViewModelProvider(this).get(M5ViewModal::class.java)
@@ -180,7 +180,7 @@ class OrderDetailActivity : AppCompatActivity() {
     }
 
 
-    fun showBottomSheet() {
+    fun showCancelOrderBottomSheet() {
         val bottomSheetDialog = BottomSheetDialog(this, R.style.AppBottomSheetDialogTheme)
         val binding = CancelOrderBottomBinding.inflate(LayoutInflater.from(this))
         bottomSheetDialog.apply {
@@ -334,8 +334,37 @@ class OrderDetailActivity : AppCompatActivity() {
 
 
 
-    private fun showRatingDialog() {
+    private fun showRatingDialog(id :String) {
+        val dialogBuilder = MaterialAlertDialogBuilder(this)
+        val bindings = RatingDialogBinding.inflate(LayoutInflater.from(this))
+        dialogBuilder.setView(bindings.root)
+        dialogBuilder.setCancelable(true)
+        var ratings = 0f
+        val alertDialog = dialogBuilder.create()
+        alertDialog.window?.setBackgroundDrawable(ColorDrawable(Color.TRANSPARENT))
+        alertDialog.show()
+        bindings.ivClose.setOnClickListener {
+            alertDialog.dismiss()
+        }
 
+        bindings.ratingBar.setOnRatingBarChangeListener { _, rating, _ ->
+            ratings = rating
+            bindings.ratingTxt.text = "Rating ($rating/5)"
+        }
+        bindings.btnContinue.setOnClickListener {
+            when {
+                ratings.toInt() == 0 -> {//|| bindings.etReason.text.toString().isEmpty()
+                    showToast("Please give Rating & Review")
+                }
+                bindings.etReason.text.toString().isEmpty() -> {
+                    showToast("Please give Review")
+                }
+                else -> {
+                    alertDialog.dismiss()
+                    TODO("Rate and review Api Call")
+                }
+            }
+        }
     }
 
 }

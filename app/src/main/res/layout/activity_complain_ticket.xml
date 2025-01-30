@@ -1,0 +1,260 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/white"
+    tools:context=".ui.complainTicket.ComplainTicketActivity">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/constTop"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="#FDF2F2"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <ImageView
+            android:id="@+id/ivBack"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="10dp"
+            android:layout_marginTop="40dp"
+            android:layout_marginBottom="10dp"
+            android:padding="10dp"
+            android:src="@drawable/back_black"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:fontFamily="@font/nunitosansbold"
+            android:text="Complaint Ticket"
+            android:textColor="@color/black"
+            android:textSize="16sp"
+            app:layout_constraintBottom_toBottomOf="@+id/ivBack"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="@+id/ivBack" />
+
+        <ImageView
+            android:id="@+id/ivFilter"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="10dp"
+            android:layout_marginTop="40dp"
+            android:layout_marginEnd="@dimen/_10sdp"
+            android:layout_marginBottom="10dp"
+            android:padding="10dp"
+            android:src="@drawable/ic_prime_filter"
+            android:visibility="gone"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/clTab"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="16dp"
+        android:layout_marginTop="20dp"
+        android:background="@drawable/btn_confirm_shape"
+        android:backgroundTint="#FDF2F2"
+        app:layout_constraintTop_toBottomOf="@id/constTop">
+
+        <View
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:layout_margin="5dp"
+            android:background="@drawable/btn_confirm_shape"
+            android:backgroundTint="@color/white"
+            app:layout_constraintBottom_toBottomOf="@id/tvGenerateNew"
+            app:layout_constraintEnd_toEndOf="@id/tvGenerateNew"
+            app:layout_constraintStart_toStartOf="@id/tvGenerateNew"
+            app:layout_constraintTop_toTopOf="@id/tvGenerateNew" />
+
+        <TextView
+            android:id="@+id/tvGenerateNew"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:elevation="1dp"
+            android:fontFamily="@font/nunitosansbold"
+            android:gravity="center"
+            android:includeFontPadding="false"
+            android:paddingVertical="18dp"
+            android:text="Generate New"
+            android:textColor="@color/red"
+            android:textSize="12sp"
+            app:layout_constraintEnd_toStartOf="@id/tvViewTickets"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <TextView
+            android:id="@+id/tvViewTickets"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:elevation="1dp"
+            android:fontFamily="@font/nunitosansbold"
+            android:gravity="center"
+            android:includeFontPadding="false"
+            android:paddingVertical="18dp"
+            android:text="View Tickets"
+            android:textColor="@color/black"
+            android:textSize="12sp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toEndOf="@id/tvGenerateNew"
+            app:layout_constraintTop_toTopOf="parent" />
+
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/clGenerateNew"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_marginHorizontal="20dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/clTab">
+
+
+        <TextView
+            android:id="@+id/tvCreateComplainTicket"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:elevation="1dp"
+            android:fontFamily="@font/nunitosansbold"
+            android:gravity="center"
+            android:includeFontPadding="false"
+            android:text="Create Complaint Ticket"
+            android:textColor="@color/black"
+            android:textSize="16sp"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+
+        <androidx.appcompat.widget.AppCompatEditText
+            android:id="@+id/etSelectComplaintType"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:background="@drawable/bg_outline_red33"
+            android:drawableEnd="@drawable/country_code_dd"
+            android:elevation="1dp"
+            android:fontFamily="@font/nunitosansregular"
+            android:hint="Select Complaint Type"
+            android:includeFontPadding="false"
+            android:padding="15dp"
+            android:paddingVertical="14dp"
+            android:textColor="@color/black"
+            android:textSize="14sp"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/tvCreateComplainTicket" />
+
+
+        <androidx.appcompat.widget.AppCompatEditText
+            android:id="@+id/etSelectOrder"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:background="@drawable/bg_outline_red33"
+            android:drawableEnd="@drawable/country_code_dd"
+            android:elevation="1dp"
+            android:fontFamily="@font/nunitosansregular"
+            android:hint="Select Order"
+            android:includeFontPadding="false"
+            android:padding="15dp"
+            android:paddingVertical="14dp"
+            android:textColor="@color/black"
+            android:textSize="14sp"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/etSelectComplaintType" />
+
+
+        <TextView
+            android:id="@+id/tvDescribeComplaint"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:elevation="1dp"
+            android:fontFamily="@font/nunitosansbold"
+            android:gravity="center"
+            android:includeFontPadding="false"
+            android:text="Describe Complaint"
+            android:textColor="@color/black"
+            android:textSize="16sp"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/etSelectOrder" />
+
+
+        <androidx.appcompat.widget.AppCompatEditText
+            android:id="@+id/etComplaint"
+            android:layout_width="match_parent"
+            android:layout_height="120dp"
+            android:layout_marginTop="10dp"
+            android:background="@drawable/bg_outline_grey"
+            android:elevation="4dp"
+            android:fontFamily="@font/nunitosansregular"
+            android:gravity="start"
+            android:hint="Eg: Happy Birthday"
+            android:includeFontPadding="false"
+            android:padding="14dp"
+            android:shadowColor="#2DA4DC29"
+            android:textColor="@color/black"
+            android:textSize="14sp"
+            app:layout_constraintTop_toBottomOf="@+id/tvDescribeComplaint" />
+
+
+        <View
+            android:id="@+id/view"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            app:layout_constraintBottom_toTopOf="@id/btnSubmit"
+            app:layout_constraintTop_toBottomOf="@id/etComplaint" />
+
+
+        <androidx.appcompat.widget.AppCompatTextView
+            android:id="@+id/btnSubmit"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:layout_marginBottom="25dp"
+            android:background="@drawable/bg_outline_grey"
+            android:backgroundTint="#D30000"
+            android:fontFamily="@font/nunitosanssemibold"
+            android:gravity="center"
+            android:maxLines="1"
+            android:paddingVertical="13dp"
+            android:text="Sumbit"
+            android:textColor="@color/white"
+            android:textSize="16sp"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/view" />
+
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/rvViewTickets"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_marginTop="10dp"
+        android:visibility="gone"
+        android:layout_marginHorizontal="16dp"
+        app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/clTab"
+        tools:listitem="@layout/view_ticket_item" />
+
+
+
+</androidx.constraintlayout.widget.ConstraintLayout>

@@ -11,7 +11,7 @@ import com.cakecom.R
 import com.cakecom.databinding.RecyclerOrderDetailItemBinding
 import com.cakecom.response.OrderDetailCartItem
 
-class OrderDeatilAdapter(private var orderList: List<OrderDetailCartItem>, var onItemClick : (orderId : String) -> Unit,
+class OrderDeatilAdapter(private var orderList: List<OrderDetailCartItem>, var onRateClick : (id : String) -> Unit,
                          var status:Boolean) :
     RecyclerView.Adapter<OrderDeatilAdapter.ViewHolder>() {
 
@@ -50,7 +50,7 @@ class OrderDeatilAdapter(private var orderList: List<OrderDetailCartItem>, var o
 
 
                 holder.binding.ivRate.setOnClickListener {
-                    onItemClick(cartItem._id)
+                    onRateClick(cartItem._id)
                 }
             }
             // Get the images list for the product
