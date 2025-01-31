@@ -160,6 +160,22 @@
             app:layout_constraintTop_toBottomOf="@id/tvCreateComplainTicket" />
 
 
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/rvComplaintType"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:background="#CAC8C8"
+            android:elevation="5dp"
+            android:visibility="gone"
+            app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+            app:layout_constraintStart_toStartOf="@+id/etSelectComplaintType"
+            app:layout_constraintEnd_toEndOf="@+id/etSelectComplaintType"
+            app:layout_constraintHeight_max="250dp"
+            app:layout_constraintTop_toBottomOf="@+id/etSelectComplaintType"
+            tools:listitem="@layout/item_ticket_order" />
+
+
+
         <androidx.appcompat.widget.AppCompatEditText
             android:id="@+id/etSelectOrder"
             android:layout_width="match_parent"
@@ -177,6 +193,25 @@
             android:textSize="14sp"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@id/etSelectComplaintType" />
+
+
+
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/rvOrders"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:background="#CAC8C8"
+            android:elevation="5dp"
+            android:visibility="gone"
+            app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+            app:layout_constraintStart_toStartOf="@+id/etSelectOrder"
+            app:layout_constraintEnd_toEndOf="@+id/etSelectOrder"
+            app:layout_constraintHeight_max="250dp"
+            app:layout_constraintTop_toBottomOf="@+id/etSelectOrder"
+            tools:listitem="@layout/item_ticket_order" />
+
+
 
 
         <TextView
