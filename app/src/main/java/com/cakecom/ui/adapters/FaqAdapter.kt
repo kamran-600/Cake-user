@@ -34,11 +34,14 @@ class FaqAdapter(/*private val list: List<FaqResponse.Data>*/) :
             tvQuestion.setOnClickListener {
                 tvAnswer.isVisible = tvAnswer.isVisible.not()
                 arrowIcon.rotation =( arrowIcon.rotation +180f ).mod(360f)
+
+                root.setBackgroundResource(if (tvAnswer.isVisible) R.drawable.bg_button_with_red_with_8dp else R.drawable.bg_outline_grey_white_solid_bg)
             }
 
             arrowIcon.setOnClickListener {
                 tvAnswer.isVisible = tvAnswer.isVisible.not()
                 arrowIcon.rotation =( arrowIcon.rotation +180f ).mod(360f)
+                root.setBackgroundResource(if (tvAnswer.isVisible) R.drawable.bg_button_with_red_with_8dp else R.drawable.bg_outline_grey_white_solid_bg)
             }
         }
     }

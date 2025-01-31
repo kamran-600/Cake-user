@@ -7,6 +7,7 @@ import com.cakecom.R
 import com.cakecom.databinding.ActivityComplainTicketBinding
 import com.cakecom.databinding.ActivityRefundManagementBinding
 import com.cakecom.ui.adapters.ComplaintTickerAdapter
+import com.cakecom.utils.statusBarTransparent
 import com.user.nuzul.base.BaseActivity
 
 class RefundManagementActivity  : BaseActivity() {
@@ -17,6 +18,7 @@ class RefundManagementActivity  : BaseActivity() {
         super.onCreate(savedInstanceState)
         binding = ActivityRefundManagementBinding.inflate(layoutInflater)
         setContentView(binding.root)
+        statusBarTransparent()
         initView()
         initControl()
     }

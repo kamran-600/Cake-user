@@ -17,8 +17,9 @@ import com.cakecom.viewModels.LoginViewModel
 import com.user.busbooking.utils.ErrorUtil
 import com.user.chor.utils.NetworkUtil
 import com.user.chor.utils.ProgressDialogUtils
+import com.user.nuzul.base.BaseActivity
 
-class ProfileActivity : AppCompatActivity(), View.OnClickListener {
+class ProfileActivity : BaseActivity(), View.OnClickListener {
     lateinit var viewModel: LoginViewModel
     lateinit var binding: ActivityProfileBinding
     var isCheckBoxChecked = false
@@ -28,16 +29,23 @@ class ProfileActivity : AppCompatActivity(), View.OnClickListener {
         binding = ActivityProfileBinding.inflate(layoutInflater)
         setContentView(binding.root)
         statusBarTransparent()
-        initViews()
-        initControll()
+        initView()
+        initControl()
         observer()
     }
+
+
 
     private fun observer() {
         viewModel.completeProfileResponse.observe(this) {
             SharedPreference.get(this).profileComplete = "true"
             showToast("Registered Successfully!")
-            SharedPreference?.get(this)?.accessToken = it.data?.accessToken.toString()
+
+            sharedPreference.email= binding.etvEmail.text.toString().trim()
+            sharedPreference.firstName = binding.etvFirstName.text.toString().trim()
+            sharedPreference.lastName =  binding.etvLastName.text.toString().trim()
+
+            SharedPreference.get(this)?.accessToken = it.data?.accessToken.toString()
             startActivity(Intent(this@ProfileActivity, HomeActivity::class.java))
             finishAffinity()
         }
@@ -55,13 +63,13 @@ class ProfileActivity : AppCompatActivity(), View.OnClickListener {
         }
     }
 
-    private fun initControll() {
+    override fun initControl() {
         binding.tvSubmit.setOnClickListener(this)
         binding.ivCheckBox.setOnClickListener(this)
         binding.ivBack.setOnClickListener(this)
     }
 
-    private fun initViews() {
+    override fun initView() {
         viewModel = ViewModelProvider(this).get(LoginViewModel::class.java)
     }
 

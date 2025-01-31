@@ -5,6 +5,7 @@ import android.os.Bundle
 import com.cakecom.R
 import com.cakecom.databinding.ActivityFaqBinding
 import com.cakecom.ui.adapters.FaqAdapter
+import com.cakecom.utils.statusBarTransparent
 import com.user.nuzul.base.BaseActivity
 
 class FaqActivity : BaseActivity() {
@@ -13,6 +14,7 @@ class FaqActivity : BaseActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        statusBarTransparent()
         binding = ActivityFaqBinding.inflate(layoutInflater)
         setContentView(binding.root)
         initView()

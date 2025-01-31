@@ -57,6 +57,8 @@ class OtpActivity : BaseActivity() {
             // SharedPreference.get(this).profileComplete =   it.data?.isProfileCompleted.toString()
 
             sharedPreference.accessToken=it.data?.accessToken?:""
+            sharedPreference.countryCode = it.data?.countryCode ?:""
+            sharedPreference.phoneNo = it.data?.phoneNumber ?: ""
 
 
             if (it.data?.isProfileCompleted==false){
@@ -65,9 +67,14 @@ class OtpActivity : BaseActivity() {
                 SharedPreference.get(this).loginIN="true"
                 finishAffinity()
             }else{
+                sharedPreference.firstName = it.data?.firstName ?: ""
+                sharedPreference.lastName = it.data?.lastName ?: ""
+                sharedPreference.email = it.data?.email ?: ""
+                sharedPreference.profileImage = it.data?.profileImg ?: ""
+
                 showToast("Login Successfully!")
                 SharedPreference.get(this).profileComplete = "true"
-                SharedPreference.get(this).loginIN=="true"
+                SharedPreference.get(this).loginIN="true"
                 startActivity(Intent(this,HomeActivity::class.java))
                 finishAffinity()
             }

@@ -401,11 +401,15 @@ class HomeFragment : Fragment(), View.OnClickListener {
     }
 
     private fun autoScrollViewPager() {
-        lifecycleScope.launch {
-            while (true) {
-                delay(2000) // Delay for 2 seconds
-                val nextItem = (binding.viewPager.currentItem + 1) % (binding.viewPager.adapter as ViewPagerAdapterHomeScreen).itemCount
-                binding.viewPager.currentItem = nextItem
+        val totalCount =(binding.viewPager.adapter as ViewPagerAdapterHomeScreen).itemCount
+        if (totalCount >0) {
+            lifecycleScope.launch {
+                while (true) {
+                    delay(2000) // Delay for 2 seconds
+
+                    val nextItem = (binding.viewPager.currentItem + 1) % totalCount
+                            binding.viewPager.currentItem = nextItem
+                }
             }
         }
     }

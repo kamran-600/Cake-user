@@ -4,6 +4,7 @@ import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
 import com.cakecom.R
 import com.cakecom.databinding.ActivityHelpBinding
+import com.cakecom.utils.statusBarTransparent
 import com.user.nuzul.base.BaseActivity
 
 class HelpActivity : BaseActivity() {
@@ -14,6 +15,7 @@ class HelpActivity : BaseActivity() {
         super.onCreate(savedInstanceState)
         binding = ActivityHelpBinding.inflate(layoutInflater)
         setContentView(binding.root)
+        statusBarTransparent()
         initView()
         initControl()
     }

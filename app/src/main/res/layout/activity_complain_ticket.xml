@@ -5,6 +5,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/white"
+    android:animateLayoutChanges="true"
     tools:context=".ui.complainTicket.ComplainTicketActivity">
 
     <androidx.constraintlayout.widget.ConstraintLayout
@@ -60,17 +61,18 @@
     <androidx.constraintlayout.widget.ConstraintLayout
         android:id="@+id/clTab"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
+        android:layout_height="55dp"
         android:layout_marginHorizontal="16dp"
         android:layout_marginTop="20dp"
+        android:padding="5dp"
         android:background="@drawable/btn_confirm_shape"
         android:backgroundTint="#FDF2F2"
         app:layout_constraintTop_toBottomOf="@id/constTop">
 
         <View
+            android:id="@+id/view"
             android:layout_width="0dp"
             android:layout_height="0dp"
-            android:layout_margin="5dp"
             android:background="@drawable/btn_confirm_shape"
             android:backgroundTint="@color/white"
             app:layout_constraintBottom_toBottomOf="@id/tvGenerateNew"
@@ -81,15 +83,15 @@
         <TextView
             android:id="@+id/tvGenerateNew"
             android:layout_width="0dp"
-            android:layout_height="wrap_content"
+            android:layout_height="0dp"
             android:elevation="1dp"
             android:fontFamily="@font/nunitosansbold"
             android:gravity="center"
             android:includeFontPadding="false"
-            android:paddingVertical="18dp"
             android:text="Generate New"
             android:textColor="@color/red"
             android:textSize="12sp"
+            app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toStartOf="@id/tvViewTickets"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent" />
@@ -97,15 +99,15 @@
         <TextView
             android:id="@+id/tvViewTickets"
             android:layout_width="0dp"
-            android:layout_height="wrap_content"
+            android:layout_height="0dp"
             android:elevation="1dp"
             android:fontFamily="@font/nunitosansbold"
             android:gravity="center"
             android:includeFontPadding="false"
-            android:paddingVertical="18dp"
             android:text="View Tickets"
             android:textColor="@color/black"
             android:textSize="12sp"
+            app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toEndOf="@id/tvGenerateNew"
             app:layout_constraintTop_toTopOf="parent" />
@@ -212,7 +214,7 @@
 
 
         <View
-            android:id="@+id/view"
+            android:id="@+id/viewEmpty"
             android:layout_width="match_parent"
             android:layout_height="0dp"
             app:layout_constraintBottom_toTopOf="@id/btnSubmit"
@@ -237,7 +239,7 @@
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/view" />
+            app:layout_constraintTop_toBottomOf="@+id/viewEmpty" />
 
 
     </androidx.constraintlayout.widget.ConstraintLayout>
@@ -247,14 +249,13 @@
         android:id="@+id/rvViewTickets"
         android:layout_width="match_parent"
         android:layout_height="0dp"
+        android:layout_marginHorizontal="16dp"
         android:layout_marginTop="10dp"
         android:visibility="gone"
-        android:layout_marginHorizontal="16dp"
         app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintTop_toBottomOf="@id/clTab"
         tools:listitem="@layout/view_ticket_item" />
-
 
 
 </androidx.constraintlayout.widget.ConstraintLayout>

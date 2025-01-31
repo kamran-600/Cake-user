@@ -1,5 +1,6 @@
 package com.cakecom.ui.fragment
 
+import android.annotation.SuppressLint
 import android.app.Activity
 import android.content.Intent
 import android.os.Bundle
@@ -8,7 +9,11 @@ import android.view.View
 import android.view.ViewGroup
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.ViewModelProvider
+import com.bumptech.glide.Glide
+import com.cakecom.R
 import com.cakecom.databinding.FragmentProfileBinding
+import com.cakecom.ui.EditProfileActivity
+import com.cakecom.ui.LanguaugeActivity
 import com.cakecom.ui.LoginActivity
 import com.cakecom.ui.OrderActivity
 import com.cakecom.ui.OrderDetailActivity
@@ -20,6 +25,7 @@ import com.cakecom.ui.refunds.RefundManagementActivity
 import com.cakecom.utils.SharedPreference
 import com.cakecom.utils.showToast
 import com.cakecom.viewModels.LoginViewModel
+import com.hbb20.CountryCodePicker.Language
 
 
 class ProfileFragment : Fragment() {
@@ -65,6 +71,15 @@ class ProfileFragment : Fragment() {
             setting.setOnClickListener {
                 moveToActivity(SettingActivity::class.java)
             }
+            go.setOnClickListener {
+                moveToActivity(EditProfileActivity::class.java)
+            }
+
+            clLanguage.setOnClickListener {
+                startActivity(Intent(requireContext(), LanguaugeActivity::class.java)
+                    .putExtra("forChangeLanguage", true))
+            }
+
 
         }
     }
@@ -80,6 +95,19 @@ class ProfileFragment : Fragment() {
 
     private fun initView() {
         model = ViewModelProvider(this)[LoginViewModel::class.java]
+
+
+    }
+
+    @SuppressLint("SetTextI18n")
+    override fun onResume() {
+        super.onResume()
+        Glide.with(this).load(SharedPreference.get(requireContext()).profileImage).placeholder(R.drawable.profile_g).into(binding.img)
+        binding.name.text = SharedPreference.get(requireContext()).firstName+" " +SharedPreference.get(requireContext()).lastName
+        binding.number.text =  if (SharedPreference.get(requireContext()).countryCode.isNotEmpty()) {
+            SharedPreference.get(requireContext()).countryCode+"-" +SharedPreference.get(requireContext()).phoneNo
+        }else SharedPreference.get(requireContext()).phoneNo
+
     }
 
     private fun moveToActivity(destination: Class<out Activity>) {

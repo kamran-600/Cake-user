@@ -27,7 +27,7 @@ import java.io.File
 import java.text.SimpleDateFormat
 import java.util.Locale
 
-fun AppCompatActivity.statusBarTransparent() {
+/*fun AppCompatActivity.statusBarTransparent() {
     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
         window.apply {
             clearFlags(WindowManager.LayoutParams.FLAG_TRANSLUCENT_STATUS)
@@ -36,6 +36,20 @@ fun AppCompatActivity.statusBarTransparent() {
             statusBarColor = Color.TRANSPARENT
         }
     }
+}*/
+
+fun AppCompatActivity.statusBarTransparent() {
+    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+        window.apply {
+            statusBarColor = Color.TRANSPARENT
+            clearFlags(WindowManager.LayoutParams.FLAG_TRANSLUCENT_STATUS)
+            addFlags(WindowManager.LayoutParams.FLAG_DRAWS_SYSTEM_BAR_BACKGROUNDS)
+            decorView.systemUiVisibility =
+                View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN or View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR
+
+        }
+    }
+
 }
 
 fun convertFormFileToMultipartBody(key: String, file: File?): MultipartBody.Part? = file?.let {

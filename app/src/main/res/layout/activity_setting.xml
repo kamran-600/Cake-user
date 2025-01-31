@@ -77,10 +77,11 @@
             android:fontFamily="@font/nunitosanssemibold"
             android:gravity="center_vertical"
             android:padding="5dp"
+            android:tag="unchecked"
             android:text="Notification"
             android:textColor="#1A1D26"
             android:textSize="14sp"
-            app:drawableEndCompat="@drawable/toggle_on"
+            app:drawableEndCompat="@drawable/toggle_off"
             app:drawableStartCompat="@drawable/notification_settings"
             app:layout_constraintTop_toTopOf="parent" />
 

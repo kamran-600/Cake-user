@@ -2,6 +2,7 @@ package com.cakecom.ui.cms
 
 import android.os.Bundle
 import com.cakecom.databinding.ActivityTnCBinding
+import com.cakecom.utils.statusBarTransparent
 import com.user.nuzul.base.BaseActivity
 
 class TnCActivity : BaseActivity() {
@@ -12,6 +13,7 @@ class TnCActivity : BaseActivity() {
         super.onCreate(savedInstanceState)
         binding = ActivityTnCBinding.inflate(layoutInflater)
         setContentView(binding.root)
+        statusBarTransparent()
         initView()
         initControl()
     }

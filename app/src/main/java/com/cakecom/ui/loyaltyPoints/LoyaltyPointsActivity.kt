@@ -5,6 +5,7 @@ import android.os.Bundle
 import com.cakecom.R
 import com.cakecom.databinding.ActivityLoyaltyPointsBinding
 import com.cakecom.ui.adapters.LoyaltyPointAdapter
+import com.cakecom.utils.statusBarTransparent
 import com.user.nuzul.base.BaseActivity
 
 class LoyaltyPointsActivity : BaseActivity() {
@@ -15,6 +16,7 @@ class LoyaltyPointsActivity : BaseActivity() {
         super.onCreate(savedInstanceState)
         binding = ActivityLoyaltyPointsBinding.inflate(layoutInflater)
         setContentView(binding.root)
+        statusBarTransparent()
         initView()
         initControl()
     }
