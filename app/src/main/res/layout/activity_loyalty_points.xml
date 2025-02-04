@@ -96,7 +96,6 @@
             android:textColor="@color/white"
             android:textSize="33sp"
             android:layout_marginTop="4dp"
-            android:text="10,000"
             android:maxLines="1"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
@@ -150,6 +149,22 @@
         tools:itemCount="5"
         tools:listitem="@layout/single_loyalty_points_item" />
 
+
+
+    <TextView
+        android:id="@+id/noData"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:fontFamily="@font/nunitosansbold"
+        android:text="No History Found"
+        android:textColor="@color/black"
+        android:textSize="16sp"
+        android:visibility="gone"
+        android:layout_marginTop="30dp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/tvPointsHistory"
+        />
 
 
 

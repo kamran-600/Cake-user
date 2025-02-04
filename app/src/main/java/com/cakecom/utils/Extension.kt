@@ -24,7 +24,9 @@ import okhttp3.MediaType.Companion.toMediaTypeOrNull
 import okhttp3.MultipartBody
 import okhttp3.RequestBody.Companion.asRequestBody
 import java.io.File
+import java.text.ParseException
 import java.text.SimpleDateFormat
+import java.util.Date
 import java.util.Locale
 
 /*fun AppCompatActivity.statusBarTransparent() {
@@ -152,4 +154,18 @@ fun String.toFormattedDate(): String {//
     val inputFormat = SimpleDateFormat("yyyy-MM-dd", Locale.ENGLISH)
     val date = inputFormat.parse(this)
     return outputFormat.format(date)
+}
+
+fun String?.toDateAndTimeFormat(): String {
+    if (this.isNullOrEmpty()) return "null"
+    val inputFormat = SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss.SSS'Z'", Locale.getDefault()) // for "2025-02-03T10:47:22.688Z"
+    val outputFormat = SimpleDateFormat("dd MMM yyyy | h a", Locale.ENGLISH) // for "25 June 2023 | 9 AM"
+    return try {
+        val date = inputFormat.parse(this) // Parsing the date
+        date?.let {
+            outputFormat.format(it)
+        } ?: "null"
+    }catch (e: Exception){
+        "null"
+    }
 }

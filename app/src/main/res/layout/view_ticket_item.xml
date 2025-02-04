@@ -61,7 +61,7 @@
             android:layout_height="60dp"
             android:scaleType="centerCrop"
             app:shapeAppearance="@style/ShapeAppearance.Material3.Corner.Full"
-            android:src="@drawable/ic_order_item"
+            android:src="@drawable/ticket_image"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent" />
 
@@ -80,7 +80,7 @@
             app:layout_constraintTop_toTopOf="@id/ivImage" />
 
         <TextView
-            android:id="@+id/tvDate"
+            android:id="@+id/tvTicketId"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginStart="12dp"
@@ -88,8 +88,6 @@
             android:text="#12345435"
             android:textColor="#1A1D26"
             android:fontFamily="@font/nunitosansbold"
-            android:visibility="gone"
-            tools:visibility="visible"
             android:textSize="14sp"
             app:layout_constraintEnd_toStartOf="@id/status"
             app:layout_constraintStart_toEndOf="@id/ivImage"
@@ -105,9 +103,9 @@
             android:paddingVertical="7dp"
             android:background="@drawable/ticket_status_bg"
             android:textColor="@color/white"
-            android:backgroundTint="#D30000"
+            android:backgroundTint="@color/red"
             android:textSize="14sp"
-            app:layout_constraintBottom_toBottomOf="@id/tvDate"
+            app:layout_constraintBottom_toBottomOf="@id/tvTicketId"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintTop_toTopOf="@id/tvTitle" />
 
@@ -144,16 +142,16 @@
 
     <androidx.appcompat.widget.AppCompatTextView
         android:id="@+id/tvOrderId"
-        android:layout_width="0dp"
+        android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginTop="5dp"
         android:ellipsize="end"
         android:fontFamily="@font/nunitosansbold"
         android:maxLines="1"
+        android:maxLength="10"
         android:text="#12345435"
         android:textColor="#1A1D26"
         android:textSize="14sp"
-        app:layout_constraintEnd_toEndOf="@id/tvOrderIdTxt"
         app:layout_constraintStart_toStartOf="@id/tvOrderIdTxt"
         app:layout_constraintTop_toBottomOf="@id/tvOrderIdTxt" />
 
@@ -185,11 +183,12 @@
         android:fontFamily="@font/nunitosansbold"
         android:gravity="end"
         android:maxLines="1"
+        android:layout_marginStart="10dp"
         android:text="25 June 2023 | 9 AM"
         android:textColor="#1A1D26"
         android:textSize="14sp"
         app:layout_constraintEnd_toEndOf="@id/tvDateAndTimeTxt"
-        app:layout_constraintStart_toStartOf="@id/tvDateAndTimeTxt"
+        app:layout_constraintStart_toEndOf="@id/tvOrderId"
         app:layout_constraintTop_toBottomOf="@id/tvDateAndTimeTxt" />
 
 

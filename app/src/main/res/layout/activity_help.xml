@@ -155,6 +155,7 @@
                 android:textColor="#1A1D26"
                 android:textSize="16sp"
                 android:autoLink="phone"
+                android:textColorLink="#1A1D26"
                 android:fontFamily="@font/nunitosanssemibold"
                 app:layout_constraintStart_toEndOf="@id/phoneIconBackground"
                 app:layout_constraintTop_toBottomOf="@id/phoneLabel" />

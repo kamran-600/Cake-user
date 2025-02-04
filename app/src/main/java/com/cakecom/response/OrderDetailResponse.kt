@@ -1,4 +1,6 @@
 package com.cakecom.response
+import com.google.gson.annotations.SerializedName
+
 
 
 data class OrderDetailResponse(
@@ -37,6 +39,7 @@ data class OrderDetaiOrderData(
     val deliveredOn: String?,
     val deliveryPartnerId: String?
 )
+
 
 data class OrderDetailCardMessage(
     val from: String,
@@ -102,7 +105,18 @@ data class OrderDetailProduct(
     val skuLimit: Int,
     val availableQuantity: Int,
     val averageRating: Double,
-    val ratings: List<Any> // Update if response structure is known
+    val ratings: List<Rating>?
+)
+
+data class Rating(
+    @SerializedName("_id")
+    val id: String?, // 6749733eedf1198324fc1780
+    @SerializedName("rating")
+    val rating: Double?, // 4.5
+    @SerializedName("review")
+    val review: String?, // The cake was delicious and well-decorated!
+    @SerializedName("userId")
+    val userId: String? // 674444b8ad431152c77fdd2a
 )
 
 data class OrderDetailShape(

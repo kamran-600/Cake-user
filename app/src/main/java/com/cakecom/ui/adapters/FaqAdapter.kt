@@ -7,8 +7,10 @@ import androidx.core.view.isVisible
 import androidx.recyclerview.widget.RecyclerView
 import com.cakecom.R
 import com.cakecom.databinding.FaqItemBinding
+import com.cakecom.response.FaqResponse
+import com.cakecom.utils.SharedPreference
 
-class FaqAdapter(/*private val list: List<FaqResponse.Data>*/) :
+class FaqAdapter(private val list: List<FaqResponse.Data?>?) :
     RecyclerView.Adapter<FaqAdapter.ViewHolder>() {
 
     inner class ViewHolder(val binding: FaqItemBinding) : RecyclerView.ViewHolder(binding.root)
@@ -21,16 +23,16 @@ class FaqAdapter(/*private val list: List<FaqResponse.Data>*/) :
     }
 
     override fun onBindViewHolder(holder: FaqAdapter.ViewHolder, position: Int) {
-//        val item = list[position]
+        val item = list?.get(position)
         holder.binding.apply {
-//            if (SharedPreferenceUtil.getInstance(root.context).language == "ar") {
-//                tvQuestion.text = root.context.getString(R.string.faq_heading, (position + 1).toString(), item.question.ar)
-//                tvAnswer.text = item.answer.ar
-//            }else{
-//                tvQuestion.text = root.context.getString(R.string.faq_heading, (position + 1).toString(), item.question.en)
-//                tvAnswer.text = item.answer.en
-//            }
-//
+            if (SharedPreference.get(root.context).laguageSelected == "ar") {
+                tvQuestion.text = root.context.getString(R.string.faq_heading, (position + 1).toString(), item?.question?.arabic)
+                tvAnswer.text = item?.answer?.arabic
+            }else{
+                tvQuestion.text = root.context.getString(R.string.faq_heading, (position + 1).toString(), item?.question?.english)
+                tvAnswer.text = item?.answer?.english
+            }
+
             tvQuestion.setOnClickListener {
                 tvAnswer.isVisible = tvAnswer.isVisible.not()
                 arrowIcon.rotation =( arrowIcon.rotation +180f ).mod(360f)
@@ -47,6 +49,6 @@ class FaqAdapter(/*private val list: List<FaqResponse.Data>*/) :
     }
 
     override fun getItemCount(): Int {
-        return 10
+        return list?.size ?: 0
     }
 }

@@ -293,4 +293,21 @@
         tools:listitem="@layout/view_ticket_item" />
 
 
+
+    <TextView
+        android:id="@+id/tvNoDataFound"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:fontFamily="@font/nunitosansbold"
+        android:text="No Complaint Ticket Found"
+        android:textColor="@color/black"
+        android:textSize="16sp"
+        android:layout_marginHorizontal="16dp"
+        android:gravity="center"
+        android:visibility="gone"
+        android:layout_marginTop="50dp"
+        app:layout_constraintTop_toBottomOf="@id/clTab" />
+
+
+
 </androidx.constraintlayout.widget.ConstraintLayout>

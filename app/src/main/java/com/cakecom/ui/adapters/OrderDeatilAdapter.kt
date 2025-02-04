@@ -11,7 +11,7 @@ import com.cakecom.R
 import com.cakecom.databinding.RecyclerOrderDetailItemBinding
 import com.cakecom.response.OrderDetailCartItem
 
-class OrderDeatilAdapter(private var orderList: List<OrderDetailCartItem>, var onRateClick : (id : String) -> Unit,
+class OrderDeatilAdapter(private var orderList: List<OrderDetailCartItem>, val onRateClick : (productId : String) -> Unit,
                          var status:Boolean) :
     RecyclerView.Adapter<OrderDeatilAdapter.ViewHolder>() {
 
@@ -43,14 +43,20 @@ class OrderDeatilAdapter(private var orderList: List<OrderDetailCartItem>, var o
                     product.titleAr ?: "No Name" // Default value if the titleAr is null
                 tvItem1Price.text =
                     "KWD ${product.price?.toInt() ?: 0}" // Default to 0 if price is null
-                holder.binding.tvItem1Variant.isVisible = product.type=="cake"
-                holder.binding.tvItem1Variant.text =
+                tvItem1Variant.isVisible = product.type=="cake"
+                tvItem1Variant.text =
                     "${cartItem.flavour?.nameEn ?: "Unknown"}. Qty-${cartItem.quantity ?: 0}"
-                holder.binding.ivRate.isVisible =status
+                ivRate.isVisible =status
 
-
-                holder.binding.ivRate.setOnClickListener {
-                    onRateClick(cartItem._id)
+                rateBar.apply {
+                    isVisible = cartItem.product.ratings.isNullOrEmpty().not()
+                    if (cartItem.product.ratings.isNullOrEmpty().not()) {
+                        ivRate.isVisible = false
+                        rating = cartItem.product.ratings?.get(0)?.rating?.toFloat() ?: 0f
+                    }
+                }
+                ivRate.setOnClickListener {
+                    onRateClick(cartItem.product._id)
                 }
             }
             // Get the images list for the product

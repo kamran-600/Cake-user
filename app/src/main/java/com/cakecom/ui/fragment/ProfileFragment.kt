@@ -12,6 +12,7 @@ import androidx.lifecycle.ViewModelProvider
 import com.bumptech.glide.Glide
 import com.cakecom.R
 import com.cakecom.databinding.FragmentProfileBinding
+import com.cakecom.response.WalletAdapter
 import com.cakecom.ui.EditProfileActivity
 import com.cakecom.ui.LanguaugeActivity
 import com.cakecom.ui.LoginActivity
@@ -22,6 +23,7 @@ import com.cakecom.ui.cms.HelpActivity
 import com.cakecom.ui.complainTicket.ComplainTicketActivity
 import com.cakecom.ui.loyaltyPoints.LoyaltyPointsActivity
 import com.cakecom.ui.refunds.RefundManagementActivity
+import com.cakecom.ui.wallet.WalletActivity
 import com.cakecom.utils.SharedPreference
 import com.cakecom.utils.showToast
 import com.cakecom.viewModels.LoginViewModel
@@ -74,6 +76,9 @@ class ProfileFragment : Fragment() {
             go.setOnClickListener {
                 moveToActivity(EditProfileActivity::class.java)
             }
+            wallet.setOnClickListener {
+                moveToActivity(WalletActivity::class.java)
+            }
 
             clLanguage.setOnClickListener {
                 startActivity(Intent(requireContext(), LanguaugeActivity::class.java)
@@ -86,10 +91,9 @@ class ProfileFragment : Fragment() {
 
     private fun observer() {
         model.responseLogout.observe(viewLifecycleOwner) {
-            SharedPreference.instance?.loggedIn = ""
-            SharedPreference.instance?.loginIN = ""
             startActivity(Intent(requireContext(), LoginActivity::class.java))
             requireActivity().finishAffinity()
+            SharedPreference.instance?.removePreferences()
         }
     }
 

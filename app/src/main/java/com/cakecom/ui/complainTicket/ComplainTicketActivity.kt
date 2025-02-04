@@ -4,19 +4,28 @@ import android.animation.AnimatorSet
 import android.animation.ObjectAnimator
 import android.animation.ValueAnimator
 import android.os.Bundle
+import android.util.Log
 import android.view.View
 import android.view.animation.AnimationUtils
 import android.widget.TextView
+import androidx.activity.viewModels
 import androidx.core.view.isVisible
+import androidx.paging.LoadState
 import com.cakecom.R
 import com.cakecom.databinding.ActivityComplainTicketBinding
 import com.cakecom.ui.adapters.ComplaintTickerAdapter
+import com.cakecom.utils.showToast
 import com.cakecom.utils.statusBarTransparent
+import com.cakecom.viewModels.M5ViewModal
+import com.user.chor.utils.ProgressDialogUtils
 import com.user.nuzul.base.BaseActivity
 
 class ComplainTicketActivity : BaseActivity() {
 
     private lateinit var binding: ActivityComplainTicketBinding
+    private val viewModel by viewModels<M5ViewModal>()
+
+    private lateinit var ticketAdapter : ComplaintTickerAdapter
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -28,7 +37,30 @@ class ComplainTicketActivity : BaseActivity() {
     }
 
     override fun initView() {
-        binding.rvViewTickets.adapter = ComplaintTickerAdapter()
+
+        ticketAdapter  =ComplaintTickerAdapter()
+        binding.rvViewTickets.adapter = ticketAdapter
+
+        ticketAdapter.addLoadStateListener{loadState ->
+            ProgressDialogUtils.getInstance().hideProgress()
+            when(loadState.refresh){
+                is LoadState.Error -> {
+                    val error = "Error : ${(loadState.refresh as LoadState.Error).error.message}"
+                    showToast(error)
+                }
+                LoadState.Loading -> {
+                    ProgressDialogUtils.getInstance().showProgress(this, false)
+                }
+                is LoadState.NotLoading -> {
+                    // success
+                    Log.d("TAG",ticketAdapter.itemCount.toString())
+                    binding.tvNoDataFound.isVisible = ticketAdapter.itemCount == 0
+
+                }
+            }
+        }
+
+
 
         binding.tvGenerateNew.setOnClickListener {
 
@@ -43,10 +75,11 @@ class ComplainTicketActivity : BaseActivity() {
 
                 binding.clGenerateNew.isVisible = true
                 binding.rvViewTickets.isVisible = false
+                binding.tvNoDataFound.isVisible = false
             }
         }
-        binding.tvViewTickets.setOnClickListener {
 
+        binding.tvViewTickets.setOnClickListener {
 
             if (binding.rvViewTickets.isVisible.not()) {
 
@@ -60,8 +93,17 @@ class ComplainTicketActivity : BaseActivity() {
 
                 binding.clGenerateNew.isVisible = false
                 binding.rvViewTickets.isVisible = true
+
+                viewModel.getComplaintsApi(sharedPreference.accessToken).observe(this){
+                    ticketAdapter.submitData(lifecycle,it)
+
+                }
+
             }
+
         }
+
+
     }
 
     private fun TextView.animateTab() {

@@ -29,6 +29,7 @@
     <string name="payment_details">Payment Details</string>
     <string name="total_amount">Total Amount</string>
     <string name="default_notification_channel_id">Channel_01</string>
+    <string name="faq_heading">%1$s. %2$s</string>
 
 
 </resources>
