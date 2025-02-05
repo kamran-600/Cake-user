@@ -16,10 +16,17 @@ import android.widget.TextView
 import android.widget.Toast
 import androidx.annotation.ColorRes
 import androidx.appcompat.app.AppCompatActivity
+import androidx.appcompat.content.res.AppCompatResources
 import androidx.core.content.ContextCompat
+import androidx.core.view.isVisible
 import androidx.fragment.app.Fragment
+import androidx.lifecycle.lifecycleScope
 import com.cakecom.R
 import com.cakecom.databinding.CustomDialogBinding
+import com.cakecom.databinding.PopupLayoutBinding
+import com.google.android.material.dialog.MaterialAlertDialogBuilder
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
 import okhttp3.MediaType.Companion.toMediaTypeOrNull
 import okhttp3.MultipartBody
 import okhttp3.RequestBody.Companion.asRequestBody
@@ -168,4 +175,63 @@ fun String?.toDateAndTimeFormat(): String {
     }catch (e: Exception){
         "null"
     }
+}
+
+
+val nameInputFilter = InputFilter { source, start, _, dest, dStart, dEnd ->
+    // Check if the current text (dest) is empty and the new input starts with a space
+    if (dest.isEmpty() && source.startsWith(" ")) {
+        // Reject the input (don't allow space at the start)
+        return@InputFilter ""
+    }
+
+    if (dest.isNotEmpty() && dEnd > 0 && dest[dEnd - 1] == ' ' && source?.startsWith(" ") == true) {
+        //reject double space in between
+        return@InputFilter ""
+    }
+
+    if (dest.isNotEmpty() && start == dStart && source.startsWith(" ")) {
+        // Reject the input (don't allow space at the start)
+        return@InputFilter ""
+    }
+
+    // Allow only alphabetic characters (both uppercase and lowercase) character and space
+    val allowedChars = Regex("^[a-zA-Z ]+$")
+
+    if (allowedChars.matches(source)) {
+        // Valid character
+        return@InputFilter null
+    }
+
+    // Reject invalid input
+    ""
+
+
+}
+
+
+fun AppCompatActivity.showSuccessDialog(title: String) {
+    val dialogBuilder = MaterialAlertDialogBuilder(this)
+    val popBinding: PopupLayoutBinding = PopupLayoutBinding.inflate(layoutInflater)
+    dialogBuilder.setView(popBinding.root)
+    val alertDialog = dialogBuilder.create()
+    alertDialog.show()
+    popBinding.tvPermissionHeading.text = title
+    popBinding.tvArabic.isVisible = false
+    popBinding.popupImageView.setImageDrawable(
+        AppCompatResources.getDrawable(
+            this,
+            R.drawable.success
+        )
+    )
+
+    alertDialog.setOnDismissListener {
+        onBackPressedDispatcher.onBackPressed()
+    }
+
+    lifecycleScope.launch {
+        delay(1500L)
+        alertDialog.dismiss()
+    }
+
 }

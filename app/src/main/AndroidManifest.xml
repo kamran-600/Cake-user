@@ -45,6 +45,9 @@
         android:usesCleartextTraffic="true"
         tools:targetApi="31">
         <activity
+            android:name=".ui.wallet.PayWithCardActivity"
+            android:exported="false" />
+        <activity
             android:name=".ui.wallet.WalletActivity"
             android:exported="false" />
         <activity

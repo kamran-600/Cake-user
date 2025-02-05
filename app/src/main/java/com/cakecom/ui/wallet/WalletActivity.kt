@@ -1,19 +1,20 @@
 package com.cakecom.ui.wallet
 
-import androidx.appcompat.app.AppCompatActivity
+import android.content.Intent
 import android.os.Bundle
+import android.os.Handler
 import android.view.LayoutInflater
 import androidx.activity.viewModels
+import androidx.appcompat.content.res.AppCompatResources
 import androidx.core.view.isVisible
+import androidx.lifecycle.lifecycleScope
 import com.cakecom.R
-import com.cakecom.databinding.ActivityComplainTicketBinding
 import com.cakecom.databinding.ActivityWalletBinding
+import com.cakecom.databinding.PopupLayoutBinding
 import com.cakecom.databinding.RatingDialogBinding
-import com.cakecom.request.RateDeliveryBoyRequest
-import com.cakecom.request.RateProductRequest
+import com.cakecom.request.AddMoneyToWalletRequest
 import com.cakecom.response.WalletAdapter
-import com.cakecom.ui.adapters.LoyaltyPointAdapter
-import com.cakecom.utils.SharedPreference
+import com.cakecom.utils.showSuccessDialog
 import com.cakecom.utils.showToast
 import com.cakecom.utils.statusBarTransparent
 import com.cakecom.viewModels.M5ViewModal
@@ -21,6 +22,8 @@ import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.user.busbooking.utils.ErrorUtil
 import com.user.chor.utils.ProgressDialogUtils
 import com.user.nuzul.base.BaseActivity
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
 
 class WalletActivity : BaseActivity() {
 
@@ -39,7 +42,7 @@ class WalletActivity : BaseActivity() {
 
 
     override fun initView() {
-        viewModel.getWalletHistoryApi(sharedPreference.accessToken )
+        viewModel.getWalletHistoryApi(sharedPreference.accessToken)
 
         binding.addMoneyBtn.setOnClickListener {
             showAddMoneyDialog()
@@ -50,8 +53,8 @@ class WalletActivity : BaseActivity() {
         binding.ivBack.setOnClickListener {
             finish()
         }
-    }
 
+    }
 
 
     private fun observer() {
@@ -59,6 +62,10 @@ class WalletActivity : BaseActivity() {
             binding.tvTotalAvailablePoints.text = it.data?.balance.toString()
             binding.noData.isVisible = it.data?.transactions.isNullOrEmpty()
             binding.rvWallet.adapter = WalletAdapter(it.data?.transactions)
+        }
+
+        viewModel.addMoneyToWalletApiResponse.observe(this) {
+            showSuccessDialog(title = "Money Added into Wallet!")
         }
 
         viewModel.progress.observe(this) {
@@ -83,7 +90,7 @@ class WalletActivity : BaseActivity() {
         val alertDialog = dialogBuilder.create()
         alertDialog.show()
 
-        with(bindings){
+        with(bindings) {
 
             tvRating.text = "Add Money into Wallet"
             ratingBar.isVisible = false
@@ -98,11 +105,25 @@ class WalletActivity : BaseActivity() {
 
             btnContinue.setOnClickListener {
 
+                if (bindings.etAmount.text?.trim().isNullOrEmpty()) {
+                    showToast("Please Enter Amount")
+                    return@setOnClickListener
+                }
+
+//                startActivity(Intent(this@WalletActivity, PayWithCardActivity::class.java))
+
+                viewModel.addMoneyToWalletApi(
+                    accessToken = sharedPreference.accessToken, request = AddMoneyToWalletRequest(
+                        amount = bindings.etAmount.text.toString().trim().toDouble(),
+                        paymentMethod = "card"
+                    )
+                )
             }
 
         }
 
 
     }
+
 
 }

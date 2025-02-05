@@ -99,6 +99,7 @@
         android:background="@drawable/bg_outline_grey"
         android:elevation="4dp"
         android:visibility="gone"
+        android:inputType="number"
         android:fontFamily="@font/nunitosansregular"
         android:gravity="start"
         android:hint="Enter Amount"

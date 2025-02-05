@@ -7,10 +7,9 @@ import android.os.Bundle
 import android.os.Handler
 import android.view.LayoutInflater
 import android.view.View
-import android.widget.FrameLayout
 import android.widget.Toast
-import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
+import androidx.appcompat.content.res.AppCompatResources
 import androidx.core.content.ContextCompat
 import androidx.core.view.isVisible
 import androidx.lifecycle.ViewModelProvider
@@ -27,6 +26,7 @@ import com.cakecom.response.OrderDetailCartItem
 import com.cakecom.ui.adapters.OrderDeatilAdapter
 import com.cakecom.utils.SharedPreference
 import com.cakecom.utils.checkInternet
+import com.cakecom.utils.showSuccessDialog
 import com.cakecom.utils.showToast
 import com.cakecom.utils.statusBarTransparent
 import com.cakecom.viewModels.M5ViewModal
@@ -80,7 +80,8 @@ class OrderDetailActivity : AppCompatActivity() {
 
         viewModel.cancelOrderResponse.observe(this) {
             if (it.success) {
-                showCancelOrderSuccess()
+//                showCancelOrderSuccess()
+                showSuccessDialog(title = "Order Cancelled Successfully")
             } else {
                 showToast(it.message)
             }
@@ -134,7 +135,7 @@ class OrderDetailActivity : AppCompatActivity() {
                             R.color.red
                         )
                     )
-                    if (data.isRated){
+                    if (data.isRated) {
                         btnCancelOrder.isVisible = false
                     }
                 }
@@ -197,7 +198,7 @@ class OrderDetailActivity : AppCompatActivity() {
 
         val initialList = emptyList<OrderDetailCartItem>()
         adapter = OrderDeatilAdapter(initialList, onRateClick = { productId ->
-            showRatingDialog(orderId = orderID,productId =  productId)
+            showRatingDialog(orderId = orderID, productId = productId)
         }, status = status)
         binding.consOrderItem.adapter = adapter
         viewModel = ViewModelProvider(this).get(M5ViewModal::class.java)
@@ -250,25 +251,6 @@ class OrderDetailActivity : AppCompatActivity() {
     }
 
 
-    private fun showCancelOrderSuccess() {
-        val dialogBuilder = AlertDialog.Builder(this)
-        val popBinding: PopupLayoutBinding = PopupLayoutBinding.inflate(layoutInflater)
-        val frameLayout = FrameLayout(this)
-        frameLayout.setPadding(40, 40, 40, 40)
-        frameLayout.addView(popBinding.root)
-        dialogBuilder.setView(frameLayout)
-        dialogBuilder.setCancelable(false)
-        val alertDialog = dialogBuilder.create()
-        alertDialog.window?.setBackgroundDrawableResource(R.drawable.bg_outline_grey_with_large_radius)
-        alertDialog.show()
-        popBinding.tvPermissionHeading.text = "Order Cancelled Successfully"
-        popBinding.tvArabic.isVisible = false
-        popBinding.popupImageView.setImageDrawable(this.getDrawable(R.drawable.success))
-        Handler(mainLooper).postDelayed({
-            alertDialog.dismiss()
-            onBackPressedDispatcher.onBackPressed()
-        }, 1000)
-    }
 
     private fun getOrderDetailByID(orderId: String) {
         if (NetworkUtil.isConnectionAvailable(this)) {
