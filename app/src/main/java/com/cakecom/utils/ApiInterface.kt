@@ -3,6 +3,7 @@ import com.cakecom.request.ChangeLocationRequest
 import com.cakecom.request.DeleteOrderRequest
 import com.cakecom.request.EventRequest
 import com.cakecom.request.LoginRequest
+import com.cakecom.request.OtpRequest
 import com.cakecom.request.OtpResquest
 import com.cakecom.request.RaiseComplaintRequest
 import com.cakecom.request.completeProfileRequest
@@ -41,14 +42,18 @@ import com.cakecom.response.ProductBySubCategory
 import com.cakecom.request.RateProductRequest
 import com.cakecom.request.RateDeliveryBoyRequest
 import com.cakecom.request.ReadNotificationRequest
+import com.cakecom.request.UpdateProfileRequest
 import com.cakecom.response.AddMoneyToWalletResponse
+import com.cakecom.response.GeneralResponse
 import com.cakecom.response.GetComplaintByIdResponse
 import com.cakecom.response.GetComplaintsResponse
+import com.cakecom.response.GetProfileResponse
 import com.cakecom.response.GetWalletHistoryResponse
 import com.cakecom.response.LoyaltyPointCriteriaResponse
 import com.cakecom.response.RateDeliveryBoyResponse
 import com.cakecom.response.RateProductResponse
 import com.cakecom.response.ReadNotificationResponse
+import com.cakecom.response.RefundsResponse
 import com.cakecom.response.RequestCalculateCharge
 import com.cakecom.response.RequestDeliveryCharge
 import com.cakecom.response.RequestPlaceOrder
@@ -60,6 +65,7 @@ import com.cakecom.response.ResponseDeliveryCharge
 import com.cakecom.response.ResponseGroupByCategory
 import com.cakecom.response.ResponseLoyalty
 import com.cakecom.response.ResponseOrderPlace
+import com.cakecom.response.SendOTPForChangePhonoNoResponse
 import com.cakecom.response.ShapesResponse
 import com.cakecom.response.ToppingsCategoryResponse
 import com.cakecom.response.ToppingsResponse
@@ -215,6 +221,12 @@ interface ApiInterface {
         @Url url: String,
         @Header("accesstoken") accessToken: String,
         @Body request: CreateAddressRequest,
+    ): Observable<CreateAddressResponse>
+
+    @DELETE(ConstantsUtil.updateAddress+"{id}")
+    fun deleteAddressApi(
+        @Header("accesstoken") accessToken: String,
+        @Path("id") id :String
     ): Observable<CreateAddressResponse>
 
     @GET(ConstantsUtil.getAllAddress)
@@ -455,6 +467,43 @@ interface ApiInterface {
     ): Observable<RateDeliveryBoyResponse>
 
 
+    @GET(ConstantsUtil.deleteAccount)
+    fun deleteAccountApi(
+        @Header("accesstoken") accesstoken: String
+    ): Observable<GeneralResponse>
+
+
+    @GET(ConstantsUtil.profile)
+    fun getProfileApi(
+        @Header("accesstoken") accesstoken: String
+    ): Observable<GetProfileResponse>
+
+
+    @PATCH(ConstantsUtil.updateProfile)
+    fun updateProfileApi(
+        @Header("accesstoken") accesstoken: String,
+        @Body request: UpdateProfileRequest
+    ): Observable<GetProfileResponse>
+
+
+    @POST(ConstantsUtil.changePhoneNumber)
+    fun sendOTPtoChangePhoneNoApi(
+        @Header("accesstoken") accesstoken: String,
+        @Body request: LoginRequest
+    ): Observable<SendOTPForChangePhonoNoResponse>
+
+
+    @POST(ConstantsUtil.verifyPhoneNumber)
+    fun verifyOTPtoChangePhoneNoApi(
+        @Header("accesstoken") accesstoken: String,
+        @Body request: OtpRequest
+    ): Observable<SendOTPForChangePhonoNoResponse>
+
+
+    @GET(ConstantsUtil.refunds)
+    fun getRefundsListApi(
+        @Header("accesstoken") accesstoken: String,
+    ): Observable<RefundsResponse>
 
 
 }

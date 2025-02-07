@@ -141,7 +141,7 @@
             app:layout_constraintTop_toTopOf="parent" />
 
 
-        <androidx.appcompat.widget.AppCompatEditText
+        <com.google.android.material.textfield.MaterialAutoCompleteTextView
             android:id="@+id/etSelectComplaintType"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -149,6 +149,9 @@
             android:background="@drawable/bg_outline_red33"
             android:drawableEnd="@drawable/country_code_dd"
             android:elevation="1dp"
+            android:inputType="none"
+            android:cursorVisible="false"
+            android:completionThreshold="1"
             android:fontFamily="@font/nunitosansregular"
             android:hint="Select Complaint Type"
             android:includeFontPadding="false"
@@ -176,7 +179,7 @@
 
 
 
-        <androidx.appcompat.widget.AppCompatEditText
+        <com.google.android.material.textfield.MaterialAutoCompleteTextView
             android:id="@+id/etSelectOrder"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -184,6 +187,7 @@
             android:background="@drawable/bg_outline_red33"
             android:drawableEnd="@drawable/country_code_dd"
             android:elevation="1dp"
+            android:completionThreshold="1"
             android:fontFamily="@font/nunitosansregular"
             android:hint="Select Order"
             android:includeFontPadding="false"

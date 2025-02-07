@@ -15,9 +15,12 @@ import com.cakecom.request.AddMoneyToWalletRequest
 import com.cakecom.request.ChangeLocationRequest
 import com.cakecom.request.DeleteOrderRequest
 import com.cakecom.request.EventRequest
+import com.cakecom.request.LoginRequest
+import com.cakecom.request.OtpRequest
 import com.cakecom.request.RaiseComplaintRequest
 import com.cakecom.request.RateDeliveryBoyRequest
 import com.cakecom.request.RateProductRequest
+import com.cakecom.request.UpdateProfileRequest
 import com.cakecom.response.AddMoneyToWalletResponse
 import com.cakecom.response.AllOrderOrderResponse
 import com.cakecom.response.ChangeLocationResponse
@@ -27,8 +30,10 @@ import com.cakecom.response.DeleteEventResponse
 import com.cakecom.response.EventResponse
 import com.cakecom.response.EventResponseByID
 import com.cakecom.response.FaqResponse
+import com.cakecom.response.GeneralResponse
 import com.cakecom.response.GetComplaintByIdResponse
 import com.cakecom.response.GetComplaintsResponse
+import com.cakecom.response.GetProfileResponse
 import com.cakecom.response.GetWalletHistoryResponse
 import com.cakecom.response.LoyaltyPointCriteriaResponse
 import com.cakecom.response.LoyaltyPointsHistoryResponse
@@ -37,6 +42,7 @@ import com.cakecom.response.OrderCancelResponse
 import com.cakecom.response.OrderDetailResponse
 import com.cakecom.response.RateDeliveryBoyResponse
 import com.cakecom.response.RateProductResponse
+import com.cakecom.response.RefundsResponse
 import com.cakecom.response.UpdateEventResponse
 import com.cakecom.ui.pagingSource.ComplaintsPagingDataSource
 import com.user.chor.base.BaseViewModel
@@ -431,4 +437,58 @@ class M5ViewModal : BaseViewModel() {
                 rateDeliveryBoyApiResponse.value = response
             }, { throwable -> error.value = throwable })
     }
+
+    val deleteAccountApiResponse = MutableLiveData<GeneralResponse>()
+
+    fun deleteAccountApi(accessToken: String) {
+        disposable = api.deleteAccountApi(accessToken)
+            .subscribeOn(Schedulers.io())
+            .observeOn(AndroidSchedulers.mainThread())
+            .doOnSubscribe { progress.value = true }
+            .doOnTerminate { progress.value = false }
+            .subscribe({ response ->
+                deleteAccountApiResponse.value = response
+            }, { throwable -> error.value = throwable })
+    }
+
+    val getProfileApiResponse = MutableLiveData<GetProfileResponse>()
+
+    fun getProfileApi(accessToken: String) {
+        disposable = api.getProfileApi(accessToken)
+            .subscribeOn(Schedulers.io())
+            .observeOn(AndroidSchedulers.mainThread())
+            .doOnSubscribe { progress.value = true }
+            .doOnTerminate { progress.value = false }
+            .subscribe({ response ->
+                getProfileApiResponse.value = response
+            }, { throwable -> error.value = throwable })
+    }
+
+    val updateProfileApiResponse = MutableLiveData<GetProfileResponse>()
+
+    fun updateProfileApi(accessToken: String, request: UpdateProfileRequest) {
+        disposable = api.updateProfileApi(accessToken, request)
+            .subscribeOn(Schedulers.io())
+            .observeOn(AndroidSchedulers.mainThread())
+            .doOnSubscribe { progress.value = true }
+            .doOnTerminate { progress.value = false }
+            .subscribe({ response ->
+                updateProfileApiResponse.value = response
+            }, { throwable -> error.value = throwable })
+    }
+
+    val getRefundsListApiResponse = MutableLiveData<RefundsResponse>()
+
+    fun getRefundsListApi(accessToken: String) {
+        disposable = api.getRefundsListApi(accessToken)
+            .subscribeOn(Schedulers.io())
+            .observeOn(AndroidSchedulers.mainThread())
+            .doOnSubscribe { progress.value = true }
+            .doOnTerminate { progress.value = false }
+            .subscribe({ response ->
+                getRefundsListApiResponse.value = response
+            }, { throwable -> error.value = throwable })
+    }
+
+
 }

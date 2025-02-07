@@ -61,7 +61,7 @@ class OrderDetailActivity : AppCompatActivity() {
     }
 
     private fun initAdapter(data: OrderDetaiOrderData) {
-        adapter?.updateOrders(data.cartItems, data.status)
+        adapter?.updateOrders(data.cartItems, data.status, data.productRatings)
     }
 
     private fun observer() {
@@ -135,8 +135,11 @@ class OrderDetailActivity : AppCompatActivity() {
                             R.color.red
                         )
                     )
-                    if (data.isRated) {
+                    data.deliveryBoyRating?._id?.let{
                         btnCancelOrder.isVisible = false
+                        clDeliveryBoyRating.isVisible = true
+                        rateBar.rating = data.deliveryBoyRating.rating?.toFloat() ?: 0f
+                        tvReviews.text = data.deliveryBoyRating.review
                     }
                 }
             }
@@ -199,7 +202,7 @@ class OrderDetailActivity : AppCompatActivity() {
         val initialList = emptyList<OrderDetailCartItem>()
         adapter = OrderDeatilAdapter(initialList, onRateClick = { productId ->
             showRatingDialog(orderId = orderID, productId = productId)
-        }, status = status)
+        }, status = status, productRatings = null)
         binding.consOrderItem.adapter = adapter
         viewModel = ViewModelProvider(this).get(M5ViewModal::class.java)
         getOrderDetailByID(orderID)

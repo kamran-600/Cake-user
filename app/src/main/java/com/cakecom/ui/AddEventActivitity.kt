@@ -68,7 +68,10 @@ class AddEventActivitity : AppCompatActivity() {
         viewModel.createEventResponse.observe(this) {
             it.data?.let {
                 showToast("Event created successfully")
+                val intent = Intent().putExtra("refreshPage", true)
+                setResult(Activity.RESULT_OK, intent)
                 onBackPressedDispatcher.onBackPressed()
+
             }
         }
         viewModel.progress.observe(this) {
@@ -87,7 +90,11 @@ class AddEventActivitity : AppCompatActivity() {
         viewModel.updateEventResponse.observe(this) {
             it.data?.let {
                 showToast("Event updated successfully")
+
+                val intent = Intent().putExtra("refreshPage", true)
+                setResult(Activity.RESULT_OK, intent)
                 onBackPressedDispatcher.onBackPressed()
+
             }
         }
 

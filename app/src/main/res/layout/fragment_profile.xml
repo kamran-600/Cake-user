@@ -140,7 +140,6 @@
                     android:layout_height="wrap_content"
                     android:layout_marginEnd="5dp"
                     android:fontFamily="@font/nunitosanssemibold"
-                    android:text="0"
                     android:textColor="#D30000"
                     android:textSize="12sp"
                     app:layout_constraintBottom_toBottomOf="@+id/go2"
@@ -201,12 +200,11 @@
                     app:layout_constraintTop_toTopOf="@+id/wallet" />
 
                 <TextView
-                    android:id="@+id/amount"
+                    android:id="@+id/walletAmount"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginEnd="5dp"
                     android:fontFamily="@font/nunitosanssemibold"
-                    android:text="0"
                     android:textColor="#D30000"
                     android:textSize="12sp"
                     app:layout_constraintBottom_toBottomOf="@+id/go3"
@@ -262,7 +260,6 @@
                     android:layout_height="wrap_content"
                     android:layout_marginEnd="5dp"
                     android:fontFamily="@font/nunitosanssemibold"
-                    android:text="English"
                     android:textColor="#D30000"
                     android:textSize="12sp"
                     app:layout_constraintBottom_toBottomOf="@+id/go4"

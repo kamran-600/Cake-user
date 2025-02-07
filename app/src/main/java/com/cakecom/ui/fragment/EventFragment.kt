@@ -10,6 +10,7 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.LinearLayout
 import android.widget.TextView
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.annotation.RequiresApi
 import androidx.core.view.children
 import androidx.fragment.app.Fragment
@@ -53,7 +54,6 @@ class EventFragment : Fragment() {
     private val autoSelectedDates = mutableSetOf<LocalDate>()
     var adapter: EventAdapter? = null
     var dialog: CustomDialogWithButtons? = null
-
 
 
     private var today = LocalDate.now()
@@ -122,11 +122,19 @@ class EventFragment : Fragment() {
     private fun initControl() {
         binding.apply {
             ivaddEvent.setOnClickListener {
-                moveToActivity(
-                    AddEventActivitity::class.java,
-                    false,
-                    ""
+
+                refreshScreenLauncher.launch(
+                    Intent(
+                        requireContext(),
+                        AddEventActivitity::class.java
+                    )
                 )
+
+//                moveToActivity(
+//                    AddEventActivitity::class.java,
+//                    false,
+//                    ""
+//                )
             }
         }
     }
@@ -143,7 +151,18 @@ class EventFragment : Fragment() {
             }
 
             override fun clickEdit(position: Int, eventId: String) {
-                moveToActivity(AddEventActivitity::class.java, true, eventId)
+
+//                moveToActivity(AddEventActivitity::class.java, true, eventId)
+
+                refreshScreenLauncher.launch(
+                    Intent(
+                        requireContext(),
+                        AddEventActivitity::class.java
+                    ).apply {
+                        putExtra("isFromEdit", true)
+                        putExtra("eventID", eventId)
+                    }
+                )
             }
 
         })
@@ -194,7 +213,6 @@ class EventFragment : Fragment() {
     }
 
 
-
     fun setupMonthCalendar(
         startMonth: YearMonth,
         endMonth: YearMonth,
@@ -213,7 +231,10 @@ class EventFragment : Fragment() {
                         handleDateSelection(day.date)
                         val dateString = day.date.format(formatter)
 
-                        viewModel.getEvent(SharedPreference.get(requireContext()).accessToken, dateString)
+                        viewModel.getEvent(
+                            SharedPreference.get(requireContext()).accessToken,
+                            dateString
+                        )
 
                     }
                 }
@@ -235,7 +256,6 @@ class EventFragment : Fragment() {
     }
 
 
-
     fun isDateSelectable(date: LocalDate): Boolean {
         return date >= today
     }
@@ -251,7 +271,6 @@ class EventFragment : Fragment() {
         //autoSelectedDates.clear()
         monthCalendarView.notifyCalendarChanged()
     }
-
 
 
     fun bindDate(date: LocalDate, textView: TextView, isSelectable: Boolean) {
@@ -376,5 +395,14 @@ class EventFragment : Fragment() {
             0L // Return 0 if an exception occurs
         }
     }
+
+    private val refreshScreenLauncher =
+        registerForActivityResult(ActivityResultContracts.StartActivityForResult()) {
+            if (it.resultCode == Activity.RESULT_OK) {
+                if (it.data?.hasExtra("refreshPage") == true) {
+                    getAllEvent()
+                }
+            }
+        }
 
 }

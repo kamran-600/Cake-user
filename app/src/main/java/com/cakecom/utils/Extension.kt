@@ -6,15 +6,18 @@ import android.content.Context
 import android.graphics.Color
 import android.location.LocationManager
 import android.os.Build
+import android.text.InputFilter
 import android.view.LayoutInflater
 import android.view.View
 import android.view.Window
 import android.view.WindowInsetsController
 import android.view.WindowManager
+import android.view.inputmethod.InputMethodManager
 import android.widget.ImageView
 import android.widget.TextView
 import android.widget.Toast
 import androidx.annotation.ColorRes
+import androidx.annotation.RequiresApi
 import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.content.res.AppCompatResources
 import androidx.core.content.ContextCompat
@@ -33,6 +36,9 @@ import okhttp3.RequestBody.Companion.asRequestBody
 import java.io.File
 import java.text.ParseException
 import java.text.SimpleDateFormat
+import java.time.OffsetDateTime
+import java.time.ZoneId
+import java.time.format.DateTimeFormatter
 import java.util.Date
 import java.util.Locale
 
@@ -165,15 +171,43 @@ fun String.toFormattedDate(): String {//
 
 fun String?.toDateAndTimeFormat(): String {
     if (this.isNullOrEmpty()) return "null"
-    val inputFormat = SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss.SSS'Z'", Locale.getDefault()) // for "2025-02-03T10:47:22.688Z"
-    val outputFormat = SimpleDateFormat("dd MMM yyyy | h a", Locale.ENGLISH) // for "25 June 2023 | 9 AM"
+    val inputFormat = SimpleDateFormat(
+        "yyyy-MM-dd'T'HH:mm:ss.SSS'Z'",
+        Locale.getDefault()
+    ) // for "2025-02-03T10:47:22.688Z"
+    val outputFormat =
+        SimpleDateFormat("dd MMM yyyy | h a", Locale.ENGLISH) // for "25 June 2023 | 9 AM"
     return try {
         val date = inputFormat.parse(this) // Parsing the date
         date?.let {
             outputFormat.format(it)
         } ?: "null"
-    }catch (e: Exception){
+    } catch (e: Exception) {
         "null"
+    }
+}
+
+fun String?.formatDate(): String {
+    val dateTime = OffsetDateTime.parse(this)
+    val localDateTime = dateTime.atZoneSameInstant(ZoneId.systemDefault()).toLocalDateTime()
+    val formatter = DateTimeFormatter.ofPattern("dd MMM yyyy | h a", Locale.ENGLISH)
+    return localDateTime.format(formatter)
+}
+
+
+fun View?.openKeyboard(){
+    if (this != null) {
+        val imm = this.context.getSystemService(Context.INPUT_METHOD_SERVICE) as InputMethodManager
+        this.requestFocus()
+        imm.showSoftInput(this, InputMethodManager.SHOW_IMPLICIT)
+    }
+}
+fun AppCompatActivity.hideKeyboard(){
+    val imm = getSystemService(Context.INPUT_METHOD_SERVICE) as InputMethodManager
+    val view = window?.currentFocus
+    if (view != null) {
+        imm.hideSoftInputFromWindow(view.windowToken, 0)
+        view.clearFocus()
     }
 }
 
@@ -210,7 +244,10 @@ val nameInputFilter = InputFilter { source, start, _, dest, dStart, dEnd ->
 }
 
 
-fun AppCompatActivity.showSuccessDialog(title: String) {
+fun AppCompatActivity.showSuccessDialog(
+    title: String,
+    onDismiss: () -> Unit = { onBackPressedDispatcher.onBackPressed() }
+) {
     val dialogBuilder = MaterialAlertDialogBuilder(this)
     val popBinding: PopupLayoutBinding = PopupLayoutBinding.inflate(layoutInflater)
     dialogBuilder.setView(popBinding.root)
@@ -226,7 +263,7 @@ fun AppCompatActivity.showSuccessDialog(title: String) {
     )
 
     alertDialog.setOnDismissListener {
-        onBackPressedDispatcher.onBackPressed()
+        onDismiss()
     }
 
     lifecycleScope.launch {

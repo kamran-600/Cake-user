@@ -2,8 +2,10 @@ package com.cakecom.ui.adapters
 
 import android.content.res.ColorStateList
 import android.content.res.Resources
+import android.os.Build
 import android.view.LayoutInflater
 import android.view.ViewGroup
+import androidx.annotation.RequiresApi
 import androidx.paging.PagingDataAdapter
 import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.RecyclerView
@@ -11,6 +13,7 @@ import com.bumptech.glide.Glide
 import com.cakecom.R
 import com.cakecom.databinding.ViewTicketItemBinding
 import com.cakecom.response.GetComplaintsResponse
+import com.cakecom.utils.formatDate
 import com.cakecom.utils.toDateAndTimeFormat
 
 class ComplaintTickerAdapter :
@@ -23,6 +26,7 @@ class ComplaintTickerAdapter :
         return ViewHolder(binding)
     }
 
+
     override fun onBindViewHolder(holder: ViewHolder, position: Int) {
         val item = getItem(position)
 
@@ -31,7 +35,8 @@ class ComplaintTickerAdapter :
             tvOrderId.text = "#" + item?.orderId
             tvTicketId.text = "#" + item?.ticketId
 
-            tvDateAndTime.text = item?.createdAt?.toDateAndTimeFormat()
+//            tvDateAndTime.text = item?.createdAt?.toDateAndTimeFormat()
+            tvDateAndTime.text = item?.createdAt?.formatDate()
             tvQuery.text = item?.query
 
             when(item?.status){

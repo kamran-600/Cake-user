@@ -60,6 +60,7 @@ import com.kizitonwose.calendar.view.MonthDayBinder
 import com.kizitonwose.calendar.view.ViewContainer
 import com.user.busbooking.utils.ErrorUtil
 import com.user.chor.utils.NetworkUtil
+import com.user.chor.utils.ProgressDialogUtils
 import java.time.DayOfWeek
 import java.time.LocalDate
 import java.time.LocalTime
@@ -501,6 +502,14 @@ class CartFragment : Fragment() {
             ErrorUtil.showError(requireContext(), it)
         }
 
+        viewModel.progress.observe(viewLifecycleOwner) {
+            if (it) {
+                ProgressDialogUtils.getInstance().hideProgress()
+                ProgressDialogUtils.getInstance().showProgress(requireContext(), false)
+            } else {
+                ProgressDialogUtils.getInstance().hideProgress()
+            }
+        }
 
     }
 

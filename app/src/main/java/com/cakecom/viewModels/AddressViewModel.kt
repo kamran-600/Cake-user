@@ -51,6 +51,26 @@ class AddressViewModel : BaseViewModel() {
                 })
     }
 
+    var deleteAddressApiResponse = MutableLiveData<CreateAddressResponse>()
+
+
+    fun deleteAddressApi(accessToken: String, id :String) {
+        disposable = api.deleteAddressApi(accessToken, id)
+            .subscribeOn(Schedulers.io())
+            .observeOn(AndroidSchedulers.mainThread())
+            .doOnSubscribe {
+                progress.value = true
+            }.doOnTerminate {
+                progress.value = false
+            }
+            .subscribe({
+                deleteAddressApiResponse.value = it
+            },
+                {
+                    error.value = it
+                })
+    }
+
     //get All Address
     var getAllAddressResponse = MutableLiveData<GetAllAddressResponse>()
     fun getAllAddress(accessToken: String) {

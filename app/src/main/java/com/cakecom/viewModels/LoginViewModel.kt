@@ -2,11 +2,14 @@ package com.cakecom.viewModels
 
 import androidx.lifecycle.MutableLiveData
 import com.cakecom.request.LoginRequest
+import com.cakecom.request.OtpRequest
 import com.cakecom.request.OtpResquest
 import com.cakecom.request.completeProfileRequest
+import com.cakecom.response.GeneralResponse
 import com.cakecom.response.LoginResponse
 import com.cakecom.response.MessageModel
 import com.cakecom.response.OtpResponse
+import com.cakecom.response.SendOTPForChangePhonoNoResponse
 import com.cakecom.response.completeProfileResponse
 import com.cakecom.response.resendOtpResponse
 import com.user.chor.base.BaseViewModel
@@ -122,6 +125,35 @@ class LoginViewModel : BaseViewModel() {
             key, it.name,
             it.asRequestBody("image/*".toMediaTypeOrNull())
         )
+    }
+
+
+
+
+    val sendOTPtoChangePhoneNoApiResponse = MutableLiveData<SendOTPForChangePhonoNoResponse>()
+
+    fun sendOTPtoChangePhoneNoApi(accessToken: String, request: LoginRequest) {
+        disposable = api.sendOTPtoChangePhoneNoApi(accessToken, request)
+            .subscribeOn(Schedulers.io())
+            .observeOn(AndroidSchedulers.mainThread())
+            .doOnSubscribe { progress.value = true }
+            .doOnTerminate { progress.value = false }
+            .subscribe({ response ->
+                sendOTPtoChangePhoneNoApiResponse.value = response
+            }, { throwable -> error.value = throwable })
+    }
+
+    val verifyOTPtoChangePhoneNoApiResponse = MutableLiveData<SendOTPForChangePhonoNoResponse>()
+
+    fun verifyOTPtoChangePhoneNoApi(accessToken: String, request: OtpRequest) {
+        disposable = api.verifyOTPtoChangePhoneNoApi(accessToken, request)
+            .subscribeOn(Schedulers.io())
+            .observeOn(AndroidSchedulers.mainThread())
+            .doOnSubscribe { progress.value = true }
+            .doOnTerminate { progress.value = false }
+            .subscribe({ response ->
+                verifyOTPtoChangePhoneNoApiResponse.value = response
+            }, { throwable -> error.value = throwable })
     }
 
 }

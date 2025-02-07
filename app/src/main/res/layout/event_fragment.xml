@@ -170,7 +170,7 @@
                     app:layout_constraintHorizontal_bias="1.0"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toBottomOf="@+id/tvdate"
-                    tools:listitem="@layout/event_recyclerview_item"></androidx.recyclerview.widget.RecyclerView>
+                    tools:listitem="@layout/event_recyclerview_item"/>
 
             </androidx.constraintlayout.widget.ConstraintLayout>
         </androidx.constraintlayout.widget.ConstraintLayout>
@@ -184,5 +184,5 @@
         android:layout_marginBottom="@dimen/_20sdp"
         android:src="@drawable/add"
         app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"></androidx.appcompat.widget.AppCompatImageView>
+        app:layout_constraintEnd_toEndOf="parent" />
 </androidx.constraintlayout.widget.ConstraintLayout>

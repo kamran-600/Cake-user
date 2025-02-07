@@ -1,17 +1,29 @@
 package com.cakecom.ui
 
 import android.content.Intent
+import android.graphics.Color
 import android.os.Bundle
 import android.os.CountDownTimer
+import android.text.SpannableStringBuilder
+import android.text.Spanned
+import android.text.TextPaint
+import android.text.style.ClickableSpan
 import android.util.Log
+import android.view.View
+import android.widget.TextView
 import androidx.activity.enableEdgeToEdge
+import androidx.activity.viewModels
+import androidx.annotation.ColorRes
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.text.method.LinkMovementMethodCompat
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.isVisible
 import androidx.lifecycle.ViewModelProvider
 import com.cakecom.R
 import com.cakecom.databinding.ActivityOtpBinding
+import com.cakecom.request.LoginRequest
+import com.cakecom.request.OtpRequest
 import com.cakecom.request.OtpResquest
 import com.cakecom.utils.SharedPreference
 import com.cakecom.utils.checkInternet
@@ -26,16 +38,17 @@ import com.user.chor.utils.NetworkUtil
 import com.user.chor.utils.ProgressDialogUtils
 import com.user.nuzul.base.BaseActivity
 import retrofit2.adapter.rxjava2.HttpException
+import java.util.Locale
 
 class OtpActivity : BaseActivity() {
-    lateinit var binding:ActivityOtpBinding
+    lateinit var binding: ActivityOtpBinding
     lateinit var timer: CountDownTimer
-    var accessToken:String?=null
+    var accessToken: String? = null
 
-    lateinit var viewModel:LoginViewModel
+    private val viewModel: LoginViewModel by viewModels()
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        binding=ActivityOtpBinding.inflate(layoutInflater)
+        binding = ActivityOtpBinding.inflate(layoutInflater)
         setContentView(binding.root)
         statusBarTransparent()
         initView()
@@ -45,37 +58,60 @@ class OtpActivity : BaseActivity() {
         registerDeviceForToken()
 
 
-
     }
 
     private fun observer() {
-        viewModel.resendOtpResponse.observe(this){
-            accessToken=it.data?.accessToken?:""
+
+
+        viewModel.sendOTPtoChangePhoneNoApiResponse.observe(this) {
+            showToast("Otp resend successfully")
+            startTimer()
         }
-        viewModel.otpResponse.observe(this){
+
+        viewModel.verifyOTPtoChangePhoneNoApiResponse.observe(this) {
+            showToast("Phone number Updated Successfully")
+            sharedPreference.countryCode = intent.getStringExtra("ccp") ?: ""
+            sharedPreference.phoneNo = intent.getStringExtra("phoneNo") ?: ""
+            startActivity(Intent(this, EditProfileActivity::class.java).apply {
+                flags = Intent.FLAG_ACTIVITY_CLEAR_TOP
+            })
+        }
+
+        viewModel.resendOtpResponse.observe(this) {
+            accessToken = it.data?.accessToken ?: ""
+            startTimer()
+        }
+        viewModel.otpResponse.observe(this) {
 
             // SharedPreference.get(this).profileComplete =   it.data?.isProfileCompleted.toString()
 
-            sharedPreference.accessToken=it.data?.accessToken?:""
-            sharedPreference.countryCode = it.data?.countryCode ?:""
-            sharedPreference.phoneNo = it.data?.phoneNumber ?: ""
 
 
-            if (it.data?.isProfileCompleted==false){
-               // showToast("Registration  Successfully")
-                startActivity(Intent(this,ProfileActivity::class.java))
-                SharedPreference.get(this).loginIN="true"
+
+            if (it.data?.isProfileCompleted == false) {
+
+                sharedPreference.accessToken = it.data?.accessToken ?: ""
+                sharedPreference.countryCode = it.data?.countryCode ?: ""
+                sharedPreference.phoneNo = it.data?.phoneNumber ?: ""
+
+                // showToast("Registration  Successfully")
+                startActivity(Intent(this, ProfileActivity::class.java))
                 finishAffinity()
-            }else{
+            } else {
+
+                sharedPreference.accessToken = it.data?.accessToken ?: ""
+                sharedPreference.countryCode = it.data?.countryCode ?: ""
+                sharedPreference.phoneNo = it.data?.phoneNumber ?: ""
                 sharedPreference.firstName = it.data?.firstName ?: ""
                 sharedPreference.lastName = it.data?.lastName ?: ""
                 sharedPreference.email = it.data?.email ?: ""
                 sharedPreference.profileImage = it.data?.profileImg ?: ""
+                sharedPreference.notification = it.data?.notification == true
 
                 showToast("Login Successfully!")
                 SharedPreference.get(this).profileComplete = "true"
-                SharedPreference.get(this).loginIN="true"
-                startActivity(Intent(this,HomeActivity::class.java))
+                SharedPreference.get(this).loginIN = "true"
+                startActivity(Intent(this, HomeActivity::class.java))
                 finishAffinity()
             }
         }
@@ -97,46 +133,51 @@ class OtpActivity : BaseActivity() {
                 //  showToast(it.message.toString())
             }
             (it as HttpException).response()?.code()
-            if ( (it as HttpException).response()?.code()==400){
+            if ((it as HttpException).response()?.code() == 400) {
                 showToast("Invalid OTP")
                 // ErrorUtil.DailogueSessionExpire(this)
-            }else{
+            } else {
                 showToast(it.message.toString())
             }
-
 
 
         }
     }
 
     override fun initView() {
-        viewModel=ViewModelProvider(this).get(LoginViewModel::class.java)
-        accessToken=intent.getStringExtra("accessToken")
+        accessToken = intent.getStringExtra("accessToken")
 
     }
 
     override fun initControl() {
         binding.ivBack.setOnClickListener { finish() }
-        binding.timeValue.setOnClickListener{
-            binding.tvResendOTP.isVisible=true
-            hitresendOtp()
-            startTimer()
-        }
+
         binding.tvResendOTP.setOnClickListener {
-            /*  m1ViewModel.resendOtpApi(
-                  accessToken = SharedPreference.get(this).accessToken
-
-              )*/
-            binding.timeValue.text="Resend OTP"
-             binding.tvResendOTP.isVisible=false
-            startTimer()
-
+            if (intent.hasExtra("forUpdatePhoneNo")) {
+                viewModel.sendOTPtoChangePhoneNoApi(
+                    accessToken = sharedPreference.accessToken,
+                    request = LoginRequest(
+                        countryCode = intent.getStringExtra("ccp"),
+                        phoneNumber = intent.getStringExtra("phoneNo")
+                    )
+                )
+            } else hitresendOtp()
         }
         binding.tvSubmit.setOnClickListener {
             val pin = binding.pinview.text.toString().trim()
             if (pin.isNotEmpty()) {
+
+                if (intent.hasExtra("forUpdatePhoneNo")) {
+                    viewModel.verifyOTPtoChangePhoneNoApi(
+                        sharedPreference.accessToken,
+                        request = OtpRequest(otp = pin.toInt()),
+                    )
+                }
+
                 //hit otp api
-                hitOtpApi()
+                else hitOtpApi()
+
+
             } else {
                 showToast("Please Enter OTP")
 
@@ -146,31 +187,32 @@ class OtpActivity : BaseActivity() {
     }
 
     private fun hitOtpApi() {
-        if (NetworkUtil.isConnectionAvailable(this)){
-            viewModel.otpAPI(request = OtpResquest(
-                otp = binding.pinview.text.toString().toInt(),
-                deviceToken = sharedPreference.deviceToken,
-                deviceType = 1
-            ), accesstoken = accessToken?:"")
+        if (NetworkUtil.isConnectionAvailable(this)) {
+            viewModel.otpAPI(
+                request = OtpResquest(
+                    otp = binding.pinview.text.toString().toInt(),
+                    deviceToken = sharedPreference.deviceToken,
+                    deviceType = 1
+                ), accesstoken = accessToken ?: ""
+            )
 
-        }else{
+        } else {
             checkInternet()
         }
     }
 
-      private fun hitresendOtp() {
-        if (NetworkUtil.isConnectionAvailable(this)){
-            viewModel.resendOtp(accesstoken = accessToken?:"")
+    private fun hitresendOtp() {
+        if (NetworkUtil.isConnectionAvailable(this)) {
+            viewModel.resendOtp(accesstoken = accessToken ?: "")
 
-        }else{
+        } else {
             checkInternet()
         }
     }
 
 
-
-    private fun startTimer() {
-        binding.tvResendOTP.isClickable = false
+    /*private fun startTimer() {
+        binding.tvResendOTP.isEnabled = false
 
         timer = object : CountDownTimer(30000, 1000) {
 
@@ -190,6 +232,7 @@ class OtpActivity : BaseActivity() {
                 binding.timeValue.isClickable = true
                 binding.tvResendOTP.isVisible=false
 
+
             }
         }.start()
     }
@@ -204,7 +247,55 @@ class OtpActivity : BaseActivity() {
             }
 
         }
+    }*/
+
+
+    private fun startTimer() {
+
+        binding.pinview.clearFocus()
+        binding.pinview.text = null
+
+        binding.tvResendOTP.isEnabled = false
+
+        timer = object : CountDownTimer(30_000, 1000) {
+            override fun onTick(millisUntilFinished: Long) {
+
+                makeMe2DigitsAndSet(millisUntilFinished)
+
+            }
+
+            override fun onFinish() {
+                binding.tvResendOTP.text = "Resend OTP"
+                binding.tvResendOTP.setTextColor(resources.getColor(R.color.red, null))
+                binding.tvResendOTP.isEnabled = true
+            }
+
+        }
+        timer?.start()
     }
+
+    private fun makeMe2DigitsAndSet(millisUntilFinished: Long) {
+
+        val minutes = (millisUntilFinished / 1000) / 60
+        val seconds = (millisUntilFinished / 1000) % 60
+
+        val timer = String.format(
+            Locale.getDefault(),
+            "%02d:%02d",
+            minutes,
+            seconds
+        )
+
+        binding.tvResendOTP.setTextColor(Color.BLACK)
+
+        binding.tvResendOTP.setColoredText(
+            simpleText = "Resend OTP in ",
+            coloredText = "$timer sec",
+            color = R.color.red
+        )
+
+    }
+
 
     private fun registerDeviceForToken() {
         val thread = object : Thread() {
@@ -231,6 +322,41 @@ class OtpActivity : BaseActivity() {
             }
         }
         thread.start()
+    }
+
+
+    fun TextView.setColoredText(
+        simpleText: String,
+        coloredText: String,
+        @ColorRes color: Int,
+        onColoredTextClick: () -> Unit = {}
+    ) {
+        val spannableString = SpannableStringBuilder(simpleText).apply {
+            append(coloredText)
+                .setSpan(
+                    object : ClickableSpan() {
+                        override fun onClick(widget: View) {
+                            onColoredTextClick()
+                        }
+
+                        override fun updateDrawState(ds: TextPaint) {
+                            super.updateDrawState(ds)
+                            ds.isUnderlineText = false
+                            ds.color = this@setColoredText.context.getColor(color)
+                            ds.isFakeBoldText = true
+                        }
+                    },
+                    length - coloredText.length,
+                    length,
+                    Spanned.SPAN_EXCLUSIVE_EXCLUSIVE
+                )
+        }
+
+        this.apply {
+            text = spannableString
+            movementMethod = LinkMovementMethodCompat.getInstance()
+            highlightColor = Color.TRANSPARENT
+        }
     }
 
 

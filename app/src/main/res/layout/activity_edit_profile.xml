@@ -74,7 +74,7 @@
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:fontFamily="@font/nunitosansbold"
-            android:text="Edit Profile"
+            android:text="Alpha"
             android:textColor="@color/red"
             android:textSize="18sp"
             android:gravity="center"
@@ -232,7 +232,7 @@
                 app:layout_constraintStart_toEndOf="@id/emailIconBackground"
                 app:layout_constraintTop_toTopOf="@id/emailIconBackground" />
 
-            <TextView
+            <androidx.appcompat.widget.AppCompatEditText
                 android:id="@+id/emailAddress"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
@@ -240,6 +240,9 @@
                 android:layout_marginTop="4dp"
                 android:textColor="#1A1D26"
                 android:textSize="16sp"
+                android:enabled="false"
+                android:inputType="textEmailAddress"
+                android:background="@null"
                 android:textColorLink="#1A1D26"
                 app:layout_constraintEnd_toStartOf="@id/editEmail"
                 android:fontFamily="@font/nunitosanssemibold"

@@ -59,6 +59,7 @@ data class OtpResponse(
         @SerializedName("updatedAt")
         val updatedAt: Long?,
         @SerializedName("wallet")
-        val wallet: Int?
+        val wallet: Int?,
+        val notification : Boolean?
     )
 }

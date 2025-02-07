@@ -70,9 +70,15 @@ class SharedPreference(context: Context) {
     var loginIN: String
         get() = preference["loginIN", ""]!!
         set(value) = preference.set("loginIN", value)
+
     var profileComplete: String
         get() = preference["profileComplete", ""]!!
         set(value) = preference.set("profileComplete", value)
+
+    var notification: Boolean
+        get() = preference["notification", false] ?: false
+        set(value) = preference.set("notification", value)
+
     var accessToken: String
         get() = preference["accessToken", ""]!!
         set(value) = preference.set("accessToken", value)

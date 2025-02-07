@@ -1,6 +1,6 @@
 package com.cakecom.response
-import com.google.gson.annotations.SerializedName
 
+import com.google.gson.annotations.SerializedName
 
 
 data class OrderDetailResponse(
@@ -37,7 +37,38 @@ data class OrderDetaiOrderData(
     val acceptedToPickupOn: String?,
     val pickedForDeliveryOn: String?,
     val deliveredOn: String?,
-    val deliveryPartnerId: String?
+    val deliveryPartnerId: String?,
+    val productRatings: List<ProductRating>,
+    val deliveryBoyRating: DeliveryBoyRating?
+
+)
+
+
+data class ProductRating(
+    val active: Boolean?,
+    val createdAt: String?,
+    val _id: String?,
+    val orderId: String?,
+    val productId: String?,
+    val rating: Double?,
+    val review: String?,
+    val updatedAt: String?,
+    val userId: String?,
+    val __v: Int?
+)
+
+
+data class DeliveryBoyRating(
+    val active: Boolean?,
+    val createdAt: String?,
+    val deliveryBoyId: String?,
+    val _id: String?,
+    val orderId: String?,
+    val rating: Double?,
+    val review: String?,
+    val updatedAt: String?,
+    val userId: String?,
+    val __v: Int?
 )
 
 

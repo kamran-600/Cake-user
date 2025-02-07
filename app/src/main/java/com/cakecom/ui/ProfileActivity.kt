@@ -41,6 +41,8 @@ class ProfileActivity : BaseActivity(), View.OnClickListener {
             SharedPreference.get(this).profileComplete = "true"
             showToast("Registered Successfully!")
 
+
+            SharedPreference.get(this).loginIN = "true"
             sharedPreference.email= binding.etvEmail.text.toString().trim()
             sharedPreference.firstName = binding.etvFirstName.text.toString().trim()
             sharedPreference.lastName =  binding.etvLastName.text.toString().trim()

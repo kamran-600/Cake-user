@@ -43,5 +43,11 @@ object ConstantsUtil {
     const val complaints = "api/v1/user/complaints"
     const val rateProduct = "api/v1/user/products/rateProduct"
     const val rateDeliveryBoy = "api/v1/user/products/rateDeliveryBoy"
+    const val deleteAccount = "api/v1/user/auth/deleteAccount"
+    const val profile = "api/v1/user/auth/profile"
+    const val updateProfile = "api/v1/user/auth/update/profile"
+    const val changePhoneNumber = "api/v1/user/auth/sendOtp/change/mobile"
+    const val verifyPhoneNumber = "api/v1/user/auth/verifyOtp/change/mobile"
+    const val refunds = "api/v1/user/order/refunds"
 
 }
