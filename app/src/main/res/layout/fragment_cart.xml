@@ -6,735 +6,741 @@
     android:layout_height="match_parent"
     android:background="#FEF4F8"
     tools:context=".ui.fragment.CartFragment">
+
     <TextView
+        android:id="@+id/empty"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintBottom_toBottomOf="parent"
-        android:text="@string/if_your_cart_is_empty_show_this_place_holder_there_is_nothing_in_your_cart_let_s_add_some_items"
-        android:gravity="center"
         android:layout_marginHorizontal="18dp"
-        android:visibility="gone"
         android:fontFamily="@font/nunitosanssemibold"
+        android:gravity="center"
+        android:text="@string/if_your_cart_is_empty_show_this_place_holder"
         android:textSize="18sp"
-        android:id="@+id/empty"/>
-    <androidx.constraintlayout.widget.ConstraintLayout
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
-
-        android:id="@+id/clMain">
-
-    <TextView
-        android:id="@+id/tvCart"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="10dp"
-        android:fontFamily="@font/nunitosansbold"
-        android:text="Cart"
-        android:textColor="#1A1D26"
-        android:textSize="16sp"
-        app:layout_constraintEnd_toEndOf="parent"
+        android:visibility="gone"
+        app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
 
-    <androidx.core.widget.NestedScrollView
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/clMain"
         android:layout_width="match_parent"
-        android:layout_height="0dp"
-        android:layout_marginTop="30dp"
-        android:background="@color/white"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/tvCart">
+        android:layout_height="match_parent">
 
-        <androidx.constraintlayout.widget.ConstraintLayout
+        <TextView
+            android:id="@+id/tvCart"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:fontFamily="@font/nunitosansbold"
+            android:text="Cart"
+            android:textColor="#1A1D26"
+            android:textSize="16sp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <androidx.core.widget.NestedScrollView
             android:layout_width="match_parent"
-            android:layout_height="match_parent">
-
-            <androidx.recyclerview.widget.RecyclerView
-                android:id="@+id/rvAddItem"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toTopOf="parent"
-                tools:itemCount="2"
-                tools:listitem="@layout/item_add_to_cart" />
-
-            <TextView
-                android:id="@+id/tvAddOns"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="16dp"
-                android:layout_marginTop="10dp"
-                android:fontFamily="@font/nunitosansbold"
-                android:text="Add Ons"
-                android:textColor="#1A1D26"
-                android:textSize="16sp"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@+id/rvAddItem" />
+            android:layout_height="0dp"
+            android:layout_marginTop="30dp"
+            android:background="@color/white"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/tvCart">
 
             <androidx.constraintlayout.widget.ConstraintLayout
-                android:id="@+id/clAddOn"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_margin="16dp"
-                android:background="@drawable/bg_round_brown"
-                android:backgroundTint="#FEF4F8"
-                android:padding="5dp"
-                app:layout_constraintTop_toBottomOf="@+id/tvAddOns">
-
-              <!--  <TextView
-                    android:id="@+id/btnBalloons"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:background="@drawable/corner_round_white"
-                    android:fontFamily="@font/nunitosanssemibold"
-                    android:gravity="center"
-                    android:paddingVertical="10dp"
-                    android:text="Balloons"
-                    android:textColor="@color/red"
-                    android:textSize="12sp"
-
-                    app:layout_constraintBottom_toBottomOf="parent"
-                    app:layout_constraintEnd_toStartOf="@+id/btnCandles"
-                    app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toTopOf="parent" />
-
-                <TextView
-                    android:id="@+id/btnCandles"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:fontFamily="@font/nunitosanssemibold"
-                    android:gravity="center"
-                    android:paddingVertical="10dp"
-                    android:text="Candles"
-                    android:textColor="@color/black"
-                    android:textSize="12sp"
-                    app:layout_constraintBottom_toBottomOf="parent"
-                    app:layout_constraintEnd_toStartOf="@+id/btnCelebration"
-                    app:layout_constraintStart_toEndOf="@+id/btnBalloons"
-                    app:layout_constraintTop_toTopOf="parent" />
-
-                <TextView
-                    android:id="@+id/btnCelebration"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:fontFamily="@font/nunitosanssemibold"
-                    android:gravity="center"
-                    android:paddingVertical="10dp"
-                    android:text="Celebration"
-                    android:textColor="@color/black"
-                    android:textSize="12sp"
-                    app:layout_constraintBottom_toBottomOf="parent"
-                    app:layout_constraintEnd_toEndOf="parent"
-                    app:layout_constraintStart_toEndOf="@+id/btnCandles"
-                    app:layout_constraintTop_toTopOf="parent" />
--->
+                android:layout_height="match_parent">
 
                 <androidx.recyclerview.widget.RecyclerView
-                    android:layout_width="0dp"
+                    android:id="@+id/rvAddItem"
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
+                    app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+                    app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toTopOf="parent"
-                    app:layout_constraintEnd_toEndOf="parent"
-                    app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
-                    android:orientation="horizontal"
-                    android:id="@+id/rvAddon"/>
-            </androidx.constraintlayout.widget.ConstraintLayout>
-<RelativeLayout
-    android:layout_width="0dp"
-    android:layout_height="wrap_content"
-    app:layout_constraintStart_toStartOf="parent"
-    app:layout_constraintEnd_toEndOf="parent"
-    app:layout_constraintTop_toBottomOf="@+id/clAddOn"
-    android:id="@+id/rlAdd">
-    <androidx.recyclerview.widget.RecyclerView
-        android:id="@+id/rvAddOns"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginHorizontal="6dp"
-        android:layout_marginTop="16dp"
-
-        android:orientation="horizontal"
-        app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-
-        tools:listitem="@layout/cake_flower_item" />
-
-</RelativeLayout>
-
-            <TextView
-                android:id="@+id/tvCardMessage"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="16dp"
-                android:layout_marginTop="10dp"
-                android:fontFamily="@font/nunitosansbold"
-                android:text="Card Message"
-                android:textColor="#1A1D26"
-                android:textSize="16sp"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@+id/rlAdd" />
-
-            <androidx.constraintlayout.widget.ConstraintLayout
-                android:id="@+id/clCardMessage"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginHorizontal="16dp"
-                android:layout_marginTop="10dp"
-                android:background="@drawable/bg_pink_red_dash"
-                android:padding="14dp"
-                app:layout_constraintTop_toBottomOf="@+id/tvCardMessage">
+                    tools:itemCount="2"
+                    tools:listitem="@layout/item_add_to_cart" />
 
                 <TextView
-                    android:id="@+id/tvToName"
+                    android:id="@+id/tvAddOns"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:fontFamily="@font/nunitosansregular"
-                    android:hint=""
-                    android:textColor="@color/black"
-                    android:textColorHint="@color/black"
-                    android:textSize="12sp"
-                    android:maxLength="25"
-                    app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toTopOf="parent" />
-
-                <TextView
-                    android:id="@+id/tvMessage"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
+                    android:layout_marginStart="16dp"
                     android:layout_marginTop="10dp"
-                    android:layout_marginEnd="10dp"
-                    android:fontFamily="@font/nunitosansregular"
-                    android:text=""
-                    android:textColor="@color/black"
-                    android:textSize="12sp"
-                    android:visibility="visible"
-                    app:layout_constraintEnd_toStartOf="@+id/btnAddCardMsg"
-                    app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toBottomOf="@+id/tvToName" />
-
-                <TextView
-                    android:id="@+id/tvFromName"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="10dp"
-                    android:fontFamily="@font/nunitosansregular"
-                    android:text=""
-                    android:textColor="@color/black"
-                    android:textSize="12sp"
-                    android:visibility="visible"
-                    app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toBottomOf="@+id/tvMessage" />
-
-                <TextView
-                    android:id="@+id/btnAddCardMsg"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
                     android:fontFamily="@font/nunitosansbold"
-                    android:padding="5dp"
-                    android:text="+ Add Card Message"
-                    android:textColor="@color/red"
-                    android:textSize="14sp"
-                    app:layout_constraintEnd_toEndOf="parent"
-                    app:layout_constraintTop_toTopOf="@+id/tvMessage" />
-
-
-            </androidx.constraintlayout.widget.ConstraintLayout>
-
-            <TextView
-                android:id="@+id/tvRecipient"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="16dp"
-                android:layout_marginTop="10dp"
-                android:fontFamily="@font/nunitosansbold"
-                android:text="Recipient"
-                android:textColor="#1A1D26"
-                android:textSize="16sp"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@+id/clCardMessage" />
-
-            <androidx.cardview.widget.CardView
-                android:id="@+id/cardMap"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginHorizontal="16dp"
-                android:layout_marginTop="10dp"
-                app:cardCornerRadius="10dp"
-                app:cardElevation="1dp"
-                app:layout_constraintTop_toBottomOf="@+id/tvRecipient">
+                    android:text="Add Ons"
+                    android:textColor="#1A1D26"
+                    android:textSize="16sp"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/rvAddItem" />
 
                 <androidx.constraintlayout.widget.ConstraintLayout
+                    android:id="@+id/clAddOn"
                     android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-                    android:background="@color/white">
+                    android:layout_height="wrap_content"
+                    android:layout_margin="16dp"
+                    android:background="@drawable/bg_round_brown"
+                    android:backgroundTint="#FEF4F8"
+                    android:padding="5dp"
+                    app:layout_constraintTop_toBottomOf="@+id/tvAddOns">
 
-                    <FrameLayout
-                        android:id="@+id/mapFragment"
-                        android:layout_width="match_parent"
-                        android:layout_height="180dp"
-                        android:background="@drawable/corner10"
-                        android:padding="10dp"
+                    <!--  <TextView
+                          android:id="@+id/btnBalloons"
+                          android:layout_width="0dp"
+                          android:layout_height="wrap_content"
+                          android:background="@drawable/corner_round_white"
+                          android:fontFamily="@font/nunitosanssemibold"
+                          android:gravity="center"
+                          android:paddingVertical="10dp"
+                          android:text="Balloons"
+                          android:textColor="@color/red"
+                          android:textSize="12sp"
+
+                          app:layout_constraintBottom_toBottomOf="parent"
+                          app:layout_constraintEnd_toStartOf="@+id/btnCandles"
+                          app:layout_constraintStart_toStartOf="parent"
+                          app:layout_constraintTop_toTopOf="parent" />
+
+                      <TextView
+                          android:id="@+id/btnCandles"
+                          android:layout_width="0dp"
+                          android:layout_height="wrap_content"
+                          android:fontFamily="@font/nunitosanssemibold"
+                          android:gravity="center"
+                          android:paddingVertical="10dp"
+                          android:text="Candles"
+                          android:textColor="@color/black"
+                          android:textSize="12sp"
+                          app:layout_constraintBottom_toBottomOf="parent"
+                          app:layout_constraintEnd_toStartOf="@+id/btnCelebration"
+                          app:layout_constraintStart_toEndOf="@+id/btnBalloons"
+                          app:layout_constraintTop_toTopOf="parent" />
+
+                      <TextView
+                          android:id="@+id/btnCelebration"
+                          android:layout_width="0dp"
+                          android:layout_height="wrap_content"
+                          android:fontFamily="@font/nunitosanssemibold"
+                          android:gravity="center"
+                          android:paddingVertical="10dp"
+                          android:text="Celebration"
+                          android:textColor="@color/black"
+                          android:textSize="12sp"
+                          app:layout_constraintBottom_toBottomOf="parent"
+                          app:layout_constraintEnd_toEndOf="parent"
+                          app:layout_constraintStart_toEndOf="@+id/btnCandles"
+                          app:layout_constraintTop_toTopOf="parent" />
+      -->
+
+                    <androidx.recyclerview.widget.RecyclerView
+                        android:id="@+id/rvAddon"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
                         app:layout_constraintTop_toTopOf="parent" />
+                </androidx.constraintlayout.widget.ConstraintLayout>
 
-                    <androidx.constraintlayout.widget.ConstraintLayout
-                        android:id="@+id/clUserAddress"
+                <RelativeLayout
+                    android:id="@+id/rlAdd"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/clAddOn">
+
+                    <androidx.recyclerview.widget.RecyclerView
+                        android:id="@+id/rvAddOns"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
+                        android:layout_marginHorizontal="6dp"
+                        android:layout_marginTop="16dp"
+
+                        android:orientation="horizontal"
+                        app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+
+                        tools:listitem="@layout/cake_flower_item" />
+
+                </RelativeLayout>
+
+                <TextView
+                    android:id="@+id/tvCardMessage"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="16dp"
+                    android:layout_marginTop="10dp"
+                    android:fontFamily="@font/nunitosansbold"
+                    android:text="Card Message"
+                    android:textColor="#1A1D26"
+                    android:textSize="16sp"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/rlAdd" />
+
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    android:id="@+id/clCardMessage"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginHorizontal="16dp"
+                    android:layout_marginTop="10dp"
+                    android:background="@drawable/bg_pink_red_dash"
+                    android:padding="14dp"
+                    app:layout_constraintTop_toBottomOf="@+id/tvCardMessage">
+
+                    <TextView
+                        android:id="@+id/tvToName"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="@font/nunitosansregular"
+                        android:hint=""
+                        android:maxLength="25"
+                        android:textColor="@color/black"
+                        android:textColorHint="@color/black"
+                        android:textSize="12sp"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="parent" />
+
+                    <TextView
+                        android:id="@+id/tvMessage"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
                         android:layout_marginTop="10dp"
-                        android:padding="12dp"
-                        app:layout_constraintTop_toBottomOf="@+id/mapFragment">
+                        android:layout_marginEnd="10dp"
+                        android:fontFamily="@font/nunitosansregular"
+                        android:text=""
+                        android:hint="There's no card message included  with your order."
+                        android:textColor="@color/black"
+                        android:textSize="12sp"
+                        android:visibility="visible"
+                        app:layout_constraintEnd_toStartOf="@+id/btnAddCardMsg"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@+id/tvToName" />
 
-                        <ImageView
-                            android:id="@+id/ivLocation"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="7dp"
-                            android:src="@drawable/address_two"
-                            app:layout_constraintStart_toStartOf="parent"
-                            app:layout_constraintTop_toTopOf="parent" />
+                    <TextView
+                        android:id="@+id/tvFromName"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="10dp"
+                        android:fontFamily="@font/nunitosansregular"
+                        android:text=""
+                        android:textColor="@color/black"
+                        android:textSize="12sp"
+                        android:visibility="visible"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@+id/tvMessage" />
 
-                        <TextView
-                            android:id="@+id/tvUserName"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_marginStart="12dp"
-                            android:fontFamily="@font/nunitosansbold"
-                            android:text="Ankit"
-                            android:textColor="#1A1D26"
-                            android:textSize="16sp"
-                            app:layout_constraintStart_toEndOf="@+id/ivLocation"
-                            app:layout_constraintTop_toTopOf="parent" />
-
-
-                        <TextView
-                            android:id="@+id/tvUserDetails"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="4dp"
-                            android:fontFamily="@font/nunitosansregular"
-                            android:text="Abdulaziz road, Saudi Arabia \nPhone Number :+973-8794651657"
-                            android:textColor="@color/darkgrey"
-                            android:textSize="12sp"
-                            app:layout_constraintStart_toStartOf="@+id/tvUserName"
-                            app:layout_constraintTop_toBottomOf="@+id/tvUserName" />
-
-                        <TextView
-                            android:id="@+id/btnUserChange"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:fontFamily="@font/nunitosansbold"
-                            android:padding="5dp"
-                            android:text="Change"
-                            android:textColor="@color/red"
-                            android:textSize="14sp"
-                            app:layout_constraintBottom_toBottomOf="@+id/tvUserName"
-                            app:layout_constraintEnd_toEndOf="parent"
-                            app:layout_constraintTop_toBottomOf="@+id/tvUserName" />
-                    </androidx.constraintlayout.widget.ConstraintLayout>
+                    <TextView
+                        android:id="@+id/btnAddCardMsg"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="@font/nunitosansbold"
+                        android:padding="5dp"
+                        android:text="+ Add Card Message"
+                        android:textColor="@color/red"
+                        android:textSize="14sp"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintTop_toTopOf="@+id/tvMessage" />
 
 
                 </androidx.constraintlayout.widget.ConstraintLayout>
-            </androidx.cardview.widget.CardView>
-
-            <TextView
-                android:id="@+id/btnAddRecipientDetails"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_margin="16dp"
-                android:background="@drawable/bg_outline_red33"
-                android:drawableEnd="@drawable/add"
-                android:fontFamily="@font/nunitosanssemibold"
-                android:gravity="center"
-                android:padding="16dp"
-                android:text="Add a Recipient Details"
-                android:textColor="@color/black"
-                android:textSize="12sp"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@+id/cardMap" />
-
-            <androidx.constraintlayout.widget.ConstraintLayout
-                android:id="@+id/clDateTime"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_margin="16dp"
-                android:background="@drawable/dialog_rounded_background"
-                android:elevation="1dp"
-                android:padding="12dp"
-                app:layout_constraintTop_toBottomOf="@+id/btnAddRecipientDetails">
-
-                <ImageView
-                    android:id="@+id/ivDeliveryDateTime"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="7dp"
-                    android:src="@drawable/calender"
-                    app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toTopOf="parent" />
 
                 <TextView
-                    android:id="@+id/tvDeliveryDateTime"
+                    android:id="@+id/tvRecipient"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginStart="12dp"
+                    android:layout_marginStart="16dp"
+                    android:layout_marginTop="10dp"
                     android:fontFamily="@font/nunitosansbold"
-                    android:text="@string/delivery_date_time"
+                    android:text="Recipient"
                     android:textColor="#1A1D26"
                     android:textSize="16sp"
-                    app:layout_constraintStart_toEndOf="@+id/ivDeliveryDateTime"
-                    app:layout_constraintTop_toTopOf="parent" />
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/clCardMessage" />
 
+                <androidx.cardview.widget.CardView
+                    android:id="@+id/cardMap"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginHorizontal="16dp"
+                    android:layout_marginTop="10dp"
+                    app:cardCornerRadius="10dp"
+                    app:cardElevation="1dp"
+                    app:layout_constraintTop_toBottomOf="@+id/tvRecipient">
+
+                    <androidx.constraintlayout.widget.ConstraintLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:background="@color/white">
+
+                        <FrameLayout
+                            android:id="@+id/mapFragment"
+                            android:layout_width="match_parent"
+                            android:layout_height="180dp"
+                            android:background="@drawable/corner10"
+                            android:padding="10dp"
+                            app:layout_constraintTop_toTopOf="parent" />
+
+                        <androidx.constraintlayout.widget.ConstraintLayout
+                            android:id="@+id/clUserAddress"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="10dp"
+                            android:padding="12dp"
+                            app:layout_constraintTop_toBottomOf="@+id/mapFragment">
+
+                            <ImageView
+                                android:id="@+id/ivLocation"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="7dp"
+                                android:src="@drawable/address_two"
+                                app:layout_constraintStart_toStartOf="parent"
+                                app:layout_constraintTop_toTopOf="parent" />
+
+                            <TextView
+                                android:id="@+id/tvUserName"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="12dp"
+                                android:fontFamily="@font/nunitosansbold"
+                                android:text="Ankit"
+                                android:textColor="#1A1D26"
+                                android:textSize="16sp"
+                                app:layout_constraintStart_toEndOf="@+id/ivLocation"
+                                app:layout_constraintTop_toTopOf="parent" />
+
+
+                            <TextView
+                                android:id="@+id/tvUserDetails"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="4dp"
+                                android:fontFamily="@font/nunitosansregular"
+                                android:text="Abdulaziz road, Saudi Arabia \nPhone Number :+973-8794651657"
+                                android:textColor="@color/darkgrey"
+                                android:textSize="12sp"
+                                app:layout_constraintStart_toStartOf="@+id/tvUserName"
+                                app:layout_constraintTop_toBottomOf="@+id/tvUserName" />
+
+                            <TextView
+                                android:id="@+id/btnUserChange"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:fontFamily="@font/nunitosansbold"
+                                android:padding="5dp"
+                                android:text="Change"
+                                android:textColor="@color/red"
+                                android:textSize="14sp"
+                                app:layout_constraintBottom_toBottomOf="@+id/tvUserName"
+                                app:layout_constraintEnd_toEndOf="parent"
+                                app:layout_constraintTop_toBottomOf="@+id/tvUserName" />
+                        </androidx.constraintlayout.widget.ConstraintLayout>
+
+
+                    </androidx.constraintlayout.widget.ConstraintLayout>
+                </androidx.cardview.widget.CardView>
 
                 <TextView
-                    android:id="@+id/DeliveryDateTime"
-                    android:layout_width="wrap_content"
+                    android:id="@+id/btnAddRecipientDetails"
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="4dp"
-                    android:fontFamily="@font/nunitosansregular"
-                    android:text=""
-                    android:textColor="@color/darkgrey"
+                    android:layout_margin="16dp"
+                    android:background="@drawable/bg_outline_red33"
+                    android:drawableEnd="@drawable/add"
+                    android:fontFamily="@font/nunitosanssemibold"
+                    android:gravity="start|center_vertical"
+                    android:padding="16dp"
+                    android:textColorHint="@color/black"
+                    android:hint="Add a Recipient Details"
+                    android:textColor="@color/black"
                     android:textSize="12sp"
-                    app:layout_constraintStart_toStartOf="@+id/tvDeliveryDateTime"
-                    app:layout_constraintTop_toBottomOf="@+id/tvDeliveryDateTime" />
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/cardMap" />
 
-                <TextView
-                    android:id="@+id/btnChangeDeliveryDateTime"
-                    android:layout_width="wrap_content"
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    android:id="@+id/clDateTime"
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:fontFamily="@font/nunitosansbold"
-                    android:padding="5dp"
-                    android:text="Change"
-                    android:textColor="@color/red"
-                    android:textSize="14sp"
-                    app:layout_constraintBottom_toBottomOf="@+id/tvDeliveryDateTime"
-                    app:layout_constraintEnd_toEndOf="parent"
-                    app:layout_constraintTop_toBottomOf="@+id/tvDeliveryDateTime" />
-            </androidx.constraintlayout.widget.ConstraintLayout>
+                    android:layout_margin="16dp"
+                    android:background="@drawable/dialog_rounded_background"
+                    android:elevation="1dp"
+                    android:padding="12dp"
+                    app:layout_constraintTop_toBottomOf="@+id/btnAddRecipientDetails">
 
-            <CheckBox
-                android:id="@+id/checkSaveThisAddress"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_margin="16dp"
-                android:layout_marginTop="128dp"
-                android:background="@null"
-                android:button="@null"
-                android:drawableStart="@drawable/checked_box_selector"
-                android:drawablePadding="12dp"
-                android:fontFamily="@font/nunitosansregular"
-                android:text=" Save This Address"
-                android:textColor="@color/black"
-                android:textSize="14sp"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@+id/clDateTime" />
+                    <ImageView
+                        android:id="@+id/ivDeliveryDateTime"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="7dp"
+                        android:src="@drawable/calender"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="parent" />
 
-            <TextView
-                android:id="@+id/btnAddDateTime"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_margin="16dp"
-                android:background="@drawable/bg_outline_red33"
-                android:drawableEnd="@drawable/add"
-                android:fontFamily="@font/nunitosanssemibold"
-                android:gravity="center"
-                android:padding="16dp"
-                android:hint="Select Delivery Date &amp; Time"
-                android:textColor="@color/black"
-                android:textSize="12sp"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@+id/checkSaveThisAddress" />
+                    <TextView
+                        android:id="@+id/tvDeliveryDateTime"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="12dp"
+                        android:fontFamily="@font/nunitosansbold"
+                        android:text="@string/delivery_date_time"
+                        android:textColor="#1A1D26"
+                        android:textSize="16sp"
+                        app:layout_constraintStart_toEndOf="@+id/ivDeliveryDateTime"
+                        app:layout_constraintTop_toTopOf="parent" />
 
-            <TextView
-                android:id="@+id/tvLoyaltyPoints"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="16dp"
-                android:layout_marginTop="10dp"
-                android:fontFamily="@font/nunitosansbold"
-                android:text="Loyalty Points"
-                android:textColor="#1A1D26"
-                android:textSize="16sp"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@+id/btnAddDateTime" />
 
-            <androidx.constraintlayout.widget.ConstraintLayout
-                android:id="@+id/clLoyaltyPoints"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_margin="16dp"
-                android:background="@drawable/dialog_rounded_background"
-                android:elevation="1dp"
-                android:padding="12dp"
-                app:layout_constraintTop_toBottomOf="@+id/tvLoyaltyPoints">
+                    <TextView
+                        android:id="@+id/DeliveryDateTime"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:fontFamily="@font/nunitosansregular"
+                        android:text=""
+                        android:textColor="@color/darkgrey"
+                        android:textSize="12sp"
+                        app:layout_constraintStart_toStartOf="@+id/tvDeliveryDateTime"
+                        app:layout_constraintTop_toBottomOf="@+id/tvDeliveryDateTime" />
+
+                    <TextView
+                        android:id="@+id/btnChangeDeliveryDateTime"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="@font/nunitosansbold"
+                        android:padding="5dp"
+                        android:text="Change"
+                        android:textColor="@color/red"
+                        android:textSize="14sp"
+                        app:layout_constraintBottom_toBottomOf="@+id/tvDeliveryDateTime"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintTop_toBottomOf="@+id/tvDeliveryDateTime" />
+                </androidx.constraintlayout.widget.ConstraintLayout>
 
                 <CheckBox
-                    android:id="@+id/ivAvailablePoints"
-                    android:layout_width="wrap_content"
+                    android:id="@+id/checkSaveThisAddress"
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
+                    android:layout_margin="16dp"
+                    android:layout_marginTop="128dp"
                     android:background="@null"
                     android:button="@null"
-                    android:drawableEnd="@drawable/checked_box_selector"
-                    app:layout_constraintBottom_toBottomOf="@+id/tvAvailablePoints"
-                    app:layout_constraintEnd_toEndOf="parent"
-                    app:layout_constraintTop_toBottomOf="@+id/tvAvailablePoints" />
+                    android:drawableStart="@drawable/checked_box_selector"
+                    android:drawablePadding="12dp"
+                    android:fontFamily="@font/nunitosansregular"
+                    android:text=" Save This Address"
+                    android:textColor="@color/black"
+                    android:textSize="14sp"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/clDateTime" />
 
                 <TextView
-                    android:id="@+id/tvAvailablePoints"
+                    android:id="@+id/btnAddDateTime"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_margin="16dp"
+                    android:background="@drawable/bg_outline_red33"
+                    android:drawableEnd="@drawable/add"
+                    android:fontFamily="@font/nunitosanssemibold"
+                    android:gravity="start|center_vertical"
+                    android:hint="Select Delivery Date &amp; Time"
+                    android:padding="16dp"
+                    android:textColorHint="@color/black"
+                    android:textColor="@color/black"
+                    android:textSize="12sp"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/checkSaveThisAddress" />
+
+                <TextView
+                    android:id="@+id/tvLoyaltyPoints"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginStart="12dp"
+                    android:layout_marginStart="16dp"
+                    android:layout_marginTop="10dp"
                     android:fontFamily="@font/nunitosansbold"
-
+                    android:text="Loyalty Points"
                     android:textColor="#1A1D26"
                     android:textSize="16sp"
                     app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toTopOf="parent" />
+                    app:layout_constraintTop_toBottomOf="@+id/btnAddDateTime" />
 
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    android:id="@+id/clLoyaltyPoints"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_margin="16dp"
+                    android:background="@drawable/dialog_rounded_background"
+                    android:elevation="1dp"
+                    android:padding="12dp"
+                    app:layout_constraintTop_toBottomOf="@+id/tvLoyaltyPoints">
+
+                    <CheckBox
+                        android:id="@+id/ivAvailablePoints"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:background="@null"
+                        android:button="@null"
+                        android:drawableEnd="@drawable/toggle_selector"
+                        app:layout_constraintBottom_toBottomOf="@+id/tvAvailablePoints"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintTop_toBottomOf="@+id/tvAvailablePoints" />
+
+                    <TextView
+                        android:id="@+id/tvAvailablePoints"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="12dp"
+                        android:fontFamily="@font/nunitosansbold"
+
+                        android:textColor="#1A1D26"
+                        android:textSize="16sp"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="parent" />
+
+
+                    <TextView
+                        android:id="@+id/tvAvailablePointsWeUse"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:fontFamily="@font/nunitosansregular"
+                        android:text="User can use 1000 Points as BHD 5"
+                        android:textColor="@color/darkgrey"
+                        android:textSize="12sp"
+                        app:layout_constraintStart_toStartOf="@+id/tvAvailablePoints"
+                        app:layout_constraintTop_toBottomOf="@+id/tvAvailablePoints" />
+
+
+                </androidx.constraintlayout.widget.ConstraintLayout>
 
                 <TextView
-                    android:id="@+id/tvAvailablePointsWeUse"
-                    android:layout_width="wrap_content"
+                    android:id="@+id/tvPromocode"
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="4dp"
+                    android:layout_margin="16dp"
+                    android:background="@drawable/bg_outline_red33"
                     android:fontFamily="@font/nunitosansregular"
-                    android:text="User can use 1000 Points as BHD 5"
+                    android:hint="Promocode"
+                    android:padding="16dp"
                     android:textColor="@color/darkgrey"
-                    android:textSize="12sp"
-                    app:layout_constraintStart_toStartOf="@+id/tvAvailablePoints"
-                    app:layout_constraintTop_toBottomOf="@+id/tvAvailablePoints" />
-
-
-            </androidx.constraintlayout.widget.ConstraintLayout>
-
-            <TextView
-                android:id="@+id/tvPromocode"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_margin="16dp"
-                android:background="@drawable/bg_outline_red33"
-                android:fontFamily="@font/nunitosansregular"
-                android:hint="Promocode"
-                android:padding="16dp"
-                android:textColor="@color/darkgrey"
-                android:textSize="14sp"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@+id/clLoyaltyPoints" />
-
-            <TextView
-                android:id="@+id/tvApply"
-                android:layout_width="wrap_content"
-                android:layout_height="0dp"
-                android:background="@drawable/bg_outline_red33"
-                android:backgroundTint="@color/red"
-                android:fontFamily="@font/nunitosansregular"
-                android:gravity="center"
-                android:paddingHorizontal="40dp"
-                android:text="Apply"
-                android:textColor="@color/white"
-                android:textSize="14sp"
-                app:layout_constraintBottom_toBottomOf="@+id/tvPromocode"
-                app:layout_constraintEnd_toEndOf="@+id/tvPromocode"
-                app:layout_constraintTop_toTopOf="@+id/tvPromocode" />
-
-            <CheckBox
-                android:id="@+id/checkKeepIdentitySecret"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_margin="16dp"
-                android:background="@null"
-                android:button="@null"
-                android:drawableStart="@drawable/checked_box_selector"
-                android:drawablePadding="12dp"
-                android:fontFamily="@font/nunitosansregular"
-                android:text="Keep my Identity secret"
-                android:textColor="@color/black"
-                android:textSize="14sp"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@+id/tvPromocode" />
-
-            <View
-                android:id="@+id/view3"
-                android:layout_width="match_parent"
-                android:layout_height="2dp"
-                android:layout_margin="16dp"
-                android:background="#EFEFEF"
-                app:layout_constraintTop_toBottomOf="@+id/checkKeepIdentitySecret" />
-
-            <TextView
-                android:id="@+id/tvPaymentSummary"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_margin="16dp"
-                android:fontFamily="@font/nunitosansbold"
-                android:text="Payment Summary"
-                android:textColor="#1A1D26"
-                android:textSize="16sp"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@+id/view3" />
-
-            <TextView
-                android:id="@+id/tvSubTotal"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_margin="16dp"
-                android:fontFamily="@font/nunitosansregular"
-                android:text="Sub-Total "
-                android:textColor="@color/darkgrey"
-                android:textSize="16sp"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@+id/tvPaymentSummary" />
-
-            <TextView
-                android:id="@+id/SubTotal"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginHorizontal="16dp"
-                android:fontFamily="@font/nunitosansextralight"
-                android:text="Sub-Total "
-                android:textColor="@color/darkgrey"
-                android:textSize="16sp"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintTop_toTopOf="@+id/tvSubTotal" />
-
-            <TextView
-                android:id="@+id/tvDeliveryfee"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_margin="16dp"
-                android:fontFamily="@font/nunitosansregular"
-                android:text="Delivery fee"
-                android:textColor="@color/darkgrey"
-                android:textSize="16sp"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@+id/tvSubTotal" />
-
-            <TextView
-                android:id="@+id/DeliveryFee"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginHorizontal="16dp"
-                android:fontFamily="@font/nunitosansextralight"
-                android:text="Sub-Total "
-                android:textColor="@color/darkgrey"
-                android:textSize="16sp"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintTop_toTopOf="@+id/tvDeliveryfee" />
-
-            <TextView
-                android:id="@+id/tvDiscount"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_margin="16dp"
-                android:fontFamily="@font/nunitosansregular"
-                android:text="Discount"
-                android:visibility="gone"
-                android:textColor="@color/darkgrey"
-                android:textSize="16sp"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@+id/tvDeliveryfee" />
-
-            <TextView
-                android:id="@+id/Discount"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:visibility="gone"
-                android:layout_marginHorizontal="16dp"
-                android:fontFamily="@font/nunitosansextralight"
-                android:text="Sub-Total "
-                android:textColor="@color/darkgrey"
-                android:textSize="16sp"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintTop_toTopOf="@+id/tvDiscount" />
-
-            <View
-                android:id="@+id/view4"
-                android:layout_width="match_parent"
-                android:layout_height="2dp"
-                android:layout_margin="16dp"
-                android:background="#EFEFEF"
-                app:layout_constraintTop_toBottomOf="@+id/tvDiscount" />
-
-            <TextView
-                android:id="@+id/tvTotalAmount"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_margin="16dp"
-                android:fontFamily="@font/nunitosanssemibold"
-                android:text="Total Amount"
-                android:textColor="@color/black"
-                android:textSize="16sp"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@+id/view4" />
-
-            <TextView
-                android:id="@+id/TotalAmount"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginHorizontal="16dp"
-                android:fontFamily="@font/nunitosansextrabold"
-                android:text=""
-                android:textColor="@color/black"
-                android:textSize="16sp"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintTop_toTopOf="@+id/tvTotalAmount" />
-
-            <androidx.constraintlayout.widget.ConstraintLayout
-                android:id="@+id/clBottom"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginHorizontal="16dp"
-                android:layout_marginVertical="40dp"
-                app:layout_constraintBottom_toBottomOf="parent"
-                app:layout_constraintTop_toBottomOf="@+id/tvTotalAmount">
+                    android:textSize="14sp"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/clLoyaltyPoints" />
 
                 <TextView
-                    android:id="@+id/tvTotalJobCharge"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
+                    android:id="@+id/tvApply"
+                    android:layout_width="wrap_content"
+                    android:layout_height="0dp"
+                    android:background="@drawable/bg_outline_red33"
+                    android:backgroundTint="@color/red"
                     android:fontFamily="@font/nunitosansregular"
-                    android:text="Total (Excl. Shipping)"
+                    android:gravity="center"
+                    android:paddingHorizontal="40dp"
+                    android:text="Apply"
+                    android:textColor="@color/white"
+                    android:textSize="14sp"
+                    app:layout_constraintBottom_toBottomOf="@+id/tvPromocode"
+                    app:layout_constraintEnd_toEndOf="@+id/tvPromocode"
+                    app:layout_constraintTop_toTopOf="@+id/tvPromocode" />
+
+                <CheckBox
+                    android:id="@+id/checkKeepIdentitySecret"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_margin="16dp"
+                    android:background="@null"
+                    android:button="@null"
+                    android:drawableStart="@drawable/checked_box_selector"
+                    android:drawablePadding="12dp"
+                    android:fontFamily="@font/nunitosansregular"
+                    android:text="Keep my Identity secret"
                     android:textColor="@color/black"
                     android:textSize="14sp"
-                    app:layout_constraintEnd_toStartOf="@+id/btnContinue"
                     app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toTopOf="@+id/btnContinue" />
+                    app:layout_constraintTop_toBottomOf="@+id/tvPromocode" />
 
-                <androidx.appcompat.widget.AppCompatTextView
-                    android:id="@+id/tvTotalCharge"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:fontFamily="@font/nunitosansextrabold"
-                    android:text=""
-                    android:textColor="@color/red"
-                    android:textSize="20sp"
-                    app:layout_constraintBottom_toBottomOf="@+id/btnContinue"
-                    app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toBottomOf="@+id/tvTotalJobCharge" />
-
+                <View
+                    android:id="@+id/view3"
+                    android:layout_width="match_parent"
+                    android:layout_height="2dp"
+                    android:layout_margin="16dp"
+                    android:background="#EFEFEF"
+                    app:layout_constraintTop_toBottomOf="@+id/checkKeepIdentitySecret" />
 
                 <TextView
-                    android:id="@id/btnContinue"
-                    android:layout_width="0dp"
+                    android:id="@+id/tvPaymentSummary"
+                    android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:background="@drawable/bg_round_white"
-                    android:backgroundTint="@color/red"
-                    android:fontFamily="@font/nunitosanssemibold"
-                    android:gravity="center"
-                    android:paddingVertical="16dp"
-                    android:text="Continue"
-                    android:textColor="@color/white"
+                    android:layout_margin="16dp"
+                    android:fontFamily="@font/nunitosansbold"
+                    android:text="Payment Summary"
+                    android:textColor="#1A1D26"
+                    android:textSize="16sp"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/view3" />
+
+                <TextView
+                    android:id="@+id/tvSubTotal"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_margin="16dp"
+                    android:fontFamily="@font/nunitosansregular"
+                    android:text="Sub-Total "
+                    android:textColor="@color/darkgrey"
+                    android:textSize="16sp"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/tvPaymentSummary" />
+
+                <TextView
+                    android:id="@+id/SubTotal"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginHorizontal="16dp"
+                    android:fontFamily="@font/nunitosansextralight"
+                    android:text="Sub-Total "
+                    android:textColor="@color/darkgrey"
                     android:textSize="16sp"
                     app:layout_constraintEnd_toEndOf="parent"
-                    app:layout_constraintStart_toEndOf="@+id/tvTotalJobCharge"
-                    app:layout_constraintTop_toTopOf="parent" />
+                    app:layout_constraintTop_toTopOf="@+id/tvSubTotal" />
+
+                <TextView
+                    android:id="@+id/tvDeliveryfee"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_margin="16dp"
+                    android:fontFamily="@font/nunitosansregular"
+                    android:text="Delivery fee"
+                    android:textColor="@color/darkgrey"
+                    android:textSize="16sp"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/tvSubTotal" />
+
+                <TextView
+                    android:id="@+id/DeliveryFee"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginHorizontal="16dp"
+                    android:fontFamily="@font/nunitosansextralight"
+                    android:text="Sub-Total "
+                    android:textColor="@color/darkgrey"
+                    android:textSize="16sp"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintTop_toTopOf="@+id/tvDeliveryfee" />
+
+                <TextView
+                    android:id="@+id/tvDiscount"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_margin="16dp"
+                    android:fontFamily="@font/nunitosansregular"
+                    android:text="Discount"
+                    android:textColor="@color/darkgrey"
+                    android:textSize="16sp"
+                    android:visibility="gone"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/tvDeliveryfee" />
+
+                <TextView
+                    android:id="@+id/Discount"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginHorizontal="16dp"
+                    android:fontFamily="@font/nunitosansextralight"
+                    android:text="Sub-Total "
+                    android:textColor="@color/darkgrey"
+                    android:textSize="16sp"
+                    android:visibility="gone"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintTop_toTopOf="@+id/tvDiscount" />
+
+                <View
+                    android:id="@+id/view4"
+                    android:layout_width="match_parent"
+                    android:layout_height="2dp"
+                    android:layout_margin="16dp"
+                    android:background="#EFEFEF"
+                    app:layout_constraintTop_toBottomOf="@+id/tvDiscount" />
+
+                <TextView
+                    android:id="@+id/tvTotalAmount"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_margin="16dp"
+                    android:fontFamily="@font/nunitosanssemibold"
+                    android:text="Total Amount"
+                    android:textColor="@color/black"
+                    android:textSize="16sp"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/view4" />
+
+                <TextView
+                    android:id="@+id/TotalAmount"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginHorizontal="16dp"
+                    android:fontFamily="@font/nunitosansextrabold"
+                    android:text=""
+                    android:textColor="@color/black"
+                    android:textSize="16sp"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintTop_toTopOf="@+id/tvTotalAmount" />
+
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    android:id="@+id/clBottom"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginHorizontal="16dp"
+                    android:layout_marginVertical="40dp"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/tvTotalAmount">
+
+                    <TextView
+                        android:id="@+id/tvTotalJobCharge"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="@font/nunitosansregular"
+                        android:text="Total (Excl. Shipping)"
+                        android:textColor="@color/black"
+                        android:textSize="14sp"
+                        app:layout_constraintEnd_toStartOf="@+id/btnContinue"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="@+id/btnContinue" />
+
+                    <androidx.appcompat.widget.AppCompatTextView
+                        android:id="@+id/tvTotalCharge"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="@font/nunitosansextrabold"
+                        android:text=""
+                        android:textColor="@color/red"
+                        android:textSize="20sp"
+                        app:layout_constraintBottom_toBottomOf="@+id/btnContinue"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@+id/tvTotalJobCharge" />
+
+
+                    <TextView
+                        android:id="@id/btnContinue"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:background="@drawable/bg_round_white"
+                        android:backgroundTint="@color/red"
+                        android:fontFamily="@font/nunitosanssemibold"
+                        android:gravity="center"
+                        android:paddingVertical="16dp"
+                        android:text="Continue"
+                        android:textColor="@color/white"
+                        android:textSize="16sp"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toEndOf="@+id/tvTotalJobCharge"
+                        app:layout_constraintTop_toTopOf="parent" />
+                </androidx.constraintlayout.widget.ConstraintLayout>
             </androidx.constraintlayout.widget.ConstraintLayout>
-        </androidx.constraintlayout.widget.ConstraintLayout>
 
 
-    </androidx.core.widget.NestedScrollView>
+        </androidx.core.widget.NestedScrollView>
     </androidx.constraintlayout.widget.ConstraintLayout>
 
 </androidx.constraintlayout.widget.ConstraintLayout>

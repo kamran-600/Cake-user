@@ -81,7 +81,7 @@ class OrderActivity : AppCompatActivity() {
     private fun initViews() {
         val initialList = emptyList<AllOrderOrderData>()
         viewModel = ViewModelProvider(this)[M5ViewModal::class.java]
-        getAllOrder(null)
+//        getAllOrder(null)
         adapter = OrderAdapter(initialList, object : OrderAdapter.Click {
             override fun clickItem(position: Int, orderID: String) {
                 moveToActivity(OrderDetailActivity::class.java, orderID)
@@ -239,7 +239,7 @@ class OrderActivity : AppCompatActivity() {
 
     override fun onResume() {
         super.onResume()
-//        getAllOrder(null)
+        getAllOrder(null)
     }
 }
 

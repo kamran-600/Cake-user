@@ -75,8 +75,26 @@
         android:layout_marginTop="2dp"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/tvItem1Price">
-    </androidx.appcompat.widget.AppCompatImageView>
+        app:layout_constraintTop_toBottomOf="@+id/tvItem1Price"/>
+
+
+
+    <androidx.appcompat.widget.AppCompatRatingBar
+        android:id="@+id/rateBar"
+        style="@style/Widget.AppCompat.RatingBar.Small"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginEnd="@dimen/_10sdp"
+        android:visibility="gone"
+        android:progressTint="#FED060"
+        android:isIndicator="true"
+        android:numStars="5"
+        android:stepSize="0.5"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/tvItem1Price"/>
+
+
 
 
     <!-- Divider Line -->

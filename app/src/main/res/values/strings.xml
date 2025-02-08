@@ -2,6 +2,11 @@
     <string name="app_name">CakeCom</string>
     <!-- TODO: Remove or change this placeholder text -->
     <string name="hello_blank_fragment">Hello blank fragment</string>
+    <string name="camera" translatable="false">Camera</string>
+    <string name="gallery" translatable="false">Gallery</string>
+    <string name="upload_image" translatable="false">Upload Image</string>
+    <string name="take_the_image_from_the_camera_or_gallery" translatable="false">Take the image from the camera or gallery</string>
+
     <string name="titleone">Borem ipsum dolor sit \namet consectetur</string>
     <string name="resend_otp_in_90s">Resend OTP<font color='#2A2A2A'> in: </font></string>
     <string name="titletwo">Worem ipsum dolor sit amet, consectetur adipiscing elit. Etiam eu turpis molestie, dictum est a, mattis tellus. Sed dignissim, metus nec fringilla accumsan, risus sem sollicitudin lacus, ut interdum tellus elit sed risus.</string>
@@ -14,7 +19,7 @@
     <string name="delivery_date_time"><![CDATA[Delivery Date & Time]]></string>
     <string name="select_from_the_saved_address"><u>Select From the Saved Address</u></string>
     <string name="profile">Profile</string>
-    <string name="if_your_cart_is_empty_show_this_place_holder_there_is_nothing_in_your_cart_let_s_add_some_items">If your cart is empty show this place holder There is nothing in your cart, Let\'s add some items.</string>
+    <string name="if_your_cart_is_empty_show_this_place_holder">There is nothing in your cart, Let\'s add some items.</string>
     <string name="customize">Customize</string>
     <string name="more_option">More options</string>
     <string name="add_to_cart">Add To Cart</string>
@@ -29,7 +34,7 @@
     <string name="payment_details">Payment Details</string>
     <string name="total_amount">Total Amount</string>
     <string name="default_notification_channel_id">Channel_01</string>
-
+    <string name="faq_heading">%1$s. %2$s</string>
 
 
 </resources>

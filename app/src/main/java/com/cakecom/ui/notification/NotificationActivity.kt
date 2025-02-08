@@ -9,6 +9,7 @@ import com.cakecom.databinding.ActivityNotificationBinding
 import com.cakecom.request.ReadNotificationRequest
 import com.cakecom.utils.setStatusBarTextColor
 import com.cakecom.utils.showToast
+import com.cakecom.utils.statusBarTransparent
 import com.cakecom.viewModels.HomeViewModel
 import com.user.busbooking.utils.ErrorUtil
 import com.user.chor.utils.ProgressDialogUtils
@@ -23,12 +24,13 @@ class NotificationActivity : BaseActivity() {
         super.onCreate(savedInstanceState)
         binding = ActivityNotificationBinding.inflate(layoutInflater)
         setContentView(binding.root)
+        statusBarTransparent()
         initView()
         initControl()
         observer()
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
-            setStatusBarTextColor(false, R.color.status_bar_color, window.insetsController)
-        }
+//        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+//            setStatusBarTextColor(false, R.color.status_bar_color, window.insetsController)
+//        }
     }
 
     override fun initView() {

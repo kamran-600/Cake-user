@@ -10,9 +10,11 @@ import com.bumptech.glide.Glide
 import com.cakecom.R
 import com.cakecom.databinding.RecyclerOrderDetailItemBinding
 import com.cakecom.response.OrderDetailCartItem
+import com.cakecom.response.OrderDetailResponse
+import com.cakecom.response.ProductRating
 
-class OrderDeatilAdapter(private var orderList: List<OrderDetailCartItem>, var onItemClick : (orderId : String) -> Unit,
-                         var status:Boolean) :
+class OrderDeatilAdapter(private var orderList: List<OrderDetailCartItem>, val onRateClick : (productId : String) -> Unit,
+                         var status:Boolean, var productRatings : List<ProductRating?>?) :
     RecyclerView.Adapter<OrderDeatilAdapter.ViewHolder>() {
 
     inner class ViewHolder(val binding: RecyclerOrderDetailItemBinding) :
@@ -43,18 +45,25 @@ class OrderDeatilAdapter(private var orderList: List<OrderDetailCartItem>, var o
                     product.titleAr ?: "No Name" // Default value if the titleAr is null
                 tvItem1Price.text =
                     "KWD ${product.price?.toInt() ?: 0}" // Default to 0 if price is null
-                holder.binding.tvItem1Variant.isVisible = product.type=="cake"
-                holder.binding.tvItem1Variant.text =
+                tvItem1Variant.isVisible = product.type=="cake"
+                tvItem1Variant.text =
                     "${cartItem.flavour?.nameEn ?: "Unknown"}. Qty-${cartItem.quantity ?: 0}"
-                holder.binding.ivRate.isVisible =status
+                ivRate.isVisible =status
 
-
-                holder.binding.ivRate.setOnClickListener {
-                    onItemClick(cartItem._id)
+                rateBar.apply {
+                    val visibility = productRatings.isNullOrEmpty().not() && productRatings?.any{ it?.productId == cartItem.product._id } == true
+                    rateBar.isVisible = visibility
+                    if (visibility) {
+                        ivRate.isVisible = false
+                        rating = productRatings?.find { it?.productId == cartItem.product._id }?.rating?.toFloat() ?: 0f
+                    }
+                }
+                ivRate.setOnClickListener {
+                    onRateClick(cartItem.product._id)
                 }
             }
             // Get the images list for the product
-            val productImages = product?.images.orEmpty()
+            val productImages = product.images
 
             if (productImages.isNotEmpty()) {
                 try {
@@ -88,9 +97,10 @@ class OrderDeatilAdapter(private var orderList: List<OrderDetailCartItem>, var o
     }
 
     @SuppressLint("NotifyDataSetChanged")
-    fun updateOrders(cartItem: List<OrderDetailCartItem>, status: Int) {
+    fun updateOrders(cartItem: List<OrderDetailCartItem>, status: Int, productRatings: List<ProductRating?>?) {
         this.orderList = cartItem.filter { it.product != null }
         this.status=status==7
+        this.productRatings = productRatings
         notifyDataSetChanged()
     }
 }

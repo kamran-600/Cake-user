@@ -70,17 +70,46 @@ class SharedPreference(context: Context) {
     var loginIN: String
         get() = preference["loginIN", ""]!!
         set(value) = preference.set("loginIN", value)
+
     var profileComplete: String
         get() = preference["profileComplete", ""]!!
         set(value) = preference.set("profileComplete", value)
+
+    var notification: Boolean
+        get() = preference["notification", false] ?: false
+        set(value) = preference.set("notification", value)
+
     var accessToken: String
         get() = preference["accessToken", ""]!!
         set(value) = preference.set("accessToken", value)
 
-
     var loggedIn: String
         get() = preference["loggedIn", ""]!!
         set(value) = preference.set("loggedIn", value)
+
+    var firstName: String
+        get() = preference["firstName", ""]!!
+        set(value) = preference.set("firstName", value)
+
+    var lastName: String
+        get() = preference["lastName", ""]!!
+        set(value) = preference.set("lastName", value)
+
+    var countryCode: String
+        get() = preference["countryCode", ""]!!
+        set(value) = preference.set("countryCode", value)
+
+    var email: String
+        get() = preference["email", ""]!!
+        set(value) = preference.set("email", value)
+
+    var phoneNo: String
+        get() = preference["phoneNo", ""]!!
+        set(value) = preference.set("phoneNo", value)
+
+    var profileImage: String
+        get() = preference["profileImage", ""]!!
+        set(value) = preference.set("profileImage", value)
 
     fun removePreferences() {
         editor.clear().apply()

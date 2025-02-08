@@ -2,6 +2,7 @@ package com.cakecom.ui.savedAddress
 
 import android.content.Intent
 import android.os.Bundle
+import androidx.core.view.isVisible
 import androidx.lifecycle.ViewModelProvider
 import com.cakecom.databinding.ActivitySavedAddressBinding
 import com.cakecom.ui.LocationActivity
@@ -9,6 +10,7 @@ import com.cakecom.ui.adapters.AddAddressAdapter
 import com.cakecom.ui.adapters.OnClickListener
 import com.cakecom.ui.adapters.onClickItem
 import com.cakecom.ui.changeRecipientLocation.UpdateAddressActivity
+import com.cakecom.utils.showToast
 import com.cakecom.viewModels.AddressViewModel
 import com.user.busbooking.utils.ErrorUtil
 import com.user.chor.utils.ProgressDialogUtils
@@ -48,7 +50,17 @@ class SavedAddressActivity : BaseActivity() {
     }
 
     fun observer() {
+
+
+        viewModel.deleteAddressApiResponse.observe(this){
+            showToast(it.message.toString())
+            viewModel.getAllAddress(sharedPreference.accessToken)
+        }
+
         viewModel.getAllAddressResponse.observe(this) {
+
+            binding.tvNoDataFound.isVisible = it.data.isNullOrEmpty()
+
             binding.rvSavedAddress.adapter =
                 AddAddressAdapter(this, it.data, object : onClickItem {
 
@@ -64,10 +76,16 @@ class SavedAddressActivity : BaseActivity() {
                             }
 
                             "delete" -> {
-
+                                viewModel.deleteAddressApi(sharedPreference.accessToken, it.data?.get(position)?._id ?: "")
                             }
 
                             "main" -> {
+
+
+                                if(intent.hasExtra("comeFromSettings")){
+                                    return
+                                }
+
                                 var intent = Intent()
                                 var phone =
                                     it.data?.get(position)?.countryCode + " " + it?.data?.get(

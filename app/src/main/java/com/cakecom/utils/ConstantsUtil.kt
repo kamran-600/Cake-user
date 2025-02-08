@@ -34,11 +34,20 @@ object ConstantsUtil {
     const val notificationCount = "api/v1/user/notification/count"
     const val readNotification = "api/v1/user/notification/read"
 
-    const val PASSWORD_PATTERN =
-        "^(?=.*[a-z])(?=.*[A-Z])(?=.*\\d)(?=.*[@\$!%*?&])[A-Za-z\\d@\$!%*?&]{7,15}\$\n"
-
-    const val EMAIL_PATTERN =
-        "^[_A-Za-z0-9-\\+]+(\\.[_A-Za-z0-9-]+)*@" + "[A-Za-z0-9-]+(\\.[A-Za-z0-9]+)*(\\.[A-Za-z]{2,})$"
-
+    const val pointsTransaction = "api/v1/user/pointsTransaction"
+    const val wallet = "api/v1/user/wallet"
+    const val addMoney = "api/v1/user/wallet/addMoney"
+    const val changeLocation = "api/v1/user/location/changeLocation"
+    const val loyaltyPointsCriteria = "api/v1/user/loyaltyPointsCriteria"
+    const val cms = "api/v1/user/cms"
+    const val complaints = "api/v1/user/complaints"
+    const val rateProduct = "api/v1/user/products/rateProduct"
+    const val rateDeliveryBoy = "api/v1/user/products/rateDeliveryBoy"
+    const val deleteAccount = "api/v1/user/auth/deleteAccount"
+    const val profile = "api/v1/user/auth/profile"
+    const val updateProfile = "api/v1/user/auth/update/profile"
+    const val changePhoneNumber = "api/v1/user/auth/sendOtp/change/mobile"
+    const val verifyPhoneNumber = "api/v1/user/auth/verifyOtp/change/mobile"
+    const val refunds = "api/v1/user/order/refunds"
 
 }

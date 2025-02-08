@@ -5,6 +5,8 @@
     <color name="darkgrey">#6D6D6D</color>
     <color name="light_pink">#1BD30000</color>
     <color name="red">#D30000</color>
+    <color name="orange">#FF5415</color>
+    <color name="green">#068639</color>
     <color name="yellow">#FED060</color>
     <color name="status_bar_color">#FDF2F2</color>
     <color name="status_bar_color_dark">#000000</color>

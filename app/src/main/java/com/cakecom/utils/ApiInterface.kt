@@ -1,13 +1,18 @@
+import com.cakecom.request.AddMoneyToWalletRequest
+import com.cakecom.request.ChangeLocationRequest
 import com.cakecom.request.DeleteOrderRequest
 import com.cakecom.request.EventRequest
 import com.cakecom.request.LoginRequest
+import com.cakecom.request.OtpRequest
 import com.cakecom.request.OtpResquest
-import com.cakecom.request.ReadNotificationRequest
+import com.cakecom.request.RaiseComplaintRequest
 import com.cakecom.request.completeProfileRequest
 import com.cakecom.response.AddToCartRequest
 import com.cakecom.response.AddToCartResponse
 import com.cakecom.response.AllOrderOrderResponse
 import com.cakecom.response.BannerResponse
+import com.cakecom.response.ChangeLocationResponse
+import com.cakecom.response.CmsResponse
 import com.cakecom.response.ColourResponse
 import com.cakecom.response.CombinationImageResponse
 import com.cakecom.response.CreateAddressRequest
@@ -17,6 +22,7 @@ import com.cakecom.response.DeleteCartItemById
 import com.cakecom.response.DeleteEventResponse
 import com.cakecom.response.EventResponse
 import com.cakecom.response.EventResponseByID
+import com.cakecom.response.FaqResponse
 import com.cakecom.response.FavouriteResponse
 import com.cakecom.response.FlavoursResponse
 import com.cakecom.response.GetAddressByIdResponse
@@ -24,6 +30,7 @@ import com.cakecom.response.GetAllAddressResponse
 import com.cakecom.response.GetAllCartAItemResponse
 import com.cakecom.response.GetPromoCodeList
 import com.cakecom.response.LoginResponse
+import com.cakecom.response.LoyaltyPointsHistoryResponse
 import com.cakecom.response.MessageModel
 import com.cakecom.response.NotificationCountResponse
 import com.cakecom.response.NotificationListRespone
@@ -32,7 +39,21 @@ import com.cakecom.response.OrderDetailResponse
 import com.cakecom.response.OtpResponse
 import com.cakecom.response.ProductByIDResponse
 import com.cakecom.response.ProductBySubCategory
+import com.cakecom.request.RateProductRequest
+import com.cakecom.request.RateDeliveryBoyRequest
+import com.cakecom.request.ReadNotificationRequest
+import com.cakecom.request.UpdateProfileRequest
+import com.cakecom.response.AddMoneyToWalletResponse
+import com.cakecom.response.GeneralResponse
+import com.cakecom.response.GetComplaintByIdResponse
+import com.cakecom.response.GetComplaintsResponse
+import com.cakecom.response.GetProfileResponse
+import com.cakecom.response.GetWalletHistoryResponse
+import com.cakecom.response.LoyaltyPointCriteriaResponse
+import com.cakecom.response.RateDeliveryBoyResponse
+import com.cakecom.response.RateProductResponse
 import com.cakecom.response.ReadNotificationResponse
+import com.cakecom.response.RefundsResponse
 import com.cakecom.response.RequestCalculateCharge
 import com.cakecom.response.RequestDeliveryCharge
 import com.cakecom.response.RequestPlaceOrder
@@ -44,6 +65,7 @@ import com.cakecom.response.ResponseDeliveryCharge
 import com.cakecom.response.ResponseGroupByCategory
 import com.cakecom.response.ResponseLoyalty
 import com.cakecom.response.ResponseOrderPlace
+import com.cakecom.response.SendOTPForChangePhonoNoResponse
 import com.cakecom.response.ShapesResponse
 import com.cakecom.response.ToppingsCategoryResponse
 import com.cakecom.response.ToppingsResponse
@@ -56,6 +78,7 @@ import com.cakecom.response.getSubCategoryByCategoryResponse
 import com.cakecom.response.resendOtpResponse
 import io.reactivex.Observable
 import okhttp3.MultipartBody
+import retrofit2.Response
 import retrofit2.http.Body
 import retrofit2.http.DELETE
 import retrofit2.http.GET
@@ -200,6 +223,12 @@ interface ApiInterface {
         @Body request: CreateAddressRequest,
     ): Observable<CreateAddressResponse>
 
+    @DELETE(ConstantsUtil.updateAddress+"{id}")
+    fun deleteAddressApi(
+        @Header("accesstoken") accessToken: String,
+        @Path("id") id :String
+    ): Observable<CreateAddressResponse>
+
     @GET(ConstantsUtil.getAllAddress)
     fun getAllAddress(
         @Header("accesstoken") accessToken: String,
@@ -241,17 +270,18 @@ interface ApiInterface {
         @Header("accesstoken") accessToken: String,
     ): Observable<NotificationCountResponse>
 
+    @POST(ConstantsUtil.readNotification)
+    fun readNotification(
+        @Header("accesstoken") accessToken: String,
+        @Body request: ReadNotificationRequest,
+    ): Observable<ReadNotificationResponse>
+
     @POST(ConstantsUtil.addToCart)
     fun addToCart(
         @Header("accesstoken") accessToken: String,
         @Body request: AddToCartRequest,
     ): Observable<AddToCartResponse>
 
-    @POST(ConstantsUtil.readNotification)
-    fun readNotification(
-        @Header("accesstoken") accesstoken: String,
-        @Body request: ReadNotificationRequest,
-    ): Observable<ReadNotificationResponse>
 
     @POST("api/v1/user/order/deliveryCharges")
     fun getDeliveryCharge(
@@ -295,7 +325,7 @@ interface ApiInterface {
         @Body request: UpdateToCartRequest,
     ): Observable<AddToCartResponse>
 
-    @POST("api/v1/user/auth/logout")
+    @GET("api/v1/user/auth/logout")
     fun logout(
         @Header("accesstoken") accessToken: String,
     ): Observable<MessageModel>
@@ -358,6 +388,123 @@ interface ApiInterface {
         @Header("accesstoken") accessToken: String,
         @Query("status") status: Int?
     ): Observable<AllOrderOrderResponse>
+
+    @GET(ConstantsUtil.pointsTransaction)
+    fun pointsTransactionHistoryApi(
+        @Header("accesstoken") accesstoken: String,
+        @Query("transactionType") transactionType : Int? // 0 -> Credit, 1 -> Debit, 2 -> Refund
+    ): Observable<LoyaltyPointsHistoryResponse>
+
+
+    @GET(ConstantsUtil.wallet)
+    fun getWalletHistoryApi(
+        @Header("accesstoken") accesstoken: String
+    ): Observable<GetWalletHistoryResponse>
+
+
+    @POST(ConstantsUtil.addMoney)
+    fun addMoneyToWalletApi(
+        @Header("accesstoken") accesstoken: String,
+        @Body request: AddMoneyToWalletRequest
+    ): Observable<AddMoneyToWalletResponse>
+
+    @POST(ConstantsUtil.changeLocation)
+    fun changeLocationApi(
+        @Header("accesstoken") accesstoken: String,
+        @Body request : ChangeLocationRequest
+    ): Observable<ChangeLocationResponse>
+
+
+    @POST(ConstantsUtil.loyaltyPointsCriteria)
+    fun loyaltyPointsCriteriaApi(
+        @Header("accesstoken") accesstoken: String,
+    ): Observable<LoyaltyPointCriteriaResponse>
+
+
+    @GET(ConstantsUtil.cms)
+    fun cmsApi(
+        @Header("accesstoken") accesstoken: String,
+        @Query("section") section: String  //  aboutUs, termsAndConditions, privacyPolicy, faqs, help, contactDetails
+    ): Observable<CmsResponse>
+
+    @GET(ConstantsUtil.cms)
+    fun faqApi(
+        @Header("accesstoken") accesstoken: String,
+        @Query("section") section: String = "faqs"  // faqs
+    ): Observable<FaqResponse>
+
+    @POST(ConstantsUtil.complaints)
+    fun raiseComplaintApi(
+        @Header("accesstoken") accesstoken: String,
+        @Body request : RaiseComplaintRequest
+    ): Observable<CmsResponse>
+
+    @GET(ConstantsUtil.complaints)
+    suspend fun getComplaintsApi(
+        @Header("accesstoken") accesstoken: String,
+        @Query("page") pageNo : Int,
+        @Query("limit") pageSize : Int,
+    ): Response<GetComplaintsResponse>
+
+    @GET(ConstantsUtil.complaints+"/{complaintId}")
+    fun getComplaintByIdApi(
+        @Header("accesstoken") accesstoken: String,
+        @Path("complaintId") complaintId : String
+    ): Observable<GetComplaintByIdResponse>
+
+
+    @POST(ConstantsUtil.rateProduct)
+    fun rateProductApi(
+        @Header("accesstoken") accesstoken: String,
+        @Body request: RateProductRequest
+    ): Observable<RateProductResponse>
+
+
+    @POST(ConstantsUtil.rateDeliveryBoy)
+    fun rateDeliveryBoyApi(
+        @Header("accesstoken") accesstoken: String,
+        @Body request: RateDeliveryBoyRequest
+    ): Observable<RateDeliveryBoyResponse>
+
+
+    @GET(ConstantsUtil.deleteAccount)
+    fun deleteAccountApi(
+        @Header("accesstoken") accesstoken: String
+    ): Observable<GeneralResponse>
+
+
+    @GET(ConstantsUtil.profile)
+    fun getProfileApi(
+        @Header("accesstoken") accesstoken: String
+    ): Observable<GetProfileResponse>
+
+
+    @PATCH("api/v1/user/auth/update/profile")
+    fun updateProfileApi(
+        @Header("accesstoken") accesstoken: String,
+        @Body request: UpdateProfileRequest
+    ): Observable<GetProfileResponse>
+
+
+    @POST(ConstantsUtil.changePhoneNumber)
+    fun sendOTPtoChangePhoneNoApi(
+        @Header("accesstoken") accesstoken: String,
+        @Body request: LoginRequest
+    ): Observable<SendOTPForChangePhonoNoResponse>
+
+
+    @POST(ConstantsUtil.verifyPhoneNumber)
+    fun verifyOTPtoChangePhoneNoApi(
+        @Header("accesstoken") accesstoken: String,
+        @Body request: OtpRequest
+    ): Observable<SendOTPForChangePhonoNoResponse>
+
+
+    @GET(ConstantsUtil.refunds)
+    fun getRefundsListApi(
+        @Header("accesstoken") accesstoken: String,
+    ): Observable<RefundsResponse>
+
 
 
 }

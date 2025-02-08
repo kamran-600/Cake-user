@@ -4,6 +4,7 @@ import android.content.Intent
 import android.os.Bundle
 import android.util.Log
 import android.view.View
+import androidx.activity.viewModels
 
 import androidx.lifecycle.ViewModelProvider
 import com.cakecom.R
@@ -23,7 +24,7 @@ import com.user.nuzul.base.BaseActivity
 
 class LoginActivity : BaseActivity(), View.OnClickListener {
     lateinit var binding: ActivityLoginBinding
-    lateinit var viewModel: LoginViewModel
+    private val viewModel by viewModels<LoginViewModel>()
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         statusBarTransparent()
@@ -36,6 +37,16 @@ class LoginActivity : BaseActivity(), View.OnClickListener {
     }
 
     private fun observer() {
+
+        viewModel.sendOTPtoChangePhoneNoApiResponse.observe(this){
+            showToast(it.data.toString())
+            startActivity(Intent(this, OtpActivity::class.java)
+                .putExtra("ccp",binding.etCode.selectedCountryCodeWithPlus )
+                .putExtra("phoneNo", binding.etAcMobileNumber.text.toString().trim())
+                .putExtra("forUpdatePhoneNo", true))
+        }
+
+
         viewModel.loginResponse.observe(this) {
             it.data?.let {
 
@@ -59,7 +70,10 @@ class LoginActivity : BaseActivity(), View.OnClickListener {
     }
 
     override fun initView() {
-        viewModel = ViewModelProvider(this).get(LoginViewModel::class.java)
+
+        if (intent.hasExtra("forUpdatePhoneNo")){
+            binding.tvLogin.text = "Change Phone Number"
+        }
 
     }
 
@@ -74,9 +88,18 @@ class LoginActivity : BaseActivity(), View.OnClickListener {
                 if (binding.etAcMobileNumber.text.toString().isNullOrEmpty()) {
                     //showToast("Enter mobile number")
 
-                    showCustomDialog(this,"Enter mobile number")
+                    showCustomDialog(this, "Enter mobile number")
                 } else if (isValidMobileNumber(binding.etAcMobileNumber.text.toString().trim())) {
-                    hitLoginApi()
+
+                    if (intent.hasExtra("forUpdatePhoneNo")) {
+                        viewModel.sendOTPtoChangePhoneNoApi(
+                            sharedPreference.accessToken,
+                            request = LoginRequest(
+                                countryCode = binding.etCode.selectedCountryCodeWithPlus,
+                                phoneNumber = binding.etAcMobileNumber.text.toString().trim()
+                            )
+                        )
+                    } else hitLoginApi()
 
                 } /*else {
                     showToast("Enter valid mobile number")
@@ -105,25 +128,23 @@ class LoginActivity : BaseActivity(), View.OnClickListener {
 
                 false
             }
-           /*
-            mobileNumber.length > 15 -> {
-                showToast("Mobile number should not exceed 15 digits")
-                false
-            }*/
+            /*
+             mobileNumber.length > 15 -> {
+                 showToast("Mobile number should not exceed 15 digits")
+                 false
+             }*/
             else -> {
                 return true
-               /* val mobileNumberPattern = "^[0-9]{7,15}\$".toRegex()
-                if (!mobileNumber.matches(mobileNumberPattern)) {
-                    showToast("Please enter a valid mobile number")
-                    false
-                } else {
-                    true
-                }*/
+                /* val mobileNumberPattern = "^[0-9]{7,15}\$".toRegex()
+                 if (!mobileNumber.matches(mobileNumberPattern)) {
+                     showToast("Please enter a valid mobile number")
+                     false
+                 } else {
+                     true
+                 }*/
             }
         }
     }
-
-
 
 
 }

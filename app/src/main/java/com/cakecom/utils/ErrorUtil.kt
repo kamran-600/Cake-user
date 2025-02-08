@@ -122,6 +122,10 @@ object ErrorUtil {
                     (context as Activity).finishAffinity()
                 }
             }
+            if (errorBody.message.contains("Cart is empty", true)) {
+                // don't show toast
+                return
+            }
             // Show the error message in a Toast
             Toast.makeText(context, errorBody.message, Toast.LENGTH_SHORT).show()
 

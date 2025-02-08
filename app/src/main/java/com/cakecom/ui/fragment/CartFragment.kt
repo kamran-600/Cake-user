@@ -60,6 +60,7 @@ import com.kizitonwose.calendar.view.MonthDayBinder
 import com.kizitonwose.calendar.view.ViewContainer
 import com.user.busbooking.utils.ErrorUtil
 import com.user.chor.utils.NetworkUtil
+import com.user.chor.utils.ProgressDialogUtils
 import java.time.DayOfWeek
 import java.time.LocalDate
 import java.time.LocalTime
@@ -159,6 +160,7 @@ class CartFragment : Fragment() {
         binding.clDateTime.isVisible = false
         binding.clUserAddress.isVisible = false
         binding.clMain.isVisible = false
+        binding.btnContinue.backgroundTintList = ColorStateList.valueOf(Color.parseColor("#6D6D6D"))
         viewModel.getAllCartItems(SharedPreference.get(requireContext()).accessToken)
         childFragmentManager
             .beginTransaction()
@@ -287,6 +289,11 @@ class CartFragment : Fragment() {
                         data?.getStringExtra("address") + "\n" + data?.getStringExtra("phone")
                     binding.tvUserName.text = data?.getStringExtra("name")
                     binding.clUserAddress.isVisible = true
+
+                    if (binding.clUserAddress.isVisible && binding.clDateTime.isVisible){
+                        binding.btnContinue.backgroundTintList = ColorStateList.valueOf(Color.parseColor("#D30000"))
+                    }
+
                     binding.btnAddRecipientDetails.isVisible = false
                     addressId = data?.getStringExtra("addressId").toString()
                     viewModel.httpCalculateDeliveryCharge(
@@ -330,6 +337,10 @@ class CartFragment : Fragment() {
         }
         viewModel.responseCalculateCharge.observe(viewLifecycleOwner) {
             binding.DeliveryFee.text = "KWD " + it.data?.deliveryFee.toString()
+
+            if (it.data?.availableLoyaltyPoints?.toDouble()?.toInt() == 0){
+                binding.ivAvailablePoints.isEnabled = false
+            }
             binding.tvAvailablePoints.text =
                 "Available Points-${it.data?.availableLoyaltyPoints.toString()}"
             binding.Discount.text = "- KWD " + it.data?.promoDiscount.toString()
@@ -367,8 +378,7 @@ class CartFragment : Fragment() {
             } else {
                 binding.clMain.isVisible = true
                 binding.empty.isVisible = false
-                binding.btnContinue.backgroundTintList =
-                    ColorStateList.valueOf(requireContext().getColor(R.color.red))
+//                binding.btnContinue.backgroundTintList = ColorStateList.valueOf(requireContext().getColor(R.color.red))
 
 
             }
@@ -493,6 +503,7 @@ class CartFragment : Fragment() {
             viewModel.getAllCartItems(SharedPreference.get(requireContext()).accessToken)
         }
         viewModel.responseLoyalty.observe(viewLifecycleOwner) {
+//            binding.tvAvailablePoints.text = it.data.toString()
             binding.tvAvailablePointsWeUse.text =
                 "User can use ${it.data?.maxRedeem} Points as KWD ${it.data?.pointValue}"
         }
@@ -501,6 +512,14 @@ class CartFragment : Fragment() {
             ErrorUtil.showError(requireContext(), it)
         }
 
+        viewModel.progress.observe(viewLifecycleOwner) {
+            if (it) {
+                ProgressDialogUtils.getInstance().hideProgress()
+                ProgressDialogUtils.getInstance().showProgress(requireContext(), false)
+            } else {
+                ProgressDialogUtils.getInstance().hideProgress()
+            }
+        }
 
     }
 
@@ -598,14 +617,21 @@ class CartFragment : Fragment() {
         }
         customCalender()
         bindingBottomDate.btnConfirm.setOnClickListener {
-            if (!selectedDates.isNullOrEmpty()) {
+            if (selectedDates.size!= 0 && timeSlot.isNotEmpty()) {
                 binding.clDateTime.isVisible = true
+                if (binding.clUserAddress.isVisible && binding.clDateTime.isVisible){
+                    binding.btnContinue.backgroundTintList = ColorStateList.valueOf(Color.parseColor("#D30000"))
+                }
+
                 binding.btnAddDateTime.isVisible = false
                 binding.DeliveryDateTime.text =
                     selectedDates[0].toString().toFormattedDate() + " | " + timeSlot
                 dialog?.dismiss()
-            } else {
+            }
+            else if (selectedDates.size== 0) {
                 showToast("Please select Date")
+            }else{
+                showToast("Please select Time")
             }
 
 

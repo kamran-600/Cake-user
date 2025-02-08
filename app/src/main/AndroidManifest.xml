@@ -45,6 +45,36 @@
         android:usesCleartextTraffic="true"
         tools:targetApi="31">
         <activity
+            android:name=".ui.wallet.PayWithCardActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.wallet.WalletActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.EditProfileActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.cms.FaqActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.cms.TnCActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.SettingActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.cms.HelpActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.refunds.RefundManagementActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.complainTicket.ComplainTicketActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.loyaltyPoints.LoyaltyPointsActivity"
+            android:exported="false" />
+        <activity
             android:name=".ui.notification.NotificationActivity"
             android:exported="false" />
         <activity
@@ -83,26 +113,23 @@
         <activity
             android:name=".ui.AllCategoryActivity"
             android:exported="false" />
-
         <activity
             android:name=".ui.OrderActivity"
             android:exported="false" />
-
         <activity
             android:name=".ui.OrderDetailActivity"
             android:exported="false" />
         <activity
             android:name=".ui.LocationActivity"
             android:exported="false" />
-
         <activity
             android:name=".ui.AddEventActivitity"
             android:exported="false"
-            android:windowSoftInputMode="adjustPan"/>
-
+            android:windowSoftInputMode="adjustPan" />
         <activity
             android:name=".ui.HomeActivity"
             android:exported="true">
+
             <!--
                 <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -138,13 +165,12 @@
 
         <provider
             android:name="androidx.core.content.FileProvider"
-            android:authorities="com.cakecom.provider"
+            android:authorities="com.cakecom.fileprovider"
             android:exported="false"
             android:grantUriPermissions="true">
             <meta-data
                 android:name="android.support.FILE_PROVIDER_PATHS"
-                android:resource="@xml/file_provider_paths"
-                android:value="@xml/file_provider_paths" />
+                android:resource="@xml/file_provider_paths" />
         </provider>
 
         <meta-data
@@ -158,7 +184,6 @@
                 <action android:name="com.google.firebase.MESSAGING_EVENT" />
             </intent-filter>
         </service>
-
     </application>
 
 </manifest>

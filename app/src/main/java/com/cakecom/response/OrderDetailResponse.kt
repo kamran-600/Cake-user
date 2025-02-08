@@ -1,5 +1,7 @@
 package com.cakecom.response
 
+import com.google.gson.annotations.SerializedName
+
 
 data class OrderDetailResponse(
     val success: Boolean,
@@ -35,8 +37,40 @@ data class OrderDetaiOrderData(
     val acceptedToPickupOn: String?,
     val pickedForDeliveryOn: String?,
     val deliveredOn: String?,
-    val deliveryPartnerId: String?
+    val deliveryPartnerId: String?,
+    val productRatings: List<ProductRating>,
+    val deliveryBoyRating: DeliveryBoyRating?
+
 )
+
+
+data class ProductRating(
+    val active: Boolean?,
+    val createdAt: String?,
+    val _id: String?,
+    val orderId: String?,
+    val productId: String?,
+    val rating: Double?,
+    val review: String?,
+    val updatedAt: String?,
+    val userId: String?,
+    val __v: Int?
+)
+
+
+data class DeliveryBoyRating(
+    val active: Boolean?,
+    val createdAt: String?,
+    val deliveryBoyId: String?,
+    val _id: String?,
+    val orderId: String?,
+    val rating: Double?,
+    val review: String?,
+    val updatedAt: String?,
+    val userId: String?,
+    val __v: Int?
+)
+
 
 data class OrderDetailCardMessage(
     val from: String,
@@ -102,7 +136,18 @@ data class OrderDetailProduct(
     val skuLimit: Int,
     val availableQuantity: Int,
     val averageRating: Double,
-    val ratings: List<Any> // Update if response structure is known
+    val ratings: List<Rating>?
+)
+
+data class Rating(
+    @SerializedName("_id")
+    val id: String?, // 6749733eedf1198324fc1780
+    @SerializedName("rating")
+    val rating: Double?, // 4.5
+    @SerializedName("review")
+    val review: String?, // The cake was delicious and well-decorated!
+    @SerializedName("userId")
+    val userId: String? // 674444b8ad431152c77fdd2a
 )
 
 data class OrderDetailShape(

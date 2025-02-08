@@ -24,6 +24,7 @@ import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
 import androidx.core.view.isVisible
 import androidx.lifecycle.ViewModelProvider
+import androidx.lifecycle.lifecycleScope
 import com.bumptech.glide.Glide
 import com.cakecom.R
 import com.cakecom.databinding.ActivityProductCustomizationBinding
@@ -37,12 +38,14 @@ import com.cakecom.response.ToppingsResponse
 import com.cakecom.response.UpdateToCartRequest
 import com.cakecom.ui.HomeActivity
 import com.cakecom.utils.SharedPreference
+import com.cakecom.utils.compressQualityIfNeedAndHitUploadFileApi
 import com.cakecom.utils.setStatusBarTextColor
 import com.cakecom.utils.showToast
 import com.cakecom.viewModels.ProductViewModel
 import com.google.android.material.bottomsheet.BottomSheetDialog
 import com.user.busbooking.utils.ErrorUtil
 import com.user.chor.utils.ProgressDialogUtils
+import kotlinx.coroutines.launch
 import okhttp3.MediaType.Companion.toMediaTypeOrNull
 import okhttp3.MultipartBody
 import okhttp3.RequestBody.Companion.asRequestBody
@@ -79,7 +82,7 @@ class ProductCustomizationActivity : AppCompatActivity(), View.OnClickListener {
     private var uploadSomethingPrint =""
 
     private lateinit var permissionLauncher: ActivityResultLauncher<String>
-    private lateinit var imagePickerLauncher: ActivityResultLauncher<Intent>
+    private lateinit var imagePickerLauncher: ActivityResultLauncher<String>
     companion object{
         private var selectedShapeId = ""
         private var selectedFlavourId = ""
@@ -255,17 +258,28 @@ class ProductCustomizationActivity : AppCompatActivity(), View.OnClickListener {
                 }
             }
         imagePickerLauncher =
-            registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
-                if (result.resultCode == RESULT_OK) {
+            registerForActivityResult(ActivityResultContracts.GetContent()) {imageUri ->
 
-                    val imageUri: Uri? = result?.data?.data
-                    if (imageUri != null) {
-                        val requestBody =  getPath(imageUri)?.let { File(it) }?.asRequestBody("image/jpeg".toMediaTypeOrNull())
-                        val multipartBody = MultipartBody.Part.createFormData("images", getPath(imageUri)?.let { File(it) }?.name, requestBody!!)
-                        mViewModel.uploadFileApi(SharedPreference.get(this).accessToken,
-                            multipartBody)
+                imageUri?.let { uri ->
+
+                    lifecycleScope.launch {
+                        compressQualityIfNeedAndHitUploadFileApi(
+                            uri,
+                            key = "images",
+                            onSuccess = { filePart ->
+                                filePart?.let {
+                                    mViewModel.uploadFileApi(SharedPreference.get(this@ProductCustomizationActivity).accessToken, filePart)
+                                }
+                            })
                     }
+
                 }
+//                    if (imageUri != null) {
+//                        val requestBody =  getPath(imageUri)?.let { File(it) }?.asRequestBody("image/jpeg".toMediaTypeOrNull())
+//                        val multipartBody = MultipartBody.Part.createFormData("images", getPath(imageUri)?.let { File(it) }?.name, requestBody!!)
+//                        mViewModel.uploadFileApi(SharedPreference.get(this).accessToken,
+//                            multipartBody)
+//                    }
             }
     }
     val cameraLauncher =
@@ -718,8 +732,10 @@ class ProductCustomizationActivity : AppCompatActivity(), View.OnClickListener {
     }
 
     private fun pickImageFromGallery() {
-        val intent = Intent(Intent.ACTION_PICK, MediaStore.Images.Media.EXTERNAL_CONTENT_URI)
-        imagePickerLauncher.launch(intent)
+//        val intent = Intent(Intent.ACTION_PICK, MediaStore.Images.Media.EXTERNAL_CONTENT_URI)
+//        val galleryIntent = Intent(Intent.ACTION_GET_CONTENT)
+//        galleryIntent.type = "image/*"
+        imagePickerLauncher.launch("image/*")
     }
 
     private fun requestGalleryPermission() {
@@ -803,13 +819,15 @@ class ProductCustomizationActivity : AppCompatActivity(), View.OnClickListener {
     }
     private fun openCamera() {
         val cameraIntent = Intent(MediaStore.ACTION_IMAGE_CAPTURE)
-
         cameraLauncher.launch(cameraIntent)
     }
     private fun openGallery() {
-        val galleryIntent = Intent(Intent.ACTION_PICK)
-        galleryIntent.type = "image/*"
-        imagePickerLauncher.launch(galleryIntent)
+//        val galleryIntent = Intent(Intent.ACTION_PICK)
+//        galleryIntent.type = "image/*"
+//        imagePickerLauncher.launch(galleryIntent)
+//        val galleryIntent = Intent(Intent.ACTION_GET_CONTENT)
+//        galleryIntent.type = "image/*"
+        imagePickerLauncher.launch("image/*")
     }
 
     private fun createTempFileFromUri(uri: Uri): File? {

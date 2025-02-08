@@ -23,9 +23,9 @@ data class OtpResponse(
         @SerializedName("deviceType")
         val deviceType: Int?,
         @SerializedName("email")
-        val email: Any?,
+        val email: String?,
         @SerializedName("firstName")
-        val firstName: Any?,
+        val firstName: String?,
         @SerializedName("_id")
         val id: String?,
         @SerializedName("isBlocked")
@@ -41,11 +41,11 @@ data class OtpResponse(
         @SerializedName("lastLogin")
         val lastLogin: Long?,
         @SerializedName("lastName")
-        val lastName: Any?,
+        val lastName: String?,
         @SerializedName("loyaltyPoints")
         val loyaltyPoints: Int?,
         @SerializedName("name")
-        val name: Any?,
+        val name: String?,
         @SerializedName("orders")
         val orders: List<Any?>?,
         @SerializedName("otp")
@@ -55,10 +55,11 @@ data class OtpResponse(
         @SerializedName("phoneNumber")
         val phoneNumber: String?,
         @SerializedName("profileImg")
-        val profileImg: Any?,
+        val profileImg: String?,
         @SerializedName("updatedAt")
         val updatedAt: Long?,
         @SerializedName("wallet")
-        val wallet: Int?
+        val wallet: Int?,
+        val notification : Boolean?
     )
 }

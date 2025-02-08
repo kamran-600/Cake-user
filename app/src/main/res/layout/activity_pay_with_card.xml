@@ -1,0 +1,183 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/white"
+    tools:context=".ui.wallet.PayWithCardActivity">
+
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/constTop"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="#FDF2F2"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <ImageView
+            android:id="@+id/ivBack"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="10dp"
+            android:layout_marginTop="40dp"
+            android:layout_marginBottom="10dp"
+            android:padding="10dp"
+            android:src="@drawable/back_black"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:fontFamily="@font/nunitosansbold"
+            android:text="Payment"
+            android:textColor="@color/black"
+            android:textSize="16sp"
+            app:layout_constraintBottom_toBottomOf="@+id/ivBack"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="@+id/ivBack" />
+
+        <ImageView
+            android:id="@+id/ivFilter"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="10dp"
+            android:layout_marginTop="40dp"
+            android:layout_marginEnd="@dimen/_10sdp"
+            android:layout_marginBottom="10dp"
+            android:padding="10dp"
+            android:visibility="gone"
+            android:src="@drawable/ic_prime_filter"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+
+    <TextView
+        android:id="@+id/payOnlineTxt"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:fontFamily="@font/nunitosansbold"
+        android:text="Pay online via Credit Card / Debit Card"
+        android:textColor="@color/black"
+        android:textSize="16sp"
+        android:layout_marginTop="20dp"
+        android:layout_marginHorizontal="20dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/constTop" />
+
+
+    <androidx.appcompat.widget.AppCompatEditText
+        android:id="@+id/etCardHolderName"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="20dp"
+        android:background="@drawable/bg_outline_red33"
+        android:fontFamily="@font/nunitosansregular"
+        android:hint="Card Holder Name"
+        android:layout_marginHorizontal="16dp"
+        android:includeFontPadding="false"
+        android:inputType="textPersonName"
+        android:paddingHorizontal="20dp"
+        android:paddingVertical="15dp"
+        android:textColor="#212121"
+        android:textColorHint="#65738E"
+        android:textSize="16sp"
+        app:layout_constraintTop_toBottomOf="@id/payOnlineTxt" />
+
+    <androidx.appcompat.widget.AppCompatEditText
+        android:id="@+id/etCardNumber"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="15dp"
+        android:background="@drawable/bg_outline_red33"
+        android:fontFamily="@font/nunitosansregular"
+        android:hint="Card Number"
+        android:includeFontPadding="false"
+        android:inputType="number"
+        android:maxLength="16"
+        android:layout_marginHorizontal="16dp"
+        android:paddingHorizontal="20dp"
+        android:paddingVertical="14dp"
+        android:textColorHint="#65738E"
+        android:textSize="16sp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/etCardHolderName" />
+
+
+    <androidx.appcompat.widget.AppCompatEditText
+        android:id="@+id/etCardExpiryDate"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="15dp"
+        android:layout_marginEnd="8dp"
+        android:background="@drawable/bg_outline_red33"
+        android:fontFamily="@font/nunitosansregular"
+        android:hint="Exp Date"
+        android:layout_marginHorizontal="16dp"
+        android:digits="0123456789/"
+        android:maxLength="5"
+        android:layout_marginStart="16dp"
+        android:includeFontPadding="false"
+        android:paddingHorizontal="20dp"
+        android:paddingVertical="14dp"
+        android:textColorHint="#65738E"
+        android:textSize="16sp"
+        android:inputType="phone"
+        app:layout_constraintEnd_toStartOf="@id/etCardCVV"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/etCardNumber" />
+
+    <androidx.appcompat.widget.AppCompatEditText
+        android:id="@+id/etCardCVV"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="8dp"
+        android:layout_marginTop="15dp"
+        android:background="@drawable/bg_outline_red33"
+        android:fontFamily="@font/nunitosansregular"
+        android:hint="CVV"
+        android:maxLength="3"
+        android:layout_marginEnd="16dp"
+        android:includeFontPadding="false"
+        android:inputType="number"
+        android:paddingHorizontal="20dp"
+        android:paddingVertical="14dp"
+        android:textColorHint="#65738E"
+        android:textSize="16sp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toEndOf="@id/etCardExpiryDate"
+        app:layout_constraintTop_toBottomOf="@id/etCardNumber" />
+
+
+
+
+    <androidx.appcompat.widget.AppCompatTextView
+        android:id="@+id/btnContinue"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="20dp"
+        android:layout_marginTop="50dp"
+        android:layout_marginBottom="30dp"
+        android:background="@drawable/bg_outline_grey"
+        android:backgroundTint="#D30000"
+        android:fontFamily="@font/nunitosanssemibold"
+        android:gravity="center"
+        android:paddingVertical="13dp"
+        android:maxLines="1"
+        android:text="Proceed"
+        android:textColor="@color/white"
+        android:textSize="16sp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/etCardExpiryDate" />
+
+
+
+</androidx.constraintlayout.widget.ConstraintLayout>

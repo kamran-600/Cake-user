@@ -11,4 +11,6 @@ data class OtpResquest(
     @SerializedName("deviceType")
     val deviceType: Int?,
 
-)
+    )
+
+data class OtpRequest(val otp: Int)

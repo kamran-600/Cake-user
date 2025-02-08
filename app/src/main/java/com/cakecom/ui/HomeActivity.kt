@@ -69,7 +69,7 @@ class HomeActivity : AppCompatActivity() {
 
 
         binding.bottomNavigationView.setOnItemReselectedListener {
-            true
+
         }
 
 
@@ -84,11 +84,11 @@ class HomeActivity : AppCompatActivity() {
             }
 
             "cart" -> {
-                binding.bottomNavigationView.selectedItemId = R.id.event
+                binding.bottomNavigationView.selectedItemId = R.id.cart
                 replaceFragment(R.id.cartFragment)
             }
             "Profile" -> {
-                binding.bottomNavigationView.selectedItemId = R.id.event
+                binding.bottomNavigationView.selectedItemId = R.id.profile
                 replaceFragment(R.id.profileFragment)
             }
 

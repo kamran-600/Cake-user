@@ -5,6 +5,7 @@
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:background="@color/white"
     tools:context=".ui.OtpActivity">
 
     <androidx.constraintlayout.widget.ConstraintLayout
@@ -62,7 +63,7 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginTop="5dp"
-        android:fontFamily="sans-serif-medium"
+        android:fontFamily="@font/nunitosanssemibold"
         android:text="Please enter the code to verify"
         android:textColor="#6D6D6D"
         android:textSize="14sp"
@@ -106,8 +107,7 @@
         android:gravity="center"
         android:text="@string/resend_otp_in_90s"
         android:textColor="@color/black"
-
-        android:textSize="12sp"
+        android:textSize="14sp"
         app:layout_constraintStart_toStartOf="@+id/pinview"
         app:layout_constraintTop_toBottomOf="@id/pinview" />
 
@@ -117,7 +117,7 @@
         android:layout_height="wrap_content"
         android:textColor="@color/red"
         android:layout_marginTop="20dp"
-
+        android:visibility="gone"
         app:layout_constraintStart_toEndOf="@+id/tvResendOTP"
 
         app:layout_constraintTop_toBottomOf="@+id/pinview" />
@@ -126,10 +126,10 @@
     <androidx.appcompat.widget.AppCompatTextView
         android:id="@+id/tvSubmit"
         android:layout_width="0dp"
-        android:layout_height="61dp"
+        android:layout_height="52dp"
         android:layout_marginTop="30dp"
         android:background="@drawable/bg_button"
-        android:fontFamily="sans-serif-medium"
+        android:fontFamily="@font/nunitosanssemibold"
         android:gravity="center"
         android:paddingVertical="16dp"
         android:text="Submit"
