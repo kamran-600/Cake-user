@@ -99,7 +99,7 @@ class ProfileFragment : Fragment() {
     private fun observer() {
 
         viewModel5.getProfileApiResponse.observe(viewLifecycleOwner){
-            Glide.with(this).load(it.data?.profileImg).placeholder(R.drawable.profile_r).into(binding.img)
+            Glide.with(this).load(it.data?.profileImg).placeholder(R.drawable.profile_r).circleCrop().into(binding.img)
             binding.name.text = it.data?.firstName+" " + it.data?.lastName
             binding.number.text = if (it.data?.countryCode.isNullOrEmpty().not()) {
                 it.data?.countryCode+"-" +it.data?.phoneNumber

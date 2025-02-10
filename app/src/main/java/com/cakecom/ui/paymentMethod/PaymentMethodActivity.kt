@@ -411,7 +411,7 @@ class PaymentMethodActivity : BaseActivity() , SessionDelegate {
         dialog?.behavior?.isFitToContents = true
         dialog?.behavior?.state = BottomSheetBehavior.STATE_EXPANDED
         dialog?.setCanceledOnTouchOutside(false)
-        bindingBottomDate.txtOrderId.text=data.orderId.toString()
+        bindingBottomDate.txtOrderId.text="#${data.orderId}"
         bindingBottomDate.txtDateTime.text=data.deliveryDate.toString()+" | ${data.timeSlot.toString()}"
         bindingBottomDate.userName.text=data.address?.recipientName.toString()
         bindingBottomDate.to.text=data.cardMessage?.to.toString()

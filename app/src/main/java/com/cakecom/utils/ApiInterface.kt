@@ -479,7 +479,7 @@ interface ApiInterface {
     ): Observable<GetProfileResponse>
 
 
-    @PATCH(ConstantsUtil.updateProfile)
+    @PATCH("api/v1/user/auth/update/profile")
     fun updateProfileApi(
         @Header("accesstoken") accesstoken: String,
         @Body request: UpdateProfileRequest
@@ -504,6 +504,7 @@ interface ApiInterface {
     fun getRefundsListApi(
         @Header("accesstoken") accesstoken: String,
     ): Observable<RefundsResponse>
+
 
 
 }

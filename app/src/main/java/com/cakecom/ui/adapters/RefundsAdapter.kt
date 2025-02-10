@@ -81,7 +81,7 @@ class RefundsAdapter :
     fun Long?.convertMillisToDateFormat(): String {
         if (this == null) return "null"
         // Create a SimpleDateFormat instance with the desired format
-        val format = SimpleDateFormat("dd MMMM yyyy | h a", Locale.ENGLISH)
+        val format = SimpleDateFormat("dd MMM yyyy | h a", Locale.ENGLISH)
 
         // Create a Date object from the milliseconds
         val date = Date(this)

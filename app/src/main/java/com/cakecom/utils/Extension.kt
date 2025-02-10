@@ -1,26 +1,34 @@
 package com.cakecom.utils
 
-import android.app.Activity
 import android.app.Dialog
+import android.content.ContentResolver
 import android.content.Context
+import android.content.Intent
+import android.content.pm.PackageManager
+import android.content.pm.PackageManager.NameNotFoundException
 import android.graphics.Color
 import android.location.LocationManager
+import android.net.Uri
 import android.os.Build
+import android.provider.OpenableColumns
+import android.provider.Settings
 import android.text.InputFilter
+import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.Window
 import android.view.WindowInsetsController
 import android.view.WindowManager
 import android.view.inputmethod.InputMethodManager
-import android.widget.ImageView
+import android.webkit.MimeTypeMap
 import android.widget.TextView
 import android.widget.Toast
 import androidx.annotation.ColorRes
-import androidx.annotation.RequiresApi
 import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.content.res.AppCompatResources
+import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
+import androidx.core.content.FileProvider
 import androidx.core.view.isVisible
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.lifecycleScope
@@ -34,12 +42,10 @@ import okhttp3.MediaType.Companion.toMediaTypeOrNull
 import okhttp3.MultipartBody
 import okhttp3.RequestBody.Companion.asRequestBody
 import java.io.File
-import java.text.ParseException
 import java.text.SimpleDateFormat
 import java.time.OffsetDateTime
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
-import java.util.Date
 import java.util.Locale
 
 /*fun AppCompatActivity.statusBarTransparent() {
@@ -129,6 +135,162 @@ fun AppCompatActivity.checkInternet() {
 fun Fragment.checkInternet() {
     Toast.makeText(context, "Check Internet Connection", Toast.LENGTH_SHORT).show()
 }
+
+
+fun Context.isPermissionGranted(permission: String): Boolean {
+    return ActivityCompat.checkSelfPermission(this, permission) == PackageManager.PERMISSION_GRANTED
+}
+
+fun Context.hasPermissionInManifest(permissionName: String): Boolean {
+    val packageName = packageName
+    try {
+        val packageInfo = packageManager
+            .getPackageInfo(packageName, PackageManager.GET_PERMISSIONS)
+        val declaredPermissions = packageInfo.requestedPermissions
+        if (!declaredPermissions.isNullOrEmpty()) {
+            return declaredPermissions.contains(permissionName)
+        }
+    } catch (e: NameNotFoundException) {
+        return false
+    }
+    return false
+}
+
+
+fun Context.openAppInfo() {
+    val intent = Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS)
+    val uri = Uri.fromParts("package", this.packageName, null)
+    intent.data = uri
+    this.startActivity(intent)
+}
+
+suspend fun Context.compressQualityIfNeedAndHitUploadFileApi(
+    fileUri: Uri,
+    key: String = "upload_provider_file",
+    onSuccess: (filePart: MultipartBody.Part?) -> Unit,
+) {
+
+
+    Log.d("TAG", fileUri.toString())
+
+    val mimeType = contentResolver.getType(fileUri)
+    val fileTypeExtension = MimeTypeMap.getSingleton().getExtensionFromMimeType(mimeType)
+
+    if (fileTypeExtension == "pdf" && getFileSize(fileUri) > (5 * 1024 * 1024L)) {
+        Toast.makeText(this, "pdf file size will be less than 5 MB", Toast.LENGTH_SHORT).show()
+        return
+    }
+
+    val filePart = getFileMultiPart(contentResolver, fileUri, key)
+
+    onSuccess(filePart)
+
+}
+
+
+suspend fun Context.getFileMultiPart(
+    contentResolver: ContentResolver,
+    fileUri: Uri,
+    key: String,
+): MultipartBody.Part? {
+
+    val file = createLocalFileFromUri(contentResolver, fileUri) ?: return null
+    Log.d("TAG", "file Uri $fileUri")
+    Log.d("TAG", "file $file")
+
+    val fileType = contentResolver.getType(fileUri)
+
+    val fileRequestBody =
+        file.asRequestBody(fileType?.toMediaTypeOrNull())
+    val filePart = MultipartBody.Part.createFormData(
+        key,
+        file.name,
+        fileRequestBody
+    )
+    return filePart
+}
+
+
+suspend fun Context.createLocalFileFromUri(
+    contentResolver: ContentResolver,
+    fileUri: Uri,
+): File? {
+
+    val mimeType = contentResolver.getType(fileUri)
+    val fileTypeExtension = MimeTypeMap.getSingleton().getExtensionFromMimeType(mimeType)
+    Log.d("TAG---", fileTypeExtension.toString())
+
+
+    val file = File(
+        applicationContext.getExternalFilesDir(null),
+        "${getString(R.string.app_name)}_${System.currentTimeMillis()}.$fileTypeExtension"
+    )
+
+
+    try {
+
+        val fileSize = getFileSize(fileUri)
+
+        if ((fileSize < 400 * 1024L && fileTypeExtension != "pdf") || (fileTypeExtension == "pdf" && fileSize < (5 * 1024 * 1024L))) {
+            // Open an InputStream for the selected/captured file Uri
+            contentResolver.openInputStream(fileUri).use { inputStream ->
+                file.outputStream().use {
+                    inputStream?.copyTo(it)
+                }
+            }
+
+        } else {
+            val imageCompressor = ImageCompressor(this)
+
+            val compressedBytes = imageCompressor.compressImage(fileUri, 400 * 1024L)
+            compressedBytes?.let { bytesArray ->
+                file.outputStream().use {
+                    it.write(bytesArray)
+                }
+            }
+
+            Log.d("TAG", "updated fileSize : ${file.length()}")
+
+        }
+
+    } catch (e: Exception) {
+        e.printStackTrace()
+        return null
+    }
+
+    return file
+}
+
+
+fun Context.getFileSize(uri: Uri): Long {
+    var fileSize: Long = -1
+    contentResolver.query(uri, arrayOf(OpenableColumns.SIZE), null, null, null)
+        ?.use { cursor ->
+            if (cursor.moveToFirst()) {
+                val sizeIndex = cursor.getColumnIndex(OpenableColumns.SIZE)
+                if (sizeIndex != -1) {
+                    fileSize = cursor.getLong(sizeIndex)
+                }
+            }
+        }
+    Log.d("TAG", "file size $fileSize")
+    return fileSize
+}
+
+fun Context.createImageUri(): Uri {
+    val image =
+        File(
+            applicationContext.getExternalFilesDir(null),
+            "${getString(R.string.app_name)}_${System.currentTimeMillis()}.jpg"
+        )
+    return FileProvider.getUriForFile(
+        this,
+        "com.cakecom.fileprovider",
+        image
+    )
+}
+
+
 
 
 fun showCustomDialog(context: Context, message: String) {

@@ -26,7 +26,7 @@ class AddonCatAdapter(var arr:ArrayList<ResponseAddOn.Data>,var context: Context
 
     override fun onBindViewHolder(holder: AddonCatAdapter.ViewHolder, position: Int) {
        holder.binding.apply {
-           btnBalloons.text=arr[position].nameEn.toString()
+           btnBalloons.text=arr[position].nameEn.toString().replaceFirstChar { it.uppercaseChar() }
            if (selectedPos!=position){
                btnBalloons.setTextColor(context.getColor(R.color.black))
                btnBalloons.setBackgroundResource(R.drawable.bg_round_brown)

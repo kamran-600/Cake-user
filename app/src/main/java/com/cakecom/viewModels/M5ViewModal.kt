@@ -44,11 +44,13 @@ import com.cakecom.response.RateDeliveryBoyResponse
 import com.cakecom.response.RateProductResponse
 import com.cakecom.response.RefundsResponse
 import com.cakecom.response.UpdateEventResponse
+import com.cakecom.response.UploadFileResponse
 import com.cakecom.ui.pagingSource.ComplaintsPagingDataSource
 import com.user.chor.base.BaseViewModel
 import io.reactivex.android.schedulers.AndroidSchedulers
 import io.reactivex.disposables.Disposable
 import io.reactivex.schedulers.Schedulers
+import okhttp3.MultipartBody
 
 class M5ViewModal : BaseViewModel() {
     lateinit var disposable: Disposable
@@ -488,6 +490,24 @@ class M5ViewModal : BaseViewModel() {
             .subscribe({ response ->
                 getRefundsListApiResponse.value = response
             }, { throwable -> error.value = throwable })
+    }
+
+
+
+    val uploadFileResponse = MutableLiveData<UploadFileResponse>()
+    fun uploadFileApi(accessToken: String, uploadUserFile: MultipartBody.Part?) {
+        disposable = api.uploadFileApi(
+            accessToken = accessToken,
+            images = uploadUserFile
+        ).subscribeOn(Schedulers.io()).observeOn(AndroidSchedulers.mainThread()).doOnSubscribe {
+            progress.value = true
+        }.doOnTerminate {
+            progress.value = false
+        }.subscribe({
+            uploadFileResponse.value = it
+        }, {
+            error.value = it
+        })
     }
 
 

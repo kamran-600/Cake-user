@@ -124,7 +124,7 @@ object Const {
                         for (format in inputTimeFormats) {
                             try {
                                 format.parse(time)?.let {
-                                    return outputTimeFormat.format(it)
+                                    return outputTimeFormat.format(it).uppercase()
                                 }
                             } catch (e: Exception) {
                                 // Continue trying with the next format
@@ -225,7 +225,7 @@ object Const {
     fun getStatusByValueUpdatedInLast(statusValue: Int): Pair<String, String> {
         val statusMap = mapOf(
             0 to Pair("PENDING", "#D30000"), // Gray color
-            1 to Pair("CONFIRM", "#068639"), // Green color
+            1 to Pair("CONFIRMED", "#068639"), // Green color
             2 to Pair("PREPARING", "#FFA500"), // Orange color
             3 to Pair("PREPARED", "#FE724C"), // A light orange-red color
             4 to Pair("ASSIGNED", "#0000FF"), // Blue color

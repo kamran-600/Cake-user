@@ -205,7 +205,6 @@ class ProductViewModel : BaseViewModel() {
     fun uploadFileApi(accessToken: String, uploadUserFile: MultipartBody.Part?) {
         disposable = api.uploadFileApi(
             accessToken = accessToken,
-
             images = uploadUserFile
         ).subscribeOn(Schedulers.io()).observeOn(AndroidSchedulers.mainThread()).doOnSubscribe {
             progress.value = true
