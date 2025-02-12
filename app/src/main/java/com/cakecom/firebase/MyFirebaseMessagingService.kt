@@ -31,7 +31,7 @@ class MyFirebaseMessagingService : FirebaseMessagingService() {
             val type = p0.data["notificationType"]
             val bookingID = p0.data["bookingId"]
 
-            val intent = Intent("custom-event-name")
+//            val intent = Intent("custom-event-name")
             // if (!LocalBroadcastManager.getInstance(this).sendBroadcast(intent))
             if (bookingID != null) {
                 sendNotificationData(contextRef.get(), body, title, type, bookingID, p0)

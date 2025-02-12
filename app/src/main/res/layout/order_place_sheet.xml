@@ -1,304 +1,322 @@
 <?xml version="1.0" encoding="utf-8"?>
 <androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
-    android:layout_height="wrap_content"
-    xmlns:app="http://schemas.android.com/apk/res-auto">
+    android:layout_height="wrap_content">
+
     <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content">
-    <ImageView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="18dp"
-        android:layout_marginEnd="18dp"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
-        android:src="@drawable/close_popup"
-        android:padding="5dp"
-        android:id="@+id/remove"/>
-    <ImageView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="18dp"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/remove"
-        android:layout_marginTop="5dp"
-        android:src="@drawable/success"
-        android:id="@+id/success"/>
-    <LinearLayout
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:layout_marginEnd="18dp"
-        app:layout_constraintTop_toTopOf="@+id/success"
-        app:layout_constraintStart_toEndOf="@+id/success"
-        app:layout_constraintEnd_toEndOf="parent"
-        android:orientation="vertical"
-        android:layout_marginStart="16dp"
-        app:layout_constraintBottom_toBottomOf="@+id/success"
-        android:id="@+id/llView">
-    <TextView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:textSize="14sp"
-        android:text="@string/order_placed_we_re_on_it"
-        android:fontFamily="@font/nunitosanssemibold"
 
-        android:textColor="#1A1D26"
-        />
-        <TextView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:textSize="12sp"
-            android:layout_marginTop="3dp"
-        android:text="@string/thanks_for_your_order"
-        android:fontFamily="@font/nunitosansregular"
-
-        android:textColor="#6D6D6D"
-        />
-
-    </LinearLayout>
-    <androidx.constraintlayout.widget.ConstraintLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        app:layout_constraintTop_toBottomOf="@+id/success"
-        android:layout_marginTop="24dp"
-        android:background="#FEF4F8"
-        android:padding="15dp"
-        android:id="@+id/clOrder">
-        <TextView
+        <ImageView
+            android:id="@+id/remove"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent"
-            android:textColor="#1A1D26"
-            android:text="@string/order_id"
-            android:textSize="16sp"
-            android:fontFamily="@font/nunitosanssemibold"
-            android:id="@+id/orderid"/>
-        <TextView
+            android:layout_marginTop="18dp"
+            android:layout_marginEnd="18dp"
+            android:padding="5dp"
+            android:src="@drawable/close_popup"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <ImageView
+            android:id="@+id/success"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintTop_toTopOf="@+id/orderid"
-            android:textSize="16sp"
-            android:fontFamily="@font/nunitosanssemibold"
-            android:textColor="#D30000"
-            android:id="@+id/txtOrderId"/>
-    </androidx.constraintlayout.widget.ConstraintLayout>
-<ImageView
-    android:layout_width="wrap_content"
-    android:layout_height="wrap_content"
-    android:layout_marginTop="16dp"
-    android:layout_marginStart="18dp"
-    app:layout_constraintStart_toStartOf="parent"
-    app:layout_constraintTop_toBottomOf="@+id/clOrder"
-    android:src="@drawable/calender"
-    android:id="@+id/ivCalender"/>
-    <TextView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        app:layout_constraintStart_toEndOf="@+id/ivCalender"
-        android:layout_marginStart="16dp"
-        android:textColor="@color/textColor"
-        android:textSize="14sp"
-        android:fontFamily="@font/nunitosanssemibold"
-        android:text="@string/delivery_date_amp_time"
-        app:layout_constraintTop_toTopOf="@+id/ivCalender"
-        android:id="@+id/dateTime"/>
-    <TextView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        app:layout_constraintStart_toStartOf="@+id/dateTime"
-        android:layout_marginTop="4dp"
-        android:text=""
-        app:layout_constraintTop_toBottomOf="@+id/dateTime"
-        android:textSize="12sp"
-        android:fontFamily="@font/nunitosansregular"
-        android:textColor="#6D6D6D"
-        android:id="@+id/txtDateTime"/>
-    <TextView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        app:layout_constraintStart_toStartOf="parent"
-        android:layout_marginStart="18dp"
-        app:layout_constraintTop_toBottomOf="@+id/txtDateTime"
-        android:layout_marginTop="16dp"
-        android:textColor="@color/textColor"
-        android:textSize="16sp"
-        android:text="@string/recipient_details"
-        android:fontFamily="@font/nunitosanssemibold"
-        android:id="@+id/recipt"/>
-
-    <ImageView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="18dp"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/recipt"
-        android:src="@drawable/location"
-        android:layout_marginTop="16dp"
-        android:id="@+id/tvLocation"/>
-    <TextView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        app:layout_constraintStart_toEndOf="@+id/tvLocation"
-        android:layout_marginStart="16dp"
-        android:textColor="@color/textColor"
-        android:textSize="14sp"
-        android:fontFamily="@font/nunitosanssemibold"
-
-        app:layout_constraintTop_toTopOf="@+id/tvLocation"
-        android:id="@+id/userName"/>
-    <TextView
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        app:layout_constraintStart_toStartOf="@+id/userName"
-        android:layout_marginTop="4dp"
-        app:layout_constraintEnd_toEndOf="parent"
-        android:text=""
-        android:layout_marginEnd="100dp"
-        app:layout_constraintTop_toBottomOf="@+id/userName"
-        android:textSize="12sp"
-        android:fontFamily="@font/nunitosansregular"
-        android:textColor="#6D6D6D"
-        android:id="@+id/address"/>
-
-    <TextView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/address"
-        android:layout_marginTop="16dp"
-        android:layout_marginStart="18dp"
-        android:textColor="@color/textColor"
-        android:textSize="16sp"
-        android:text="@string/card_message"
-        android:fontFamily="@font/nunitosanssemibold"
-        android:id="@+id/carMessage"/>
-
-    <androidx.constraintlayout.widget.ConstraintLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        app:layout_constraintTop_toBottomOf="@+id/carMessage"
-        android:layout_marginTop="12dp"
-        android:padding="12dp"
-        android:layout_marginHorizontal="18dp"
-        android:background="@drawable/bg_outline_red_stroke"
-        android:id="@+id/clMessage">
-        <TextView
-            android:layout_width="120dp"
-            android:layout_height="wrap_content"
+            android:layout_marginStart="18dp"
+            android:layout_marginTop="5dp"
+            android:src="@drawable/success"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent"
-            android:ellipsize="end"
-            android:text=""
-            android:maxLines="1"
-            android:textSize="16sp"
-            android:textColor="@color/textColor"
-            android:fontFamily="@font/nunitosansregular"
-            android:id="@+id/to"/>
-        <TextView
-            android:layout_width="120dp"
+            app:layout_constraintTop_toBottomOf="@+id/remove" />
+
+        <LinearLayout
+            android:id="@+id/llView"
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
+            android:layout_marginStart="16dp"
+            android:layout_marginEnd="18dp"
+            android:orientation="vertical"
+            app:layout_constraintBottom_toBottomOf="@+id/success"
             app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintTop_toTopOf="@+id/to"
-            android:text=""
-            android:ellipsize="end"
-            android:gravity="start"
-            android:maxLines="1"
-            android:textSize="16sp"
-            android:textColor="@color/textColor"
-            android:fontFamily="@font/nunitosansregular"
-            android:id="@+id/from"/>
+            app:layout_constraintStart_toEndOf="@+id/success"
+            app:layout_constraintTop_toTopOf="@+id/success">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/nunitosanssemibold"
+                android:text="@string/order_placed_we_re_on_it"
+                android:textColor="#1A1D26"
+
+                android:textSize="14sp" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="3dp"
+                android:fontFamily="@font/nunitosansregular"
+                android:text="@string/thanks_for_your_order"
+                android:textColor="#6D6D6D"
+
+                android:textSize="12sp" />
+
+        </LinearLayout>
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/clOrder"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:background="#FEF4F8"
+            android:padding="15dp"
+            app:layout_constraintTop_toBottomOf="@+id/success">
+
+            <TextView
+                android:id="@+id/orderid"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/nunitosanssemibold"
+                android:text="@string/order_id"
+                android:textColor="#1A1D26"
+                android:textSize="16sp"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <TextView
+                android:id="@+id/txtOrderId"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/nunitosanssemibold"
+                android:textColor="#D30000"
+                android:textSize="16sp"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toTopOf="@+id/orderid" />
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+        <ImageView
+            android:id="@+id/ivCalender"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="18dp"
+            android:layout_marginTop="16dp"
+            android:src="@drawable/calender"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/clOrder" />
+
         <TextView
-            android:layout_width="match_parent"
+            android:id="@+id/dateTime"
+            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-           app:layout_constraintTop_toBottomOf="@+id/to"
-            android:layout_marginTop="8dp"
-            android:ellipsize="end"
-            android:text=""
-            android:hint="There's no card message included  with your order."
-            android:textSize="16sp"
-            android:maxLength="120"
-            android:maxLines="2"
+            android:layout_marginStart="16dp"
+            android:fontFamily="@font/nunitosanssemibold"
+            android:text="@string/delivery_date_amp_time"
             android:textColor="@color/textColor"
+            android:textSize="14sp"
+            app:layout_constraintStart_toEndOf="@+id/ivCalender"
+            app:layout_constraintTop_toTopOf="@+id/ivCalender" />
+
+        <TextView
+            android:id="@+id/txtDateTime"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
             android:fontFamily="@font/nunitosansregular"
-            android:id="@+id/msg"/>
+            android:text=""
+            android:textColor="#6D6D6D"
+            android:textSize="12sp"
+            app:layout_constraintStart_toStartOf="@+id/dateTime"
+            app:layout_constraintTop_toBottomOf="@+id/dateTime" />
 
+        <TextView
+            android:id="@+id/recipt"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="18dp"
+            android:layout_marginTop="16dp"
+            android:fontFamily="@font/nunitosanssemibold"
+            android:text="@string/recipient_details"
+            android:textColor="@color/textColor"
+            android:textSize="16sp"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/txtDateTime" />
 
-    </androidx.constraintlayout.widget.ConstraintLayout>
+        <ImageView
+            android:id="@+id/tvLocation"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="18dp"
+            android:layout_marginTop="16dp"
+            android:src="@drawable/location"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/recipt" />
 
-    <TextView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/clMessage"
-        android:layout_marginStart="18dp"
-        android:layout_marginTop="14dp"
-        android:textColor="@color/textColor"
-        android:textSize="16sp"
-        android:text="@string/items"
-        android:fontFamily="@font/nunitosanssemibold"
-        android:id="@+id/items"/>
-    <RelativeLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        app:layout_constraintTop_toBottomOf="@id/items"
-        android:layout_marginTop="14dp"
-        android:padding="12dp"
+        <TextView
+            android:id="@+id/userName"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="16dp"
+            android:fontFamily="@font/nunitosanssemibold"
+            android:textColor="@color/textColor"
+            android:textSize="14sp"
 
-        android:layout_marginHorizontal="18dp"
-        android:background="@drawable/bg_outline_grey"
+            app:layout_constraintStart_toEndOf="@+id/tvLocation"
+            app:layout_constraintTop_toTopOf="@+id/tvLocation" />
 
-        android:id="@+id/rlItems">
+        <TextView
+            android:id="@+id/address"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:layout_marginEnd="100dp"
+            android:fontFamily="@font/nunitosansregular"
+            android:text=""
+            android:textColor="#6D6D6D"
+            android:textSize="12sp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="@+id/userName"
+            app:layout_constraintTop_toBottomOf="@+id/userName" />
 
-        <androidx.recyclerview.widget.RecyclerView
-            android:id="@+id/rvItems"
+        <TextView
+            android:id="@+id/carMessage"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="18dp"
+            android:layout_marginTop="16dp"
+            android:fontFamily="@font/nunitosanssemibold"
+            android:text="@string/card_message"
+            android:textColor="@color/textColor"
+            android:textSize="16sp"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/address" />
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/clMessage"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:layout_marginHorizontal="18dp"
+            android:layout_marginTop="12dp"
+            android:background="@drawable/bg_outline_red_stroke"
+            android:padding="12dp"
+            app:layout_constraintTop_toBottomOf="@+id/carMessage">
+
+            <TextView
+                android:id="@+id/to"
+                android:layout_width="120dp"
+                android:layout_height="wrap_content"
+                android:ellipsize="end"
+                android:fontFamily="@font/nunitosansregular"
+                android:maxLines="1"
+                android:text=""
+                android:textColor="@color/textColor"
+                android:textSize="16sp"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <TextView
+                android:id="@+id/from"
+                android:layout_width="120dp"
+                android:layout_height="wrap_content"
+                android:ellipsize="end"
+                android:fontFamily="@font/nunitosansregular"
+                android:gravity="start"
+                android:maxLines="1"
+                android:text=""
+                android:textColor="@color/textColor"
+                android:textSize="16sp"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toTopOf="@+id/to" />
+
+            <TextView
+                android:id="@+id/msg"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:ellipsize="end"
+                android:fontFamily="@font/nunitosansregular"
+                android:hint="There's no card message included  with your order."
+                android:maxLength="120"
+                android:maxLines="2"
+                android:text=""
+                android:textColor="@color/textColor"
+                android:textSize="16sp"
+                app:layout_constraintTop_toBottomOf="@+id/to" />
 
 
-            app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager" />
-    </RelativeLayout>
-    <TextView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/rlItems"
-        android:layout_marginTop="16dp"
-        android:layout_marginStart="18dp"
-        android:textColor="@color/textColor"
-        android:textSize="16sp"
-        android:text="@string/payment_details"
-        android:fontFamily="@font/nunitosanssemibold"
-        android:id="@+id/payment"/>
-    <TextView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/payment"
-        android:layout_marginTop="16dp"
-        android:textColor="@color/textColor"
-        android:textSize="16sp"
-        android:layout_marginStart="18dp"
-        android:text="@string/total_amount"
-        android:fontFamily="@font/nunitosansregular"
-        android:id="@+id/totalAmount"/>
+        </androidx.constraintlayout.widget.ConstraintLayout>
 
-    <TextView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintTop_toTopOf="@+id/totalAmount"
-        android:layout_marginEnd="18dp"
-        android:textColor="@color/textColor"
-        android:textSize="16sp"
-        app:layout_constraintBottom_toBottomOf="parent"
-        android:layout_marginBottom="30dp"
-        android:fontFamily="@font/nunitosanssemibold"
-        android:id="@+id/txtTotalAmount"/>
+        <TextView
+            android:id="@+id/items"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="18dp"
+            android:layout_marginTop="14dp"
+            android:fontFamily="@font/nunitosanssemibold"
+            android:text="@string/items"
+            android:textColor="@color/textColor"
+            android:textSize="16sp"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/clMessage" />
+
+        <RelativeLayout
+            android:id="@+id/rlItems"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="18dp"
+            android:layout_marginTop="14dp"
+
+            android:background="@drawable/bg_outline_grey"
+            android:padding="12dp"
+
+            app:layout_constraintTop_toBottomOf="@id/items">
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/rvItems"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+
+
+                app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager" />
+        </RelativeLayout>
+
+        <TextView
+            android:id="@+id/payment"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="18dp"
+            android:layout_marginTop="16dp"
+            android:fontFamily="@font/nunitosanssemibold"
+            android:text="@string/payment_details"
+            android:textColor="@color/textColor"
+            android:textSize="16sp"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/rlItems" />
+
+        <TextView
+            android:id="@+id/totalAmount"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="18dp"
+            android:layout_marginTop="16dp"
+            android:fontFamily="@font/nunitosansregular"
+            android:text="@string/total_amount"
+            android:textColor="@color/textColor"
+            android:textSize="16sp"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/payment" />
+
+        <TextView
+            android:id="@+id/txtTotalAmount"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="18dp"
+            android:layout_marginBottom="30dp"
+            android:fontFamily="@font/nunitosanssemibold"
+            android:textColor="@color/textColor"
+            android:textSize="16sp"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="@+id/totalAmount" />
     </androidx.constraintlayout.widget.ConstraintLayout>
-
 
 
 </androidx.core.widget.NestedScrollView>

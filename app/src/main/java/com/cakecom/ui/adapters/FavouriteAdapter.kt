@@ -1,16 +1,21 @@
 package com.cakecom.ui.adapters
 
 
-
+import android.graphics.Paint
 import android.view.LayoutInflater
 import android.view.ViewGroup
+import androidx.core.graphics.PaintCompat
 import androidx.recyclerview.widget.RecyclerView
 import com.bumptech.glide.Glide
+import com.cakecom.R
 import com.cakecom.databinding.ProductSubcategoryBinding
 import com.cakecom.response.WishListDataResponse
 
 
-class FavouriteAdapter(private val favouriteList: List<WishListDataResponse.Data?>,var click:Click) :
+class FavouriteAdapter(
+    private val favouriteList: List<WishListDataResponse.Data?>,
+    var click: Click
+) :
     RecyclerView.Adapter<FavouriteAdapter.ViewHolder>() {
 
     inner class ViewHolder(val binding: ProductSubcategoryBinding) :
@@ -27,24 +32,39 @@ class FavouriteAdapter(private val favouriteList: List<WishListDataResponse.Data
     }
 
     override fun getItemCount(): Int {
-        return favouriteList?.size?:0
+        return favouriteList?.size ?: 0
     }
 
     override fun onBindViewHolder(holder: ViewHolder, position: Int) {
 
+        val item = favouriteList?.get(position)
+
         holder.binding.apply {
-            Glide.with(img).load(favouriteList?.get(position)?.images?.get(0)).into(img)
-            tvName.text=favouriteList?.get(position)?.titleEn
-            tvTitle.text=favouriteList?.get(position)?.descriptionEn
-            price.text=favouriteList?.get(position)?.price.toString()+" KWD"
+
+            if (item?.images.isNullOrEmpty().not()) {
+                Glide.with(img).load(item?.images?.get(0)).into(img)
+            } else {
+                Glide.with(img).load(R.drawable.category_placeholder).into(img)
+            }
+            tvName.text = item?.titleEn
+            tvTitle.text = item?.descriptionEn
+            price.text = item?.discount.toString() + " KWD"
+            tvPriceWithoutDiscount.text = item?.price.toString() + " KWD"
+            tvPriceWithoutDiscount.paintFlags = Paint.STRIKE_THRU_TEXT_FLAG
 
             ivFav.setOnClickListener {
-                click.clickFav(position,favouriteList?.get(position)?.id?:"")
+                click.clickFav(position, item?.id ?: "")
+            }
+
+            root.setOnClickListener {
+                click.onItemClick(item?.id ?: "", type = item?.type ?: "")
             }
 
         }
     }
-interface  Click{
-    fun clickFav(position: Int,productID:String)
-}
+
+    interface Click {
+        fun clickFav(position: Int, productID: String)
+        fun onItemClick(productID: String, type: String)
+    }
 }

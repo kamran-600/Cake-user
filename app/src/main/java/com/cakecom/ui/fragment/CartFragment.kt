@@ -168,7 +168,6 @@ class CartFragment : Fragment() {
             .commit()
 
 
-
     }
 
     override fun onResume() {
@@ -290,8 +289,9 @@ class CartFragment : Fragment() {
                     binding.tvUserName.text = data?.getStringExtra("name")
                     binding.clUserAddress.isVisible = true
 
-                    if (binding.clUserAddress.isVisible && binding.clDateTime.isVisible){
-                        binding.btnContinue.backgroundTintList = ColorStateList.valueOf(Color.parseColor("#D30000"))
+                    if (binding.clUserAddress.isVisible && binding.clDateTime.isVisible) {
+                        binding.btnContinue.backgroundTintList =
+                            ColorStateList.valueOf(Color.parseColor("#D30000"))
                     }
 
                     binding.btnAddRecipientDetails.isVisible = false
@@ -338,7 +338,7 @@ class CartFragment : Fragment() {
         viewModel.responseCalculateCharge.observe(viewLifecycleOwner) {
             binding.DeliveryFee.text = "KWD " + it.data?.deliveryFee.toString()
 
-            if (it.data?.availableLoyaltyPoints?.toDouble()?.toInt() == 0){
+            if (it.data?.availableLoyaltyPoints?.toDouble()?.toInt() == 0) {
                 binding.ivAvailablePoints.isEnabled = false
             }
             binding.tvAvailablePoints.text =
@@ -381,52 +381,27 @@ class CartFragment : Fragment() {
 //                binding.btnContinue.backgroundTintList = ColorStateList.valueOf(requireContext().getColor(R.color.red))
 
 
-            }
-            binding.SubTotal.text =
-                "KWD " + (it.data?.map { it?.totalPrice?.toDouble() ?: 0.0 }?.sum()).toString()
-            viewModel.httpGetLoyaltyPoints(SharedPreference.get(requireContext()).accessToken)
+                binding.SubTotal.text =
+                    "KWD " + (it.data?.map { it?.totalPrice?.toDouble() ?: 0.0 }?.sum()).toString()
+                viewModel.httpGetLoyaltyPoints(SharedPreference.get(requireContext()).accessToken)
 
-            binding.rvAddItem.adapter =
-                AddToCartAdapter(requireContext(), it.data, object : OnClickListener {
-                    override fun onClick(position: Int, where: String, item: Int) {
+                binding.rvAddItem.adapter =
+                    AddToCartAdapter(requireContext(), it.data, object : OnClickListener {
+                        override fun onClick(position: Int, where: String, item: Int) {
 
-                    }
+                        }
 
 
-                    override fun changeQty(
-                        position: Int,
-                        where: String,
-                        item: Int,
-                        data: GetAllCartAItemResponse.Data?,
-                        cartId: String?
-                    ) {
-                        quantity = item
-                        when (where) {
-                            "add" -> {
-                                viewModel.updateToCart(
-                                    accessToken = SharedPreference.get(requireContext()).accessToken,
-                                    request = UpdateToCartRequest(
-                                        colour = null,
-                                        flavour = null,
-                                        message = null,
-                                        printOnCake = null,
-                                        productId = data?.product?._id.toString(),
-                                        shape = null,
-                                        toppings = arrayListOf(),
-                                        writeOnCake = null, quantity = item
-                                    ), id = cartId
-                                )
-                            }
-
-                            "remove" -> {
-                                if (item == 0) {
-                                    viewModel.deleteToCartID(
-                                        url = ConstantsUtil.urlBase + ConstantsUtil.deleteToCartID + "/" + it.data?.get(
-                                            position
-                                        )?._id.toString(),
-                                        SharedPreference.get(requireContext()).accessToken
-                                    )
-                                } else {
+                        override fun changeQty(
+                            position: Int,
+                            where: String,
+                            item: Int,
+                            data: GetAllCartAItemResponse.Data?,
+                            cartId: String?
+                        ) {
+                            quantity = item
+                            when (where) {
+                                "add" -> {
                                     viewModel.updateToCart(
                                         accessToken = SharedPreference.get(requireContext()).accessToken,
                                         request = UpdateToCartRequest(
@@ -440,47 +415,84 @@ class CartFragment : Fragment() {
                                             writeOnCake = null, quantity = item
                                         ), id = cartId
                                     )
+                                }
 
+                                "remove" -> {
+                                    if (item == 0) {
+                                        viewModel.deleteToCartID(
+                                            url = ConstantsUtil.urlBase + ConstantsUtil.deleteToCartID + "/" + it.data?.get(
+                                                position
+                                            )?._id.toString(),
+                                            SharedPreference.get(requireContext()).accessToken
+                                        )
+                                    } else {
+                                        viewModel.updateToCart(
+                                            accessToken = SharedPreference.get(requireContext()).accessToken,
+                                            request = UpdateToCartRequest(
+                                                colour = null,
+                                                flavour = null,
+                                                message = null,
+                                                printOnCake = null,
+                                                productId = data?.product?._id.toString(),
+                                                shape = null,
+                                                toppings = arrayListOf(),
+                                                writeOnCake = null, quantity = item
+                                            ), id = cartId
+                                        )
+
+                                    }
+                                }
+
+                                "edit" -> {
+                                    var toppingListString = it.data?.get(position)?.toppings
+                                    startActivity(Intent(
+                                        requireContext(),
+                                        ProductCustomizationActivity::class.java
+                                    ).apply {
+                                        putExtra(
+                                            "productId",
+                                            it.data?.get(position)?.product?._id
+                                        )
+                                        putExtra(
+                                            "selectedColorId",
+                                            it.data?.get(position)?.colour?._id
+                                        )
+                                        putExtra(
+                                            "selectedFlavourId",
+                                            it.data?.get(position)?.flavour?._id
+                                        )
+                                        putExtra(
+                                            "selectedShapeId",
+                                            it.data?.get(position)?.shape?._id
+                                        )
+                                        putExtra(
+                                            "toppingListString",
+                                            it.data?.get(position)?.toppings?.map { it?._id }
+                                                ?.joinToString(",")
+                                        )
+                                        putExtra(
+                                            "writeOnCake",
+                                            it.data?.get(position)?.writeOnCake
+                                        )
+                                        putExtra("updateItemId", it.data?.get(position)?._id)
+
+
+                                        putExtra(
+                                            "printOnCake",
+                                            it.data?.get(position)?.printOnCake
+                                        )
+                                        putExtra("come", "update")
+                                        putExtra("quantity", quantity)
+                                    })
+                                    EditCart.quantity = quantity
                                 }
                             }
-
-                            "edit" -> {
-                                var toppingListString = it.data?.get(position)?.toppings
-                                startActivity(Intent(
-                                    requireContext(), ProductCustomizationActivity::class.java
-                                ).apply {
-                                    putExtra("productId", it.data?.get(position)?.product?._id)
-                                    putExtra(
-                                        "selectedColorId",
-                                        it.data?.get(position)?.colour?._id
-                                    )
-                                    putExtra(
-                                        "selectedFlavourId",
-                                        it.data?.get(position)?.flavour?._id
-                                    )
-                                    putExtra(
-                                        "selectedShapeId",
-                                        it.data?.get(position)?.shape?._id
-                                    )
-                                    putExtra(
-                                        "toppingListString",
-                                        it.data?.get(position)?.toppings?.map { it?._id }
-                                            ?.joinToString(",")
-                                    )
-                                    putExtra("writeOnCake", it.data?.get(position)?.writeOnCake)
-                                    putExtra("updateItemId", it.data?.get(position)?._id)
-
-
-                                    putExtra("printOnCake", it.data?.get(position)?.printOnCake)
-                                    putExtra("come", "update")
-                                    putExtra("quantity", quantity)
-                                })
-                                EditCart.quantity = quantity
-                            }
                         }
-                    }
 
-                })
+                    })
+
+
+            }
         }
         viewModel.updateToCartResponse.observe(viewLifecycleOwner) {
             viewModel.getAllCartItems(SharedPreference.get(requireContext()).accessToken)
@@ -542,8 +554,8 @@ class CartFragment : Fragment() {
                 binding.tvMessage.isVisible = true
                 binding.tvFromName.isVisible = true
                 binding.tvMessage.text = "Message: " + data?.getStringExtra("message")
-                if(binding.tvMessage.text.isNotEmpty()||binding.tvFromName.text.isNotEmpty()||binding.tvToName.text.isNotEmpty()){
-                    binding.btnAddCardMsg.text="+Change"
+                if (binding.tvMessage.text.isNotEmpty() || binding.tvFromName.text.isNotEmpty() || binding.tvToName.text.isNotEmpty()) {
+                    binding.btnAddCardMsg.text = "+Change"
                 }
                 binding.tvToName.text = "To: " + data?.getStringExtra("to")
                 binding.tvFromName.text = "From: " + data?.getStringExtra("from")
@@ -573,22 +585,25 @@ class CartFragment : Fragment() {
 
     fun getAvailableTimeSlots(timeSlotList: List<String>): List<String> {
         val currentTime = LocalTime.now() // Get current time
-        val formatter = DateTimeFormatter.ofPattern("hh:mm a", Locale.ENGLISH) // Formatter for 12-hour time format
+        val formatter = DateTimeFormatter.ofPattern(
+            "hh:mm a",
+            Locale.ENGLISH
+        ) // Formatter for 12-hour time format
         val availableSlots = mutableListOf<String>()
 
         for (slot in timeSlotList) {
             // Split the time slot into start and end time
-                val times = slot.split("-")
+            val times = slot.split("-")
 
-                if (times.isNotEmpty()) {
-                    val startTime = LocalTime.parse(times[0].trim(), formatter) // Parse start time
+            if (times.isNotEmpty()) {
+                val startTime = LocalTime.parse(times[0].trim(), formatter) // Parse start time
 
-                    // Compare current time with start time
-                    if (startTime.isAfter(currentTime)) {
-                        availableSlots.add(slot) // Add future slots to the list
-                    }
+                // Compare current time with start time
+                if (startTime.isAfter(currentTime)) {
+                    availableSlots.add(slot) // Add future slots to the list
                 }
             }
+        }
 
         return availableSlots
     }
@@ -617,20 +632,20 @@ class CartFragment : Fragment() {
         }
         customCalender()
         bindingBottomDate.btnConfirm.setOnClickListener {
-            if (selectedDates.size!= 0 && timeSlot.isNotEmpty()) {
+            if (selectedDates.size != 0 && timeSlot.isNotEmpty()) {
                 binding.clDateTime.isVisible = true
-                if (binding.clUserAddress.isVisible && binding.clDateTime.isVisible){
-                    binding.btnContinue.backgroundTintList = ColorStateList.valueOf(Color.parseColor("#D30000"))
+                if (binding.clUserAddress.isVisible && binding.clDateTime.isVisible) {
+                    binding.btnContinue.backgroundTintList =
+                        ColorStateList.valueOf(Color.parseColor("#D30000"))
                 }
 
                 binding.btnAddDateTime.isVisible = false
                 binding.DeliveryDateTime.text =
                     selectedDates[0].toString().toFormattedDate() + " | " + timeSlot
                 dialog?.dismiss()
-            }
-            else if (selectedDates.size== 0) {
+            } else if (selectedDates.size == 0) {
                 showToast("Please select Date")
-            }else{
+            } else {
                 showToast("Please select Time")
             }
 

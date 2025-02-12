@@ -8,6 +8,7 @@ import android.graphics.drawable.ColorDrawable
 import android.os.Build
 import android.os.Bundle
 import android.view.LayoutInflater
+import androidx.activity.viewModels
 import androidx.annotation.RequiresApi
 import androidx.core.view.isVisible
 import androidx.lifecycle.ViewModelProvider
@@ -15,16 +16,20 @@ import com.cakecom.R
 import com.cakecom.databinding.ActivityPaymentMethodBinding
 import com.cakecom.databinding.BottomCalenderBinding
 import com.cakecom.databinding.OrderPlaceSheetBinding
+import com.cakecom.request.AddMoneyToWalletRequest
 import com.cakecom.response.RequestPlaceOrder
 import com.cakecom.response.ResponseOrderPlace
 import com.cakecom.ui.HomeActivity
 import com.cakecom.ui.adapters.OnClickListener
 import com.cakecom.ui.adapters.TimeSlotAdapter
 import com.cakecom.ui.productCustomization.ItemAdapter
+import com.cakecom.ui.wallet.WalletActivity
 import com.cakecom.utils.SharedPreference
+import com.cakecom.utils.showSuccessDialog
 import com.cakecom.utils.showToast
 import com.cakecom.utils.toFormattedDate
 import com.cakecom.viewModels.CartViewModel
+import com.cakecom.viewModels.M5ViewModal
 import com.google.android.material.bottomsheet.BottomSheetBehavior
 import com.google.android.material.bottomsheet.BottomSheetDialog
 import com.user.busbooking.utils.ErrorUtil
@@ -53,6 +58,7 @@ import java.math.BigDecimal
 class PaymentMethodActivity : BaseActivity() , SessionDelegate {
     private var sdkSession: SDKSession? = null
     lateinit var binding: ActivityPaymentMethodBinding
+    private val viewModel by viewModels<M5ViewModal>()
     lateinit var model:CartViewModel
     companion object{
         var modelData:RequestPlaceOrder?=null
@@ -92,17 +98,36 @@ class PaymentMethodActivity : BaseActivity() , SessionDelegate {
             }
 
         }
+
+
+        if (intent.hasExtra("addMoneyToWallet")){
+            binding.rbWallet.isVisible = false
+            binding.rbCOD.isVisible = false
+
+        }
+
+
     }
 
 
     override fun initControl() {
         binding.btnCheckout.setOnClickListener {
-            if (modelData?.paymentOption=="CARD"){
+
+            if (intent.hasExtra("addMoneyToWallet")){
+
+                if (binding.rbCard.isChecked.not()){
+                    showToast("Please select payment Option")
+                    return@setOnClickListener
+                }
                 startSDK()
-            }
-            else {
-                if (modelData != null) {
-                    model.httpPlaceOrder(SharedPreference.get(this).accessToken, modelData!!)
+
+            }else {
+                if (modelData?.paymentOption == "CARD") {
+                    startSDK()
+                } else {
+                    if (modelData != null) {
+                        model.httpPlaceOrder(SharedPreference.get(this).accessToken, modelData!!)
+                    }
                 }
             }
         }
@@ -229,6 +254,7 @@ class PaymentMethodActivity : BaseActivity() , SessionDelegate {
          */
         sdkSession?.start(this)
     }
+
     private fun getCustomer(): Customer? {
         // test customer id cus_Kh1b4220191939i1KP2506448
         //  cus_TS04A1220231224Hi4y2611346
@@ -308,11 +334,42 @@ class PaymentMethodActivity : BaseActivity() , SessionDelegate {
         model.error.observe(this) {
             ErrorUtil.showError(this, it)
         }
+        viewModel.addMoneyToWalletApiResponse.observe(this) {
+            showSuccessDialog(title = "Money Added into Wallet!"){
+                startActivity(Intent(this,WalletActivity::class.java ).apply {
+                    flags = Intent.FLAG_ACTIVITY_CLEAR_TOP
+                })
+            }
+        }
+
+
+        viewModel.progress.observe(this){
+            if (it){
+                ProgressDialogUtils.getInstance().showProgress(this,false)
+            }
+            else{
+                ProgressDialogUtils.getInstance().hideProgress()
+
+            }
+        }
+        viewModel.error.observe(this) {
+            ErrorUtil.showError(this, it)
+        }
     }
 
     override fun paymentSucceed(charge: Charge) {
-        modelData?.transactionId=charge.id.toString()
-        model.httpPlaceOrder(SharedPreference.get(this).accessToken, modelData!!)
+
+        if (intent.hasExtra("addMoneyToWallet")){
+            viewModel.addMoneyToWalletApi(sharedPreference.accessToken,
+                request = AddMoneyToWalletRequest(
+                    amount = intent.getStringExtra("amount")?.toDouble() ?: 0.0,
+                    paymentMethod = "card"
+                ),)
+
+        }else {
+            modelData?.transactionId = charge.id.toString()
+            model.httpPlaceOrder(SharedPreference.get(this).accessToken, modelData!!)
+        }
     }
 
     override fun paymentFailed(charge: Charge?) {

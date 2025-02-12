@@ -51,11 +51,11 @@ class OtpActivity : BaseActivity() {
         binding = ActivityOtpBinding.inflate(layoutInflater)
         setContentView(binding.root)
         statusBarTransparent()
+        registerDeviceForToken()
         initView()
         initControl()
         startTimer()
         observer()
-        registerDeviceForToken()
 
 
     }
@@ -164,7 +164,7 @@ class OtpActivity : BaseActivity() {
             } else hitresendOtp()
         }
         binding.tvSubmit.setOnClickListener {
-            val pin = binding.pinview.text.toString().trim()
+            val pin = binding.pinView.text.toString().trim()
             if (pin.isNotEmpty()) {
 
                 if (intent.hasExtra("forUpdatePhoneNo")) {
@@ -190,7 +190,7 @@ class OtpActivity : BaseActivity() {
         if (NetworkUtil.isConnectionAvailable(this)) {
             viewModel.otpAPI(
                 request = OtpResquest(
-                    otp = binding.pinview.text.toString().toInt(),
+                    otp = binding.pinView.text.toString().toInt(),
                     deviceToken = sharedPreference.deviceToken,
                     deviceType = 1
                 ), accesstoken = accessToken ?: ""
@@ -252,12 +252,12 @@ class OtpActivity : BaseActivity() {
 
     private fun startTimer() {
 
-        binding.pinview.clearFocus()
-        binding.pinview.text = null
+        binding.pinView.clearFocus()
+        binding.pinView.text = null
 
         binding.tvResendOTP.isEnabled = false
 
-        timer = object : CountDownTimer(30_000, 1000) {
+        timer = object : CountDownTimer(60_000, 1000) {
             override fun onTick(millisUntilFinished: Long) {
 
                 makeMe2DigitsAndSet(millisUntilFinished)

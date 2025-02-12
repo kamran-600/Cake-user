@@ -41,6 +41,19 @@ class ChangeRecipientLocationActivity : BaseActivity() {
         initView()
         initControl()
         observer()
+
+        if (intent.getStringExtra("comeFrom")== "savedAddress"){
+            binding.checkSaveThisAddress.isChecked = true
+            binding.checkSaveThisAddress.isVisible = false
+            binding.mapFragment.isVisible = false
+            binding.btnSelectDropAddress.isVisible = false
+            binding.tvSelectFromSavedAddress.isVisible = false
+            binding.tvSelectYourLocation.text = "Personal Details"
+            binding.tvRecipient.text = "Location Details"
+            latitude = intent.getDoubleExtra("latitude",0.0 )
+            longitude = intent.getDoubleExtra("longitude", 0.0)
+
+        }
     }
 
     override fun initView() {
@@ -124,6 +137,13 @@ class ChangeRecipientLocationActivity : BaseActivity() {
 
     fun observer() {
         viewModel.createAddressResponse.observe(this) {
+
+            if (intent.getStringExtra("comeFrom") == "savedAddress"){
+                showToast("New Address Added!")
+                finish()
+                return@observe
+            }
+
             if (come == "addAddress") {
                 addAddressSuccessful()
             } else {

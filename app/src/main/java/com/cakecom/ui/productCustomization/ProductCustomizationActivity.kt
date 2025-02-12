@@ -497,8 +497,12 @@ class ProductCustomizationActivity : AppCompatActivity(), View.OnClickListener {
                 binding.ivAddToWishList.setImageResource(R.drawable.heart)
             }
 
+//            67443aabad431152c77fd053&flavour=67443b63ad431152c77fd09c&colour=67443c7bad431152c77fd136&toppings=
+
+
             totalPrice = it?.data?.product?.price.toString()
-            binding.tvPrice.text = it?.data?.product?.discount.toString() + " KWD"
+            binding.tvPrice.text = it?.data?.product?.discount.toString() + " KWD"  // it is discounted Price in discount key
+
             binding.tvPriceWithoutDiscount.text = it?.data?.product?.price.toString() + " KWD"
           //  binding.tvPriceWrite.text=
             binding.tvPriceWithoutDiscount.paintFlags =
@@ -506,7 +510,11 @@ class ProductCustomizationActivity : AppCompatActivity(), View.OnClickListener {
             binding.tvTitle.text = it?.data?.product?.titleEn.toString()
             binding.tvCat.text = it?.data?.product?.type.toString()
             binding.ratingBar.rating = it.data?.product?.averageRating?.toFloat() ?: 0f
-            binding.tvReviews.text = (it.data?.product?.ratings?.size ?: 0).toString() + " Reviews"
+
+            Log.d("TAG", it.data?.product?.reviews.toString())
+            Log.d("TAG", it.data?.product?.reviews?.size.toString())
+
+            binding.tvReviews.text = (it.data?.product?.reviews?.size ?: 0).toString() + " Reviews"
 
             if (it.data?.product?.images.isNullOrEmpty()) return@observe
         }

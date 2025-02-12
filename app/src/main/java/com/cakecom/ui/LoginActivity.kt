@@ -33,6 +33,7 @@ class LoginActivity : BaseActivity(), View.OnClickListener {
         initView()
         initControl()
         observer()
+        sharedPreference.deviceToken
 
     }
 

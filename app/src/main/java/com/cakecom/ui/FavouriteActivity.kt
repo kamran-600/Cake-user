@@ -1,5 +1,6 @@
 package com.cakecom.ui
 
+import android.content.Intent
 import android.os.Bundle
 import android.view.View
 import androidx.core.view.isVisible
@@ -7,6 +8,8 @@ import androidx.lifecycle.ViewModelProvider
 import com.cakecom.R
 import com.cakecom.databinding.ActivityFavouriteBinding
 import com.cakecom.ui.adapters.FavouriteAdapter
+import com.cakecom.ui.productCustomization.FlowerDetailActivity
+import com.cakecom.ui.productCustomization.ProductCustomizationActivity
 import com.cakecom.utils.checkInternet
 import com.cakecom.utils.showToast
 import com.cakecom.utils.statusBarTransparent
@@ -46,6 +49,26 @@ class FavouriteActivity : BaseActivity(), View.OnClickListener {
                     adapter = FavouriteAdapter(it, object : FavouriteAdapter.Click {
                         override fun clickFav(position: Int, productID: String) {
                             hitfavouriteApi(productID)
+                        }
+
+                        override fun onItemClick(productID: String, type: String) {
+                            if (type == "cake") {
+                                startActivity(
+                                    Intent(
+                                        this@FavouriteActivity,
+                                        ProductCustomizationActivity::class.java
+                                    ).apply {
+                                        putExtra("productId", productID)
+                                    })
+                            } else {
+                                startActivity(
+                                    Intent(
+                                        this@FavouriteActivity,
+                                        FlowerDetailActivity::class.java
+                                    ).apply {
+                                        putExtra("productId", productID)
+                                    })
+                            }
                         }
 
                     })

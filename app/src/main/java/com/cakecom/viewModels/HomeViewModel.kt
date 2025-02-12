@@ -26,9 +26,9 @@ class HomeViewModel : BaseViewModel() {
             .subscribeOn(Schedulers.io())
             .observeOn(AndroidSchedulers.mainThread())
             .doOnSubscribe {
-                progress.value = true
+//                progress.value = true
             }.doOnTerminate {
-                progress.value = false
+//                progress.value = false
             }
             .subscribe({
                 responseGroupByCategory.value = it

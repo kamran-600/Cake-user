@@ -153,7 +153,6 @@
         android:layout_marginEnd="@dimen/_5sdp"
         android:numStars="5"
         android:progressTint="@color/yellow"
-        android:rating="3.5"
         android:stepSize="0.5"
         android:text="0 reviews"
         android:textColor="#757575"

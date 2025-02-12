@@ -9,6 +9,7 @@ import android.util.Log
 import android.widget.Toast
 import com.cakecom.R
 import com.cakecom.ui.LoginActivity
+import com.cakecom.utils.SharedPreference
 import com.user.chor.utils.GsonUtil.getGsonInstance
 import retrofit2.HttpException
 import java.net.ConnectException
@@ -117,9 +118,13 @@ object ErrorUtil {
                 ErrorBean::class.java // Make sure you have this data class
             )
             if (errorBody.message.toString().contains("Invalid Access Token") || errorBody.message.toString().contains("Invalid Token")) {
-                context.startActivity(Intent(context, LoginActivity::class.java))
+
+                context.startActivity(Intent(context, LoginActivity::class.java).apply {
+                    flags = Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP
+                })
+                SharedPreference.get(context).removePreferences()
                 if (context is Activity) {
-                    (context as Activity).finishAffinity()
+                    context.finishAffinity()
                 }
             }
             if (errorBody.message.contains("Cart is empty", true)) {

@@ -4,7 +4,7 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#FEF4F8"
+    android:background="@color/status_bar_color"
     tools:context=".ui.fragment.CartFragment">
 
     <TextView
@@ -243,7 +243,7 @@
                         android:textColor="@color/red"
                         android:textSize="14sp"
                         app:layout_constraintEnd_toEndOf="parent"
-                        app:layout_constraintTop_toTopOf="@+id/tvMessage" />
+                        app:layout_constraintTop_toTopOf="@+id/tvFromName" />
 
 
                 </androidx.constraintlayout.widget.ConstraintLayout>

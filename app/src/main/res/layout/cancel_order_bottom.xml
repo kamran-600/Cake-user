@@ -127,7 +127,6 @@
             android:layout_height="wrap_content"
             android:layout_marginBottom="8dp"
             android:text="Other"
-            android:visibility="gone"
             android:layoutDirection="rtl"
             app:buttonTint="@color/red"
             android:paddingStart="0dp"

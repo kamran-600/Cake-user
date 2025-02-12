@@ -14,6 +14,7 @@ import com.cakecom.databinding.PopupLayoutBinding
 import com.cakecom.databinding.RatingDialogBinding
 import com.cakecom.request.AddMoneyToWalletRequest
 import com.cakecom.response.WalletAdapter
+import com.cakecom.ui.paymentMethod.PaymentMethodActivity
 import com.cakecom.utils.showSuccessDialog
 import com.cakecom.utils.showToast
 import com.cakecom.utils.statusBarTransparent
@@ -64,9 +65,7 @@ class WalletActivity : BaseActivity() {
             binding.rvWallet.adapter = WalletAdapter(it.data?.transactions)
         }
 
-        viewModel.addMoneyToWalletApiResponse.observe(this) {
-            showSuccessDialog(title = "Money Added into Wallet!")
-        }
+
 
         viewModel.progress.observe(this) {
             if (it) {
@@ -109,15 +108,12 @@ class WalletActivity : BaseActivity() {
                     showToast("Please Enter Amount")
                     return@setOnClickListener
                 }
+                alertDialog.dismiss()
 
-//                startActivity(Intent(this@WalletActivity, PayWithCardActivity::class.java))
-
-                viewModel.addMoneyToWalletApi(
-                    accessToken = sharedPreference.accessToken, request = AddMoneyToWalletRequest(
-                        amount = bindings.etAmount.text.toString().trim().toDouble(),
-                        paymentMethod = "card"
-                    )
-                )
+                startActivity(Intent(this@WalletActivity, PaymentMethodActivity::class.java).apply {
+                    putExtra("addMoneyToWallet", "addMoneyToWallet")
+                    putExtra("amount", bindings.etAmount.text.toString().trim())
+                })
             }
 
         }

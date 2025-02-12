@@ -1,8 +1,13 @@
 import android.content.Context
 import android.location.Geocoder
+import android.util.Log
 import android.widget.Toast
 import com.cakecom.response.AllOrderOrderData
+import java.text.ParseException
 import java.text.SimpleDateFormat
+import java.time.OffsetDateTime
+import java.time.ZoneId
+import java.time.format.DateTimeFormatter
 import java.util.Calendar
 import java.util.Date
 import java.util.Locale
@@ -88,17 +93,30 @@ object Const {
             val inputDateFormat = SimpleDateFormat("dd/MM/yyyy", Locale.getDefault())
             val outputDateFormat = SimpleDateFormat("MMM dd, yyyy", Locale.getDefault())
 
+            Log.d("TAG", inputDate.toString())
+
             // Format the date if provided
             val formattedDate = if (!inputDate.isNullOrBlank()) {
                 try {
                     val date = inputDateFormat.parse(inputDate)
                     if (date != null) outputDateFormat.format(date) else null
                 } catch (e: Exception) {
-                    null
+
+                        try {
+                            val dateTime = OffsetDateTime.parse(inputDate)
+                            val localDateTime = dateTime.atZoneSameInstant(ZoneId.systemDefault()).toLocalDateTime()
+                            val formatter = DateTimeFormatter.ofPattern("MMM dd, yyyy", Locale.ENGLISH)
+                            localDateTime.format(formatter)
+                        }catch (e: Exception){
+                            null
+                        }
+
                 }
             } else {
                 null
             }
+            Log.d("TAG", formattedDate.toString())
+
 
             // Normalize and process the time if provided
             val formattedTime = if (!inputTime.isNullOrBlank()) {
