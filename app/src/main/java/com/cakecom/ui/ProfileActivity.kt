@@ -39,7 +39,7 @@ class ProfileActivity : BaseActivity(), View.OnClickListener {
     private fun observer() {
         viewModel.completeProfileResponse.observe(this) {
             SharedPreference.get(this).profileComplete = "true"
-            showToast("Registered Successfully!")
+            showToast(getString(R.string.registered_successfully))
 
 
             SharedPreference.get(this).loginIN = "true"
@@ -116,20 +116,20 @@ class ProfileActivity : BaseActivity(), View.OnClickListener {
         // val emailRegex = Regex("^[_A-Za-z0-9-\\\\+]+(\\\\.[_A-Za-z0-9-]+)*@\" + \"[A-Za-z0-9-]+(\\\\.[A-Za-z0-9]+)*(\\\\.[A-Za-z]{2,})\$")
 
         if (binding.etvFirstName.text.toString().isEmpty()) {
-            showToast("First Name is required")
+            showToast(getString(R.string.first_name_is_required))
             //binding.etvFirstName.error = "First Name is required"
             // binding.etvFirstName.requestFocus()
             return false
         }
         if (binding.etvFirstName.text.toString().length < 2) {
-            showToast("First Name should be more than 2 digit")
+            showToast(getString(R.string.first_name_should_be_more_than_2_digit))
             //binding.etvFirstName.error = "First Name is required"
             // binding.etvFirstName.requestFocus()
             return false
         }
 
         if (binding.etvLastName.text.toString().isEmpty()) {
-            showToast("Last Name is required")
+            showToast(getString(R.string.last_name_is_required))
 
             /*binding.etvLastName.error = "Last Name is required"
             binding.etvLastName.requestFocus()
@@ -138,26 +138,27 @@ class ProfileActivity : BaseActivity(), View.OnClickListener {
         }
 
         if (binding.etvLastName.text.toString().length < 2) {
-            showToast("Last Name should be more than 2 digit")
+            showToast(getString(R.string.last_name_should_be_more_than_2_digit))
             //binding.etvFirstName.error = "First Name is required"
             // binding.etvFirstName.requestFocus()
             return false
         }
 
         if (binding.etvEmail.text.toString().isEmpty()) {
-            showToast("Email is required")
+            showToast(getString(R.string.email_is_required))
             /*      binding.etvEmail.error = "Email is required"
                   binding.etvEmail.requestFocus()
             */
             return false
         } else if (!emailRegex.matches(binding.etvEmail.text.toString().trim())) {
-            showToast("Please enter a valid email address")
+            showToast(getString(R.string.please_enter_a_valid_email_address))
             return false
         }
 
 
         if (!isCheckBoxChecked) {
-            Toast.makeText(this, "Please accept the terms and conditions", Toast.LENGTH_SHORT)
+            Toast.makeText(this,
+                getString(R.string.please_accept_the_terms_and_conditions), Toast.LENGTH_SHORT)
                 .show()
             return false
         }

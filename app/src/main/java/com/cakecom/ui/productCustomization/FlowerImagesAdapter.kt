@@ -8,7 +8,7 @@ import com.bumptech.glide.Glide
 import com.cakecom.databinding.FlowerRecyclerBinding
 import com.cakecom.databinding.ItemFlavourBinding
 
-class FlowerImagesAdapter(var arr:ArrayList<String>,var context: Context):RecyclerView.Adapter<FlowerImagesAdapter.ViewHolder>() {
+class FlowerImagesAdapter(var arr:List<String?>,var context: Context):RecyclerView.Adapter<FlowerImagesAdapter.ViewHolder>() {
     class ViewHolder(var binding:FlowerRecyclerBinding):RecyclerView.ViewHolder(binding.root)
     override fun onCreateViewHolder(
         parent: ViewGroup,

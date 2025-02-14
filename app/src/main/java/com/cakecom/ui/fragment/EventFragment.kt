@@ -83,13 +83,13 @@ class EventFragment : Fragment() {
         viewModel.eventResponse.observe(viewLifecycleOwner) {
             val events = it.data ?: emptyList()
             if (events.isNotEmpty()) {
-                binding.tvdate.text = "Here’s your event(s)"
+                binding.tvdate.text = getString(R.string.here_s_your_event_s)
                 eventList.clear()
                 events.sortedBy { getTimestampFromIsoDate(it.createdAt) }
                 eventList.addAll(events)
                 initAdapter()
             } else {
-                binding.tvdate.text = "No Events Found"
+                binding.tvdate.text = getString(R.string.no_events_found)
                 eventList.clear()
                 initAdapter()
             }
@@ -98,7 +98,7 @@ class EventFragment : Fragment() {
         viewModel.deleteEventResponse.observe(viewLifecycleOwner) {
             if (it.message == "Event deleted successfully") {
                 getAllEvent()
-                showToast("Event deleted successfully")
+                showToast(getString(R.string.event_deleted_successfully))
             } else {
                 showToast(it.message)
             }

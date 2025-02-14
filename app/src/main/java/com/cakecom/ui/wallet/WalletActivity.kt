@@ -14,6 +14,7 @@ import com.cakecom.databinding.PopupLayoutBinding
 import com.cakecom.databinding.RatingDialogBinding
 import com.cakecom.request.AddMoneyToWalletRequest
 import com.cakecom.response.WalletAdapter
+import com.cakecom.ui.paymentMethod.PaymentMethodActivity
 import com.cakecom.utils.showSuccessDialog
 import com.cakecom.utils.showToast
 import com.cakecom.utils.statusBarTransparent
@@ -64,9 +65,7 @@ class WalletActivity : BaseActivity() {
             binding.rvWallet.adapter = WalletAdapter(it.data?.transactions)
         }
 
-        viewModel.addMoneyToWalletApiResponse.observe(this) {
-            showSuccessDialog(title = "Money Added into Wallet!")
-        }
+
 
         viewModel.progress.observe(this) {
             if (it) {
@@ -92,7 +91,7 @@ class WalletActivity : BaseActivity() {
 
         with(bindings) {
 
-            tvRating.text = "Add Money into Wallet"
+            tvRating.text = getString(R.string.add_money_into_wallet)
             ratingBar.isVisible = false
             ratingTxt.isVisible = false
             tvReviews.isVisible = false
@@ -106,18 +105,15 @@ class WalletActivity : BaseActivity() {
             btnContinue.setOnClickListener {
 
                 if (bindings.etAmount.text?.trim().isNullOrEmpty()) {
-                    showToast("Please Enter Amount")
+                    showToast(getString(R.string.please_enter_amount))
                     return@setOnClickListener
                 }
+                alertDialog.dismiss()
 
-//                startActivity(Intent(this@WalletActivity, PayWithCardActivity::class.java))
-
-                viewModel.addMoneyToWalletApi(
-                    accessToken = sharedPreference.accessToken, request = AddMoneyToWalletRequest(
-                        amount = bindings.etAmount.text.toString().trim().toDouble(),
-                        paymentMethod = "card"
-                    )
-                )
+                startActivity(Intent(this@WalletActivity, PaymentMethodActivity::class.java).apply {
+                    putExtra("addMoneyToWallet", "addMoneyToWallet")
+                    putExtra("amount", bindings.etAmount.text.toString().trim())
+                })
             }
 
         }

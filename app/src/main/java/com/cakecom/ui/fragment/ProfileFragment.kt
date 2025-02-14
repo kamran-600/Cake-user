@@ -107,10 +107,15 @@ class ProfileFragment : Fragment() {
             SharedPreference.instance?.notification = it.data?.notification == true
 
             binding.points.text = it.data?.loyaltyPoints?.roundToInt().toString()+" Points"
-            binding.walletAmount.text = if (it.data?.wallet == null ) "0 KWD" else it.data?.wallet?.roundToInt().toString()+" KWD"
 
-            binding.language.text = if (it.data?.language == "ar") "Arabic" else "English"
+            binding.language.text = if (it.data?.language == "ar") getString(R.string.arabic) else getString(
+                R.string.english
+            )
 
+        }
+
+        viewModel5.getWalletHistoryApiResponse.observe(viewLifecycleOwner){
+            binding.walletAmount.text = if (it.data?.balance == null ) "KWD 0" else "KWD "+it.data.balance.toString()
         }
 
         viewModel.responseLogout.observe(viewLifecycleOwner) {
@@ -148,12 +153,11 @@ class ProfileFragment : Fragment() {
 
     private fun initView() {
 
-        viewModel5.getProfileApi(SharedPreference.get(requireContext()).accessToken)
+//        viewModel5.getProfileApi(SharedPreference.get(requireContext()).accessToken)
 
 
     }
 
-    @SuppressLint("SetTextI18n")
     override fun onResume() {
         super.onResume()
 //        Glide.with(this).load(SharedPreference.get(requireContext()).profileImage).placeholder(R.drawable.profile_g).into(binding.img)
@@ -162,8 +166,8 @@ class ProfileFragment : Fragment() {
 //            SharedPreference.get(requireContext()).countryCode+"-" +SharedPreference.get(requireContext()).phoneNo
 //        }else SharedPreference.get(requireContext()).phoneNo
 
-        viewModel5.getProfileApi(SharedPreference.instance?.accessToken ?: "")
-
+        viewModel5.getProfileApi(SharedPreference.get(requireContext()).accessToken)
+        viewModel5.getWalletHistoryApi(SharedPreference.get(requireContext()).accessToken)
     }
 
     private fun moveToActivity(destination: Class<out Activity>) {

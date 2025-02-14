@@ -47,6 +47,7 @@ import com.cakecom.response.AddMoneyToWalletResponse
 import com.cakecom.response.GeneralResponse
 import com.cakecom.response.GetComplaintByIdResponse
 import com.cakecom.response.GetComplaintsResponse
+import com.cakecom.response.GetProductByIdResponse
 import com.cakecom.response.GetProfileResponse
 import com.cakecom.response.GetWalletHistoryResponse
 import com.cakecom.response.LoyaltyPointCriteriaResponse
@@ -153,7 +154,7 @@ interface ApiInterface {
     fun getById(
         @Header("accesstoken") accesstoken: String,
         @Path("id") id: String,
-    ): Observable<ProductByIDResponse>
+    ): Observable<GetProductByIdResponse>
 
     @POST(ConstantsUtil.favourite)
     fun makefavouriteUnfavourite(

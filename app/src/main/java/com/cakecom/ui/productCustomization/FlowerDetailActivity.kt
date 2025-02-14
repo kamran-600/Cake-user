@@ -3,6 +3,7 @@ package com.cakecom.ui.productCustomization
 import android.content.Intent
 import android.os.Build
 import android.os.Bundle
+import android.util.Log
 import androidx.annotation.RequiresApi
 import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.ViewModelProvider
@@ -88,8 +89,16 @@ class FlowerDetailActivity : AppCompatActivity() {
                 FlowerImagesAdapter(it.data?.product?.images ?: arrayListOf(), this)
             binding.name.text = it.data?.product?.titleEn.toString()
             binding.category.text = it.data?.product?.type.toString()
-            binding.price.text = "KWD " + it.data?.product?.price.toString()
-            binding.review.text = it.data?.product?.ratings?.count().toString() + " reviews"
+
+
+
+            Log.d("TAG", it.data?.product?.averageRating.toString())
+            Log.d("TAG", it.data?.product?.reviews.toString())
+            Log.d("TAG", it.data?.product?.reviews?.size.toString())
+
+
+            binding.price.text = "KWD " + it.data?.product?.discount.toString()
+            binding.review.text = it.data?.product?.reviews?.count().toString() + " reviews"
             binding.rvMore.adapter = MoreOptionAdapter(
                 it.data?.suggestedProducts ?: arrayListOf(),
                 this,
@@ -129,14 +138,14 @@ class FlowerDetailActivity : AppCompatActivity() {
             )
 
             if (binding.fav.tag == "unchecked"){
-                showToast("add to Wishlist")
+                showToast(getString(R.string.add_to_wishlist))
             }else{
-                showToast("remove from Wishlist")
+                showToast(getString(R.string.remove_from_wishlist))
             }
 
         }
         model.addToCartResponse.observe(this) {
-            showToast("Item Added")
+            showToast(getString(R.string.item_added))
             startActivity(Intent(this, HomeActivity::class.java).putExtra("come", "cart"))
             finishAffinity()
         }

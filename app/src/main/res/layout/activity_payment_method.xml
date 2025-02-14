@@ -25,7 +25,7 @@
         android:layout_height="wrap_content"
         android:fontFamily="@font/nunitosansbold"
         android:gravity="center"
-        android:text="Payment Method"
+        android:text="@string/payment_method"
         android:textColor="@color/black"
         android:textSize="16sp"
         app:layout_constraintBottom_toBottomOf="@+id/mBackButton"
@@ -58,7 +58,7 @@
                 android:button="@null"
                 android:drawableEnd="@drawable/radio_selection"
                 android:fontFamily="@font/nunitosansbold"
-                android:text="Via Credit Card / Debit Card"
+                android:text="@string/via_credit_card_debit_card"
                 android:textSize="16sp" />
 
             <androidx.constraintlayout.widget.ConstraintLayout
@@ -146,7 +146,7 @@
                 android:button="@null"
                 android:drawableEnd="@drawable/radio_selection"
                 android:fontFamily="@font/nunitosansbold"
-                android:text="Wallet"
+                android:text="@string/wallet"
                 android:textSize="16sp" />
 
             <TextView
@@ -169,14 +169,14 @@
                 android:button="@null"
                 android:drawableEnd="@drawable/radio_selection"
                 android:fontFamily="@font/nunitosansbold"
-                android:text="COD"
+                android:text="@string/cod"
                 android:textSize="16sp" />
         </RadioGroup>
 
         <androidx.appcompat.widget.AppCompatTextView
             android:id="@+id/btnCheckout"
             android:layout_width="0dp"
-            android:layout_height="61dp"
+            android:layout_height="52dp"
             android:layout_marginHorizontal="15dp"
             android:layout_marginTop="50dp"
             android:layout_marginBottom="20dp"
@@ -184,7 +184,7 @@
             android:fontFamily="sans-serif-medium"
             android:gravity="center"
             android:paddingVertical="16dp"
-            android:text="Checkout"
+            android:text="@string/checkout"
             android:textColor="@color/white"
             android:textSize="14sp"
             app:layout_constraintBottom_toBottomOf="parent"

@@ -3,6 +3,7 @@
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
     <color name="darkgrey">#6D6D6D</color>
+    <color name="light_black">#808080</color>
     <color name="light_pink">#1BD30000</color>
     <color name="red">#D30000</color>
     <color name="orange">#FF5415</color>

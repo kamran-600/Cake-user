@@ -38,7 +38,7 @@ class PromocodeActivity : BaseActivity() {
         viewModel.responseGetPromoCode.observe(this) {
             binding.rvPromocode.adapter = PromoCodeListAdapter(this,it.data, object : OnClickListener {
                 override fun onClick(position: Int, where: String, item: Int) {
-                    var intent = Intent()
+                    val intent = Intent()
                     intent.putExtra("promocode", it.data?.get(position)?.promoCode)
                     intent.putExtra("promocodeName", it.data?.get(position)?._id)
                     setResult(111, intent)

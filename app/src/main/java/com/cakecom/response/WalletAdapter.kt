@@ -9,6 +9,7 @@ import com.bumptech.glide.Glide
 import com.cakecom.R
 import com.cakecom.databinding.SingleLoyaltyPointsItemBinding
 import com.cakecom.utils.formatDate
+import com.cakecom.utils.formatDateWithMinute
 import com.cakecom.utils.toDateAndTimeFormat
 import com.cakecom.utils.toFormattedDate
 
@@ -40,7 +41,7 @@ class WalletAdapter(private val list: List<GetWalletHistoryResponse.Data.Transac
 
             type.text = "#${item?.transactionId}"
             type.setTextColor(Color.BLACK)
-            tvDate.text = item?.date?.formatDate()
+            tvDate.text = item?.date?.formatDateWithMinute()
 
             tvTitle.apply {
                 text = "KWD ${item?.amount}"

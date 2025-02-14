@@ -81,7 +81,9 @@ class OrderDetailActivity : AppCompatActivity() {
         viewModel.cancelOrderResponse.observe(this) {
             if (it.success) {
 //                showCancelOrderSuccess()
-                showSuccessDialog(title = "Order Cancelled Successfully")
+                showSuccessDialog(title = getString(R.string.order_cancelled_successfully)){
+                    onBackPressedDispatcher.onBackPressed()
+                }
             } else {
                 showToast(it.message)
             }
@@ -122,7 +124,7 @@ class OrderDetailActivity : AppCompatActivity() {
                     tvPaymentMethod.isVisible = true
                     ivCard.isVisible = false
                     tvDebitCard.isVisible = false
-                    btnCancelOrder.text = "Rate Delivery Boy"
+                    btnCancelOrder.text = getString(R.string.rate_delivery_boy)
                     btnCancelOrder.setTextColor(
                         ContextCompat.getColor(
                             this@OrderDetailActivity,
@@ -147,7 +149,7 @@ class OrderDetailActivity : AppCompatActivity() {
                 btnCancelOrder.isVisible = true
             }
 
-            orderId.text = "Order ID - #${data.orderId}"
+            orderId.text = getString(R.string.orderID_, data.orderId)
             tvDeliveryTime.text =
                 Const.combinationOfDateAndTime(data.deliveryDate, data.timeSlot)
             tvRecipientName.text = data.address.recipientName
@@ -155,7 +157,11 @@ class OrderDetailActivity : AppCompatActivity() {
             deliveryPartnerId = data.deliveryPartnerId ?: ""
 
             tvPhoneNumber.text =
-                "Phone Number: ${data.address.countryCode} -${data.address.mobileNumber}"
+                getString(
+                    R.string.phone_number,
+                    data.address.countryCode,
+                    data.address.mobileNumber
+                )
             tvAddress.text = Const.getAddressFromLatLong(
                 this@OrderDetailActivity,
                 data.address.latitude,
@@ -229,7 +235,7 @@ class OrderDetailActivity : AppCompatActivity() {
         binding.confirmButton.setOnClickListener {
             if (selectedReason.isNullOrEmpty()) {
                 // Show an error message or prompt the user to select a reason
-                Toast.makeText(this, "Please select a reason", Toast.LENGTH_SHORT).show()
+                Toast.makeText(this, getString(R.string.please_select_a_reason), Toast.LENGTH_SHORT).show()
             } else {
                 selectedReason?.let { it1 ->
                     cancelOrder(it1)
@@ -249,6 +255,9 @@ class OrderDetailActivity : AppCompatActivity() {
         }
         binding.reason4.setOnClickListener {
             selectedReason = "reason4"
+        }
+        binding.otherReason.setOnClickListener {
+            selectedReason = "otherReason"
         }
 
     }
@@ -302,9 +311,23 @@ class OrderDetailActivity : AppCompatActivity() {
                 else -> Pair(0, 1) // Default to Pending
             }
 
+            //reset all status text
+
+            binding.tvPending.setTextColor(resources.getColor(R.color.light_black, null))
+            binding.tvAccepted.setTextColor(resources.getColor(R.color.light_black, null))
+            binding.tvPacked.setTextColor(resources.getColor(R.color.light_black, null))
+            binding.tvDispatched.setTextColor(resources.getColor(R.color.light_black, null))
+            binding.tvDelivered.setTextColor(resources.getColor(R.color.light_black, null))
+
             // Activate dots up to the current progress level
             for (i in 0 until activeDots) {
                 dots[i].setBackgroundResource(dotDrawables[0])
+                if (i == 0) binding.tvPending.setTextColor(resources.getColor(R.color.black, null))
+                if (i == 1) binding.tvAccepted.setTextColor(resources.getColor(R.color.black, null))
+                if (i == 2) binding.tvPacked.setTextColor(resources.getColor(R.color.black, null))
+                if (i == 3) binding.tvDispatched.setTextColor(resources.getColor(R.color.black, null))
+                if (i == 4) binding.tvDelivered.setTextColor(resources.getColor(R.color.black, null))
+
             }
 
             // Update SeekBar progress based on active dots
@@ -327,7 +350,7 @@ class OrderDetailActivity : AppCompatActivity() {
     fun getStatusByValue(statusValue: Int): Pair<String, String> {
         val statusMap = mapOf(
             0 to Pair("PENDING", "#D30000"), // Gray color
-            1 to Pair("CONFIRM", "#D30000"), // Green color
+            1 to Pair("CONFIRMED", "#D30000"), // Green color
             2 to Pair("PREPARING", "#D30000"), // Orange color
             3 to Pair("PREPARED", "#D30000"), // A light orange-red color
             4 to Pair("ASSIGNED", "#D30000"), // Blue color
@@ -361,16 +384,16 @@ class OrderDetailActivity : AppCompatActivity() {
 
         bindings.ratingBar.setOnRatingBarChangeListener { _, rating, _ ->
             ratings = rating
-            bindings.ratingTxt.text = "Rating ($rating/5)"
+            bindings.ratingTxt.text = getString(R.string.rating_5, rating)
         }
         bindings.btnContinue.setOnClickListener {
             when {
                 ratings.toInt() == 0 -> {//|| bindings.etReason.text.toString().isEmpty()
-                    showToast("Please give Rating & Review")
+                    showToast(getString(R.string.please_enter_area))
                 }
 
                 bindings.etReason.text.toString().isEmpty() -> {
-                    showToast("Please give Review")
+                    showToast(getString(R.string.please_give_review))
                 }
 
                 else -> {

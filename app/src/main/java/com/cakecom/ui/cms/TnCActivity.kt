@@ -4,6 +4,7 @@ import android.os.Bundle
 import android.util.Log
 import androidx.activity.viewModels
 import androidx.core.text.HtmlCompat
+import com.cakecom.R
 import com.cakecom.databinding.ActivityTnCBinding
 import com.cakecom.utils.statusBarTransparent
 import com.cakecom.viewModels.M5ViewModal
@@ -31,7 +32,7 @@ class TnCActivity : BaseActivity() {
         //  aboutUs, termsAndConditions, privacyPolicy, faqs, help, contactDetails
 
         if (intent.hasExtra("forPrivacyPolicy")){
-            binding.title.text =  "Privacy Policy"
+            binding.title.text =  getString(R.string.privacy_policy)
             viewModel.cmsApi(sharedPreference.accessToken, "privacyPolicy")
         }else{
             viewModel.cmsApi(sharedPreference.accessToken,"termsAndConditions")

@@ -51,11 +51,11 @@ class OtpActivity : BaseActivity() {
         binding = ActivityOtpBinding.inflate(layoutInflater)
         setContentView(binding.root)
         statusBarTransparent()
+        registerDeviceForToken()
         initView()
         initControl()
         startTimer()
         observer()
-        registerDeviceForToken()
 
 
     }
@@ -64,12 +64,12 @@ class OtpActivity : BaseActivity() {
 
 
         viewModel.sendOTPtoChangePhoneNoApiResponse.observe(this) {
-            showToast("Otp resend successfully")
+            showToast(getString(R.string.otp_resend_successfully))
             startTimer()
         }
 
         viewModel.verifyOTPtoChangePhoneNoApiResponse.observe(this) {
-            showToast("Phone number Updated Successfully")
+            showToast(getString(R.string.phone_number_updated_successfully))
             sharedPreference.countryCode = intent.getStringExtra("ccp") ?: ""
             sharedPreference.phoneNo = intent.getStringExtra("phoneNo") ?: ""
             startActivity(Intent(this, EditProfileActivity::class.java).apply {
@@ -108,7 +108,7 @@ class OtpActivity : BaseActivity() {
                 sharedPreference.profileImage = it.data?.profileImg ?: ""
                 sharedPreference.notification = it.data?.notification == true
 
-                showToast("Login Successfully!")
+                showToast(getString(R.string.login_successfully))
                 SharedPreference.get(this).profileComplete = "true"
                 SharedPreference.get(this).loginIN = "true"
                 startActivity(Intent(this, HomeActivity::class.java))
@@ -134,7 +134,7 @@ class OtpActivity : BaseActivity() {
             }
             (it as HttpException).response()?.code()
             if ((it as HttpException).response()?.code() == 400) {
-                showToast("Invalid OTP")
+                showToast(getString(R.string.invalid_otp))
                 // ErrorUtil.DailogueSessionExpire(this)
             } else {
                 showToast(it.message.toString())
@@ -164,7 +164,7 @@ class OtpActivity : BaseActivity() {
             } else hitresendOtp()
         }
         binding.tvSubmit.setOnClickListener {
-            val pin = binding.pinview.text.toString().trim()
+            val pin = binding.pinView.text.toString().trim()
             if (pin.isNotEmpty()) {
 
                 if (intent.hasExtra("forUpdatePhoneNo")) {
@@ -179,7 +179,7 @@ class OtpActivity : BaseActivity() {
 
 
             } else {
-                showToast("Please Enter OTP")
+                showToast(getString(R.string.please_enter_otp))
 
             }
 
@@ -190,7 +190,7 @@ class OtpActivity : BaseActivity() {
         if (NetworkUtil.isConnectionAvailable(this)) {
             viewModel.otpAPI(
                 request = OtpResquest(
-                    otp = binding.pinview.text.toString().toInt(),
+                    otp = binding.pinView.text.toString().toInt(),
                     deviceToken = sharedPreference.deviceToken,
                     deviceType = 1
                 ), accesstoken = accessToken ?: ""
@@ -252,12 +252,12 @@ class OtpActivity : BaseActivity() {
 
     private fun startTimer() {
 
-        binding.pinview.clearFocus()
-        binding.pinview.text = null
+        binding.pinView.clearFocus()
+        binding.pinView.text = null
 
         binding.tvResendOTP.isEnabled = false
 
-        timer = object : CountDownTimer(30_000, 1000) {
+        timer = object : CountDownTimer(60_000, 1000) {
             override fun onTick(millisUntilFinished: Long) {
 
                 makeMe2DigitsAndSet(millisUntilFinished)
@@ -265,7 +265,7 @@ class OtpActivity : BaseActivity() {
             }
 
             override fun onFinish() {
-                binding.tvResendOTP.text = "Resend OTP"
+                binding.tvResendOTP.text = getString(R.string.resend_otp)
                 binding.tvResendOTP.setTextColor(resources.getColor(R.color.red, null))
                 binding.tvResendOTP.isEnabled = true
             }
@@ -289,8 +289,8 @@ class OtpActivity : BaseActivity() {
         binding.tvResendOTP.setTextColor(Color.BLACK)
 
         binding.tvResendOTP.setColoredText(
-            simpleText = "Resend OTP in ",
-            coloredText = "$timer sec",
+            simpleText = getString(R.string.resend_otp_in),
+            coloredText = getString(R.string.timer_sec, timer),
             color = R.color.red
         )
 

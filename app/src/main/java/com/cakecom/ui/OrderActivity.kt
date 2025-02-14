@@ -123,7 +123,7 @@ class OrderActivity : AppCompatActivity() {
                         // Show an error message if no reason is selected
                         Toast.makeText(
                             this@OrderActivity,
-                            "Please select a reason",
+                            getString(R.string.please_select_a_reason),
                             Toast.LENGTH_SHORT
                         ).show()
                     }

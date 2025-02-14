@@ -35,7 +35,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:fontFamily="@font/nunitosansbold"
-            android:text="OTP Verification"
+            android:text="@string/otp_verification"
             android:textColor="@color/black"
             android:textSize="16sp"
             app:layout_constraintBottom_toBottomOf="@+id/ivBack"
@@ -51,7 +51,7 @@
         android:layout_height="wrap_content"
         android:layout_marginTop="15dp"
         android:fontFamily="@font/nunitosansbold"
-        android:text="Enter OTP"
+        android:text="@string/enter_otp"
         android:layout_marginStart="15dp"
         android:textColor="@color/black"
         android:textSize="24sp"
@@ -64,38 +64,37 @@
         android:layout_height="wrap_content"
         android:layout_marginTop="5dp"
         android:fontFamily="@font/nunitosanssemibold"
-        android:text="Please enter the code to verify"
+        android:text="@string/please_enter_the_code_to_verify"
         android:textColor="#6D6D6D"
         android:textSize="14sp"
         app:layout_constraintStart_toStartOf="@+id/tvOtp"
         app:layout_constraintTop_toBottomOf="@+id/tvOtp" />
 
     <com.chaos.view.PinView
-        android:id="@+id/pinview"
+        android:id="@+id/pinView"
         style="@style/PinWidget.PinView"
-        android:layout_width="match_parent"
+        android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:layout_gravity="center"
-        android:layout_marginTop="30dp"
+        android:layout_marginTop="15dp"
         android:cursorVisible="true"
-        android:gravity="center"
+        android:elevation="10dp"
+        android:fontFamily="@font/nunitosansregular"
         android:inputType="number"
-        android:supportsRtl="true"
-        android:textColor="@color/black"
-        android:visibility="visible"
-        app:OtpRtlTextDirection="true"
-        app:hideLineWhenFilled="false"
+        android:itemBackground="@drawable/circle_bg"
+        android:textColor="#000000"
+        android:textSize="16sp"
+        app:cursorWidth="2dp"
         app:itemCount="4"
+        app:cursorColor="@color/red"
         app:itemHeight="50dp"
-        app:itemRadius="25dp"
-        app:lineWidth="2dp"
         app:itemSpacing="30dp"
-        android:layout_marginHorizontal="15dp"
         app:itemWidth="50dp"
+        android:layout_marginHorizontal="20dp"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/otpSubHeading"
-        app:lineColor="#D9D9D9" />
+        app:layout_constraintTop_toBottomOf="@id/otpSubHeading"
+        app:viewType="none" />
+
 
 
     <androidx.appcompat.widget.AppCompatTextView
@@ -108,8 +107,8 @@
         android:text="@string/resend_otp_in_90s"
         android:textColor="@color/black"
         android:textSize="14sp"
-        app:layout_constraintStart_toStartOf="@+id/pinview"
-        app:layout_constraintTop_toBottomOf="@id/pinview" />
+        app:layout_constraintStart_toStartOf="@+id/pinView"
+        app:layout_constraintTop_toBottomOf="@id/pinView" />
 
     <TextView
         android:id="@+id/timeValue"
@@ -120,7 +119,7 @@
         android:visibility="gone"
         app:layout_constraintStart_toEndOf="@+id/tvResendOTP"
 
-        app:layout_constraintTop_toBottomOf="@+id/pinview" />
+        app:layout_constraintTop_toBottomOf="@+id/pinView" />
 
 
     <androidx.appcompat.widget.AppCompatTextView
@@ -132,7 +131,7 @@
         android:fontFamily="@font/nunitosanssemibold"
         android:gravity="center"
         android:paddingVertical="16dp"
-        android:text="Submit"
+        android:text="@string/submit"
         android:textColor="@color/white"
         android:textSize="14sp"
         app:layout_constraintBottom_toBottomOf="parent"

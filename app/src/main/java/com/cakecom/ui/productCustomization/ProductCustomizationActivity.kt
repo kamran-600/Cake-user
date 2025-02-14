@@ -176,7 +176,7 @@ class ProductCustomizationActivity : AppCompatActivity(), View.OnClickListener {
                     binding.rclToppingCategoryView.isVisible = false
                     binding.clWriteAndPrint.isVisible = false
                     binding.tvWroteOnCake.isVisible = false
-                    binding.btnNext.text = "Next"
+                    binding.btnNext.text = getString(R.string.next)
                 }
 
                 R.id.flavourLabel -> {
@@ -188,7 +188,7 @@ class ProductCustomizationActivity : AppCompatActivity(), View.OnClickListener {
                     binding.rclToppingCategoryView.isVisible = false
                     binding.clWriteAndPrint.isVisible = false
                     binding.tvWroteOnCake.isVisible = false
-                    binding.btnNext.text = "Next"
+                    binding.btnNext.text = getString(R.string.next)
                 }
 
                 R.id.colorLabel -> {
@@ -200,7 +200,7 @@ class ProductCustomizationActivity : AppCompatActivity(), View.OnClickListener {
                     binding.rclToppingCategoryView.isVisible = false
                     binding.clWriteAndPrint.isVisible = false
                     binding.tvWroteOnCake.isVisible = false
-                    binding.btnNext.text = "Next"
+                    binding.btnNext.text = getString(R.string.next)
                 }
 
                 R.id.toppingsLabel -> {
@@ -212,7 +212,7 @@ class ProductCustomizationActivity : AppCompatActivity(), View.OnClickListener {
                     binding.rclToppingCategoryView.isVisible = true
                     binding.clWriteAndPrint.isVisible = false
                     binding.tvWroteOnCake.isVisible = false
-                    binding.btnNext.text = "Next"
+                    binding.btnNext.text = getString(R.string.next)
                 }
 
                 R.id.writeAndPrintLabel -> {
@@ -224,10 +224,10 @@ class ProductCustomizationActivity : AppCompatActivity(), View.OnClickListener {
                     binding.clWriteAndPrint.isVisible = true
                     binding.tvWroteOnCake.isVisible = !binding.tvWroteOnCake.text.isNullOrEmpty()
                     if (come == "update") {
-                        binding.btnNext.text = "Update Cart"
+                        binding.btnNext.text = getString(R.string.update_cart)
                     }
                     else{
-                        binding.btnNext.text = "Add to Cart"
+                        binding.btnNext.text = getString(R.string.add_to_cart)
                     }
                 }
             }
@@ -254,7 +254,7 @@ class ProductCustomizationActivity : AppCompatActivity(), View.OnClickListener {
                 if (isGranted) {
                     pickImageFromGallery()
                 } else {
-                    Toast.makeText(this, "Permission Denied", Toast.LENGTH_SHORT).show()
+                    Toast.makeText(this, getString(R.string.permission_denied), Toast.LENGTH_SHORT).show()
                 }
             }
         imagePickerLauncher =
@@ -387,7 +387,7 @@ class ProductCustomizationActivity : AppCompatActivity(), View.OnClickListener {
                     binding.rclToppingView.isVisible = false
                     binding.rclToppingCategoryView.isVisible = false
                     binding.clWriteAndPrint.isVisible = false
-                    binding.btnNext.text = "Next"
+                    binding.btnNext.text = getString(R.string.next)
                 } else if (binding.flavourLabel.isChecked) {
                     if (come != "update") {
                         toppingListString.clear()
@@ -400,7 +400,7 @@ class ProductCustomizationActivity : AppCompatActivity(), View.OnClickListener {
                     binding.rclToppingView.isVisible = false
                     binding.rclToppingCategoryView.isVisible = false
                     binding.clWriteAndPrint.isVisible = false
-                    binding.btnNext.text = "Next"
+                    binding.btnNext.text = getString(R.string.next)
                 } else if (binding.colorLabel.isChecked) {
                     if (come != "update") {
                         toppingListString.clear()
@@ -413,7 +413,7 @@ class ProductCustomizationActivity : AppCompatActivity(), View.OnClickListener {
                     binding.rclToppingView.isVisible = true
                     binding.rclToppingCategoryView.isVisible = true
                     binding.clWriteAndPrint.isVisible = false
-                    binding.btnNext.text = "Next"
+                    binding.btnNext.text = getString(R.string.next)
                 } else if (binding.toppingsLabel.isChecked) {
                     binding.writeAndPrintLabel.isChecked = true
                     binding.rclShapeView.isVisible = false
@@ -423,10 +423,10 @@ class ProductCustomizationActivity : AppCompatActivity(), View.OnClickListener {
                     binding.rclToppingCategoryView.isVisible = false
                     binding.clWriteAndPrint.isVisible = true
                     if (come == "update") {
-                        binding.btnNext.text = "Update Cart"
+                        binding.btnNext.text = getString(R.string.update_cart)
                     }
                     else{
-                        binding.btnNext.text = "Add to Cart"
+                        binding.btnNext.text = getString(R.string.add_to_cart)
                     }
                 }
                 else if (binding.writeAndPrintLabel.isChecked) {
@@ -481,9 +481,9 @@ class ProductCustomizationActivity : AppCompatActivity(), View.OnClickListener {
             )
 
             if (binding.ivAddToWishList.tag == "unchecked"){
-                showToast("add to Wishlist")
+                showToast(getString(R.string.add_to_wishlist))
             }else{
-                showToast("remove from Wishlist")
+                showToast(getString(R.string.remove_from_wishlist))
             }
 
         }
@@ -497,8 +497,12 @@ class ProductCustomizationActivity : AppCompatActivity(), View.OnClickListener {
                 binding.ivAddToWishList.setImageResource(R.drawable.heart)
             }
 
+//            67443aabad431152c77fd053&flavour=67443b63ad431152c77fd09c&colour=67443c7bad431152c77fd136&toppings=
+
+
             totalPrice = it?.data?.product?.price.toString()
-            binding.tvPrice.text = it?.data?.product?.discount.toString() + " KWD"
+            binding.tvPrice.text = it?.data?.product?.discount.toString() + " KWD"  // it is discounted Price in discount key
+
             binding.tvPriceWithoutDiscount.text = it?.data?.product?.price.toString() + " KWD"
           //  binding.tvPriceWrite.text=
             binding.tvPriceWithoutDiscount.paintFlags =
@@ -506,7 +510,11 @@ class ProductCustomizationActivity : AppCompatActivity(), View.OnClickListener {
             binding.tvTitle.text = it?.data?.product?.titleEn.toString()
             binding.tvCat.text = it?.data?.product?.type.toString()
             binding.ratingBar.rating = it.data?.product?.averageRating?.toFloat() ?: 0f
-            binding.tvReviews.text = (it.data?.product?.ratings?.size ?: 0).toString() + " Reviews"
+
+            Log.d("TAG", it.data?.product?.reviews.toString())
+            Log.d("TAG", it.data?.product?.reviews?.size.toString())
+
+            binding.tvReviews.text = (it.data?.product?.reviews?.size ?: 0).toString() + " Reviews"
 
             if (it.data?.product?.images.isNullOrEmpty()) return@observe
         }

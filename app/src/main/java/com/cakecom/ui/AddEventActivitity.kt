@@ -67,7 +67,7 @@ class AddEventActivitity : AppCompatActivity() {
     private fun observer() {
         viewModel.createEventResponse.observe(this) {
             it.data?.let {
-                showToast("Event created successfully")
+                showToast(getString(R.string.event_created_successfully))
                 val intent = Intent().putExtra("refreshPage", true)
                 setResult(Activity.RESULT_OK, intent)
                 onBackPressedDispatcher.onBackPressed()
@@ -89,7 +89,7 @@ class AddEventActivitity : AppCompatActivity() {
 
         viewModel.updateEventResponse.observe(this) {
             it.data?.let {
-                showToast("Event updated successfully")
+                showToast(getString(R.string.event_updated_successfully))
 
                 val intent = Intent().putExtra("refreshPage", true)
                 setResult(Activity.RESULT_OK, intent)
@@ -190,28 +190,28 @@ class AddEventActivitity : AppCompatActivity() {
 
             // Check if the event name starts with a space (using the updated input filter logic)
             if (eventName.isEmpty() || eventName.startsWith(" ")) {
-                showToast("Event name cannot start with a space")
+                showToast(getString(R.string.event_name_cannot_start_with_a_space))
                 return@setOnClickListener
             }
 
             // Check if the event name is empty or too short
             if (eventName.isEmpty()) {
-                showToast("Please enter the event name")
+                showToast(getString(R.string.please_enter_the_event_name))
                 return@setOnClickListener
             }
             if (eventName.length < 3) {
-                showToast("Event name must be at least 3 characters long")
+                showToast(getString(R.string.event_name_must_be_at_least_3_characters_long))
                 return@setOnClickListener
             }
 
             if (selectedDates.isNullOrEmpty()) {
-                showToast("Please select at least one date")
+                showToast(getString(R.string.please_select_at_least_one_date))
                 return@setOnClickListener
             }
 
             // Check if the event type is empty
             if (eventType.isEmpty()) {
-                showToast("Please select an event type")
+                showToast(getString(R.string.please_select_an_event_type))
                 return@setOnClickListener
             }
 

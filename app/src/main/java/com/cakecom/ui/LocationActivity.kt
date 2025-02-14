@@ -12,6 +12,8 @@ import androidx.core.app.ActivityCompat
 import androidx.core.view.isVisible
 import com.cakecom.R
 import com.cakecom.databinding.ActivityLocationBinding
+import com.cakecom.ui.changeRecipientLocation.ChangeRecipientLocationActivity
+import com.cakecom.ui.savedAddress.SavedAddressActivity
 import com.cakecom.utils.GPSTracker1
 import com.cakecom.utils.statusBarTransparent
 import com.google.android.gms.location.FusedLocationProviderClient
@@ -75,8 +77,18 @@ class LocationActivity : BaseActivity(), OnMapReadyCallback,
         val mapFragment = supportFragmentManager.findFragmentById(R.id.map) as SupportMapFragment
         mapFragment.getMapAsync(this)
 
-        if (intent.getStringExtra("come") == "addAddress") {
+        if (intent.getStringExtra("come") == "addAddress" ||
+            intent.getStringExtra("comeFrom") == "savedAddress"
+        ) {
             binding.selectFromSavedAddress.isVisible = false
+        }
+
+        binding.selectFromSavedAddress.setOnClickListener {
+            startActivity(Intent(this, SavedAddressActivity::class.java).apply {
+                flags = Intent.FLAG_ACTIVITY_FORWARD_RESULT
+                putExtra("comeForSelectAddressForHome","comeForSelectAddressForHome")
+            })
+            finish()
         }
 
     }
@@ -90,7 +102,16 @@ class LocationActivity : BaseActivity(), OnMapReadyCallback,
             setUpMapOnCurrentLocation()
         }
         binding.btnConfirmLocation.setOnClickListener {
-            if (intent.getStringExtra("come") == "addAddress") {
+
+            if (intent.getStringExtra("comeFrom") == "savedAddress") {
+
+                startActivity(Intent(this, ChangeRecipientLocationActivity::class.java).apply {
+                    putExtra("longitude", longitude)
+                    putExtra("latitude", latitude)
+                    putExtra("comeFrom", "savedAddress")
+                })
+                finish()
+            } else if (intent.getStringExtra("come") == "addAddress") {
                 val mIntent = Intent().apply {
                     putExtra("countryName", countryName)
                     putExtra("state", state)
@@ -128,7 +149,9 @@ class LocationActivity : BaseActivity(), OnMapReadyCallback,
                 finish()
             }
         }
+
     }
+
 
     private fun setUpMapOnCurrentLocation() {
         if (ActivityCompat.checkSelfPermission(
@@ -192,21 +215,44 @@ class LocationActivity : BaseActivity(), OnMapReadyCallback,
                         i
                     )
                 }
-                state = addresses[0].adminArea.toString()
-                locale = addresses[0].locale.toString()
-                locality = addresses[0].subLocality
-                latitude = addresses[0].latitude
-                longitude = addresses[0].longitude
-                fullAddress = address.getAddressLine(0)
-                countryName = addresses[0].countryName
-                district = addresses[0].subAdminArea
-                city = addresses[0].locality
 
+                if (addresses.isNullOrEmpty().not()) {
 
-                Log.i("TAG", "locale: $locale")
+                    if (addresses[0].adminArea!= null){
+                        state = addresses[0].adminArea ?: ""
+                    }
 
-                if (address.postalCode != null) {
-                    pinCode = address.postalCode
+                    if (addresses[0].locale != null) {
+                        locale = addresses[0].locale.toString () ?: ""
+                    }
+
+                    if (addresses[0].subLocality!= null){
+                        locality = addresses[0].subLocality ?: ""
+                    }
+                    if (address.getAddressLine(0)!= null){
+                        fullAddress = address.getAddressLine(0) ?: ""
+                    }
+
+                    if (addresses[0].countryName!= null){
+                        countryName = addresses[0].countryName ?: ""
+                    }
+
+                    if (addresses[0].subAdminArea!= null){
+                        district = addresses[0].subAdminArea ?: ""
+                    }
+                    if (addresses[0].locality!= null){
+                        city = addresses[0].locality ?: ""
+                    }
+
+                    latitude = addresses[0].latitude ?: 0.0
+                    longitude = addresses[0].longitude ?: 0.0
+
+                    Log.i("TAG", "locale: $locale")
+
+                    if (address.postalCode != null) {
+                        pinCode = address.postalCode
+                    }
+
                 }
 
             }
@@ -238,9 +284,9 @@ class LocationActivity : BaseActivity(), OnMapReadyCallback,
                 lastLocation = location
                 //  latitude = location.latitude
                 // longitude = location.longitude
-                val currentLatLng = if (latitude == 0.0 || longitude == 0.0){
+                val currentLatLng = if (latitude == 0.0 || longitude == 0.0) {
                     LatLng(lastLocation.latitude, lastLocation.longitude)
-                }else{
+                } else {
                     LatLng(latitude ?: 0.0, longitude ?: 0.0)
                 }
 
@@ -259,10 +305,12 @@ class LocationActivity : BaseActivity(), OnMapReadyCallback,
         return true
     }
 
-    private fun placeMarkerOnMap(location: LatLng) {
-        val markerOptions = MarkerOptions().position(location).draggable(true)
-        val titleStr = getAddress(location)  // add these two lines
-        markerOptions.title(titleStr)
+    private fun placeMarkerOnMap(location: LatLng?) {
 
+        if (location != null) {
+            val markerOptions = MarkerOptions().position(location).draggable(true)
+            val titleStr = getAddress(location)  // add these two lines
+            markerOptions.title(titleStr)
+        }
     }
 }

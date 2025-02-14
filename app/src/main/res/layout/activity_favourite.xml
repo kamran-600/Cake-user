@@ -39,7 +39,7 @@
             android:layout_marginHorizontal="10dp"
             android:fontFamily="@font/nunitosanssemibold"
             android:gravity="center"
-            android:text="Wishlist"
+            android:text="@string/wishlist"
             android:textColor="@color/black"
             android:textSize="15sp"
             app:layout_constraintBottom_toBottomOf="@+id/ivBack"
@@ -67,7 +67,8 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="No Product Available"
-
+        android:textSize="14sp"
+        android:fontFamily="@font/nunitosansregular"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"

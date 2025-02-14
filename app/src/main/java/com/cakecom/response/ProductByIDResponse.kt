@@ -2,6 +2,118 @@ package com.cakecom.response
 
 import com.google.gson.annotations.SerializedName
 
+
+data class GetProductByIdResponse(
+    val `data`: Data?,
+    val message: String?,
+    val success: Boolean?
+) {
+    data class Data(
+        val product: Product?,
+        val suggestedProducts: List<SuggestedProduct?>?
+    ) {
+        data class Product(
+            val __v: Int?,
+            val _id: String?,
+            val availableQuantity: Int?,
+            val averageRating: Double?,
+            val category: Category?,
+            val createdAt: String?,
+            val descriptionAr: String?,
+            val descriptionEn: String?,
+            val discount: Int?,
+            val images: List<String?>?,
+            val inStock: Boolean?,
+            val price: Int?,
+            val reviews: List<Review?>?,
+            val skuLimit: Int?,
+            val subcategories: List<Subcategory?>?,
+            val titleAr: String?,
+            val titleEn: String?,
+            val type: String?,
+            val updatedAt: String?,
+            val wishlisted: Boolean?
+        ) {
+            data class Category(
+                val __v: Int?,
+                val _id: String?,
+                val createdAt: String?,
+                val nameAr: String?,
+                val nameEn: String?,
+                val status: Boolean?,
+                val type: String?,
+                val updatedAt: String?
+            )
+
+            data class Review(
+                val __v: Int?,
+                val _id: String?,
+                val active: Boolean?,
+                val createdAt: String?,
+                val orderId: String?,
+                val productId: String?,
+                val rating: Double?,
+                val review: String?,
+                val updatedAt: String?,
+                val userId: UserId?
+            ) {
+                data class UserId(
+                    val _id: String?,
+                    val firstName: String?,
+                    val id: String?,
+                    val lastName: String?,
+                    val mobileNumber: String?,
+                    val name: String?,
+                    val profileImg: String?
+                )
+            }
+
+            data class Subcategory(
+                val __v: Int?,
+                val _id: String?,
+                val category: String?,
+                val createdAt: String?,
+                val nameAr: String?,
+                val nameEn: String?,
+                val status: Boolean?,
+                val updatedAt: String?
+            )
+        }
+
+        data class SuggestedProduct(
+            val __v: Int?,
+            val _id: String?,
+            val availableQuantity: Int?,
+            val averageRating: Double?,
+            val category: String?,
+            val createdAt: String?,
+            val descriptionAr: String?,
+            val descriptionEn: String?,
+            val discount: Int?,
+            val images: List<String?>?,
+            val inStock: Boolean?,
+            val price: Int?,
+            val ratings: List<Rating?>?,
+            val reviews: List<String?>?,
+            val skuLimit: Int?,
+            val subcategories: List<String?>?,
+            val titleAr: String?,
+            val titleEn: String?,
+            val type: String?,
+            val updatedAt: String?,
+            val wishlist: Boolean?
+        ) {
+            data class Rating(
+                val _id: String?,
+                val rating: Double?,
+                val review: String?,
+                val userId: String?
+            )
+        }
+    }
+}
+
+
 data class ProductByIDResponse(
     @SerializedName("data")
     val `data`: Data?,
@@ -31,7 +143,7 @@ data class ProductByIDResponse(
             @SerializedName("descriptionEn")
             val descriptionEn: String?,
             @SerializedName("discount")
-            val discount: Float?,
+            val discount: Double?, // discounted price
             @SerializedName("_id")
             val id: String?,
             @SerializedName("images")
@@ -39,7 +151,7 @@ data class ProductByIDResponse(
             @SerializedName("inStock")
             val inStock: Boolean?,
             @SerializedName("price")
-            val price: Float?,
+            val price: Double?,
             @SerializedName("ratings")
             val ratings: List<Rating?>?,
             @SerializedName("skuLimit")

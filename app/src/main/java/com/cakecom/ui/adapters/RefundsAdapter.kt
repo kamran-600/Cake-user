@@ -42,15 +42,15 @@ class RefundsAdapter :
 
             when(item?.status?.toIntOrNull()){
                 0 -> {
-                    status.text = "Pending"
+                    status.text = root.context.getString(R.string.pending)
                     status.backgroundTintList = ColorStateList.valueOf(root.context.getColor(R.color.red))
                 }
                 1 ->{
-                    status.text = "Processing"
+                    status.text = root.context.getString(R.string.processing)
                     status.backgroundTintList = ColorStateList.valueOf(root.context.getColor(R.color.orange))
                 }
                 2 ->{
-                    status.text = "Completed"
+                    status.text = root.context.getString(R.string.completed)
                     status.backgroundTintList = ColorStateList.valueOf(root.context.getColor(R.color.green))
                 }
             }

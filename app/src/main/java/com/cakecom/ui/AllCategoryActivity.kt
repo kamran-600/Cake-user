@@ -54,9 +54,9 @@ class AllCategoryActivity : BaseActivity(), View.OnClickListener {
                 subCategoryProductAdapter?.updateAllProductsWishlistedStatus(wishListedIds)
 
                 if (wishListedIds?.contains(productIdd) == true) {
-                    showToast("Add to wishlist")
+                    showToast(getString(R.string.add_to_wishlist))
                 } else {
-                    showToast("Removed from wishlist")
+                    showToast(getString(R.string.removed_from_wishlist))
                 }
             }
         }

@@ -7,9 +7,10 @@ import androidx.recyclerview.widget.RecyclerView
 import com.bumptech.glide.Glide
 import com.cakecom.databinding.FlowerRecyclerBinding
 import com.cakecom.databinding.MoreOptionRecyclerBinding
+import com.cakecom.response.GetProductByIdResponse
 import com.cakecom.response.ProductByIDResponse
 
-class MoreOptionAdapter(var arr:ArrayList<ProductByIDResponse.Data.Suggestion>,var context: Context,var onclick: onclick):RecyclerView.Adapter<MoreOptionAdapter.ViewHolder>() {
+class MoreOptionAdapter(var arr:List<GetProductByIdResponse.Data.SuggestedProduct?>,var context: Context,var onclick: onclick):RecyclerView.Adapter<MoreOptionAdapter.ViewHolder>() {
     class ViewHolder(var binding:MoreOptionRecyclerBinding):RecyclerView.ViewHolder(binding.root)
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ViewHolder {
@@ -24,24 +25,27 @@ class MoreOptionAdapter(var arr:ArrayList<ProductByIDResponse.Data.Suggestion>,v
     }
 
     override fun getItemCount(): Int {
-        return arr.size
+        return arr?.size ?: 0
     }
 
     override fun onBindViewHolder(holder: ViewHolder, position: Int) {
+
+        val item  = arr[position] ?: return
+
         holder.binding.apply {
-            tvName.text=arr[position].titleEn.toString()
-            price.text="KWD "+arr[position].price.toString()
-            if (!arr[position].images.isNullOrEmpty()) {
-                Glide.with(context).load(arr[position].images?.get(0)).into(img)
+            tvName.text=item.titleEn.toString()
+            price.text="KWD "+item.price.toString()
+            if (!item.images.isNullOrEmpty()) {
+                Glide.with(context).load(item.images?.get(0)).into(img)
             }
             btnAdd.setOnClickListener {
-                onclick.addItem(arr[position].id.toString())
+                onclick.addItem(item._id.toString())
             }
             clMain.setOnClickListener {
-                onclick.selectItem(arr[position].id.toString())
+                onclick.selectItem(item._id.toString())
             }
 
-          //  price.text=arr[position].discount.toString()
+          //  price.text=item.discount.toString()
         }
     }
 }

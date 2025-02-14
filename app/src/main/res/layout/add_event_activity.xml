@@ -32,7 +32,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:fontFamily="@font/nunitosansbold"
-            android:text="Add Event"
+            android:text="@string/add_event"
             android:layout_marginTop="@dimen/_20sdp"
             android:textColor="@color/black"
             android:textSize="16sp"
@@ -169,11 +169,11 @@
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:fontFamily="@font/nunitosanssemibold"
-                    android:text="Fill the details"
+                    android:text="@string/fill_the_details"
                     android:textColor="#1A1D26"
                     android:textSize="16sp"
                     app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toTopOf="parent"></androidx.appcompat.widget.AppCompatTextView>
+                    app:layout_constraintTop_toTopOf="parent"/>
 
                 <EditText
                     android:id="@+id/etEventType"
@@ -187,7 +187,7 @@
                     android:focusable="false"
                     android:fontFamily="@font/nunitosanssemibold"
                     android:gravity="start|center_vertical"
-                    android:hint="Select Event Type"
+                    android:hint="@string/select_event_type"
                     android:padding="16dp"
                     android:singleLine="true"
                     android:textColor="@color/black"
@@ -206,7 +206,7 @@
                     android:background="@drawable/bg_outline_red33"
                     android:fontFamily="@font/nunitosanssemibold"
                     android:gravity="start|center_vertical"
-                    android:hint="Event Name"
+                    android:hint="@string/event_name"
                     android:padding="16dp"
                     android:singleLine="true"
                     android:maxLength="25"
@@ -224,11 +224,11 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="@dimen/_12sdp"
                     android:fontFamily="@font/nunitosanssemibold"
-                    android:text="Message"
+                    android:text="@string/message"
                     android:textColor="#1A1D26"
                     android:textSize="16sp"
                     app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toBottomOf="@+id/etEventName"></androidx.appcompat.widget.AppCompatTextView>
+                    app:layout_constraintTop_toBottomOf="@+id/etEventName"/>
 
 
                 <EditText
@@ -238,7 +238,7 @@
                     android:layout_marginTop="@dimen/_12sdp"
                     android:background="@drawable/bg_outline_grey"
                     android:gravity="top"
-                    android:hint="Write your message..."
+                    android:hint="@string/write_your_message"
                     android:padding="12dp"
                     android:textColor="@color/black"
                     android:textColorHint="#6D6D6D"
@@ -256,7 +256,8 @@
                     android:layout_height="56dp"
                     android:layout_marginTop="@dimen/_12sdp"
                     android:backgroundTint="#D30000"
-                    android:text="Save"
+                    android:text="@string/save"
+                    android:fontFamily="@font/nunitosansregular"
                     android:textAllCaps="false"
                     android:textColor="@color/white"
                     android:textSize="16sp"

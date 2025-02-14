@@ -48,9 +48,9 @@ class UpdateAddressActivity : BaseActivity() {
             binding.btnSelectDropAddress.isVisible = false
             binding.tvSelectFromSavedAddress.isVisible = false
             binding.checkSaveThisAddress.isVisible = false
-            binding.tvSelectYourLocation.text = "Personal Details"
-            binding.tvRecipient.text = "Location Details"
-            binding.btnConfirm.text = "Update"
+            binding.tvSelectYourLocation.text = getString(R.string.personal_details)
+            binding.tvRecipient.text = getString(R.string.location_details)
+            binding.btnConfirm.text = getString(R.string.update)
         }
     }
 
@@ -145,25 +145,25 @@ class UpdateAddressActivity : BaseActivity() {
 
     fun validation(): Boolean {
         if (binding.etRecipientName.text.toString().isEmpty()) {
-            showToast("Please enter recipient name")
+            showToast(getString(R.string.please_enter_recipient_name))
             return false
         } else if (binding.etAcMobileNumber.text.toString().isEmpty()) {
-            showToast("Please enter phone number")
+            showToast(getString(R.string.please_enter_phone_number))
             return false
         } else if (binding.etAcMobileNumber.text?.length!! < 7) {
-            showToast("Mobile number should be of  minimum  7 digits long")
+            showToast(getString(R.string.mobile_number_should_be_of_minimum_7_digits_long))
             return false
         } else if (binding.etFlatNumber.text.toString().isEmpty()) {
-            showToast("Please enter flat number")
+            showToast(getString(R.string.please_enter_flat_number))
             return false
         } else if (binding.etStreet.text.toString().isEmpty()) {
-            showToast("Please enter street")
+            showToast(getString(R.string.please_enter_street))
             return false
         } else if (binding.etArea.text.toString().isEmpty()) {
-            showToast("Please enter area")
+            showToast(getString(R.string.please_enter_area))
             return false
         } else if (binding.etAdditionalDirection.text.toString().isEmpty()) {
-            showToast("Please enter additional direction")
+            showToast(getString(R.string.please_enter_additional_direction))
             return false
         }
         return true
@@ -180,7 +180,7 @@ class UpdateAddressActivity : BaseActivity() {
         val alertDialog = dialogBuilder.create()
         alertDialog.show()
         // Customize the AlertDialog's background
-        popBinding.tvPermissionHeading.text = "Update Address Successfully!"
+        popBinding.tvPermissionHeading.text = getString(R.string.address_updated_successfully)
         popBinding.tvArabic.isVisible = false
         popBinding.popupImageView.setImageDrawable(this.getDrawable(R.drawable.success))
         Handler().postDelayed(Runnable {

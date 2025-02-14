@@ -23,7 +23,7 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:fontFamily="@font/nunitosansbold"
-        android:text="Promo Codes"
+        android:text="@string/promo_codes"
         android:textColor="#1A1D26"
         android:textSize="16sp"
         app:layout_constraintBottom_toBottomOf="@+id/mBackButton"

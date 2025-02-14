@@ -7,6 +7,7 @@ import com.cakecom.response.ColourResponse
 import com.cakecom.response.CombinationImageResponse
 import com.cakecom.response.FavouriteResponse
 import com.cakecom.response.FlavoursResponse
+import com.cakecom.response.GetProductByIdResponse
 import com.cakecom.response.ProductByIDResponse
 import com.cakecom.response.ShapesResponse
 import com.cakecom.response.ToppingsCategoryResponse
@@ -180,7 +181,7 @@ class ProductViewModel : BaseViewModel() {
                 })
     }
 
-    val getById = MutableLiveData<ProductByIDResponse>()
+    val getById = MutableLiveData<GetProductByIdResponse>()
 
     fun getById(accesstoken: String, id: String) {
         disposable = api.getById(

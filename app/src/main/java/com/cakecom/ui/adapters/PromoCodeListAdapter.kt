@@ -6,6 +6,7 @@ import android.view.LayoutInflater
 import android.view.ViewGroup
 import androidx.annotation.RequiresApi
 import androidx.recyclerview.widget.RecyclerView
+import com.cakecom.R
 import com.cakecom.databinding.ItemPromocodeBinding
 import com.cakecom.response.GetPromoCodeList
 import java.time.ZonedDateTime
@@ -50,7 +51,7 @@ class PromoCodeListAdapter(
             // Get the day and month
             val day = zonedDateTime.dayOfMonth
             val month = zonedDateTime.month.getDisplayName(TextStyle.FULL, Locale.ENGLISH)
-            val output = "Expire on $day $month"
+            val output = root.context.getString(R.string.expire_on, day, month)
             // Format the output
             tvExpireDate.text = output
         }

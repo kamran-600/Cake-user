@@ -105,7 +105,7 @@ class HomeFragment : Fragment(), View.OnClickListener {
         viewModel = ViewModelProvider(this)[HomeViewModel::class.java]
         viewModel.offerBanners()
         binding.viewFlower.setBackgroundResource(R.drawable.dark_bg)
-        binding.viewCake.setBackgroundResource(R.drawable.bg_outline_red)
+        binding.viewCake.setBackgroundResource(R.drawable.bg_outline_tab)
         fusedLocationClient = LocationServices.getFusedLocationProviderClient(requireContext())
         // locationManager = getSystemService(Context.LOCATION_SERVICE) as LocationManager
         locationManager =
@@ -181,7 +181,7 @@ class HomeFragment : Fragment(), View.OnClickListener {
             }
 
             override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {
-                if (s.toString().startsWith(" ")){
+                if (s.toString().startsWith(" ")) {
                     binding.etvSearch.setText("")
                 }
             }
@@ -201,7 +201,6 @@ class HomeFragment : Fragment(), View.OnClickListener {
                 locationPermissionCode
             )
         }
-
 
 
     }
@@ -234,18 +233,21 @@ class HomeFragment : Fragment(), View.OnClickListener {
 
             R.id.ivCake -> {
                 types = "cake"
+                binding.ivCake.tag = "selected"
                 hitCategoryApi(types, "")
                 binding.viewFlower.setBackgroundResource(R.drawable.dark_bg)
-
-                binding.viewCake.setBackgroundResource(R.drawable.bg_outline_red)
+                binding.viewCake.isVisible = true
+                binding.viewFlower.isVisible = true
+                binding.viewCake.setBackgroundResource(R.drawable.bg_outline_tab)
             }
 
             R.id.ivFlower -> {
                 types = "flower"
+                binding.ivCake.tag = "unselected"
                 hitCategoryApi(types, "")
                 binding.viewCake.setBackgroundResource(R.drawable.dark_bg)
                 binding.viewFlower.isVisible = true
-                binding.viewFlower.setBackgroundResource(R.drawable.bg_outline_red)
+                binding.viewFlower.setBackgroundResource(R.drawable.bg_outline_tab)
             }
 
             R.id.ivNotification -> {
@@ -256,59 +258,70 @@ class HomeFragment : Fragment(), View.OnClickListener {
     }
 
     private fun observer() {
-        viewModel.responseActiveTab.observe(viewLifecycleOwner){
-            if (it.data?.flower==false&& it.data.cake==false){
-                types=""
+        viewModel.responseActiveTab.observe(viewLifecycleOwner) {
+            if (it.data?.flower == false && it.data.cake == false) {
+                types = ""
             }
 
-             if (it.data?.cake==false){
-                binding.ivCake.visibility=View.INVISIBLE
-                binding.tvCakes.visibility=View.INVISIBLE
-                binding.viewCake.visibility=View.INVISIBLE
-            }
-            else{
-                 binding.ivCake.visibility=View.VISIBLE
-                 binding.tvCakes.visibility=View.VISIBLE
-                 binding.viewCake.visibility=View.VISIBLE
-                 types="cake"
-
-             }
-             if (it.data?.flower==false){
-                binding.ivFlower.visibility=View.INVISIBLE
-                binding.tvFlower.visibility=View.INVISIBLE
-                binding.viewPager.visibility=View.INVISIBLE
+            if (it.data?.cake == false) {
+                binding.ivCake.visibility = View.INVISIBLE
+                binding.tvCakes.visibility = View.INVISIBLE
+                binding.viewCake.visibility = View.INVISIBLE
+            } else {
+                binding.ivCake.visibility = View.VISIBLE
+                binding.tvCakes.visibility = View.VISIBLE
+                binding.viewCake.visibility = View.VISIBLE
+                types = "cake"
 
             }
-            else{
-                if (it.data?.cake==false){
-                    types="flower"
+            if (it.data?.flower == false) {
+                binding.ivFlower.visibility = View.INVISIBLE
+                binding.tvFlower.visibility = View.INVISIBLE
+                binding.viewPager.visibility = View.INVISIBLE
+
+            } else {
+                if (it.data?.cake == false) {
+                    types = "flower"
                 }
-                 binding.ivFlower.visibility=View.VISIBLE
-                 binding.tvFlower.visibility=View.VISIBLE
-                 binding.viewPager.visibility=View.VISIBLE
-             }
-            hitCategoryApi(types, "")
+                binding.ivFlower.visibility = View.VISIBLE
+                binding.tvFlower.visibility = View.VISIBLE
+                binding.viewPager.visibility = View.VISIBLE
+            }
+
+
+            if (it.data?.cake == true && it.data.flower == true) {
+               if ( binding.ivCake.tag == "selected") {
+                   binding.ivCake.performClick()
+               }else{
+                   binding.ivFlower.performClick()
+               }
+            } else if (it.data?.cake == true && it.data.flower == false) {
+                binding.ivCake.performClick()
+            } else if (it.data?.cake == false && it.data.flower == true) {
+                binding.ivFlower.performClick()
+            } else {
+                hitCategoryApi(types, "")
+            }
+
 
         }
         viewModel.notificationCountResponse.observe(viewLifecycleOwner)
         {
-            if (it.data?.count!=0) {
-                 binding.tvUnreadNotifications.isVisible = true
-                val count=it?.data?.count
+            if (it.data?.count != 0) {
+                binding.tvUnreadNotifications.isVisible = true
+                val count = it?.data?.count
                 if (count != null) {
-                    if (count>=99)
-                        binding.tvUnreadNotifications.text ="99+"
-                    else{
-                        binding.tvUnreadNotifications.text =count.toString()
+                    if (count >= 99)
+                        binding.tvUnreadNotifications.text = "99+"
+                    else {
+                        binding.tvUnreadNotifications.text = count.toString()
 
                     }
-                }
-                else {
+                } else {
                     binding.tvUnreadNotifications.isVisible = false
                 }
 
-            }
-            else {
+            } else {
                 binding.tvUnreadNotifications.isVisible = false
             }
         }
@@ -324,17 +337,24 @@ class HomeFragment : Fragment(), View.OnClickListener {
                 categoryGroupList.addAll(it.data)
 
             }
-            categoryAdapter=null
-            categoryAdapter = CategoryAdapter(requireContext(), categoryGroupList, object : OnClick {
+            categoryAdapter = null
+            categoryAdapter =
+                CategoryAdapter(requireContext(), categoryGroupList, object : OnClick {
                     override fun seeAll(position: Int) {
                         startActivity(
                             Intent(
                                 requireContext(),
                                 AllCategoryActivity::class.java
                             ).apply {
-                                putExtra("idForSubCategory", categoryGroupList[position]?.categoryId)
-                                putExtra("categoryName", categoryGroupList[position]?.categoryNameEn)
-                                putExtra("type",types.toString())
+                                putExtra(
+                                    "idForSubCategory",
+                                    categoryGroupList[position]?.categoryId
+                                )
+                                putExtra(
+                                    "categoryName",
+                                    categoryGroupList[position]?.categoryNameEn
+                                )
+                                putExtra("type", types.toString())
                             })
                     }
 
@@ -347,8 +367,7 @@ class HomeFragment : Fragment(), View.OnClickListener {
                                 ).apply {
                                     putExtra("productId", productId)
                                 })
-                        }
-                        else{
+                        } else {
                             startActivity(
                                 Intent(
                                     requireContext(),
@@ -380,8 +399,8 @@ class HomeFragment : Fragment(), View.OnClickListener {
         viewModel.error.observe(viewLifecycleOwner) {
             ErrorUtil.showError(requireContext(), it)
         }
-        viewModel.responseOfferBanners.observe(viewLifecycleOwner){
-            binding.viewPager.adapter = ViewPagerAdapterHomeScreen(it.data,object :clickBanner{
+        viewModel.responseOfferBanners.observe(viewLifecycleOwner) {
+            binding.viewPager.adapter = ViewPagerAdapterHomeScreen(it.data, object : clickBanner {
                 override fun banner(data: BannerResponse.Data) {
                     startActivity(
                         Intent(
@@ -390,7 +409,7 @@ class HomeFragment : Fragment(), View.OnClickListener {
                         ).apply {
                             putExtra("idForSubCategory", data.category?._id.toString())
                             putExtra("categoryName", data.category?.nameEn)
-                            putExtra("type",types.toString())
+                            putExtra("type", types.toString())
                         })
                 }
 
@@ -401,14 +420,14 @@ class HomeFragment : Fragment(), View.OnClickListener {
     }
 
     private fun autoScrollViewPager() {
-        val totalCount =(binding.viewPager.adapter as ViewPagerAdapterHomeScreen).itemCount
-        if (totalCount >0) {
+        val totalCount = (binding.viewPager.adapter as ViewPagerAdapterHomeScreen).itemCount
+        if (totalCount > 0) {
             lifecycleScope.launch {
                 while (true) {
                     delay(2000) // Delay for 2 seconds
 
                     val nextItem = (binding.viewPager.currentItem + 1) % totalCount
-                            binding.viewPager.currentItem = nextItem
+                    binding.viewPager.currentItem = nextItem
                 }
             }
         }
@@ -542,24 +561,26 @@ class HomeFragment : Fragment(), View.OnClickListener {
 
     override fun onResume() {
         super.onResume()
+
         viewModel.httpGetActiveTab(SharedPreference.get(requireActivity()).accessToken)
         viewModel.notificationCountApi(SharedPreference.instance?.accessToken ?: "")
         checkGpsAndPromptEnable(requireContext())
-        binding.viewFlower.setBackgroundResource(R.drawable.dark_bg)
-        binding.viewCake.setBackgroundResource(R.drawable.bg_outline_red)
+
+//        binding.viewFlower.setBackgroundResource(R.drawable.dark_bg)
+//        binding.viewCake.setBackgroundResource(R.drawable.bg_outline_tab)
     }
 
     private fun showEnableGpsDialog(context: Context) {
         AlertDialog.Builder(context).apply {
-            setTitle("Enable GPS")
-            setMessage("GPS is required to get your location. Please enable GPS.")
+            setTitle(getString(R.string.enable_gps))
+            setMessage(getString(R.string.gps_is_required_to_get_your_location_please_enable_gps))
             setCancelable(false)
-            setPositiveButton("Enable") { _, _ ->
+            setPositiveButton(getString(R.string.enable)) { _, _ ->
                 // Open location settings
                 val intent = Intent(Settings.ACTION_LOCATION_SOURCE_SETTINGS)
                 context.startActivity(intent)
             }
-            setNegativeButton("Cancel") { dialog, _ ->
+            setNegativeButton(getString(R.string.cancel)) { dialog, _ ->
                 dialog.dismiss()
             }
             show()
@@ -646,13 +667,14 @@ class HomeFragment : Fragment(), View.OnClickListener {
 
                 return address.getAddressLine(0) // or you can use address.locality, address.countryName, etc.
             } else {
-                return "No address found"
+                return getString(R.string.no_address_found)
             }
         } catch (e: Exception) {
             e.printStackTrace()
-            Toast.makeText(context, "Unable to get address: ${e.message}", Toast.LENGTH_SHORT)
+            Toast.makeText(context,
+                getString(R.string.unable_to_get_address, e.message), Toast.LENGTH_SHORT)
                 .show()
-            return "Unable to get address"
+            return getString(R.string.unable_to_get_address)
         }
     }
 

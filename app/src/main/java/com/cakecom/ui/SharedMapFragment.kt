@@ -140,7 +140,7 @@ class SharedMapFragment(context: Context? = null) : Fragment() {
                 } else {
                     Toast.makeText(
                         requireContext(),
-                        "Unable to fetch current location",
+                        getString(R.string.unable_to_fetch_current_location),
                         Toast.LENGTH_SHORT
                     ).show()
                 }
@@ -177,7 +177,8 @@ class SharedMapFragment(context: Context? = null) : Fragment() {
             if (grantResults.isNotEmpty() && grantResults[0] == PackageManager.PERMISSION_GRANTED) {
                 setupMap()
             } else {
-                Toast.makeText(requireContext(), "Location permission denied", Toast.LENGTH_SHORT)
+                Toast.makeText(requireContext(),
+                    getString(R.string.location_permission_denied), Toast.LENGTH_SHORT)
                     .show()
             }
         }
@@ -190,17 +191,23 @@ class SharedMapFragment(context: Context? = null) : Fragment() {
 
     override fun onPause() {
         super.onPause()
-        mapView.onPause()
+        if (::mapView.isInitialized) {
+            mapView.onPause()
+        }
     }
 
     override fun onDestroy() {
         super.onDestroy()
-        mapView.onDestroy()
+        if (::mapView.isInitialized) {
+            mapView.onDestroy()
+        }
     }
 
     override fun onLowMemory() {
         super.onLowMemory()
-        mapView.onLowMemory()
+        if (::mapView.isInitialized) {
+            mapView.onLowMemory()
+        }
     }
 }
 

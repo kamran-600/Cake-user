@@ -357,6 +357,14 @@ fun String?.formatDate(): String {
 }
 
 
+fun String?.formatDateWithMinute(): String {
+    val dateTime = OffsetDateTime.parse(this)
+    val localDateTime = dateTime.atZoneSameInstant(ZoneId.systemDefault()).toLocalDateTime()
+    val formatter = DateTimeFormatter.ofPattern("dd MMM yyyy | h:mm a", Locale.ENGLISH)
+    return localDateTime.format(formatter)
+}
+
+
 fun View?.openKeyboard(){
     if (this != null) {
         val imm = this.context.getSystemService(Context.INPUT_METHOD_SERVICE) as InputMethodManager
@@ -408,7 +416,7 @@ val nameInputFilter = InputFilter { source, start, _, dest, dStart, dEnd ->
 
 fun AppCompatActivity.showSuccessDialog(
     title: String,
-    onDismiss: () -> Unit = { onBackPressedDispatcher.onBackPressed() }
+    onDismiss: () -> Unit = {  }
 ) {
     val dialogBuilder = MaterialAlertDialogBuilder(this)
     val popBinding: PopupLayoutBinding = PopupLayoutBinding.inflate(layoutInflater)

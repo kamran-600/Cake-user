@@ -72,7 +72,7 @@ class LoginActivity : BaseActivity(), View.OnClickListener {
     override fun initView() {
 
         if (intent.hasExtra("forUpdatePhoneNo")){
-            binding.tvLogin.text = "Change Phone Number"
+            binding.tvLogin.text = getString(R.string.change_phone_number)
         }
 
     }
@@ -88,7 +88,7 @@ class LoginActivity : BaseActivity(), View.OnClickListener {
                 if (binding.etAcMobileNumber.text.toString().isNullOrEmpty()) {
                     //showToast("Enter mobile number")
 
-                    showCustomDialog(this, "Enter mobile number")
+                    showCustomDialog(this, getString(R.string.enter_mobile_number))
                 } else if (isValidMobileNumber(binding.etAcMobileNumber.text.toString().trim())) {
 
                     if (intent.hasExtra("forUpdatePhoneNo")) {
@@ -124,7 +124,7 @@ class LoginActivity : BaseActivity(), View.OnClickListener {
     fun isValidMobileNumber(mobileNumber: String): Boolean {
         return when {
             mobileNumber.length < 7 -> {
-                showToast("Mobile number should be of  minimum  7 digits long")
+                showToast(getString(R.string.mobile_number_should_be_of_minimum_7_digits_long))
 
                 false
             }

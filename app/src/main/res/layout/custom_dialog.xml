@@ -12,7 +12,7 @@
         android:layout_width="match_parent"
         android:layout_marginHorizontal="20dp"
         android:layout_height="wrap_content"
-        android:text="CakeCom"
+        android:text="@string/cakecom"
         android:gravity="center"
         android:textSize="20dp"
         android:fontFamily="@font/nunitosanssemibold"
@@ -25,8 +25,9 @@
         android:layout_width="match_parent"
         android:layout_marginHorizontal="20dp"
         android:layout_height="wrap_content"
-        android:text="Are you sure you want to leave\n this group?"
+        android:text="@string/are_you_sure_you_want_to_leave_n_this_group"
         android:gravity="center"
+        android:layout_marginTop="8dp"
         android:fontFamily="@font/nunitosansregular"
         android:textColor="@color/black"
 
@@ -43,7 +44,7 @@
         android:layout_weight="1"
         android:fontFamily="sans-serif-medium"
         android:gravity="center"
-        android:text="Ok"
+        android:text="@string/ok"
         android:textColor="#0096FF" />
 
 
