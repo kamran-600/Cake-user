@@ -56,7 +56,7 @@ class FlavourAdapter(
             }
 
             tvName.text = flavourList?.get(position)?.nameEn
-            price.text = "${flavourList?.get(position)?.price.toString()} KWD"
+            price.text = "+${flavourList?.get(position)?.price.toString()} KWD"
 
             root.setOnClickListener {
                 onItemClick(position)

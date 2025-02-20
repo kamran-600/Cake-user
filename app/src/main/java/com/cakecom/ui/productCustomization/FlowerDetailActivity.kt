@@ -4,7 +4,6 @@ import android.content.Intent
 import android.os.Build
 import android.os.Bundle
 import android.util.Log
-import androidx.annotation.RequiresApi
 import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.ViewModelProvider
 import com.bumptech.glide.Glide
@@ -13,7 +12,7 @@ import com.cakecom.databinding.ActivityFlowerDetailBinding
 import com.cakecom.response.AddToCartRequest
 import com.cakecom.ui.HomeActivity
 import com.cakecom.utils.SharedPreference
-import com.cakecom.utils.setStatusBarTextColor
+import com.cakecom.utils.setStatusBarColor
 import com.cakecom.utils.showToast
 import com.cakecom.viewModels.ProductViewModel
 import com.user.busbooking.utils.ErrorUtil
@@ -27,9 +26,7 @@ class FlowerDetailActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         binding = ActivityFlowerDetailBinding.inflate(layoutInflater)
         setContentView(binding.root)
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
-            setStatusBarTextColor(false, R.color.status_bar_color, window.insetsController)
-        }
+        setStatusBarColor(R.color.status_bar_color)
         initView()
         initControl()
         observer()
@@ -138,14 +135,14 @@ class FlowerDetailActivity : AppCompatActivity() {
             )
 
             if (binding.fav.tag == "unchecked"){
-                showToast("add to Wishlist")
+                showToast(getString(R.string.add_to_wishlist))
             }else{
-                showToast("remove from Wishlist")
+                showToast(getString(R.string.remove_from_wishlist))
             }
 
         }
         model.addToCartResponse.observe(this) {
-            showToast("Item Added")
+            showToast(getString(R.string.item_added))
             startActivity(Intent(this, HomeActivity::class.java).putExtra("come", "cart"))
             finishAffinity()
         }

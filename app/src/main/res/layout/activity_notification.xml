@@ -22,7 +22,7 @@
         android:layout_marginTop="50dp"
         android:fontFamily="@font/nunitosansbold"
         android:includeFontPadding="false"
-        android:text="Notifications"
+        android:text="@string/notifications"
         android:textAlignment="center"
         android:textColor="@color/black"
         android:textSize="16sp"

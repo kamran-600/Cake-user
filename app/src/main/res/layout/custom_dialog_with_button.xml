@@ -11,7 +11,7 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginTop="24dp"
-        android:text="Are you sure?"
+        android:text="@string/are_you_sure"
         android:textColor="#333333"
         android:textSize="15sp"
         android:fontFamily="@font/nunitosansbold"
@@ -24,7 +24,7 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginTop="8dp"
-        android:text="You want to delete this event"
+        android:text="@string/you_want_to_delete_this_event"
         android:textSize="14sp"
         android:textColor="#333333"
         android:fontFamily="@font/nunitosansbold"
@@ -52,7 +52,7 @@
             android:fontFamily="@font/nunitosanssemibold"
             android:background="@drawable/bg_button_with_red_with_8dp"
             android:stateListAnimator="@null"
-            android:text="Discard"
+            android:text="@string/discard"
             android:textAllCaps="false"
             android:textColor="#D30000" />
 
@@ -65,7 +65,7 @@
             android:fontFamily="@font/nunitosanssemibold"
             android:background="@drawable/bg_button"
             android:stateListAnimator="@null"
-            android:text="Delete"
+            android:text="@string/delete"
             android:textAllCaps="false"
             android:textColor="#FFFFFF" />
 

@@ -48,8 +48,8 @@ class ChangeRecipientLocationActivity : BaseActivity() {
             binding.mapFragment.isVisible = false
             binding.btnSelectDropAddress.isVisible = false
             binding.tvSelectFromSavedAddress.isVisible = false
-            binding.tvSelectYourLocation.text = "Personal Details"
-            binding.tvRecipient.text = "Location Details"
+            binding.tvSelectYourLocation.text = getString(R.string.personal_details)
+            binding.tvRecipient.text = getString(R.string.location_details)
             latitude = intent.getDoubleExtra("latitude",0.0 )
             longitude = intent.getDoubleExtra("longitude", 0.0)
 
@@ -124,7 +124,7 @@ class ChangeRecipientLocationActivity : BaseActivity() {
                latitude=data?.getStringExtra("lat")?.toDouble()?:0.0
                longitude=data?.getStringExtra("lng")?.toDouble()?:0.0
                binding.btnSelectDropAddress.text=data?.getStringExtra("name")?.toString()
-            var fragment=supportFragmentManager.findFragmentByTag("map")
+            val fragment=supportFragmentManager.findFragmentByTag("map")
             if (fragment is SharedMapFragment){
                 fragment.removePoly(LatLng(latitude,longitude))
                 fragment.drawRoute(LatLng(latitude,longitude),LatLng(DestinationLatLng.DestinationLat,DestinationLatLng.DestinationLng))
@@ -139,7 +139,7 @@ class ChangeRecipientLocationActivity : BaseActivity() {
         viewModel.createAddressResponse.observe(this) {
 
             if (intent.getStringExtra("comeFrom") == "savedAddress"){
-                showToast("New Address Added!")
+                showToast(getString(R.string.new_address_added))
                 finish()
                 return@observe
             }
@@ -147,9 +147,9 @@ class ChangeRecipientLocationActivity : BaseActivity() {
             if (come == "addAddress") {
                 addAddressSuccessful()
             } else {
-                var intent = Intent()
-                var phone = it.data?.countryCode + " " + it?.data?.mobileNumber
-                var address = it.data?.houseNo + ", " + it.data?.street + ", " + it?.data?.area
+                val intent = Intent()
+                val phone = it.data?.countryCode + " " + it?.data?.mobileNumber
+                val address = it.data?.houseNo + ", " + it.data?.street + ", " + it?.data?.area
                 intent.putExtra("name", it.data?.recipientName)
                 intent.putExtra("phone", phone)
                 intent.putExtra("addressId", it.data?._id.toString())
@@ -196,8 +196,8 @@ class ChangeRecipientLocationActivity : BaseActivity() {
                 binding.btnSelectDropAddress.isVisible = false
                 binding.tvSelectFromSavedAddress.isVisible = false
                 binding.checkSaveThisAddress.isVisible = false
-                binding.tvSelectYourLocation.text = "Personal Details"
-                binding.tvRecipient.text = "Location Details"
+                binding.tvSelectYourLocation.text = getString(R.string.personal_details)
+                binding.tvRecipient.text = getString(R.string.location_details)
             } else {
                 var intent = Intent()
                 intent.putExtra("name", data?.getStringExtra("name"))
@@ -214,22 +214,22 @@ class ChangeRecipientLocationActivity : BaseActivity() {
 
     fun validation(): Boolean {
         if (binding.etRecipientName.text.toString().isEmpty()) {
-            showToast("Please enter recipient name")
+            showToast(getString(R.string.please_enter_recipient_name))
             return false
         } else if (binding.etAcMobileNumber.text.toString().isEmpty()) {
-            showToast("Please enter phone number")
+            showToast(getString(R.string.please_enter_phone_number))
             return false
         } else if (binding.etAcMobileNumber.text?.length!! < 7) {
-            showToast("Mobile number should be of  minimum  7 digits long")
+            showToast(getString(R.string.mobile_number_should_be_of_minimum_7_digits_long))
             return false
         } else if (binding.etFlatNumber.text.toString().isEmpty()) {
-            showToast("Please enter flat number")
+            showToast(getString(R.string.please_enter_flat_number))
             return false
         } else if (binding.etStreet.text.toString().isEmpty()) {
-            showToast("Please enter street")
+            showToast(getString(R.string.please_enter_street))
             return false
         } else if (binding.etArea.text.toString().isEmpty()) {
-            showToast("Please enter area")
+            showToast(getString(R.string.please_enter_area))
             return false
         }
         return true
@@ -246,7 +246,7 @@ class ChangeRecipientLocationActivity : BaseActivity() {
         val alertDialog = dialogBuilder.create()
         alertDialog.show()
         // Customize the AlertDialog's background
-        popBinding.tvPermissionHeading.text = "New Address Added!"
+        popBinding.tvPermissionHeading.text = getString(R.string.new_address_added)
         popBinding.tvArabic.isVisible = false
         popBinding.popupImageView.setImageDrawable(this.getDrawable(R.drawable.success))
         Handler().postDelayed(Runnable {

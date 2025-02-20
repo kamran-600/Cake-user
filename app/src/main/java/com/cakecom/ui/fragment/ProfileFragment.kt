@@ -108,7 +108,9 @@ class ProfileFragment : Fragment() {
 
             binding.points.text = it.data?.loyaltyPoints?.roundToInt().toString()+" Points"
 
-            binding.language.text = if (it.data?.language == "ar") "Arabic" else "English"
+            binding.language.text = if (it.data?.language == "ar") getString(R.string.arabic) else getString(
+                R.string.english
+            )
 
         }
 

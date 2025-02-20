@@ -7,7 +7,6 @@ import androidx.lifecycle.ViewModelProvider
 import com.cakecom.R
 import com.cakecom.databinding.ActivityNotificationBinding
 import com.cakecom.request.ReadNotificationRequest
-import com.cakecom.utils.setStatusBarTextColor
 import com.cakecom.utils.showToast
 import com.cakecom.utils.statusBarTransparent
 import com.cakecom.viewModels.HomeViewModel

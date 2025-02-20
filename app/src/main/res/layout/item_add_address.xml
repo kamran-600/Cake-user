@@ -84,7 +84,7 @@
             android:layout_height="wrap_content"
             android:fontFamily="@font/nunitosansregular"
             android:padding="10dp"
-            android:text="Edit"
+            android:text="@string/edit"
             android:textColor="@color/quantum_grey"
             android:textSize="16sp" />
 
@@ -100,7 +100,7 @@
             android:layout_marginTop="5dp"
             android:fontFamily="@font/nunitosansregular"
             android:padding="10dp"
-            android:text="Delete"
+            android:text="@string/delete"
             android:textColor="@color/red"
             android:textSize="16sp"
             app:layout_constraintStart_toEndOf="@+id/ivLocation"

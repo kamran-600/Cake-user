@@ -91,7 +91,7 @@ class WalletActivity : BaseActivity() {
 
         with(bindings) {
 
-            tvRating.text = "Add Money into Wallet"
+            tvRating.text = getString(R.string.add_money_into_wallet)
             ratingBar.isVisible = false
             ratingTxt.isVisible = false
             tvReviews.isVisible = false
@@ -105,7 +105,7 @@ class WalletActivity : BaseActivity() {
             btnContinue.setOnClickListener {
 
                 if (bindings.etAmount.text?.trim().isNullOrEmpty()) {
-                    showToast("Please Enter Amount")
+                    showToast(getString(R.string.please_enter_amount))
                     return@setOnClickListener
                 }
                 alertDialog.dismiss()

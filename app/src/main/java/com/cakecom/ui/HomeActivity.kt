@@ -3,15 +3,16 @@ import android.content.Context
 import android.location.LocationManager
 import android.os.Build
 import android.os.Bundle
-import androidx.annotation.RequiresApi
+import android.view.ViewGroup.MarginLayoutParams
+import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.view.updateLayoutParams
 import androidx.navigation.NavController
 import androidx.navigation.fragment.NavHostFragment
 import com.cakecom.R
 import com.cakecom.databinding.ActivityHomeBinding
 import com.cakecom.utils.SharedPreference
-import com.cakecom.utils.setStatusBarTextColor
-import com.cakecom.utils.showToast
+import com.cakecom.utils.setStatusBarColor
 
 class HomeActivity : AppCompatActivity() {
     private lateinit var binding: ActivityHomeBinding
@@ -23,13 +24,12 @@ class HomeActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         binding = ActivityHomeBinding.inflate(layoutInflater)
         setContentView(binding.root)
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
-            setStatusBarTextColor(false, R.color.status_bar_color, window.insetsController)
-        }
+        setStatusBarColor(R.color.status_bar_color, textIsWhite = false)
         SharedPreference.get(this).loggedIn = "true"
         initView()
         getFragment()
         initControl()
+
     }
 
 

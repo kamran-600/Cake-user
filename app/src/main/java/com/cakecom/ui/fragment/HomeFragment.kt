@@ -572,15 +572,15 @@ class HomeFragment : Fragment(), View.OnClickListener {
 
     private fun showEnableGpsDialog(context: Context) {
         AlertDialog.Builder(context).apply {
-            setTitle("Enable GPS")
-            setMessage("GPS is required to get your location. Please enable GPS.")
+            setTitle(getString(R.string.enable_gps))
+            setMessage(getString(R.string.gps_is_required_to_get_your_location_please_enable_gps))
             setCancelable(false)
-            setPositiveButton("Enable") { _, _ ->
+            setPositiveButton(getString(R.string.enable)) { _, _ ->
                 // Open location settings
                 val intent = Intent(Settings.ACTION_LOCATION_SOURCE_SETTINGS)
                 context.startActivity(intent)
             }
-            setNegativeButton("Cancel") { dialog, _ ->
+            setNegativeButton(getString(R.string.cancel)) { dialog, _ ->
                 dialog.dismiss()
             }
             show()
@@ -667,13 +667,14 @@ class HomeFragment : Fragment(), View.OnClickListener {
 
                 return address.getAddressLine(0) // or you can use address.locality, address.countryName, etc.
             } else {
-                return "No address found"
+                return getString(R.string.no_address_found)
             }
         } catch (e: Exception) {
             e.printStackTrace()
-            Toast.makeText(context, "Unable to get address: ${e.message}", Toast.LENGTH_SHORT)
+            Toast.makeText(context,
+                getString(R.string.unable_to_get_address, e.message), Toast.LENGTH_SHORT)
                 .show()
-            return "Unable to get address"
+            return getString(R.string.unable_to_get_address)
         }
     }
 

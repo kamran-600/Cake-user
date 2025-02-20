@@ -124,28 +124,23 @@ class ComplainTicketActivity : BaseActivity() {
 
             when {
                 binding.etSelectComplaintType.text.isNullOrEmpty() -> {
-                    showToast("Please select complaint type")
-                    return@setOnClickListener
-                }
-
-                binding.etSelectComplaintType.text.isNullOrEmpty() -> {
-                    showToast("Please select complaint type")
+                    showToast(getString(R.string.please_select_complaint_type))
                     return@setOnClickListener
                 }
 
                 binding.etSelectOrder.text.isNullOrBlank() -> {
-                    showToast("Please select order")
+                    showToast(getString(R.string.please_select_order))
                     return@setOnClickListener
                 }
 
                 orderList.any { it.orderId == binding.etSelectOrder.text.toString().trim() }
                     .not() -> {
-                    showToast("Please select order")
+                    showToast(getString(R.string.please_select_order))
                     return@setOnClickListener
                 }
 
                 binding.etComplaint.text.isNullOrBlank() -> {
-                    showToast("Please enter issue")
+                    showToast(getString(R.string.please_enter_issue))
                     return@setOnClickListener
                 }
 
@@ -197,7 +192,8 @@ class ComplainTicketActivity : BaseActivity() {
             finish()
         }
 
-        val complaintTypeList = listOf("Delivery boy", "Order", "Payment")
+        val complaintTypeList = listOf(getString(R.string.delivery_boy),
+            getString(R.string.order), getString(R.string.payment))
 
         val complaintTypeAdapter =
             ArrayAdapter(this, R.layout.simple_dropdown_item, complaintTypeList)
@@ -220,7 +216,7 @@ class ComplainTicketActivity : BaseActivity() {
     private fun observer() {
 
         viewModel.raiseComplaintApiResponse.observe(this) {
-            showSuccessDialog("Complaint Submitted Successfully") {
+            showSuccessDialog(getString(R.string.complaint_submitted_successfully)) {
                 binding.etSelectComplaintType.text = null
                 binding.etSelectOrder.text = null
                 binding.etComplaint.text = null

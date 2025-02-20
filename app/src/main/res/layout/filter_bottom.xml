@@ -31,7 +31,7 @@
         android:layout_height="wrap_content"
         android:layout_marginStart="16dp"
         android:layout_marginEnd="@dimen/_25sdp"
-        android:fontFamily="sans-serif-condensed-light"
+        android:fontFamily="@font/nunitosanssemibold"
         android:text="Order Filter"
         android:textColor="@color/black"
         android:textSize="16sp"
@@ -68,9 +68,9 @@
             android:layoutDirection="rtl"
             android:visibility="visible"
             android:paddingStart="0dp"
-            android:fontFamily="sans-serif"
+            android:fontFamily="@font/nunitosansregular"
             android:paddingEnd="8dp"
-            android:text="All Orders"
+            android:text="@string/all_orders"
             android:textSize="16sp"
             app:buttonTint="@color/red" />
 
@@ -81,9 +81,9 @@
             android:layout_marginBottom="8dp"
             android:layoutDirection="rtl"
             android:paddingStart="0dp"
-            android:fontFamily="sans-serif"
+            android:fontFamily="@font/nunitosansregular"
             android:paddingEnd="8dp"
-            android:text="Ongoing"
+            android:text="@string/ongoing"
             android:textSize="16sp"
             app:buttonTint="@color/red" />
 
@@ -95,8 +95,8 @@
             android:layoutDirection="rtl"
             android:paddingStart="0dp"
             android:paddingEnd="8dp"
-            android:fontFamily="sans-serif"
-            android:text="Delivered"
+            android:fontFamily="@font/nunitosansregular"
+            android:text="@string/delivered"
             android:textSize="16sp"
             app:buttonTint="@color/red" />
 
@@ -108,8 +108,8 @@
             android:layoutDirection="rtl"
             android:paddingStart="0dp"
             android:paddingEnd="8dp"
-            android:text="Cancelled"
-            android:fontFamily="sans-serif"
+            android:text="@string/cancelled"
+            android:fontFamily="@font/nunitosansregular"
             android:textSize="16sp"
             app:buttonTint="@color/red" />
         <com.google.android.material.radiobutton.MaterialRadioButton
@@ -121,7 +121,7 @@
             android:paddingStart="0dp"
             android:visibility="gone"
             android:paddingEnd="8dp"
-            android:text="Assigned"
+            android:text="@string/assigned"
             android:fontFamily="sans-serif"
             android:textSize="16sp"
             app:buttonTint="@color/red" />
@@ -134,7 +134,7 @@
             android:paddingStart="0dp"
             android:visibility="gone"
             android:paddingEnd="8dp"
-            android:text="Pending"
+            android:text="@string/pending"
             android:fontFamily="sans-serif"
             android:textSize="16sp"
             app:buttonTint="@color/red" />
@@ -147,8 +147,8 @@
             android:paddingStart="0dp"
             android:paddingEnd="8dp"
             android:visibility="visible"
-            android:text="Rejected"
-            android:fontFamily="sans-serif"
+            android:text="@string/rejected"
+            android:fontFamily="@font/nunitosansregular"
             android:textSize="16sp"
             app:buttonTint="@color/red" />
 
@@ -165,7 +165,7 @@
         android:layout_marginHorizontal="16dp"
         android:layout_marginBottom="@dimen/_21sdp"
         android:backgroundTint="#D30000"
-        android:text="Show Result"
+        android:text="@string/show_result"
         android:textAllCaps="false"
         android:layout_marginTop="@dimen/_20sdp"
         android:textColor="@color/white"

@@ -48,7 +48,7 @@
             android:layout_marginHorizontal="10dp"
             android:fontFamily="@font/nunitosansbold"
             android:gravity="center"
-            android:text="Category"
+            android:text="@string/category"
             android:textColor="@color/black"
             android:textSize="15sp"
             app:layout_constraintBottom_toBottomOf="@+id/ivBack"

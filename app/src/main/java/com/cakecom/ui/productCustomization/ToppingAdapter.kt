@@ -54,7 +54,7 @@ class ToppingAdapter(
             }
 
             tvName.text = toppingList?.get(holder.bindingAdapterPosition)?.nameEn
-            price.text = "${toppingList?.get(holder.bindingAdapterPosition)?.price.toString()} KWD"
+            price.text = "+${toppingList?.get(holder.bindingAdapterPosition)?.price.toString()} KWD"
 
             root.setOnClickListener {
                 toppingList?.get(position)?.selected = toppingList?.get(position)?.selected != true

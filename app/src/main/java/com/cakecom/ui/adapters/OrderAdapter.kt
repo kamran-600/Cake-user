@@ -103,7 +103,7 @@ class OrderAdapter(private var orderList: List<AllOrderOrderData>, var click: Cl
             val moreProducts = if (validCartItems.size > 2) validCartItems.size - 2 else 0
             if (moreProducts > 0) {
                 tvMoreImages.visibility = View.VISIBLE
-                tvMoreImages.text = "+$moreProducts more"
+                tvMoreImages.text = root.context.getString(R.string.more, moreProducts)
             } else {
                 tvMoreImages.visibility = View.GONE
             }

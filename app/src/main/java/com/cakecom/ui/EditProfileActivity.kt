@@ -102,12 +102,12 @@ class EditProfileActivity : BaseActivity() {
     private fun validateEmail(): Boolean {
         when {
             binding.emailAddress.text.isNullOrBlank() -> {
-                showToast("Please enter email")
+                showToast(getString(R.string.please_enter_email))
             }
 
             Patterns.EMAIL_ADDRESS.matcher(binding.emailAddress.text.toString().trim()).matches()
                 .not() -> {
-                showToast("Please enter valid email")
+                showToast(getString(R.string.please_enter_valid_email))
             }
 
             else -> {
@@ -147,12 +147,12 @@ class EditProfileActivity : BaseActivity() {
         viewModel.updateProfileApiResponse.observe(this) {
 
             if (sharedPreference.email != it.data?.email ){
-                showToast("Email Updated Successfully")
+                showToast(getString(R.string.email_updated_successfully))
             }
             else if(sharedPreference.profileImage != it.data?.profileImg ){
-                showToast("Profile Image Updated Successfully")
+                showToast(getString(R.string.profile_image_updated_successfully))
             }else{
-                showToast("Profile Updated Successfully")
+                showToast(getString(R.string.profile_updated_successfully))
             }
 
 
@@ -281,7 +281,7 @@ class EditProfileActivity : BaseActivity() {
                 imageSourceTypeDialog.dismiss()
                 launchCamera()
             } else {
-                showToast("Please allow camera permission to capture Photos")
+                showToast(getString(R.string.please_allow_camera_permission_to_capture_photos))
 
                 if (shouldShowRequestPermissionRationale(Manifest.permission.CAMERA)) {
                     return@registerForActivityResult

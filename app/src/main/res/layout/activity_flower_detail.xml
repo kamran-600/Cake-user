@@ -35,7 +35,7 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
         android:textSize="16sp"
-        android:text="Detail"
+        android:text="@string/detail"
         android:textColor="#1A1D26"
         app:layout_constraintEnd_toEndOf="parent"
         android:id="@+id/title"/>

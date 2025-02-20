@@ -140,7 +140,7 @@ class SharedMapFragment(context: Context? = null) : Fragment() {
                 } else {
                     Toast.makeText(
                         requireContext(),
-                        "Unable to fetch current location",
+                        getString(R.string.unable_to_fetch_current_location),
                         Toast.LENGTH_SHORT
                     ).show()
                 }
@@ -177,7 +177,8 @@ class SharedMapFragment(context: Context? = null) : Fragment() {
             if (grantResults.isNotEmpty() && grantResults[0] == PackageManager.PERMISSION_GRANTED) {
                 setupMap()
             } else {
-                Toast.makeText(requireContext(), "Location permission denied", Toast.LENGTH_SHORT)
+                Toast.makeText(requireContext(),
+                    getString(R.string.location_permission_denied), Toast.LENGTH_SHORT)
                     .show()
             }
         }

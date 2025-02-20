@@ -71,7 +71,7 @@ class SettingActivity : BaseActivity() {
             dialogBuilder.setView(popBinding.root)
             val alertDialog = dialogBuilder.create()
             alertDialog.show()
-            popBinding.tvSubtitle.text = "You want to delete account"
+            popBinding.tvSubtitle.text = getString(R.string.you_want_to_delete_account)
 
             popBinding.btnDiscard.setOnClickListener {
                 alertDialog.dismiss()
@@ -110,12 +110,15 @@ class SettingActivity : BaseActivity() {
     private fun shareApp() {
         val appPackageName = applicationContext.packageName
         val shareText =
-            "Check out this amazing app: https://play.google.com/store/apps/details?id=$appPackageName"
+            getString(
+                R.string.check_out_this_amazing_app_https_play_google_com_store_apps_details_id,
+                appPackageName
+            )
         val shareIntent = Intent(Intent.ACTION_SEND).apply {
             type = "text/plain"
             putExtra(Intent.EXTRA_TEXT, shareText)
         }
-        startActivity(Intent.createChooser(shareIntent, "Share App Using"))
+        startActivity(Intent.createChooser(shareIntent, getString(R.string.share_app_using)))
     }
 
     private fun observer() {

@@ -65,7 +65,7 @@ class AddToCartAdapter(
 //                    price.text =(list?.get(position)?.unitPrice?.times(item)).toString()+" KWD"
                     onClickListener.changeQty(position, "add", item, list?.get(position)!!,list!![position]?._id.toString())
 
-                } else showCustomDialog(context, "Max limit reached")
+                } else showCustomDialog(context, context.getString(R.string.max_limit_reached))
             }
             tvCakesName.setOnClickListener {
                 onClickListener.changeQty(position, "edit", item,list?.get(position)!!)

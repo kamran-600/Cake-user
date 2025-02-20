@@ -116,7 +116,7 @@ class PaymentMethodActivity : BaseActivity() , SessionDelegate {
             if (intent.hasExtra("addMoneyToWallet")){
 
                 if (binding.rbCard.isChecked.not()){
-                    showToast("Please select payment Option")
+                    showToast(getString(R.string.please_select_payment_option))
                     return@setOnClickListener
                 }
                 startSDK()
@@ -335,7 +335,7 @@ class PaymentMethodActivity : BaseActivity() , SessionDelegate {
             ErrorUtil.showError(this, it)
         }
         viewModel.addMoneyToWalletApiResponse.observe(this) {
-            showSuccessDialog(title = "Money Added into Wallet!"){
+            showSuccessDialog(title = getString(R.string.money_added_into_wallet)){
                 startActivity(Intent(this,WalletActivity::class.java ).apply {
                     flags = Intent.FLAG_ACTIVITY_CLEAR_TOP
                 })

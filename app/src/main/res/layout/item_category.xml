@@ -25,7 +25,7 @@
         android:layout_height="wrap_content"
         android:layout_marginEnd="20dp"
         android:fontFamily="@font/nunitosansbold"
-        android:text="See All"
+        android:text="@string/see_all"
         android:padding="5dp"
         android:textColor="#D30000"
         android:textSize="16sp"

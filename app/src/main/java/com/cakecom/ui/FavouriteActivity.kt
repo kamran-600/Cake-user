@@ -35,7 +35,7 @@ class FavouriteActivity : BaseActivity(), View.OnClickListener {
 
     private fun observer() {
         viewModel.makeFavouriteResponse.observe(this) {
-            showToast("Removed from wishlist")
+            showToast(getString(R.string.removed_from_wishlist))
             viewModel.wishlistData(accesstoken = sharedPreference.accessToken)
         }
         viewModel.wishListDataResponse.observe(this) {

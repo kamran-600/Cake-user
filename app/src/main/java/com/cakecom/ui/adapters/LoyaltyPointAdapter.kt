@@ -33,12 +33,12 @@ class LoyaltyPointAdapter(private val list: List<LoyaltyPointsHistoryResponse.Da
         val item = list?.get(position)
         // 0 -> Credit, 1 -> Debit, 2 -> Refund
         with(holder.binding) {
-            val typeTxt = if (item?.transactionType == 0) "Earn" else if (item?.transactionType == 1) "Redeem" else "Refund"
+            val typeTxt = if (item?.transactionType == 0) root.context.getString(R.string.earn) else if (item?.transactionType == 1) root.context.getString(R.string.redeem) else root.context.getString(R.string.refund)
             val typeTxtColor = if (item?.transactionType == 0) R.color.green else if (item?.transactionType == 1) R.color.red else R.color.red
             val image = if (item?.transactionType == 0) R.drawable.earned else if (item?.transactionType == 1) R.drawable.redeemed else R.drawable.refund
             Glide.with(root).load(image).placeholder(R.drawable.category_placeholder).into(ivImage)
 
-            tvTitle.text = "${item?.points} Points"
+            tvTitle.text = root.context.getString(R.string.points_, item?.points.toString())
             tvDate.text = item?.createdAt?.get12thJune2025Date()
 
             type.apply {

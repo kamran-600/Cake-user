@@ -17,7 +17,6 @@ import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.Window
-import android.view.WindowInsetsController
 import android.view.WindowManager
 import android.view.inputmethod.InputMethodManager
 import android.webkit.MimeTypeMap
@@ -29,6 +28,7 @@ import androidx.appcompat.content.res.AppCompatResources
 import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
 import androidx.core.content.FileProvider
+import androidx.core.view.WindowCompat
 import androidx.core.view.isVisible
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.lifecycleScope
@@ -48,16 +48,6 @@ import java.time.ZoneId
 import java.time.format.DateTimeFormatter
 import java.util.Locale
 
-/*fun AppCompatActivity.statusBarTransparent() {
-    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
-        window.apply {
-            clearFlags(WindowManager.LayoutParams.FLAG_TRANSLUCENT_STATUS)
-            addFlags(WindowManager.LayoutParams.FLAG_DRAWS_SYSTEM_BAR_BACKGROUNDS)
-            decorView.systemUiVisibility = View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN
-            statusBarColor = Color.TRANSPARENT
-        }
-    }
-}*/
 
 fun AppCompatActivity.statusBarTransparent() {
     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
@@ -80,11 +70,16 @@ fun convertFormFileToMultipartBody(key: String, file: File?): MultipartBody.Part
     )
 }
 
-fun AppCompatActivity.setStatusBarTextColor(
+fun AppCompatActivity.setStatusBarColor(color: Int, textIsWhite: Boolean = false) {
+
+
+    /*
+
     isDark: Boolean,
     color: Int,
     insetsController: WindowInsetsController?
-) {
+
+
     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
         if (insetsController != null) {
             if (isDark) {
@@ -101,7 +96,11 @@ fun AppCompatActivity.setStatusBarTextColor(
         }
         window.statusBarColor =
             ContextCompat.getColor(this, if (isDark) color else color)
-    }
+    }*/
+
+    val insetsController = WindowCompat.getInsetsController(window, window.decorView)
+    insetsController.isAppearanceLightStatusBars = textIsWhite.not()
+    window.statusBarColor = ContextCompat.getColor(this, color)
 }
 
 fun isGPSEnabled(context: Context): Boolean {
@@ -291,8 +290,6 @@ fun Context.createImageUri(): Uri {
 }
 
 
-
-
 fun showCustomDialog(context: Context, message: String) {
     // Create a Dialog instance
     val dialog = Dialog(context)
@@ -365,14 +362,15 @@ fun String?.formatDateWithMinute(): String {
 }
 
 
-fun View?.openKeyboard(){
+fun View?.openKeyboard() {
     if (this != null) {
         val imm = this.context.getSystemService(Context.INPUT_METHOD_SERVICE) as InputMethodManager
         this.requestFocus()
         imm.showSoftInput(this, InputMethodManager.SHOW_IMPLICIT)
     }
 }
-fun AppCompatActivity.hideKeyboard(){
+
+fun AppCompatActivity.hideKeyboard() {
     val imm = getSystemService(Context.INPUT_METHOD_SERVICE) as InputMethodManager
     val view = window?.currentFocus
     if (view != null) {
@@ -416,7 +414,7 @@ val nameInputFilter = InputFilter { source, start, _, dest, dStart, dEnd ->
 
 fun AppCompatActivity.showSuccessDialog(
     title: String,
-    onDismiss: () -> Unit = {  }
+    onDismiss: () -> Unit = { }
 ) {
     val dialogBuilder = MaterialAlertDialogBuilder(this)
     val popBinding: PopupLayoutBinding = PopupLayoutBinding.inflate(layoutInflater)

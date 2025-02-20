@@ -202,7 +202,7 @@ class CartFragment : Fragment() {
                 startActivityForResult(intent, 111)
             } else {
                 promocode = ""
-                binding.tvApply.text = "Apply"
+                binding.tvApply.text = context?.getString(R.string.apply)
                 binding.tvPromocode.text = ""
             }
         }
@@ -342,7 +342,7 @@ class CartFragment : Fragment() {
                 binding.ivAvailablePoints.isEnabled = false
             }
             binding.tvAvailablePoints.text =
-                "Available Points-${it.data?.availableLoyaltyPoints.toString()}"
+                getString(R.string.available_points_, it.data?.availableLoyaltyPoints.toString())
             binding.Discount.text = "- KWD " + it.data?.promoDiscount.toString()
             if ((it.data?.promoDiscount?.toDouble() ?: 0.0) > 0) {
                 binding.Discount.isVisible = true
@@ -517,7 +517,11 @@ class CartFragment : Fragment() {
         viewModel.responseLoyalty.observe(viewLifecycleOwner) {
 //            binding.tvAvailablePoints.text = it.data.toString()
             binding.tvAvailablePointsWeUse.text =
-                "User can use ${it.data?.maxRedeem} Points as KWD ${it.data?.pointValue}"
+                getString(
+                    R.string.user_can_use_points_as_kwd,
+                    it.data?.maxRedeem,
+                    it.data?.pointValue
+                )
         }
 
         viewModel.error.observe(viewLifecycleOwner) {
@@ -553,12 +557,12 @@ class CartFragment : Fragment() {
             if (!data?.getStringExtra("data").isNullOrEmpty()) {
                 binding.tvMessage.isVisible = true
                 binding.tvFromName.isVisible = true
-                binding.tvMessage.text = "Message: " + data?.getStringExtra("message")
+                binding.tvMessage.text = getString(R.string.message_) + data?.getStringExtra("message")
                 if (binding.tvMessage.text.isNotEmpty() || binding.tvFromName.text.isNotEmpty() || binding.tvToName.text.isNotEmpty()) {
-                    binding.btnAddCardMsg.text = "+Change"
+                    binding.btnAddCardMsg.text = getString(R.string.change_)
                 }
-                binding.tvToName.text = "To: " + data?.getStringExtra("to")
-                binding.tvFromName.text = "From: " + data?.getStringExtra("from")
+                binding.tvToName.text = getString(R.string.to_) + data?.getStringExtra("to")
+                binding.tvFromName.text = getString(R.string.from_) + data?.getStringExtra("from")
             }
 
         }
@@ -567,7 +571,7 @@ class CartFragment : Fragment() {
                 promocode = data?.getStringExtra("promocodeName").toString()
                 binding.tvPromocode.text = data?.getStringExtra("promocode")
 
-                binding.tvApply.text = "Clear"
+                binding.tvApply.text = getString(R.string.clear)
                 viewModel.httpCalculateDeliveryCharge(
                     SharedPreference.get(requireContext()).accessToken,
                     RequestCalculateCharge(
@@ -644,9 +648,9 @@ class CartFragment : Fragment() {
                     selectedDates[0].toString().toFormattedDate() + " | " + timeSlot
                 dialog?.dismiss()
             } else if (selectedDates.size == 0) {
-                showToast("Please select Date")
+                showToast(getString(R.string.please_select_date))
             } else {
-                showToast("Please select Time")
+                showToast(getString(R.string.please_select_time))
             }
 
 
@@ -830,10 +834,10 @@ class CartFragment : Fragment() {
 
     private fun validation(): Boolean {
         if (addressId.isNullOrEmpty()) {
-            showToast("Please Select Addrress")
+            showToast(getString(R.string.please_select_address))
             return false
         } else if (binding.DeliveryDateTime.text.isNullOrEmpty()) {
-            showToast("Please select delivery date & time")
+            showToast(getString(R.string.please_select_delivery_date_time))
             return false
         } else {
             return true

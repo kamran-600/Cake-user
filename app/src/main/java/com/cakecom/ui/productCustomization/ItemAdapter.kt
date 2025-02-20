@@ -4,6 +4,7 @@ import android.view.LayoutInflater
 import android.view.ViewGroup
 import androidx.core.view.isVisible
 import androidx.recyclerview.widget.RecyclerView
+import com.cakecom.R
 import com.cakecom.databinding.ItemFlavourBinding
 import com.cakecom.databinding.ItemsLayoutBinding
 import com.cakecom.response.ResponseOrderPlace
@@ -31,7 +32,7 @@ class ItemAdapter(var arr:ArrayList<ResponseOrderPlace.Data.CartItem>):RecyclerV
            name.text=arr[position].product?.titleEn.toString()
            type.text=arr[position].product?.type.toString()
            price.text="KWD "+arr[position].unitPrice.toString()
-           qty.text="Qty - "+arr[position].quantity?.toString()
+           qty.text= root.context.getString(R.string.qty)+arr[position].quantity?.toString()
            if (position==arr.size-1){
                v1.isVisible=false
            }
