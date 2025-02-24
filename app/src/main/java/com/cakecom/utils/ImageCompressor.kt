@@ -3,8 +3,10 @@ package com.cakecom.utils
 import android.content.Context
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
+import android.graphics.Matrix
 import android.net.Uri
 import android.os.Build
+import androidx.exifinterface.media.ExifInterface
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.isActive
@@ -35,6 +37,23 @@ class ImageCompressor(private val context: Context) {
 
                 ensureActive() // to handle job cancellation
 
+                // Retrieve EXIF metadata to check image orientation
+                val exifInterface = context.contentResolver.openInputStream(contentUri)?.use {
+                    ExifInterface(it)
+                }
+
+                val orientation = exifInterface?.getAttributeInt(ExifInterface.TAG_ORIENTATION, ExifInterface.ORIENTATION_NORMAL) ?: ExifInterface.ORIENTATION_NORMAL
+
+                // Rotate the bitmap based on the EXIF orientation metadata
+                val rotatedBitmap = when(orientation){
+                    ExifInterface.ORIENTATION_ROTATE_90 ->  bitmap.rotateBitmap(90f)
+                    ExifInterface.ORIENTATION_ROTATE_180 -> bitmap.rotateBitmap(180f)
+                    ExifInterface.ORIENTATION_ROTATE_270 -> bitmap.rotateBitmap(270f)
+                    else -> bitmap
+                }
+
+
+
                 val compressFormat = when (mimeType) {
                     "image/png" -> Bitmap.CompressFormat.PNG
                     "image/jpeg", "image/jpg" -> Bitmap.CompressFormat.JPEG
@@ -50,7 +69,7 @@ class ImageCompressor(private val context: Context) {
 
                 do {
                     ByteArrayOutputStream().use { outputStream ->
-                        bitmap.compress(compressFormat, quality, outputStream)
+                        rotatedBitmap.compress(compressFormat, quality, outputStream)
                         outputBytes = outputStream.toByteArray()
                         quality -= (quality * 0.1).roundToInt()
                     }
@@ -66,5 +85,16 @@ class ImageCompressor(private val context: Context) {
         }
 
 
+    }
+
+    private suspend fun Bitmap.rotateBitmap(angle : Float): Bitmap{
+        return withContext(Dispatchers.Default){
+            // Create a matrix transformation for rotation
+            val matrix = Matrix().apply { postRotate(angle) }
+
+            // Create  and return a new rotated bitmap
+            Bitmap.createBitmap(this@rotateBitmap, 0,0,this@rotateBitmap.width, this@rotateBitmap.height, matrix, true)
+
+        }
     }
 }
