@@ -5,6 +5,8 @@ import android.os.Build
 import android.os.Bundle
 import android.util.Log
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
 import androidx.lifecycle.ViewModelProvider
 import com.bumptech.glide.Glide
 import com.cakecom.R
@@ -17,8 +19,9 @@ import com.cakecom.utils.showToast
 import com.cakecom.viewModels.ProductViewModel
 import com.user.busbooking.utils.ErrorUtil
 import com.user.chor.utils.ProgressDialogUtils
+import com.user.nuzul.base.BaseActivity
 
-class FlowerDetailActivity : AppCompatActivity() {
+class FlowerDetailActivity : BaseActivity() {
     lateinit var binding: ActivityFlowerDetailBinding
     lateinit var model: ProductViewModel
 
@@ -26,6 +29,11 @@ class FlowerDetailActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         binding = ActivityFlowerDetailBinding.inflate(layoutInflater)
         setContentView(binding.root)
+        ViewCompat.setOnApplyWindowInsetsListener(binding.root) { v, insets ->
+            val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
+            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
+            insets
+        }
         setStatusBarColor(R.color.status_bar_color)
         initView()
         initControl()
@@ -33,7 +41,7 @@ class FlowerDetailActivity : AppCompatActivity() {
 
     }
 
-    private fun initControl() {
+    override fun initControl() {
         binding.btnBack.setOnClickListener {
             finish()
         }
@@ -64,7 +72,7 @@ class FlowerDetailActivity : AppCompatActivity() {
         }
     }
 
-    private fun initView() {
+    override fun initView() {
         model = ViewModelProvider(this)[ProductViewModel::class.java]
 
     }

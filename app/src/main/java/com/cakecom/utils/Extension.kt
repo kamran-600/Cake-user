@@ -70,7 +70,7 @@ fun convertFormFileToMultipartBody(key: String, file: File?): MultipartBody.Part
     )
 }
 
-fun AppCompatActivity.setStatusBarColor(color: Int, textIsWhite: Boolean = false) {
+fun AppCompatActivity.setStatusBarColor(@ColorRes color: Int, textWillBeWhite: Boolean = false) {
 
 
     /*
@@ -99,7 +99,7 @@ fun AppCompatActivity.setStatusBarColor(color: Int, textIsWhite: Boolean = false
     }*/
 
     val insetsController = WindowCompat.getInsetsController(window, window.decorView)
-    insetsController.isAppearanceLightStatusBars = textIsWhite.not()
+    insetsController.isAppearanceLightStatusBars = textWillBeWhite.not()
     window.statusBarColor = ContextCompat.getColor(this, color)
 }
 
@@ -324,6 +324,13 @@ internal fun TextView.setTextColorRes(@ColorRes color: Int) =
 fun String.toFormattedDate(): String {//
     val outputFormat = SimpleDateFormat("MMM dd, yyyy", Locale.ENGLISH)
     val inputFormat = SimpleDateFormat("yyyy-MM-dd", Locale.ENGLISH)
+    val date = inputFormat.parse(this)
+    return outputFormat.format(date)
+}
+
+fun String.toFormattedDate2(): String {//
+    val outputFormat = SimpleDateFormat("MMM dd, yyyy", Locale.ENGLISH)
+    val inputFormat = SimpleDateFormat("dd/MM/yyyy", Locale.ENGLISH)
     val date = inputFormat.parse(this)
     return outputFormat.format(date)
 }

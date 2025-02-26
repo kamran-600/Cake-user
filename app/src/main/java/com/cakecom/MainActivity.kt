@@ -6,6 +6,7 @@ import android.Manifest
 import android.content.Intent
 import android.content.IntentSender.SendIntentException
 import android.content.pm.PackageManager
+import android.graphics.Color
 import android.os.Build
 import android.os.Build.VERSION
 import android.os.Bundle
@@ -15,6 +16,8 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
 import androidx.viewpager2.widget.ViewPager2
 import com.cakecom.databinding.ActivityMainBinding
 import com.cakecom.ui.LoginActivity
@@ -23,6 +26,7 @@ import com.cakecom.ui.fragment.ViewPagerAdapter
 import com.cakecom.utils.SharedPreference
 import com.cakecom.utils.isPermissionGranted
 import com.cakecom.utils.openAppInfo
+import com.cakecom.utils.setStatusBarColor
 import com.cakecom.utils.showToast
 import com.cakecom.utils.statusBarTransparent
 import com.google.android.gms.common.api.ResolvableApiException
@@ -33,9 +37,10 @@ import com.google.android.gms.location.LocationSettingsResponse
 import com.google.android.gms.tasks.OnFailureListener
 import com.google.android.gms.tasks.OnSuccessListener
 import com.google.android.gms.tasks.Task
+import com.user.nuzul.base.BaseActivity
 
 
-class MainActivity : AppCompatActivity() {
+class MainActivity : BaseActivity() {
     lateinit var binding: ActivityMainBinding
     private val CONTACT_PERMISSION_REQUEST_CODE = 100
 
@@ -46,7 +51,9 @@ class MainActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         binding = ActivityMainBinding.inflate(layoutInflater)
         setContentView(binding.root)
-        statusBarTransparent()
+        setStatusBarColor(android.R.color.transparent, true)
+        initView()
+        initControl()
 
         // Create a list of fragments for each page
         val pages = listOf(
@@ -331,6 +338,14 @@ class MainActivity : AppCompatActivity() {
                 }
             }
         })
+    }
+
+    override fun initView() {
+
+    }
+
+    override fun initControl() {
+
     }
 
 

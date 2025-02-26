@@ -11,6 +11,8 @@ import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.content.res.AppCompatResources
 import androidx.core.content.ContextCompat
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.isVisible
 import androidx.lifecycle.ViewModelProvider
 import com.cakecom.R
@@ -36,9 +38,10 @@ import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.user.busbooking.utils.ErrorUtil
 import com.user.chor.utils.NetworkUtil
 import com.user.chor.utils.ProgressDialogUtils
+import com.user.nuzul.base.BaseActivity
 
 
-class OrderDetailActivity : AppCompatActivity() {
+class OrderDetailActivity : BaseActivity() {
     lateinit var viewModel: M5ViewModal
     var adapter: OrderDeatilAdapter? = null
     lateinit var binding: OrderDetailActivityBinding
@@ -54,8 +57,8 @@ class OrderDetailActivity : AppCompatActivity() {
         binding = OrderDetailActivityBinding.inflate(layoutInflater)
         setContentView(binding.root)
         statusBarTransparent()
-        initViews()
-        initControll()
+        initView()
+        initControl()
         observer()
     }
 
@@ -188,7 +191,7 @@ class OrderDetailActivity : AppCompatActivity() {
     }
 
 
-    private fun initControll() {
+    override fun initControl() {
         binding.apply {
             ivBack.setOnClickListener { onBackPressedDispatcher.onBackPressed() }
             btnCancelOrder.setOnClickListener {
@@ -201,7 +204,7 @@ class OrderDetailActivity : AppCompatActivity() {
         }
     }
 
-    private fun initViews() {
+    override fun initView() {
         orderID = intent.getStringExtra("ORDER_ID") ?: ""
 
         val initialList = emptyList<OrderDetailCartItem>()

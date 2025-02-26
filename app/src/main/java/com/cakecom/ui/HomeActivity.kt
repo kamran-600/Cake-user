@@ -1,20 +1,18 @@
 package com.cakecom.ui
 import android.content.Context
 import android.location.LocationManager
-import android.os.Build
 import android.os.Bundle
-import android.view.ViewGroup.MarginLayoutParams
-import androidx.activity.enableEdgeToEdge
-import androidx.appcompat.app.AppCompatActivity
-import androidx.core.view.updateLayoutParams
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
 import androidx.navigation.NavController
 import androidx.navigation.fragment.NavHostFragment
 import com.cakecom.R
 import com.cakecom.databinding.ActivityHomeBinding
 import com.cakecom.utils.SharedPreference
 import com.cakecom.utils.setStatusBarColor
+import com.user.nuzul.base.BaseActivity
 
-class HomeActivity : AppCompatActivity() {
+class HomeActivity : BaseActivity() {
     private lateinit var binding: ActivityHomeBinding
     private lateinit var locationManager: LocationManager
     private lateinit var navController: NavController
@@ -24,7 +22,12 @@ class HomeActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         binding = ActivityHomeBinding.inflate(layoutInflater)
         setContentView(binding.root)
-        setStatusBarColor(R.color.status_bar_color, textIsWhite = false)
+        ViewCompat.setOnApplyWindowInsetsListener(binding.root) { v, insets ->
+            val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
+            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
+            insets
+        }
+        setStatusBarColor(R.color.status_bar_color, textWillBeWhite = false)
         SharedPreference.get(this).loggedIn = "true"
         initView()
         getFragment()
@@ -33,13 +36,13 @@ class HomeActivity : AppCompatActivity() {
     }
 
 
-    private fun initView() {
+    override fun initView() {
         val navHostFragment =
             supportFragmentManager.findFragmentById(R.id.fragmentFontainer) as NavHostFragment
         navController = navHostFragment.navController
     }
 
-    private fun initControl() {
+    override fun initControl() {
 
         binding.bottomNavigationView.setOnItemSelectedListener {
             when (it.itemId) {

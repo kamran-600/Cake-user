@@ -28,6 +28,7 @@ import com.cakecom.utils.SharedPreference
 import com.cakecom.utils.showSuccessDialog
 import com.cakecom.utils.showToast
 import com.cakecom.utils.toFormattedDate
+import com.cakecom.utils.toFormattedDate2
 import com.cakecom.viewModels.CartViewModel
 import com.cakecom.viewModels.M5ViewModal
 import com.google.android.material.bottomsheet.BottomSheetBehavior
@@ -102,8 +103,11 @@ class PaymentMethodActivity : BaseActivity() , SessionDelegate {
 
         if (intent.hasExtra("addMoneyToWallet")){
             binding.rbWallet.isVisible = false
+            binding.tvAvailableBalance.isVisible = false
             binding.rbCOD.isVisible = false
 
+        }else{
+            viewModel.getWalletHistoryApi(sharedPreference.accessToken)
         }
 
 
@@ -317,6 +321,7 @@ class PaymentMethodActivity : BaseActivity() , SessionDelegate {
 
 
     private fun observer(){
+
         model.responsePlaceOrder.observe(this){
             showToast(it.message.toString())
             successDialog(it.data!!)
@@ -340,6 +345,11 @@ class PaymentMethodActivity : BaseActivity() , SessionDelegate {
                     flags = Intent.FLAG_ACTIVITY_CLEAR_TOP
                 })
             }
+        }
+
+        viewModel.getWalletHistoryApiResponse.observe(this){
+            binding.tvAvailableBalance.isVisible = true
+            binding.tvAvailableBalance.text = if (it.data?.balance == null ) " Available Balance KWD 0" else "Available Balance KWD "+it.data.balance.toString()
         }
 
 
@@ -469,7 +479,7 @@ class PaymentMethodActivity : BaseActivity() , SessionDelegate {
         dialog?.behavior?.state = BottomSheetBehavior.STATE_EXPANDED
         dialog?.setCanceledOnTouchOutside(false)
         bindingBottomDate.txtOrderId.text="#${data.orderId}"
-        bindingBottomDate.txtDateTime.text=data.deliveryDate.toString()+" | ${data.timeSlot.toString()}"
+        bindingBottomDate.txtDateTime.text=data.deliveryDate.toString().toFormattedDate2()+" | ${data.timeSlot.toString().replace("-", " to ").replace(":00", "")}"
         bindingBottomDate.userName.text=data.address?.recipientName.toString()
         bindingBottomDate.to.text=data.cardMessage?.to.toString()
         bindingBottomDate.from.text=data.cardMessage?.from.toString()

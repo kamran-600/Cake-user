@@ -14,6 +14,8 @@ import android.widget.PopupMenu
 import android.widget.TextView
 import androidx.annotation.RequiresApi
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.children
 import androidx.lifecycle.ViewModelProvider
 import com.cakecom.R
@@ -33,6 +35,7 @@ import com.kizitonwose.calendar.view.MonthDayBinder
 import com.kizitonwose.calendar.view.ViewContainer
 import com.user.busbooking.utils.ErrorUtil
 import com.user.chor.utils.ProgressDialogUtils
+import com.user.nuzul.base.BaseActivity
 import java.time.DayOfWeek
 import java.time.LocalDate
 import java.time.Month
@@ -40,7 +43,7 @@ import java.time.YearMonth
 import java.time.format.TextStyle
 import java.util.Locale
 
-class AddEventActivitity : AppCompatActivity() {
+class AddEventActivitity : BaseActivity() {
     lateinit var viewModel: M5ViewModal
     lateinit var binding: AddEventActivityBinding
     lateinit var monthCalendarView: com.kizitonwose.calendar.view.CalendarView
@@ -56,11 +59,10 @@ class AddEventActivitity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         binding = AddEventActivityBinding.inflate(layoutInflater)
         setContentView(binding.root)
-        statusBarTransparent()
         isFromEdit = intent.getBooleanExtra("isFromEdit", false)
         eventKey = intent.getStringExtra("eventID").toString()
-        initViews()
-        initControll()
+        initView()
+        initControl()
         observer()
     }
 
@@ -127,7 +129,7 @@ class AddEventActivitity : AppCompatActivity() {
     }
 
     @SuppressLint("RestrictedApi", "MissingInflatedId")
-    private fun initControll() {
+    override fun initControl() {
         binding.apply {
             ivBack.setOnClickListener { onBackPressedDispatcher.onBackPressed() }
         }
@@ -245,7 +247,7 @@ class AddEventActivitity : AppCompatActivity() {
 
     }
 
-    private fun initViews() {
+    override fun initView() {
         binding.tvScreenName.text = if (isFromEdit) "Edit Event" else "Add Event"
         viewModel = ViewModelProvider(this).get(M5ViewModal::class.java)
         monthCalendarView = binding.exOneCalendar

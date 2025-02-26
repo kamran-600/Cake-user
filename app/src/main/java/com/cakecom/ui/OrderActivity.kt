@@ -10,6 +10,8 @@ import android.view.LayoutInflater
 import android.widget.Toast
 import androidx.annotation.RequiresApi
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
 import androidx.lifecycle.ViewModelProvider
 import com.cakecom.R
 import com.cakecom.databinding.FilterBottomBinding
@@ -25,8 +27,9 @@ import com.google.android.material.bottomsheet.BottomSheetDialog
 import com.user.busbooking.utils.ErrorUtil
 import com.user.chor.utils.NetworkUtil
 import com.user.chor.utils.ProgressDialogUtils
+import com.user.nuzul.base.BaseActivity
 
-class OrderActivity : AppCompatActivity() {
+class OrderActivity : BaseActivity() {
     lateinit var viewModel: M5ViewModal
     private var lastSelectedReasonForFilter: Int? = null
     lateinit var binding: OrderActivityBinding
@@ -39,8 +42,8 @@ class OrderActivity : AppCompatActivity() {
         binding = OrderActivityBinding.inflate(layoutInflater)
         setContentView(binding.root)
         statusBarTransparent()
-        initViews()
-        initControll()
+        initView()
+        initControl()
         observer()
     }
 
@@ -69,7 +72,7 @@ class OrderActivity : AppCompatActivity() {
     }
 
 
-    private fun initControll() {
+    override fun initControl() {
         binding.apply {
             ivBack.setOnClickListener { onBackPressedDispatcher.onBackPressed() }
             ivFilter.setOnClickListener {
@@ -78,7 +81,7 @@ class OrderActivity : AppCompatActivity() {
         }
     }
 
-    private fun initViews() {
+    override fun initView() {
         val initialList = emptyList<AllOrderOrderData>()
         viewModel = ViewModelProvider(this)[M5ViewModal::class.java]
 //        getAllOrder(null)
