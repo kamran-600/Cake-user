@@ -2,6 +2,8 @@ package com.cakecom.ui
 import android.content.Context
 import android.location.LocationManager
 import android.os.Bundle
+import androidx.activity.OnBackPressedCallback
+import androidx.activity.OnBackPressedDispatcher
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.navigation.NavController
@@ -27,6 +29,8 @@ class HomeActivity : BaseActivity() {
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
             insets
         }
+        if (sharedPreference.laguageSelected == "") sharedPreference.laguageSelected = "en"
+
         setStatusBarColor(R.color.status_bar_color, textWillBeWhite = false)
         SharedPreference.get(this).loggedIn = "true"
         initView()
@@ -36,13 +40,44 @@ class HomeActivity : BaseActivity() {
     }
 
 
+
+
     override fun initView() {
         val navHostFragment =
             supportFragmentManager.findFragmentById(R.id.fragmentFontainer) as NavHostFragment
         navController = navHostFragment.navController
     }
 
+    override fun onSaveInstanceState(outState: Bundle) {
+        super.onSaveInstanceState(outState)
+        outState.putString("fragmentOpened", fragmentOpened)
+    }
+
+    override fun onRestoreInstanceState(savedInstanceState: Bundle) {
+        super.onRestoreInstanceState(savedInstanceState)
+        fragmentOpened = savedInstanceState.getString("fragmentOpened") ?: "home"
+
+        getFragment()
+    }
+
+
     override fun initControl() {
+
+
+        onBackPressedDispatcher.addCallback(this, object : OnBackPressedCallback(true) {
+            override fun handleOnBackPressed() {
+                if (fragmentOpened == "home"){
+                    isEnabled = false
+                    onBackPressedDispatcher.onBackPressed()
+                }else{
+                    fragmentOpened = "home"
+                    binding.bottomNavigationView.selectedItemId = R.id.home
+                }
+            }
+
+        })
+
+
 
         binding.bottomNavigationView.setOnItemSelectedListener {
             when (it.itemId) {
@@ -79,7 +114,7 @@ class HomeActivity : BaseActivity() {
     }
 
     fun getFragment() {
-        fragmentOpened = intent.getStringExtra("come").toString()
+        fragmentOpened = intent.getStringExtra("come") ?: fragmentOpened
         when (fragmentOpened) {
             "home" -> {
                 replaceFragment(R.id.homeFragment)
@@ -89,6 +124,10 @@ class HomeActivity : BaseActivity() {
             "cart" -> {
                 binding.bottomNavigationView.selectedItemId = R.id.cart
                 replaceFragment(R.id.cartFragment)
+            }
+            "event" -> {
+                binding.bottomNavigationView.selectedItemId = R.id.event
+                replaceFragment(R.id.eventFragment)
             }
             "Profile" -> {
                 binding.bottomNavigationView.selectedItemId = R.id.profile

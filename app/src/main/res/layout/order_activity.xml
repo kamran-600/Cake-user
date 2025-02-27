@@ -71,4 +71,22 @@
         tools:itemCount="5"
         tools:listitem="@layout/myorder_rc_item" />
 
+
+    <TextView
+        android:id="@+id/noData"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:fontFamily="@font/nunitosansbold"
+        android:text="No Order Found"
+        android:textColor="@color/black"
+        android:textSize="16sp"
+        android:visibility="gone"
+        android:layout_marginTop="30dp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/constTop"
+        />
+
+
+
 </androidx.constraintlayout.widget.ConstraintLayout>

@@ -105,10 +105,7 @@ class CartFragment : Fragment() {
     private var cartId = ""
     private var totalAmout = ""
     var quantity = 0
-    override fun onCreate(savedInstanceState: Bundle?) {
-        super.onCreate(savedInstanceState)
 
-    }
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?
@@ -342,7 +339,7 @@ class CartFragment : Fragment() {
                 binding.ivAvailablePoints.isEnabled = false
             }
             binding.tvAvailablePoints.text =
-                getString(R.string.available_points_, it.data?.availableLoyaltyPoints.toString())
+                getString(R.string.available_points_, it.data?.availableLoyaltyPoints?.toDouble()?.toInt()?.minus(it.data?.loyaltyPointsUsedValue?.toDouble()?.toInt() ?: 0).toString())
             binding.Discount.text = "- KWD " + it.data?.promoDiscount.toString()
             if ((it.data?.promoDiscount?.toDouble() ?: 0.0) > 0) {
                 binding.Discount.isVisible = true
@@ -364,7 +361,7 @@ class CartFragment : Fragment() {
             viewModel.httpAddon(SharedPreference.get(requireContext()).accessToken)
             viewModel.httpCalculateDeliveryCharge(
                 SharedPreference.get(requireContext()).accessToken,
-                RequestCalculateCharge(addressId, true, promocode)
+                RequestCalculateCharge(addressId, binding.ivAvailablePoints.isChecked, promocode)
             )
             if (it.data.isNullOrEmpty()) {
                 binding.clMain.isVisible = false
@@ -519,8 +516,8 @@ class CartFragment : Fragment() {
             binding.tvAvailablePointsWeUse.text =
                 getString(
                     R.string.user_can_use_points_as_kwd,
-                    it.data?.maxRedeem,
-                    it.data?.pointValue
+                    it.data?.maxRedeem.toString(),
+                    it.data?.pointValue.toString()
                 )
         }
 

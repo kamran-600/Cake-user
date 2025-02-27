@@ -194,7 +194,6 @@ class EditProfileActivity : BaseActivity() {
 
         viewModel.progress.observe(this) {
             if (it) {
-                ProgressDialogUtils.getInstance().hideProgress()
                 ProgressDialogUtils.getInstance().showProgress(this, false)
             } else {
                 ProgressDialogUtils.getInstance().hideProgress()
@@ -249,6 +248,7 @@ class EditProfileActivity : BaseActivity() {
                         filePart?.let {
                             viewModel.uploadFileApi(sharedPreference.accessToken, filePart)
                         }
+                        cameraImageUri = null
                     })
             }
 
@@ -264,6 +264,7 @@ class EditProfileActivity : BaseActivity() {
                         uri,
                         key = "images",
                         onSuccess = { filePart ->
+
                             filePart?.let {
                                 viewModel.uploadFileApi(sharedPreference.accessToken, filePart)
                             }

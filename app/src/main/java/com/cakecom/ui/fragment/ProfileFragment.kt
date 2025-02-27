@@ -152,10 +152,6 @@ class ProfileFragment : Fragment() {
     }
 
     private fun initView() {
-
-//        viewModel5.getProfileApi(SharedPreference.get(requireContext()).accessToken)
-
-
     }
 
     override fun onResume() {

@@ -87,8 +87,8 @@ class ProductCustomizationActivity : BaseActivity(), View.OnClickListener {
     private var quantity = 0
     private var uploadSomethingPrint = ""
 
-    private lateinit var imageSourceTypeDialog : BottomSheetDialog
-    private var cameraImageUri : Uri? = null
+    private lateinit var imageSourceTypeDialog: BottomSheetDialog
+    private var cameraImageUri: Uri? = null
 
     companion object {
         private var selectedShapeId = ""
@@ -272,8 +272,8 @@ class ProductCustomizationActivity : BaseActivity(), View.OnClickListener {
             uploadSomethingPrint = ""
             binding.ivUploadPhoto.setImageBitmap(null)
             binding.remove.isVisible = false
-            binding.tvUploadPhoto.isVisible = false
-            binding.ivUploadPhoto.isVisible = true
+            binding.tvUploadPhoto.isVisible = true
+            binding.ivUploadPhoto.isVisible = false
         }
         binding.ivBack.setOnClickListener(this)
         binding.ivAddToWishList.setOnClickListener(this)
@@ -574,7 +574,6 @@ class ProductCustomizationActivity : BaseActivity(), View.OnClickListener {
         }
 
         mViewModel.progress.observe(this) {
-            ProgressDialogUtils.getInstance().hideProgress()
             if (it) ProgressDialogUtils.getInstance().showProgress(this, false)
             else ProgressDialogUtils.getInstance().hideProgress()
         }
@@ -676,7 +675,6 @@ class ProductCustomizationActivity : BaseActivity(), View.OnClickListener {
     }
 
 
-
     private fun sheetDialog() {
         imageSourceTypeDialog = BottomSheetDialog(this)
         val binding = LayoutChooseFileOptionBinding.inflate(layoutInflater)
@@ -720,7 +718,7 @@ class ProductCustomizationActivity : BaseActivity(), View.OnClickListener {
                         filePart?.let {
                             mViewModel.uploadFileApi(sharedPreference.accessToken, filePart)
                         }
-                        cameraImageUri == null
+                        cameraImageUri = null
                     })
             }
 

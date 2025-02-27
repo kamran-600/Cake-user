@@ -22,6 +22,7 @@ import android.view.inputmethod.InputMethodManager
 import android.webkit.MimeTypeMap
 import android.widget.TextView
 import android.widget.Toast
+import androidx.activity.SystemBarStyle
 import androidx.annotation.ColorRes
 import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.content.res.AppCompatResources
@@ -36,6 +37,7 @@ import com.cakecom.R
 import com.cakecom.databinding.CustomDialogBinding
 import com.cakecom.databinding.PopupLayoutBinding
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
+import com.user.chor.utils.ProgressDialogUtils
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import okhttp3.MediaType.Companion.toMediaTypeOrNull
@@ -165,9 +167,11 @@ fun Context.openAppInfo() {
 
 suspend fun Context.compressQualityIfNeedAndHitUploadFileApi(
     fileUri: Uri,
-    key: String = "upload_provider_file",
+    key: String,
     onSuccess: (filePart: MultipartBody.Part?) -> Unit,
 ) {
+
+    ProgressDialogUtils.getInstance().showProgress(this, false)
 
 
     Log.d("TAG", fileUri.toString())
@@ -253,6 +257,7 @@ suspend fun Context.createLocalFileFromUri(
         }
 
     } catch (e: Exception) {
+        ProgressDialogUtils.getInstance().hideProgress()
         e.printStackTrace()
         return null
     }

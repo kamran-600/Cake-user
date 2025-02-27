@@ -277,7 +277,7 @@ class HomeFragment : Fragment(), View.OnClickListener {
             if (it.data?.flower == false) {
                 binding.ivFlower.visibility = View.INVISIBLE
                 binding.tvFlower.visibility = View.INVISIBLE
-                binding.viewPager.visibility = View.INVISIBLE
+//                binding.viewPager.visibility = View.INVISIBLE
 
             } else {
                 if (it.data?.cake == false) {
@@ -285,7 +285,7 @@ class HomeFragment : Fragment(), View.OnClickListener {
                 }
                 binding.ivFlower.visibility = View.VISIBLE
                 binding.tvFlower.visibility = View.VISIBLE
-                binding.viewPager.visibility = View.VISIBLE
+//                binding.viewPager.visibility = View.VISIBLE
             }
 
 
@@ -299,9 +299,10 @@ class HomeFragment : Fragment(), View.OnClickListener {
                 binding.ivCake.performClick()
             } else if (it.data?.cake == false && it.data.flower == true) {
                 binding.ivFlower.performClick()
-            } else {
-                hitCategoryApi(types, "")
             }
+//            else {
+//                hitCategoryApi(types, "")
+//            }
 
 
         }
@@ -400,6 +401,7 @@ class HomeFragment : Fragment(), View.OnClickListener {
             ErrorUtil.showError(requireContext(), it)
         }
         viewModel.responseOfferBanners.observe(viewLifecycleOwner) {
+
             binding.viewPager.adapter = ViewPagerAdapterHomeScreen(it.data, object : clickBanner {
                 override fun banner(data: BannerResponse.Data) {
                     startActivity(
