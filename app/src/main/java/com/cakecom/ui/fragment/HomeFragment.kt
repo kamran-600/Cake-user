@@ -429,7 +429,10 @@ class HomeFragment : Fragment(), View.OnClickListener {
                     delay(2000) // Delay for 2 seconds
 
                     val nextItem = (binding.viewPager.currentItem + 1) % totalCount
-                    binding.viewPager.currentItem = nextItem
+                    if (nextItem == 0){
+                        binding.viewPager.setCurrentItem(nextItem, false)
+                    }
+                    else binding.viewPager.currentItem = nextItem
                 }
             }
         }

@@ -171,9 +171,6 @@ suspend fun Context.compressQualityIfNeedAndHitUploadFileApi(
     onSuccess: (filePart: MultipartBody.Part?) -> Unit,
 ) {
 
-    ProgressDialogUtils.getInstance().showProgress(this, false)
-
-
     Log.d("TAG", fileUri.toString())
 
     val mimeType = contentResolver.getType(fileUri)
@@ -183,6 +180,8 @@ suspend fun Context.compressQualityIfNeedAndHitUploadFileApi(
         Toast.makeText(this, "pdf file size will be less than 5 MB", Toast.LENGTH_SHORT).show()
         return
     }
+
+    ProgressDialogUtils.getInstance().showProgress(this, false)
 
     val filePart = getFileMultiPart(contentResolver, fileUri, key)
 

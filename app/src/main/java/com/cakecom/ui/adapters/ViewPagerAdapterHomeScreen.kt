@@ -24,7 +24,7 @@ class ViewPagerAdapterHomeScreen(var data: List<BannerResponse.Data?>?,var click
     override fun getItemCount(): Int = data?.size?:0
 
     override fun onBindViewHolder(holder: ViewHolder, position: Int) {
-        Glide.with(holder.itemView.context).load(data?.get(position)?.bannerImage).placeholder(R.drawable.banner).into(holder.binding.img)
+        Glide.with(holder.itemView.context).load(data?.get(position)?.bannerImage).placeholder(R.drawable.home_placeholder).into(holder.binding.img)
         holder.binding.root.setOnClickListener {
             clickBanner.banner(data?.get(position)!!)
         }

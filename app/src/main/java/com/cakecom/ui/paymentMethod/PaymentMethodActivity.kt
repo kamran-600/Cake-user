@@ -337,7 +337,6 @@ class PaymentMethodActivity : BaseActivity(), SessionDelegate {
         model.responsePlaceOrder.observe(this) {
             showToast(it.message.toString())
             successDialog(it.data!!)
-            /* */
         }
         model.progress.observe(this) {
             if (it) {
