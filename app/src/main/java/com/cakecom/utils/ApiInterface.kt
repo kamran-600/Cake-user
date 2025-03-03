@@ -37,7 +37,6 @@ import com.cakecom.response.NotificationListRespone
 import com.cakecom.response.OrderCancelResponse
 import com.cakecom.response.OrderDetailResponse
 import com.cakecom.response.OtpResponse
-import com.cakecom.response.ProductByIDResponse
 import com.cakecom.response.ProductBySubCategory
 import com.cakecom.request.RateProductRequest
 import com.cakecom.request.RateDeliveryBoyRequest
@@ -205,6 +204,7 @@ interface ApiInterface {
     @GET(ConstantsUtil.combinationImage)
     fun combinationImage(
         @Header("accesstoken") accessToken: String,
+        @Query("cakeId") id : String,
         @Query("shape") shape: String,
         @Query("flavour") flavour: String,
         @Query("colour") colour: String,

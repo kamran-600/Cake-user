@@ -137,6 +137,9 @@ class ProductCustomizationActivity : BaseActivity(), View.OnClickListener {
     override fun initView() {
         mViewModel = ViewModelProvider(this)[ProductViewModel::class.java]
         come = intent.getStringExtra("come").toString()
+
+        productId = intent.getStringExtra("productId").toString()
+
         if (come == "update") {
             quantity = intent.getIntExtra("quantity", 0)
             updateItemId = intent.getStringExtra("updateItemId").toString()
@@ -163,6 +166,7 @@ class ProductCustomizationActivity : BaseActivity(), View.OnClickListener {
 //            )
             mViewModel.combinationImage(
                 SharedPreference.get(this).accessToken,
+                id = productId,
                 shape = selectedShapeId,
                 flavour = selectedFlavourId,
                 colour = selectedColorId,
@@ -177,7 +181,6 @@ class ProductCustomizationActivity : BaseActivity(), View.OnClickListener {
         )
 
         mViewModel.getShapes(SharedPreference.get(this).accessToken)
-        productId = intent.getStringExtra("productId").toString()
 
 
         binding.shapeLabel.isChecked = true
@@ -495,6 +498,7 @@ class ProductCustomizationActivity : BaseActivity(), View.OnClickListener {
             }
             mViewModel.combinationImage(
                 SharedPreference.get(this).accessToken,
+                id = productId,
                 shape = selectedShapeId,
                 flavour = selectedFlavourId,
                 colour = selectedColorId,
@@ -516,6 +520,7 @@ class ProductCustomizationActivity : BaseActivity(), View.OnClickListener {
 
             mViewModel.combinationImage(
                 SharedPreference.get(this).accessToken,
+                id = productId,
                 shape = selectedShapeId,
                 flavour = selectedFlavourId,
                 colour = selectedColorId,
@@ -546,6 +551,7 @@ class ProductCustomizationActivity : BaseActivity(), View.OnClickListener {
             flavourAdapter?.notifyDataSetChanged()
             mViewModel.combinationImage(
                 SharedPreference.get(this).accessToken,
+                id = productId,
                 shape = selectedShapeId,
                 flavour = selectedFlavourId,
                 colour = selectedColorId,
@@ -589,6 +595,7 @@ class ProductCustomizationActivity : BaseActivity(), View.OnClickListener {
             selectedShapeId = shapeList[position]?.id.toString()
             mViewModel.combinationImage(
                 SharedPreference.get(this).accessToken,
+                id = productId,
                 shape = selectedShapeId,
                 flavour = selectedFlavourId,
                 colour = selectedColorId,
@@ -605,6 +612,7 @@ class ProductCustomizationActivity : BaseActivity(), View.OnClickListener {
             selectedFlavourId = flavourList[position]?.id.toString()
             mViewModel.combinationImage(
                 SharedPreference.get(this).accessToken,
+                id = productId,
                 shape = selectedShapeId,
                 flavour = selectedFlavourId,
                 colour = selectedColorId,
@@ -620,6 +628,7 @@ class ProductCustomizationActivity : BaseActivity(), View.OnClickListener {
             selectedColorId = colorList[position]?.id.toString()
             mViewModel.combinationImage(
                 SharedPreference.get(this).accessToken,
+                id = productId,
                 shape = selectedShapeId,
                 flavour = selectedFlavourId,
                 colour = selectedColorId,
@@ -650,6 +659,7 @@ class ProductCustomizationActivity : BaseActivity(), View.OnClickListener {
                 }
                 mViewModel.combinationImage(
                     SharedPreference.get(this@ProductCustomizationActivity).accessToken,
+                    id = productId,
                     shape = selectedShapeId,
                     flavour = selectedFlavourId,
                     colour = selectedColorId,
