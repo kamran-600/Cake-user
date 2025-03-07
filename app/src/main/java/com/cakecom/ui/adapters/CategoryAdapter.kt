@@ -9,7 +9,7 @@ import com.cakecom.response.ResponseGroupByCategory
 
 class CategoryAdapter(
     private val context: Context,
-    private val categoryList: ArrayList<ResponseGroupByCategory.Data?>,
+    private val categoryList: List<ResponseGroupByCategory.Data?>,
     private var onClick: OnClick
 ) :
     RecyclerView.Adapter<CategoryAdapter.ViewHolder>() {

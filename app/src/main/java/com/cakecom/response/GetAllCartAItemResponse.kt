@@ -10,6 +10,7 @@ data class GetAllCartAItemResponse(
     data class Data(
         val _id: String?, // 6752f601258fadbdfbe95cc8
         val colour: Colour?,
+        val combinationImage : String, //last combination Image
         val createdAt: String?, // 2024-12-06T13:02:57.937Z
         val flavour: Flavour?,
         val orderPlaced: Boolean?, // false

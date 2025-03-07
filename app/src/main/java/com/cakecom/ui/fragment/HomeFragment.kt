@@ -338,9 +338,8 @@ class HomeFragment : Fragment(), View.OnClickListener {
                 categoryGroupList.addAll(it.data)
 
             }
-            categoryAdapter = null
-            categoryAdapter =
-                CategoryAdapter(requireContext(), categoryGroupList, object : OnClick {
+
+            categoryAdapter = CategoryAdapter(requireContext(), categoryGroupList, object : OnClick {
                     override fun seeAll(position: Int) {
                         startActivity(
                             Intent(
@@ -368,6 +367,7 @@ class HomeFragment : Fragment(), View.OnClickListener {
                                 ).apply {
                                     putExtra("productId", productId)
                                 })
+
                         } else {
                             startActivity(
                                 Intent(
@@ -379,7 +379,6 @@ class HomeFragment : Fragment(), View.OnClickListener {
                         }
                     }
                 })
-
             binding.rvCategory.adapter = categoryAdapter
 
             viewModel.progress.observe(viewLifecycleOwner) {

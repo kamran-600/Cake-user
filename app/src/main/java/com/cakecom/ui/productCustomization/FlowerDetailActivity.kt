@@ -67,6 +67,7 @@ class FlowerDetailActivity : BaseActivity() {
                     shape = null,
                     toppings = arrayListOf(),
                     writeOnCake = null,
+                    combinationImage = null
                 )
             )
         }
@@ -120,6 +121,7 @@ class FlowerDetailActivity : BaseActivity() {
                                 shape = null,
                                 toppings = arrayListOf(),
                                 writeOnCake = null,
+                                combinationImage = null
                             )
                         )
 
@@ -136,6 +138,7 @@ class FlowerDetailActivity : BaseActivity() {
             binding.desContent.text = it.data?.product?.descriptionEn.toString()
 
         }
+
         model.makeFavouriteResponse.observe(this) {
             model.getById(
                 SharedPreference.get(this@FlowerDetailActivity).accessToken,
@@ -149,6 +152,7 @@ class FlowerDetailActivity : BaseActivity() {
             }
 
         }
+
         model.addToCartResponse.observe(this) {
             showToast(getString(R.string.item_added))
             startActivity(Intent(this, HomeActivity::class.java).putExtra("come", "cart"))

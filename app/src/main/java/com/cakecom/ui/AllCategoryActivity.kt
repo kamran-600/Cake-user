@@ -87,6 +87,7 @@ class AllCategoryActivity : BaseActivity(), View.OnClickListener {
                                             ).putExtra("productId", productId)
                                         )
 
+
                                     }
                                     else{
                                         startActivity(

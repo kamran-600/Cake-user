@@ -52,13 +52,6 @@ import com.user.busbooking.utils.ErrorUtil
 import com.user.chor.utils.ProgressDialogUtils
 import com.user.nuzul.base.BaseActivity
 import kotlinx.coroutines.launch
-import okhttp3.MediaType.Companion.toMediaTypeOrNull
-import okhttp3.MultipartBody
-import okhttp3.RequestBody.Companion.asRequestBody
-import java.io.ByteArrayOutputStream
-import java.io.File
-import java.io.FileOutputStream
-import java.io.IOException
 
 class ProductCustomizationActivity : BaseActivity(), View.OnClickListener {
     private lateinit var binding: ActivityProductCustomizationBinding
@@ -87,15 +80,17 @@ class ProductCustomizationActivity : BaseActivity(), View.OnClickListener {
     private var quantity = 0
     private var uploadSomethingPrint = ""
 
+    private var combinationImage = ""
+
     private lateinit var imageSourceTypeDialog: BottomSheetDialog
     private var cameraImageUri: Uri? = null
 
-    companion object {
+//    companion object {
         private var selectedShapeId = ""
         private var selectedFlavourId = ""
         private var selectedColorId = ""
         private var selectedToppingId = ""
-    }
+//    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -381,7 +376,8 @@ class ProductCustomizationActivity : BaseActivity(), View.OnClickListener {
                                 shape = selectedShapeId,
                                 toppings = toppingListString,
                                 writeOnCake = binding.etWriteOnTheCake.text.toString().trim(),
-                                quantity = quantity
+                                quantity = quantity,
+                                combinationImage = combinationImage
                             ), id = updateItemId
                         )
                     } else
@@ -396,6 +392,7 @@ class ProductCustomizationActivity : BaseActivity(), View.OnClickListener {
                                 shape = selectedShapeId,
                                 toppings = toppingListString,
                                 writeOnCake = binding.etWriteOnTheCake.text.toString().trim(),
+                                combinationImage = combinationImage
                             )
                         )
 
@@ -565,6 +562,8 @@ class ProductCustomizationActivity : BaseActivity(), View.OnClickListener {
                 .load(it.data?.imageUrl.toString())
                 .placeholder(R.drawable.home_placeholder)
                 .into(binding.cakeImage)
+
+            combinationImage = it.data?.imageUrl.toString()
         }
 
         mViewModel.addToCartResponse.observe(this) {

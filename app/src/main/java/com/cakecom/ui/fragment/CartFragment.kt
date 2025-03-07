@@ -142,6 +142,7 @@ class CartFragment : Fragment() {
                             shape = null,
                             toppings = arrayListOf(),
                             writeOnCake = null,
+                            combinationImage = null
                         )
                     )
 
@@ -409,7 +410,9 @@ class CartFragment : Fragment() {
                                             productId = data?.product?._id.toString(),
                                             shape = null,
                                             toppings = arrayListOf(),
-                                            writeOnCake = null, quantity = item
+                                            writeOnCake = null,
+                                            quantity = item,
+                                            combinationImage = null
                                         ), id = cartId
                                     )
                                 }
@@ -433,7 +436,8 @@ class CartFragment : Fragment() {
                                                 productId = data?.product?._id.toString(),
                                                 shape = null,
                                                 toppings = arrayListOf(),
-                                                writeOnCake = null, quantity = item
+                                                writeOnCake = null, quantity = item,
+                                                combinationImage = null
                                             ), id = cartId
                                         )
 

@@ -66,17 +66,16 @@
     <androidx.appcompat.widget.AppCompatTextView
         android:id="@+id/tvMoreImages"
         android:layout_width="0dp"
-        android:layout_height="0dp"
+        android:layout_height="wrap_content"
         android:background="@color/transparent"
         android:fontFamily="@font/nunitosanssemibold"
         android:gravity="center"
         android:text="+2 More"
-        android:textColor="#FFFFFF"
+        android:textColor="@color/black"
         android:textSize="12sp"
-        app:layout_constraintBottom_toBottomOf="@id/ivThumbnail2"
         app:layout_constraintEnd_toEndOf="@id/ivThumbnail2"
         app:layout_constraintStart_toStartOf="@id/ivThumbnail2"
-        app:layout_constraintTop_toTopOf="@id/ivThumbnail2"
+        app:layout_constraintTop_toBottomOf="@id/ivThumbnail2"
         app:riv_corner_radius="6dp" />
 
     <View

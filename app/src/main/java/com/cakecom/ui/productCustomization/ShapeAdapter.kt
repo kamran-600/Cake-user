@@ -2,6 +2,7 @@ package com.cakecom.ui.productCustomization
 
 import android.annotation.SuppressLint
 import android.content.Context
+import android.util.Log
 import android.view.LayoutInflater
 import android.view.ViewGroup
 import androidx.core.content.ContextCompat
@@ -68,6 +69,7 @@ class ShapeAdapter(
             root.setOnClickListener {
                 onItemClick(position)
                 selectedPosition = holder.bindingAdapterPosition
+                Log.d("TAG", selectedPosition.toString())
                 notifyDataSetChanged()
             }
         }

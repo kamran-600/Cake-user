@@ -31,7 +31,8 @@ data class AddToCartRequest(
     val productId: String?, // 674711ca0c70c08ea9d78f25
     val shape: String?, // 67443aabad431152c77fd053
     val toppings: ArrayList<String>,
-    val writeOnCake: String? // Write anything
+    val writeOnCake: String?, // Write anything
+    val combinationImage : String? // last combination image
 )
 data class RequestDeliveryCharge(
  val addressId:String
@@ -70,7 +71,8 @@ data class UpdateToCartRequest(
     val shape: String?, // 67443aabad431152c77fd053
     val toppings: ArrayList<String>,
     val writeOnCake: String?, // Write anything
-    val quantity: Int? // Write anything
+    val quantity: Int?, // Write anything
+    val combinationImage : String? // last combination image
 )
 
 data class MessageModel(var message: String?)
