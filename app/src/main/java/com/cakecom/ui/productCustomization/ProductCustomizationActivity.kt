@@ -61,7 +61,7 @@ class ProductCustomizationActivity : BaseActivity(), View.OnClickListener {
     private var flavourList = ArrayList<FlavoursResponse.Data?>()
     private var colorList = ArrayList<ColourResponse.Data?>()
     private var toppingList = ArrayList<ToppingsResponse.Data?>()
-    private var toppingListString = ArrayList<String>()
+
     private var toppingsCategoryList = ArrayList<ToppingsCategoryResponse.Data?>()
 
     private var shapeAdapter: ShapeAdapter? = null
@@ -89,7 +89,9 @@ class ProductCustomizationActivity : BaseActivity(), View.OnClickListener {
         private var selectedShapeId = ""
         private var selectedFlavourId = ""
         private var selectedColorId = ""
-        private var selectedToppingId = ""
+        private var toppingListString = ArrayList<String>()
+
+//        private var selectedToppingId = ""
 //    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -111,7 +113,22 @@ class ProductCustomizationActivity : BaseActivity(), View.OnClickListener {
 
         initControl()
         observer()
+
+
+
+        binding.textView.setOnClickListener {
+            Log.d("TAG", "selectedShapeId : "+selectedShapeId)
+            Log.d("TAG", "selectedFlavourId : "+selectedFlavourId)
+            Log.d("TAG", "selectedColorId : "+selectedColorId)
+            Log.d("TAG", "selectedToppingId : "+toppingListString.joinToString(","))
+        }
     }
+//    selectedShapeId : 67bd5f1ba8936b6afa160089
+
+//    selectedShapeId : 67bd5f1ba8936b6afa160089
+//    selectedFlavourId : 67c7ea07733dbd04e513b6ec
+//    selectedColorId : 67c9818a74acffe865b937fa
+//    selectedToppingId : 67c8413f71b5d9c8e712c52b
 
     override fun onSaveInstanceState(outState: Bundle) {
         super.onSaveInstanceState(outState)
@@ -140,11 +157,15 @@ class ProductCustomizationActivity : BaseActivity(), View.OnClickListener {
             updateItemId = intent.getStringExtra("updateItemId").toString()
             selectedColorId = intent.getStringExtra("selectedColorId").toString()
             if (intent.getStringExtra("printOnCake").toString() != "null") {
-                uploadSomethingPrint = intent.getStringExtra("printOnCake").toString()
-                binding.remove.isVisible = true
-                Glide.with(this).load(uploadSomethingPrint).into(binding.ivUploadPhoto)
-                binding.tvUploadPhoto.isVisible = false
-                binding.ivUploadPhoto.isVisible = true
+                uploadSomethingPrint = intent.getStringExtra("printOnCake") ?: ""
+                Log.d("TAG", "uploadSomethingPrint  : "+uploadSomethingPrint)
+                if (uploadSomethingPrint.isNotEmpty()){
+                    binding.remove.isVisible = true
+                    Glide.with(this).load(uploadSomethingPrint).into(binding.ivUploadPhoto)
+                    binding.tvUploadPhoto.isVisible = false
+                    binding.ivUploadPhoto.isVisible = true
+                }
+
             }
             selectedShapeId = intent.getStringExtra("selectedShapeId").toString()
             binding.etWriteOnTheCake.setText(intent.getStringExtra("writeOnCake").toString())
@@ -444,9 +465,6 @@ class ProductCustomizationActivity : BaseActivity(), View.OnClickListener {
             binding.tvCat.text = it?.data?.product?.type.toString()
             binding.ratingBar.rating = it.data?.product?.averageRating?.toFloat() ?: 0f
 
-            Log.d("TAG", it.data?.product?.reviews.toString())
-            Log.d("TAG", it.data?.product?.reviews?.size.toString())
-
             binding.tvReviews.text = (it.data?.product?.reviews?.size ?: 0).toString() + " Reviews"
 
             if (it.data?.product?.images.isNullOrEmpty()) return@observe
@@ -479,9 +497,12 @@ class ProductCustomizationActivity : BaseActivity(), View.OnClickListener {
         mViewModel.getToppings.observe(this) {
             if (it.data.isNullOrEmpty()) return@observe
 
+            val updatedToppingList = it.data.map { newTopping ->
+                val isSelected = toppingList.any { it?.id == newTopping?.id && it?.selected == true }
+                newTopping?.copy(selected = isSelected)
+            }
             toppingList.clear()
-            toppingList.addAll(it.data)
-
+            toppingList.addAll(updatedToppingList)
 
             toppingAdapter?.notifyDataSetChanged()
         }
@@ -499,7 +520,7 @@ class ProductCustomizationActivity : BaseActivity(), View.OnClickListener {
                 shape = selectedShapeId,
                 flavour = selectedFlavourId,
                 colour = selectedColorId,
-                toppings = selectedToppingId
+                toppings = toppingListString.joinToString(",")
             )
             if (selectedColorId.isNotEmpty()) {
                 colorAdapter?.selectedPosition =
@@ -521,7 +542,7 @@ class ProductCustomizationActivity : BaseActivity(), View.OnClickListener {
                 shape = selectedShapeId,
                 flavour = selectedFlavourId,
                 colour = selectedColorId,
-                toppings = selectedToppingId
+                toppings = toppingListString.joinToString(",")
             )
             shapeList.clear()
             shapeList.addAll(it.data)
@@ -552,7 +573,7 @@ class ProductCustomizationActivity : BaseActivity(), View.OnClickListener {
                 shape = selectedShapeId,
                 flavour = selectedFlavourId,
                 colour = selectedColorId,
-                toppings = selectedToppingId
+                toppings = toppingListString.joinToString(",")
             )
         }
 
@@ -588,6 +609,8 @@ class ProductCustomizationActivity : BaseActivity(), View.OnClickListener {
         }
     }
 
+
+
     private fun initShapeRecycler() {
 
         shapeAdapter = ShapeAdapter(this, shapeList, onItemClick = { position ->
@@ -598,7 +621,7 @@ class ProductCustomizationActivity : BaseActivity(), View.OnClickListener {
                 shape = selectedShapeId,
                 flavour = selectedFlavourId,
                 colour = selectedColorId,
-                toppings = selectedToppingId
+                toppings = toppingListString.joinToString(",")
             )
         })
 
@@ -615,7 +638,7 @@ class ProductCustomizationActivity : BaseActivity(), View.OnClickListener {
                 shape = selectedShapeId,
                 flavour = selectedFlavourId,
                 colour = selectedColorId,
-                toppings = selectedToppingId
+                toppings = toppingListString.joinToString(",")
             )
         })
         binding.rclFlavourView.adapter = flavourAdapter
@@ -631,7 +654,7 @@ class ProductCustomizationActivity : BaseActivity(), View.OnClickListener {
                 shape = selectedShapeId,
                 flavour = selectedFlavourId,
                 colour = selectedColorId,
-                toppings = selectedToppingId
+                toppings = toppingListString.joinToString(",")
             )
         })
         binding.rclColorView.adapter = colorAdapter
@@ -651,9 +674,9 @@ class ProductCustomizationActivity : BaseActivity(), View.OnClickListener {
 
                 if (toppingListString.contains(id)) {
                     toppingListString.remove(id)
-                    selectedToppingId = ""
+//                    selectedToppingId = ""
                 } else {
-                    selectedToppingId = id
+//                    selectedToppingId = id
                     toppingListString.add(id)
                 }
                 mViewModel.combinationImage(
@@ -662,7 +685,8 @@ class ProductCustomizationActivity : BaseActivity(), View.OnClickListener {
                     shape = selectedShapeId,
                     flavour = selectedFlavourId,
                     colour = selectedColorId,
-                    toppings = selectedToppingId
+//                    toppings = selectedToppingId
+                    toppings = toppingListString.joinToString(",")
                 )
             }
 
