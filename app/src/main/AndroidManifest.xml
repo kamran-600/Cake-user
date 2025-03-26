@@ -89,6 +89,7 @@
             android:exported="false" />
         <activity
             android:name=".ui.notification.NotificationActivity"
+            android:parentActivityName=".ui.HomeActivity"
             android:screenOrientation="portrait"
             android:exported="false" />
         <activity

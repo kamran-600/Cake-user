@@ -303,7 +303,7 @@ class OtpActivity : BaseActivity() {
                 try {
                     FirebaseMessaging.getInstance().token
                         .addOnCompleteListener(OnCompleteListener { firebaseToken ->
-                            if (firebaseToken == null) {
+                            if (firebaseToken.result == null) {
                                 return@OnCompleteListener
                             }
 

@@ -140,7 +140,8 @@ class CartFragment : Fragment() {
                             printOnCake = null,
                             productId = categoryGroupList[position]._id.toString(),
                             shape = null,
-                            toppings = arrayListOf(),
+//                            toppings = arrayListOf(),
+                            toppings = null,
                             writeOnCake = null,
                             combinationImage = null
                         )
@@ -407,9 +408,10 @@ class CartFragment : Fragment() {
                                             flavour = null,
                                             message = null,
                                             printOnCake = null,
-                                            productId = data?.product?._id.toString(),
+//                                            productId = data?.product?._id.toString(),
+                                            productId = null,
                                             shape = null,
-                                            toppings = arrayListOf(),
+                                            toppings = null,
                                             writeOnCake = null,
                                             quantity = item,
                                             combinationImage = null
@@ -433,9 +435,10 @@ class CartFragment : Fragment() {
                                                 flavour = null,
                                                 message = null,
                                                 printOnCake = null,
-                                                productId = data?.product?._id.toString(),
+//                                                productId = data?.product?._id.toString(),
+                                                productId = null,
                                                 shape = null,
-                                                toppings = arrayListOf(),
+                                                toppings = null,
                                                 writeOnCake = null, quantity = item,
                                                 combinationImage = null
                                             ), id = cartId

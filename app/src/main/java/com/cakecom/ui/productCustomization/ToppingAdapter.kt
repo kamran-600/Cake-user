@@ -13,7 +13,7 @@ import com.cakecom.response.ToppingsResponse
 
 class ToppingAdapter(
     val context: Context,
-    private val toppingList: ArrayList<ToppingsResponse.Data?>?,
+    var toppingList: ArrayList<ToppingsResponse.Data?>?,
     var selectTop:selectTop
 
 ) : RecyclerView.Adapter<ToppingAdapter.ViewHolder>() {

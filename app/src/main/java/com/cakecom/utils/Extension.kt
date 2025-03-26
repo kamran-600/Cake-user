@@ -13,6 +13,10 @@ import android.os.Build
 import android.provider.OpenableColumns
 import android.provider.Settings
 import android.text.InputFilter
+import android.text.SpannableStringBuilder
+import android.text.Spanned
+import android.text.TextPaint
+import android.text.style.ClickableSpan
 import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
@@ -30,6 +34,7 @@ import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
 import androidx.core.content.FileProvider
 import androidx.core.view.WindowCompat
+import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.isVisible
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.lifecycleScope
@@ -118,6 +123,24 @@ fun AppCompatActivity.setStatusBarBlack() {
             decorView.systemUiVisibility = View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN
             statusBarColor = Color.BLACK
         }
+    }
+}
+
+fun TextView.makeStrikeThrough() {
+    this.text = SpannableStringBuilder(this@makeStrikeThrough.text).apply {
+        setSpan(object :
+            ClickableSpan() {
+            override fun onClick(widget: View) {
+            }
+
+            override fun updateDrawState(ds: TextPaint) {
+                super.updateDrawState(ds)
+                ds.isUnderlineText = false
+                ds.color = Color.BLACK
+                ds.isStrikeThruText = true
+            }
+
+        }, 0, this@makeStrikeThrough.text.length, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
     }
 }
 

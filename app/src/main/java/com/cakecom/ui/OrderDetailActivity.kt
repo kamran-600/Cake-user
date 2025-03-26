@@ -148,7 +148,8 @@ class OrderDetailActivity : BaseActivity() {
                 }
             }
             if ((data.status == 0 || data.status == 1)) {
-                btnCancelOrder.isVisible = true
+//                btnCancelOrder.isVisible = true
+
             }
 
             orderId.text = getString(R.string.orderID_, data.orderId)

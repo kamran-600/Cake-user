@@ -5,6 +5,7 @@ import android.annotation.SuppressLint
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.graphics.Bitmap
+import android.graphics.Paint
 import android.net.Uri
 import android.os.Build
 import android.os.Bundle
@@ -43,6 +44,7 @@ import com.cakecom.utils.compressQualityIfNeedAndHitUploadFileApi
 import com.cakecom.utils.createImageUri
 import com.cakecom.utils.hasPermissionInManifest
 import com.cakecom.utils.isPermissionGranted
+import com.cakecom.utils.makeStrikeThrough
 import com.cakecom.utils.openAppInfo
 import com.cakecom.utils.setStatusBarColor
 import com.cakecom.utils.showToast
@@ -52,6 +54,7 @@ import com.user.busbooking.utils.ErrorUtil
 import com.user.chor.utils.ProgressDialogUtils
 import com.user.nuzul.base.BaseActivity
 import kotlinx.coroutines.launch
+import kotlin.math.roundToInt
 
 class ProductCustomizationActivity : BaseActivity(), View.OnClickListener {
     private lateinit var binding: ActivityProductCustomizationBinding
@@ -73,6 +76,7 @@ class ProductCustomizationActivity : BaseActivity(), View.OnClickListener {
 
     private var productId = ""
 
+    private var discount = 0
     private var totalPrice = ""
     private var come = ""
     private val CAMERA_REQUEST = 111
@@ -114,8 +118,6 @@ class ProductCustomizationActivity : BaseActivity(), View.OnClickListener {
         initControl()
         observer()
 
-
-
         binding.textView.setOnClickListener {
             Log.d("TAG", "selectedShapeId : "+selectedShapeId)
             Log.d("TAG", "selectedFlavourId : "+selectedFlavourId)
@@ -123,12 +125,6 @@ class ProductCustomizationActivity : BaseActivity(), View.OnClickListener {
             Log.d("TAG", "selectedToppingId : "+toppingListString.joinToString(","))
         }
     }
-//    selectedShapeId : 67bd5f1ba8936b6afa160089
-
-//    selectedShapeId : 67bd5f1ba8936b6afa160089
-//    selectedFlavourId : 67c7ea07733dbd04e513b6ec
-//    selectedColorId : 67c9818a74acffe865b937fa
-//    selectedToppingId : 67c8413f71b5d9c8e712c52b
 
     override fun onSaveInstanceState(outState: Bundle) {
         super.onSaveInstanceState(outState)
@@ -152,13 +148,18 @@ class ProductCustomizationActivity : BaseActivity(), View.OnClickListener {
 
         productId = intent.getStringExtra("productId").toString()
 
+        mViewModel.getById(
+            accesstoken = SharedPreference.get(this).accessToken,
+            id = productId
+        )
+
         if (come == "update") {
             quantity = intent.getIntExtra("quantity", 0)
             updateItemId = intent.getStringExtra("updateItemId").toString()
             selectedColorId = intent.getStringExtra("selectedColorId").toString()
             if (intent.getStringExtra("printOnCake").toString() != "null") {
                 uploadSomethingPrint = intent.getStringExtra("printOnCake") ?: ""
-                Log.d("TAG", "uploadSomethingPrint  : "+uploadSomethingPrint)
+
                 if (uploadSomethingPrint.isNotEmpty()){
                     binding.remove.isVisible = true
                     Glide.with(this).load(uploadSomethingPrint).into(binding.ivUploadPhoto)
@@ -174,6 +175,7 @@ class ProductCustomizationActivity : BaseActivity(), View.OnClickListener {
             toppingListString.addAll(
                 intent.getStringExtra("toppingListString")?.split(",") ?: arrayListOf()
             )
+//            Log.d("TAG", "Toppings : ${intent.getStringExtra("toppingListString")}")
 
 
 //            mViewModel.getById(
@@ -191,10 +193,7 @@ class ProductCustomizationActivity : BaseActivity(), View.OnClickListener {
         }
 
 
-        mViewModel.getById(
-            SharedPreference.get(this).accessToken,
-            intent.getStringExtra("productId").toString()
-        )
+
 
         mViewModel.getShapes(SharedPreference.get(this).accessToken)
 
@@ -286,6 +285,7 @@ class ProductCustomizationActivity : BaseActivity(), View.OnClickListener {
     }
 
 
+    @SuppressLint("SetTextI18n")
     override fun initControl() {
         binding.remove.setOnClickListener {
             uploadSomethingPrint = ""
@@ -293,6 +293,12 @@ class ProductCustomizationActivity : BaseActivity(), View.OnClickListener {
             binding.remove.isVisible = false
             binding.tvUploadPhoto.isVisible = true
             binding.ivUploadPhoto.isVisible = false
+
+            binding.tvPrice.text = (binding.tvPrice.text.replace(Regex("KWD"), "").trim().toDouble()-14.0).roundToInt().toString()+" KWD"
+            binding.tvPriceWithoutDiscount.text = (binding.tvPriceWithoutDiscount.text.replace(Regex("KWD"), "").trim().toDouble()-14.0).roundToInt().toString()+" KWD"
+            binding.tvPriceWithoutDiscount.makeStrikeThrough()
+
+
         }
         binding.ivBack.setOnClickListener(this)
         binding.ivAddToWishList.setOnClickListener(this)
@@ -386,7 +392,6 @@ class ProductCustomizationActivity : BaseActivity(), View.OnClickListener {
                     if (come == "update") {
                         mViewModel.updateToCart(
 
-
                             accessToken = SharedPreference.get(this).accessToken,
                             request = UpdateToCartRequest(
                                 colour = selectedColorId,
@@ -395,7 +400,7 @@ class ProductCustomizationActivity : BaseActivity(), View.OnClickListener {
                                 printOnCake = uploadSomethingPrint,
                                 productId = productId,
                                 shape = selectedShapeId,
-                                toppings = toppingListString,
+                                toppings = toppingListString.filter { it.isNotEmpty() },
                                 writeOnCake = binding.etWriteOnTheCake.text.toString().trim(),
                                 quantity = quantity,
                                 combinationImage = combinationImage
@@ -411,7 +416,7 @@ class ProductCustomizationActivity : BaseActivity(), View.OnClickListener {
                                 printOnCake = uploadSomethingPrint,
                                 productId = productId,
                                 shape = selectedShapeId,
-                                toppings = toppingListString,
+                                toppings = toppingListString.filter { it.isNotEmpty() },
                                 writeOnCake = binding.etWriteOnTheCake.text.toString().trim(),
                                 combinationImage = combinationImage
                             )
@@ -422,7 +427,6 @@ class ProductCustomizationActivity : BaseActivity(), View.OnClickListener {
         }
     }
 
-    //var productImage = ""
 
     @SuppressLint("NotifyDataSetChanged", "SetTextI18n")
     private fun observer() {
@@ -442,32 +446,39 @@ class ProductCustomizationActivity : BaseActivity(), View.OnClickListener {
         }
 
         mViewModel.getById.observe(this) {
+            binding.tvPrice.visibility = View.INVISIBLE
+            binding.tvPriceWithoutDiscount.visibility = View.INVISIBLE
+
             if (it.data?.product?.wishlisted == true) {
+                if (binding.ivAddToWishList.tag == "unchecked") {
+                    binding.tvPrice.visibility = View.VISIBLE
+                    binding.tvPriceWithoutDiscount.visibility = View.VISIBLE
+                }
                 binding.ivAddToWishList.tag = "checked"
                 binding.ivAddToWishList.setImageResource(R.drawable.un_fav)
             } else {
+                if (binding.ivAddToWishList.tag == "checked") {
+                    binding.tvPrice.visibility = View.VISIBLE
+                    binding.tvPriceWithoutDiscount.visibility = View.VISIBLE
+                }
                 binding.ivAddToWishList.tag = "unchecked"
                 binding.ivAddToWishList.setImageResource(R.drawable.heart)
             }
 
-//            67443aabad431152c77fd053&flavour=67443b63ad431152c77fd09c&colour=67443c7bad431152c77fd136&toppings=
-
-
             totalPrice = it?.data?.product?.price.toString()
-            binding.tvPrice.text =
-                it?.data?.product?.discount.toString() + " KWD"  // it is discounted Price in discount key
 
-            binding.tvPriceWithoutDiscount.text = it?.data?.product?.price.toString() + " KWD"
-            //  binding.tvPriceWrite.text=
-            binding.tvPriceWithoutDiscount.paintFlags =
-                binding.tvPriceWithoutDiscount.paintFlags or android.graphics.Paint.STRIKE_THRU_TEXT_FLAG
+//            binding.tvPrice.text = it?.data?.product?.discount.toString() + " KWD"  // it is discounted Price in discount key
+//            binding.tvPriceWithoutDiscount.text = it?.data?.product?.price.toString() + " KWD"
+            discount = (it.data?.product?.price ?: 0).minus( it.data?.product?.discount ?: 0)
+            binding.tvPriceWithoutDiscount.makeStrikeThrough()
+
+
             binding.tvTitle.text = it?.data?.product?.titleEn.toString()
             binding.tvCat.text = it?.data?.product?.type.toString()
             binding.ratingBar.rating = it.data?.product?.averageRating?.toFloat() ?: 0f
 
             binding.tvReviews.text = (it.data?.product?.reviews?.size ?: 0).toString() + " Reviews"
 
-            if (it.data?.product?.images.isNullOrEmpty()) return@observe
         }
 
         mViewModel.uploadFileResponse.observe(this) {
@@ -476,8 +487,11 @@ class ProductCustomizationActivity : BaseActivity(), View.OnClickListener {
                 binding.ivUploadPhoto.isVisible = false
             } else {
                 uploadSomethingPrint = it.data[0]
+                binding.tvPrice.text = (binding.tvPrice.text.replace(Regex("KWD"), "").trim().toDouble()+14.0).roundToInt().toString()+" KWD"
+                binding.tvPriceWithoutDiscount.text = (binding.tvPriceWithoutDiscount.text.replace(Regex("KWD"), "").trim().toDouble()+14.0).roundToInt().toString()+" KWD"
+                binding.tvPriceWithoutDiscount.makeStrikeThrough()
                 binding.remove.isVisible = true
-                Glide.with(this).load(it?.data[0].toString()).into(binding.ivUploadPhoto)
+                Glide.with(this).load(it?.data[0]).into(binding.ivUploadPhoto)
                 binding.tvUploadPhoto.isVisible = false
                 binding.ivUploadPhoto.isVisible = true
             }
@@ -491,19 +505,30 @@ class ProductCustomizationActivity : BaseActivity(), View.OnClickListener {
             )
             toppingsCategoryList.clear()
             toppingsCategoryList.addAll(it.data)
+            toppingCategoryAdapter?.toppingCategoryList = toppingsCategoryList
             toppingCategoryAdapter?.notifyItemRangeChanged(0, it.data.size)
         }
 
         mViewModel.getToppings.observe(this) {
-            if (it.data.isNullOrEmpty()) return@observe
-
-            val updatedToppingList = it.data.map { newTopping ->
-                val isSelected = toppingList.any { it?.id == newTopping?.id && it?.selected == true }
-                newTopping?.copy(selected = isSelected)
+            if (it.data.isNullOrEmpty()){
+                toppingList.clear()
+                toppingAdapter?.toppingList = toppingList
+                toppingAdapter?.notifyDataSetChanged()
+                return@observe
             }
+
+            val updatedToppingList = it.data.map {freshTopping ->
+                 freshTopping?.copy(selected = toppingListString.contains(freshTopping.id))
+            }
+
+//            val updatedToppingList = it.data.map { newTopping ->
+//                val isSelected = toppingList.any { it?.id == newTopping?.id && it?.selected == true }
+//                newTopping?.copy(selected = isSelected)
+//            }
             toppingList.clear()
             toppingList.addAll(updatedToppingList)
 
+            toppingAdapter?.toppingList = toppingList
             toppingAdapter?.notifyDataSetChanged()
         }
 
@@ -520,7 +545,7 @@ class ProductCustomizationActivity : BaseActivity(), View.OnClickListener {
                 shape = selectedShapeId,
                 flavour = selectedFlavourId,
                 colour = selectedColorId,
-                toppings = toppingListString.joinToString(",")
+                toppings = toppingListString.filter { it.isNotEmpty() }.joinToString(",")
             )
             if (selectedColorId.isNotEmpty()) {
                 colorAdapter?.selectedPosition =
@@ -542,7 +567,7 @@ class ProductCustomizationActivity : BaseActivity(), View.OnClickListener {
                 shape = selectedShapeId,
                 flavour = selectedFlavourId,
                 colour = selectedColorId,
-                toppings = toppingListString.joinToString(",")
+                toppings = toppingListString.filter { it.isNotEmpty() }.joinToString(",")
             )
             shapeList.clear()
             shapeList.addAll(it.data)
@@ -573,7 +598,7 @@ class ProductCustomizationActivity : BaseActivity(), View.OnClickListener {
                 shape = selectedShapeId,
                 flavour = selectedFlavourId,
                 colour = selectedColorId,
-                toppings = toppingListString.joinToString(",")
+                toppings = toppingListString.filter { it.isNotEmpty() }.joinToString(",")
             )
         }
 
@@ -585,6 +610,12 @@ class ProductCustomizationActivity : BaseActivity(), View.OnClickListener {
                 .into(binding.cakeImage)
 
             combinationImage = it.data?.imageUrl.toString()
+            binding.tvPrice.text = it.data?.combinedPrice?.roundToInt()?.plus(if (uploadSomethingPrint.isNotEmpty()) 14 else 0).toString()+ " KWD"
+            binding.tvPriceWithoutDiscount.text = (it.data?.combinedPrice ?: 0.0).plus(discount.toDouble()+(if (uploadSomethingPrint.isNotEmpty()) 14 else 0)).roundToInt().toString()+" KWD"
+            binding.tvPriceWithoutDiscount.makeStrikeThrough()
+
+            binding.tvPrice.isVisible = true
+            binding.tvPriceWithoutDiscount.isVisible = true
         }
 
         mViewModel.addToCartResponse.observe(this) {
@@ -621,7 +652,7 @@ class ProductCustomizationActivity : BaseActivity(), View.OnClickListener {
                 shape = selectedShapeId,
                 flavour = selectedFlavourId,
                 colour = selectedColorId,
-                toppings = toppingListString.joinToString(",")
+                toppings = toppingListString.filter { it.isNotEmpty() }.joinToString(",")
             )
         })
 
@@ -638,7 +669,7 @@ class ProductCustomizationActivity : BaseActivity(), View.OnClickListener {
                 shape = selectedShapeId,
                 flavour = selectedFlavourId,
                 colour = selectedColorId,
-                toppings = toppingListString.joinToString(",")
+                toppings = toppingListString.filter { it.isNotEmpty() }.joinToString(",")
             )
         })
         binding.rclFlavourView.adapter = flavourAdapter
@@ -654,7 +685,7 @@ class ProductCustomizationActivity : BaseActivity(), View.OnClickListener {
                 shape = selectedShapeId,
                 flavour = selectedFlavourId,
                 colour = selectedColorId,
-                toppings = toppingListString.joinToString(",")
+                toppings = toppingListString.filter { it.isNotEmpty() }.joinToString(",")
             )
         })
         binding.rclColorView.adapter = colorAdapter
@@ -662,13 +693,7 @@ class ProductCustomizationActivity : BaseActivity(), View.OnClickListener {
     }
 
     private fun initToppingRecycler() {
-        if (toppingListString.isNotEmpty()) {
-            toppingListString.forEach { data ->
-                if (toppingList.map { it?.id }.contains(data)) {
-                    toppingList.find { it?.id == data }?.selected = true
-                }
-            }
-        }
+
         toppingAdapter = ToppingAdapter(this, toppingList, object : selectTop {
             override fun clickSelection(id: String) {
 
@@ -686,7 +711,7 @@ class ProductCustomizationActivity : BaseActivity(), View.OnClickListener {
                     flavour = selectedFlavourId,
                     colour = selectedColorId,
 //                    toppings = selectedToppingId
-                    toppings = toppingListString.joinToString(",")
+                    toppings = toppingListString.filter { it.isNotEmpty() }.joinToString(",")
                 )
             }
 
