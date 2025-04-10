@@ -64,7 +64,7 @@ class ShapeAdapter(
                     shapeList?.get(position)?.dimensions?.height
                 }"
 
-            price.text = "${shapeList?.get(position)?.price.toString()} KWD"
+            price.text = "+${shapeList?.get(position)?.price.toString()} KWD"
 
             root.setOnClickListener {
                 onItemClick(position)

@@ -22,7 +22,6 @@ class ToppingAdapter(
         RecyclerView.ViewHolder(binding.root)
 
 
-
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ViewHolder {
         return ViewHolder(
             ItemFlavourBinding.inflate(
@@ -40,8 +39,8 @@ class ToppingAdapter(
     @SuppressLint("SetTextI18n", "NotifyDataSetChanged")
     override fun onBindViewHolder(holder: ViewHolder, position: Int) {
         holder.binding.apply {
-            if (!toppingList?.get(holder.bindingAdapterPosition)?.image.isNullOrEmpty()) {
-                Glide.with(context).load((toppingList?.get(holder.bindingAdapterPosition)?.image ?: "").trim())
+            if (!toppingList?.get(holder.absoluteAdapterPosition)?.image.isNullOrEmpty()) {
+                Glide.with(context).load((toppingList?.get(holder.absoluteAdapterPosition)?.image ?: "").trim())
                     .placeholder(R.drawable.home_placeholder).centerCrop().into(img)
             } else {
                 Glide.with(context).load(R.drawable.home_placeholder).centerCrop().into(img)
@@ -53,11 +52,11 @@ class ToppingAdapter(
                 clMain.setBackgroundColor(ContextCompat.getColor(context, R.color.white))
             }
 
-            tvName.text = toppingList?.get(holder.bindingAdapterPosition)?.nameEn
-            price.text = "+${toppingList?.get(holder.bindingAdapterPosition)?.price.toString()} KWD"
+            tvName.text = toppingList?.get(holder.absoluteAdapterPosition)?.nameEn
+            price.text = "+${toppingList?.get(holder.absoluteAdapterPosition)?.price.toString()} KWD"
 
             root.setOnClickListener {
-                toppingList?.get(position)?.selected = toppingList?.get(position)?.selected != true
+                toppingList?.get(position)?.selected = toppingList?.get(position)?.selected?.not()
                 selectTop.clickSelection(toppingList?.get(position)?.id.toString())
                 notifyDataSetChanged()
             }

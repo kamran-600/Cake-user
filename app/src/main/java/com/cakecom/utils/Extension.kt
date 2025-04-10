@@ -28,6 +28,8 @@ import android.widget.TextView
 import android.widget.Toast
 import androidx.activity.SystemBarStyle
 import androidx.annotation.ColorRes
+import androidx.annotation.DrawableRes
+import androidx.annotation.StringRes
 import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.content.res.AppCompatResources
 import androidx.core.app.ActivityCompat
@@ -48,6 +50,8 @@ import kotlinx.coroutines.launch
 import okhttp3.MediaType.Companion.toMediaTypeOrNull
 import okhttp3.MultipartBody
 import okhttp3.RequestBody.Companion.asRequestBody
+import org.json.JSONObject
+import retrofit2.HttpException
 import java.io.File
 import java.text.SimpleDateFormat
 import java.time.OffsetDateTime
@@ -153,11 +157,11 @@ fun Fragment.showToast(msg: String) {
 }
 
 fun AppCompatActivity.checkInternet() {
-    Toast.makeText(this, "Check Internet Connection", Toast.LENGTH_SHORT).show()
+    Toast.makeText(this, getString(R.string.check_internet_connection), Toast.LENGTH_SHORT).show()
 }
 
 fun Fragment.checkInternet() {
-    Toast.makeText(context, "Check Internet Connection", Toast.LENGTH_SHORT).show()
+    Toast.makeText(context, getString(R.string.check_internet_connection), Toast.LENGTH_SHORT).show()
 }
 
 
@@ -166,7 +170,6 @@ fun Context.isPermissionGranted(permission: String): Boolean {
 }
 
 fun Context.hasPermissionInManifest(permissionName: String): Boolean {
-    val packageName = packageName
     try {
         val packageInfo = packageManager
             .getPackageInfo(packageName, PackageManager.GET_PERMISSIONS)
@@ -346,6 +349,34 @@ internal fun Context.getColorCompat(@ColorRes color: Int) =
 
 internal fun TextView.setTextColorRes(@ColorRes color: Int) =
     setTextColor(context.getColorCompat(color))
+
+
+fun AppCompatActivity.showApiErrorToast(throwable: Throwable, showToast: Boolean = true): String {
+    if (throwable is HttpException) {
+
+        val errorBody = throwable.response()?.errorBody()  // Get error body
+        try {
+            val jsonError = errorBody?.charStream()?.readText()?.let { JSONObject(it) }
+            val errorMessage = jsonError?.getString("message").toString()
+
+            if (showToast) showToast(errorMessage)
+
+            return errorMessage
+
+        } catch (e: Exception) {
+            val errorMessage = errorBody?.string().toString()
+            if (showToast) showToast(errorMessage)
+            return errorMessage
+
+        }
+
+
+    } else {
+        if (showToast) showToast(throwable.message.toString())
+        return throwable.message.toString()
+
+    }
+}
 
 
 fun String.toFormattedDate(): String {//

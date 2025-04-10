@@ -106,7 +106,7 @@ class ProfileFragment : Fragment() {
             }else it.data?.phoneNumber
             SharedPreference.instance?.notification = it.data?.notification == true
 
-            binding.points.text = it.data?.loyaltyPoints?.roundToInt().toString()+" Points"
+            binding.points.text = it.data?.loyaltyPoints?.roundToInt().toString()+ getString(R.string._points)
 
             binding.language.text = if (it.data?.language == "ar") getString(R.string.arabic) else getString(
                 R.string.english

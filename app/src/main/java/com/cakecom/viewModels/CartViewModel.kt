@@ -1,9 +1,11 @@
 package com.cakecom.viewModels
 
 import androidx.lifecycle.MutableLiveData
+import com.cakecom.request.DeleteMultipleCartItemsRequest
 import com.cakecom.response.AddToCartRequest
 import com.cakecom.response.AddToCartResponse
 import com.cakecom.response.DeleteCartItemById
+import com.cakecom.response.GeneralResponse
 import com.cakecom.response.GetAllCartAItemResponse
 import com.cakecom.response.GetPromoCodeList
 import com.cakecom.response.MessageModel
@@ -228,6 +230,24 @@ class CartViewModel : BaseViewModel() {
                     error.value = it
                 })
     }
+
+    val deleteMultipleCartItemsResponse = MutableLiveData<GeneralResponse>()
+    fun deleteMultipleCartItemsApi(accessToken: String, request: DeleteMultipleCartItemsRequest) {
+        disposable = api.deleteMultipleCartItemsApi(
+            accesstoken = accessToken,
+            request = request
+        ).subscribeOn(Schedulers.io()).observeOn(AndroidSchedulers.mainThread()).doOnSubscribe {
+            progress.value = true
+        }.doOnTerminate {
+            progress.value = false
+        }.subscribe({
+            deleteMultipleCartItemsResponse.value = it
+        }, {
+            error.value = it
+        })
+    }
+
+
 
     //GET Promocode
     val responseGetPromoCode = MutableLiveData<GetPromoCodeList>()

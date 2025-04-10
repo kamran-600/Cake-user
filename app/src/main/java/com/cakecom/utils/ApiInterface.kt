@@ -1,5 +1,6 @@
 import com.cakecom.request.AddMoneyToWalletRequest
 import com.cakecom.request.ChangeLocationRequest
+import com.cakecom.request.DeleteMultipleCartItemsRequest
 import com.cakecom.request.DeleteOrderRequest
 import com.cakecom.request.EventRequest
 import com.cakecom.request.LoginRequest
@@ -82,6 +83,7 @@ import retrofit2.Response
 import retrofit2.http.Body
 import retrofit2.http.DELETE
 import retrofit2.http.GET
+import retrofit2.http.HTTP
 import retrofit2.http.Header
 import retrofit2.http.Multipart
 import retrofit2.http.PATCH
@@ -206,9 +208,9 @@ interface ApiInterface {
         @Header("accesstoken") accessToken: String,
         @Query("cakeId") id : String,
         @Query("shape") shape: String,
-        @Query("flavour") flavour: String,
-        @Query("colour") colour: String,
-        @Query("toppings") toppings: String,
+        @Query("flavour") flavour: String?,
+        @Query("colour") colour: String?,
+        @Query("toppings") toppings: String?,
     ): Observable<CombinationImageResponse>
 
     @POST(ConstantsUtil.createAddress)
@@ -505,6 +507,15 @@ interface ApiInterface {
     fun getRefundsListApi(
         @Header("accesstoken") accesstoken: String,
     ): Observable<RefundsResponse>
+
+
+    @HTTP(method = "DELETE", path = ConstantsUtil.deleteToCartID, hasBody = true)
+    fun deleteMultipleCartItemsApi(
+        @Header("accesstoken") accesstoken: String,
+        @Body request : DeleteMultipleCartItemsRequest
+    ): Observable<GeneralResponse>
+
+
 
 
 

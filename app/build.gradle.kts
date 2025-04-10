@@ -8,6 +8,19 @@ android {
     namespace = "com.cakecom"
     compileSdk = 34
 
+    applicationVariants.all {
+        this.outputs
+            .map { it as com.android.build.gradle.internal.api.ApkVariantOutputImpl }
+            .forEach { output ->
+                val variant = this.buildType.name
+                var apkName = "CakeCom_User"
+                if (variant.isNotEmpty()) apkName += "_$variant"
+                apkName += ".apk"
+                println("ApkName=$apkName $variant")
+                output.outputFileName = apkName
+            }
+    }
+
     defaultConfig {
         applicationId = "com.cakecom"
         minSdk = 24
@@ -87,7 +100,7 @@ dependencies {
     implementation ("com.google.android.gms:play-services-location:21.0.1")
     implementation ("com.google.android.gms:play-services-maps:18.2.0")
     implementation ("com.google.maps.android:android-maps-utils:0.5")
-    
+
 
     runtimeOnly("com.intuit.sdp:sdp-android:1.1.1")
     runtimeOnly("com.intuit.ssp:ssp-android:1.1.1")

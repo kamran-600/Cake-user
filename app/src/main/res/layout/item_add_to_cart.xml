@@ -3,7 +3,25 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:layout_marginVertical="10dp">
+    android:paddingVertical="10dp">
+
+    <androidx.appcompat.widget.AppCompatTextView
+        android:id="@+id/tvUnavailable"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:drawablePadding="12dp"
+        android:fontFamily="@font/nunitosansbold"
+        android:text="Unavailable"
+        android:textColor="@color/red"
+        android:textSize="20sp"
+        android:gravity="center"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+
+
 
     <androidx.appcompat.widget.AppCompatTextView
         android:id="@+id/tvCakesName"
@@ -47,6 +65,35 @@
         android:textSize="@dimen/_9ssp"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/tvTitle" />
+
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        app:layout_constraintStart_toStartOf="@id/tvCakesName"
+        app:layout_constraintEnd_toStartOf="@id/clAddRemove"
+        app:layout_constraintTop_toBottomOf="@id/price">
+
+
+
+        <androidx.appcompat.widget.AppCompatTextView
+            android:id="@+id/tvWriteOnCakeAndPrintOnCake"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="7dp"
+            android:fontFamily="@font/nunitosanssemibold"
+            android:gravity="center_vertical"
+            android:paddingEnd="12dp"
+            android:drawablePadding="10dp"
+            android:text="Message : Happy Birthday"
+            android:textColor="#6D6D6D"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            android:textSize="@dimen/_9ssp" />
+
+
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
 
     <com.makeramen.roundedimageview.RoundedImageView
         android:id="@+id/ivCake"

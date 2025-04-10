@@ -54,7 +54,8 @@ data class GetAllCartAItemResponse(
             val subcategories: List<String?>?,
             val titleAr: String?, // test
             val titleEn: String?, // Test
-            val type: String? // cake
+            val type: String?, // cake
+            val isDeleted : Boolean
         )
 
         data class Shape(

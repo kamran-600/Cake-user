@@ -226,27 +226,27 @@ class OrderActivity : BaseActivity() {
     private fun updateNoDataFoundTxt() {
         binding.noData.text = when (lastSelectedReasonForFilter) {
             1 -> {
-                "No Order Found"
+                getString(R.string.no_order_found)
             }
 
             2 -> {
-                "No Ongoing Order Found"
+                getString(R.string.no_ongoing_order_found)
             }
 
             3 -> {
-                "No Delivered Order Found"
+                getString(R.string.no_delivered_order_found)
             }
 
             4 -> {
-                "No Cancelled Order Found"
+                getString(R.string.no_cancelled_order_found)
             }
 
             5 -> {
-                "No Rejected Order Found"
+                getString(R.string.no_rejected_order_found)
             }
 
             else -> {
-                "No Order Found"
+                getString(R.string.no_order_found)
             }
         }
     }

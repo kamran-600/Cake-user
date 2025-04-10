@@ -259,7 +259,7 @@ class HomeFragment : Fragment(), View.OnClickListener {
 
     private fun observer() {
         viewModel.responseActiveTab.observe(viewLifecycleOwner) {
-            if (it.data?.flower == false && it.data.cake == false) {
+            /*if (it.data?.flower == false && it.data.cake == false) {
                 types = ""
             }
 
@@ -267,7 +267,8 @@ class HomeFragment : Fragment(), View.OnClickListener {
                 binding.ivCake.visibility = View.INVISIBLE
                 binding.tvCakes.visibility = View.INVISIBLE
                 binding.viewCake.visibility = View.INVISIBLE
-            } else {
+            }
+            else {
                 binding.ivCake.visibility = View.VISIBLE
                 binding.tvCakes.visibility = View.VISIBLE
                 binding.viewCake.visibility = View.VISIBLE
@@ -287,22 +288,61 @@ class HomeFragment : Fragment(), View.OnClickListener {
                 binding.tvFlower.visibility = View.VISIBLE
 //                binding.viewPager.visibility = View.VISIBLE
             }
-
+*/
 
             if (it.data?.cake == true && it.data.flower == true) {
-               if ( binding.ivCake.tag == "selected") {
-                   binding.ivCake.performClick()
-               }else{
-                   binding.ivFlower.performClick()
-               }
+
+
+                binding.ivCake.visibility = View.VISIBLE
+                binding.tvCakes.visibility = View.VISIBLE
+                binding.viewCake.visibility = View.VISIBLE
+
+                binding.ivFlower.visibility = View.VISIBLE
+                binding.tvFlower.visibility = View.VISIBLE
+                binding.viewFlower.visibility = View.VISIBLE
+
+                if (binding.ivCake.tag == "selected") {
+                    binding.ivCake.performClick()
+                } else {
+                    binding.ivFlower.performClick()
+                }
+
             } else if (it.data?.cake == true && it.data.flower == false) {
+
+                binding.ivCake.visibility = View.VISIBLE
+                binding.tvCakes.visibility = View.VISIBLE
+                binding.viewCake.visibility = View.VISIBLE
+
+                binding.ivFlower.visibility = View.INVISIBLE
+                binding.tvFlower.visibility = View.INVISIBLE
+                binding.viewFlower.visibility = View.INVISIBLE
+
                 binding.ivCake.performClick()
+
+
             } else if (it.data?.cake == false && it.data.flower == true) {
+
+                binding.ivCake.visibility = View.INVISIBLE
+                binding.tvCakes.visibility = View.INVISIBLE
+                binding.viewCake.visibility = View.INVISIBLE
+
+                binding.ivFlower.visibility = View.VISIBLE
+                binding.tvFlower.visibility = View.VISIBLE
+                binding.viewFlower.visibility = View.VISIBLE
+
+
                 binding.ivFlower.performClick()
+
+            } else {
+
+                binding.ivCake.visibility = View.GONE
+                binding.tvCakes.visibility = View.GONE
+                binding.viewCake.visibility = View.GONE
+
+                binding.ivFlower.visibility = View.GONE
+                binding.tvFlower.visibility = View.GONE
+                binding.viewFlower.visibility = View.GONE
             }
-//            else {
-//                hitCategoryApi(types, "")
-//            }
 
 
         }
@@ -316,7 +356,6 @@ class HomeFragment : Fragment(), View.OnClickListener {
                         binding.tvUnreadNotifications.text = "99+"
                     else {
                         binding.tvUnreadNotifications.text = count.toString()
-
                     }
                 } else {
                     binding.tvUnreadNotifications.isVisible = false
@@ -339,7 +378,8 @@ class HomeFragment : Fragment(), View.OnClickListener {
 
             }
 
-            categoryAdapter = CategoryAdapter(requireContext(), categoryGroupList, object : OnClick {
+            categoryAdapter =
+                CategoryAdapter(requireContext(), categoryGroupList, object : OnClick {
                     override fun seeAll(position: Int) {
                         startActivity(
                             Intent(
@@ -401,6 +441,9 @@ class HomeFragment : Fragment(), View.OnClickListener {
         }
         viewModel.responseOfferBanners.observe(viewLifecycleOwner) {
 
+            binding.viewPager.isVisible = it.data.isNullOrEmpty().not()
+            binding.dotIndicator.isVisible = it.data.isNullOrEmpty().not()
+
             binding.viewPager.adapter = ViewPagerAdapterHomeScreen(it.data, object : clickBanner {
                 override fun banner(data: BannerResponse.Data) {
                     startActivity(
@@ -410,7 +453,7 @@ class HomeFragment : Fragment(), View.OnClickListener {
                         ).apply {
                             putExtra("idForSubCategory", data.category?._id.toString())
                             putExtra("categoryName", data.category?.nameEn)
-                            putExtra("type", types.toString())
+                            putExtra("type", data.type)
                         })
                 }
 
@@ -428,10 +471,9 @@ class HomeFragment : Fragment(), View.OnClickListener {
                     delay(2000) // Delay for 2 seconds
 
                     val nextItem = (binding.viewPager.currentItem + 1) % totalCount
-                    if (nextItem == 0){
+                    if (nextItem == 0) {
                         binding.viewPager.setCurrentItem(nextItem, false)
-                    }
-                    else binding.viewPager.currentItem = nextItem
+                    } else binding.viewPager.currentItem = nextItem
                 }
             }
         }
@@ -675,8 +717,10 @@ class HomeFragment : Fragment(), View.OnClickListener {
             }
         } catch (e: Exception) {
             e.printStackTrace()
-            Toast.makeText(context,
-                getString(R.string.unable_to_get_address, e.message), Toast.LENGTH_SHORT)
+            Toast.makeText(
+                context,
+                getString(R.string.unable_to_get_address, e.message), Toast.LENGTH_SHORT
+            )
                 .show()
             return getString(R.string.unable_to_get_address)
         }

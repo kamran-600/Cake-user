@@ -316,6 +316,20 @@
     <string name="upload_something_to_print">Upload Something to print</string>
     <string name="_14_0_kwd">+14.0 KWD</string>
     <string name="we_will_make_sure_to_place_it_in_the_right_position_on_cake">We will make sure to place it in the right position on cake</string>
+    <string name="unavailable">Unavailable</string>
+    <string name="message_write_on_cake">Message: %1$s</string>
+    <string name="unknown_category">Unknown Category</string>
+    <string name="unable_to_place_order_because_some_items_are_unavailable">Unable to place order because some items are unavailable</string>
+    <string name="_points">" Points"</string>
+    <string name="no_order_found">No Order Found</string>
+    <string name="no_ongoing_order_found">No Ongoing Order Found</string>
+    <string name="no_delivered_order_found">No Delivered Order Found</string>
+    <string name="no_cancelled_order_found">No Cancelled Order Found</string>
+    <string name="no_rejected_order_found">No Rejected Order Found</string>
+    <string name="check_internet_connection">Check Internet Connection</string>
+    <string name="product_removed">Product Removed</string>
+    <string name="unavailable_items_are_removed_from_cart">Unavailable items are removed from cart</string>
+    <string name="remove_unavailable_items">Remove Unavailable Items</string>
 
 
 </resources>

@@ -387,7 +387,7 @@ class OrderDetailActivity : BaseActivity() {
 
         bindings.ratingBar.setOnRatingBarChangeListener { _, rating, _ ->
             ratings = rating
-            bindings.ratingTxt.text = getString(R.string.rating_5, rating)
+            bindings.ratingTxt.text = getString(R.string.rating_5, rating.toString())
         }
         bindings.btnContinue.setOnClickListener {
             when {

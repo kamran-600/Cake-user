@@ -1,5 +1,6 @@
 package com.cakecom.viewModels
 
+import android.util.Log
 import androidx.lifecycle.MutableLiveData
 import com.cakecom.response.AddToCartRequest
 import com.cakecom.response.AddToCartResponse
@@ -22,6 +23,7 @@ import okhttp3.MultipartBody
 class ProductViewModel : BaseViewModel() {
     private lateinit var disposable: Disposable
     var error = MutableLiveData<Throwable>()
+    var errorCombinationImage = MutableLiveData<Throwable>()
     var progress = MutableLiveData<Boolean>()
 
     val getToppingCategories = MutableLiveData<ToppingsCategoryResponse>()
@@ -176,7 +178,7 @@ class ProductViewModel : BaseViewModel() {
                 combinationImage.value = it
             },
                 {
-                    error.value = it
+                    errorCombinationImage.value = it
                 })
     }
 

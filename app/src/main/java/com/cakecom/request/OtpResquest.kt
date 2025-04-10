@@ -9,8 +9,7 @@ data class OtpResquest(
     @SerializedName("deviceToken")
     val deviceToken: String?,
     @SerializedName("deviceType")
-    val deviceType: Int?,
-
-    )
+    val deviceType: Int?
+)
 
 data class OtpRequest(val otp: Int)

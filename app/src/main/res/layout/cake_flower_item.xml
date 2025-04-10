@@ -18,7 +18,7 @@
             android:id="@+id/img"
             android:layout_width="match_parent"
             android:layout_height="@dimen/_120sdp"
-            android:scaleType="centerCrop"
+            android:scaleType="fitCenter"
             android:src="@drawable/birthday_cake"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent" />
@@ -77,7 +77,7 @@
             android:fontFamily="@font/nunitosansbold"
             android:text="@string/_0_0_kwd"
             android:textColor="@color/darkgrey"
-            android:textSize="@dimen/_7sdp"
+            android:textSize="@dimen/_7ssp"
             android:layout_marginStart="@dimen/_5sdp"
             app:layout_constraintBottom_toBottomOf="@+id/price"
             app:layout_constraintStart_toEndOf="@+id/price" />
