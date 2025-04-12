@@ -239,53 +239,53 @@ class CartFragment : Fragment() {
 
         binding.btnContinue.setOnClickListener {
 
-            if (::cartAdapter.isInitialized) {
-                if (cartAdapter?.list?.any { it?.product?.titleEn.isNullOrEmpty() || it?.product?.isDeleted == true || it?.product?.inStock == false } == true) {
 
-                    val unavailableCartItems = cartAdapter?.list?.filter {
-                        it?.product?.titleEn.isNullOrEmpty() ||
-                                it?.product?.isDeleted == true ||
-                                it?.product?.inStock == false
-                    }?.map { it?._id }
+            if (::cartAdapter.isInitialized && cartAdapter?.list?.any { it?.product?.titleEn.isNullOrEmpty() || it?.product?.isDeleted == true || it?.product?.inStock == false } == true) {
 
-
-                    val dialogBuilder = MaterialAlertDialogBuilder(requireContext())
-                    dialogBuilder.setMessage(getString(R.string.unable_to_place_order_because_some_items_are_unavailable))
-                    dialogBuilder.setPositiveButton(
-                        getString(R.string.remove_unavailable_items)
-                    ) { dialog, _ ->
-                        dialog.dismiss()
-                        viewModel.deleteMultipleCartItemsApi(
-                            accessToken = SharedPreference.get(requireContext()).accessToken,
-                            request = DeleteMultipleCartItemsRequest(items = unavailableCartItems)
-                        )
-                    }
-                    val dialog = dialogBuilder.create()
-
-                    // After the dialog is created, you can access the message TextView and change the font
-                    dialog.setOnShowListener {
-                        // Change the font of the message TextView
-                        val messageTextView = dialog.findViewById<TextView>(android.R.id.message)
-                        messageTextView?.typeface =
-                            ResourcesCompat.getFont(requireContext(), R.font.nunitosansbold)
-
-                        // Change the font of the positive button
-                        val positiveButton = dialog.getButton(DialogInterface.BUTTON_POSITIVE)
-                        positiveButton?.setTextColorRes(R.color.red)
-                        positiveButton?.typeface =
-                            ResourcesCompat.getFont(requireContext(), R.font.nunitosanssemibold)
-                    }
-
-                    dialog.show()
+                val unavailableCartItems = cartAdapter?.list?.filter {
+                    it?.product?.titleEn.isNullOrEmpty() ||
+                            it?.product?.isDeleted == true ||
+                            it?.product?.inStock == false
+                }?.map { it?._id }
 
 
+                val dialogBuilder = MaterialAlertDialogBuilder(requireContext())
+                dialogBuilder.setMessage(getString(R.string.unable_to_place_order_because_some_items_are_unavailable))
+                dialogBuilder.setPositiveButton(
+                    getString(R.string.remove_unavailable_items)
+                ) { dialog, _ ->
+                    dialog.dismiss()
+                    viewModel.deleteMultipleCartItemsApi(
+                        accessToken = SharedPreference.get(requireContext()).accessToken,
+                        request = DeleteMultipleCartItemsRequest(items = unavailableCartItems)
+                    )
+                }
+
+
+                val dialog = dialogBuilder.create()
+
+//                 After the dialog is created, you can access the message TextView and change the font
+                dialog.setOnShowListener {
+                    // Change the font of the message TextView
+                    val messageTextView = dialog.findViewById<TextView>(android.R.id.message)
+                    messageTextView?.typeface =
+                        ResourcesCompat.getFont(requireContext(), R.font.nunitosansbold)
+
+                    // Change the font of the positive button
+                    val positiveButton = dialog.getButton(DialogInterface.BUTTON_POSITIVE)
+                    positiveButton?.setTextColorRes(R.color.red)
+                    positiveButton?.typeface =
+                        ResourcesCompat.getFont(requireContext(), R.font.nunitosanssemibold)
+                }
+
+                dialog.show()
 
 //                    showToast(getString(R.string.unable_to_place_order_because_some_items_are_unavailable))
-                    return@setOnClickListener
-                }
+                return@setOnClickListener
             }
+
             if (validation()) {
-                var model = RequestPlaceOrder(
+                val model = RequestPlaceOrder(
                     addressId,
                     RequestPlaceOrder.CardMessage(
                         binding.tvMessage.text.toString(),

@@ -44,9 +44,9 @@ class FlavourAdapter(
         holder.binding.apply {
             if (!flavourList?.get(position)?.image.isNullOrEmpty()) {
                 Glide.with(context).load(flavourList?.get(position)?.image ?: "")
-                    .placeholder(R.drawable.home_placeholder).centerCrop().into(img)
+                    .placeholder(R.drawable.home_placeholder).into(img)
             } else {
-                Glide.with(context).load(R.drawable.home_placeholder).centerCrop().into(img)
+                Glide.with(context).load(R.drawable.home_placeholder).into(img)
             }
 
             if (selectedPosition == holder.bindingAdapterPosition) {

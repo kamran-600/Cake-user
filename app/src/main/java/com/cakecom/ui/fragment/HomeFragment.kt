@@ -61,6 +61,7 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import java.io.IOException
 import java.util.Locale
@@ -467,7 +468,7 @@ class HomeFragment : Fragment(), View.OnClickListener {
         val totalCount = (binding.viewPager.adapter as ViewPagerAdapterHomeScreen).itemCount
         if (totalCount > 0) {
             lifecycleScope.launch {
-                while (true) {
+                while (isActive) {
                     delay(2000) // Delay for 2 seconds
 
                     val nextItem = (binding.viewPager.currentItem + 1) % totalCount

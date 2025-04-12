@@ -14,7 +14,7 @@ import com.cakecom.response.ToppingsResponse
 class ToppingAdapter(
     val context: Context,
     var toppingList: ArrayList<ToppingsResponse.Data?>?,
-    var selectTop:selectTop
+    var selectTop: selectTop
 
 ) : RecyclerView.Adapter<ToppingAdapter.ViewHolder>() {
 
@@ -40,20 +40,22 @@ class ToppingAdapter(
     override fun onBindViewHolder(holder: ViewHolder, position: Int) {
         holder.binding.apply {
             if (!toppingList?.get(holder.absoluteAdapterPosition)?.image.isNullOrEmpty()) {
-                Glide.with(context).load((toppingList?.get(holder.absoluteAdapterPosition)?.image ?: "").trim())
-                    .placeholder(R.drawable.home_placeholder).centerCrop().into(img)
+                Glide.with(context)
+                    .load((toppingList?.get(holder.absoluteAdapterPosition)?.image ?: "").trim())
+                    .placeholder(R.drawable.home_placeholder).into(img)
             } else {
-                Glide.with(context).load(R.drawable.home_placeholder).centerCrop().into(img)
+                Glide.with(context).load(R.drawable.home_placeholder).into(img)
             }
 
-            if (toppingList?.get(position)?.selected==true) {
+            if (toppingList?.get(position)?.selected == true) {
                 clMain.setBackgroundResource(R.drawable.bg_outline_red)
             } else {
                 clMain.setBackgroundColor(ContextCompat.getColor(context, R.color.white))
             }
 
             tvName.text = toppingList?.get(holder.absoluteAdapterPosition)?.nameEn
-            price.text = "+${toppingList?.get(holder.absoluteAdapterPosition)?.price.toString()} KWD"
+            price.text =
+                "+${toppingList?.get(holder.absoluteAdapterPosition)?.price.toString()} KWD"
 
             root.setOnClickListener {
                 toppingList?.get(position)?.selected = toppingList?.get(position)?.selected?.not()
@@ -63,6 +65,7 @@ class ToppingAdapter(
         }
     }
 }
-interface selectTop{
-    fun clickSelection(id:String)
+
+interface selectTop {
+    fun clickSelection(id: String)
 }

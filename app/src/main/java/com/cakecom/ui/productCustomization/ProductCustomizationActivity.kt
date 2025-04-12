@@ -119,12 +119,12 @@ class ProductCustomizationActivity : BaseActivity(), View.OnClickListener {
         initControl()
         observer()
 
-//        binding.textView.setOnClickListener {
-//            Log.d("TAG", "selectedShapeId : "+selectedShapeId)
-//            Log.d("TAG", "selectedFlavourId : "+selectedFlavourId)
-//            Log.d("TAG", "selectedColorId : "+selectedColorId)
-//            Log.d("TAG", "selectedToppingId : "+toppingListString.joinToString(","))
-//        }
+        binding.textView.setOnClickListener {
+            Log.d("TAG", "selectedShapeId : "+selectedShapeId)
+            Log.d("TAG", "selectedFlavourId : "+selectedFlavourId)
+            Log.d("TAG", "selectedColorId : "+selectedColorId)
+            Log.d("TAG", "selectedToppingId : "+toppingListString.joinToString(","))
+        }
     }
 
     override fun onSaveInstanceState(outState: Bundle) {
@@ -466,7 +466,7 @@ class ProductCustomizationActivity : BaseActivity(), View.OnClickListener {
                     binding.tvPriceWithoutDiscount.visibility = View.VISIBLE
                 }
                 binding.ivAddToWishList.tag = "unchecked"
-                binding.ivAddToWishList.setImageResource(R.drawable.heart)
+                binding.ivAddToWishList.setImageResource(R.drawable.fav)
             }
 
             totalPrice = it?.data?.product?.price.toString()
@@ -675,6 +675,15 @@ class ProductCustomizationActivity : BaseActivity(), View.OnClickListener {
                         toppingAdapter?.notifyDataSetChanged()
                     }
                 }
+
+                mViewModel.combinationImage(
+                    SharedPreference.get(this).accessToken,
+                    id = productId,
+                    shape = selectedShapeId,
+                    flavour = selectedFlavourId,
+                    colour = selectedColorId,
+                    toppings = toppingListString.filter { it.isNotEmpty() }.joinToString(",")
+                )
 
             }
         }

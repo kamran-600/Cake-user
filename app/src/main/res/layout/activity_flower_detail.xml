@@ -42,7 +42,7 @@
     <ImageView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:src="@drawable/heart"
+        android:src="@drawable/fav"
         android:padding="@dimen/_5sdp"
         android:tag="unchecked"
         app:layout_constraintTop_toTopOf="@+id/title"

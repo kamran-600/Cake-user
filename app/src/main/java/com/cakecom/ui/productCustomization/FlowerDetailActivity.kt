@@ -89,7 +89,7 @@ class FlowerDetailActivity : BaseActivity() {
                 binding.fav.setImageResource(R.drawable.un_fav)
             } else {
                 binding.fav.tag = "unchecked"
-                binding.fav.setImageResource(R.drawable.heart)
+                binding.fav.setImageResource(R.drawable.fav)
             }
             binding.rvFlower.adapter =
                 FlowerImagesAdapter(it.data?.product?.images ?: arrayListOf(), this)
