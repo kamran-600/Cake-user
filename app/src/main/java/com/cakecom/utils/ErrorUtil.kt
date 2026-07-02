@@ -119,6 +119,9 @@ object ErrorUtil {
             )
             if (errorBody.message.toString().contains("Invalid Access Token") || errorBody.message.toString().contains("Invalid Token")) {
 
+                if (SharedPreference.get(context).accessToken.isNotEmpty()){
+                    showToast2(context, errorBody.message)
+                }
                 context.startActivity(Intent(context, LoginActivity::class.java).apply {
                     flags = Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP
                 })
@@ -126,13 +129,14 @@ object ErrorUtil {
                 if (context is Activity) {
                     context.finishAffinity()
                 }
+                return
             }
             if (errorBody.message.contains("Cart is empty", true)) {
                 // don't show toast
                 return
             }
             // Show the error message in a Toast
-            Toast.makeText(context, errorBody.message, Toast.LENGTH_SHORT).show()
+            showToast2(context, errorBody.message)
 
         } catch (e: Exception) {
             Log.e("MyExceptions", e.message!!)

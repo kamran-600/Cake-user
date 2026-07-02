@@ -51,7 +51,7 @@ class PromoCodeListAdapter(
             // Get the day and month
             val day = zonedDateTime.dayOfMonth
             val month = zonedDateTime.month.getDisplayName(TextStyle.FULL, Locale.ENGLISH)
-            val output = root.context.getString(R.string.expire_on, day, month)
+            val output = root.context.getString(R.string.expire_on, day.toString(), month)
             // Format the output
             tvExpireDate.text = output
         }

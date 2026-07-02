@@ -11,6 +11,8 @@ import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.content.res.AppCompatResources
 import androidx.core.content.ContextCompat
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.isVisible
 import androidx.lifecycle.ViewModelProvider
 import com.cakecom.R
@@ -36,14 +38,14 @@ import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.user.busbooking.utils.ErrorUtil
 import com.user.chor.utils.NetworkUtil
 import com.user.chor.utils.ProgressDialogUtils
+import com.user.nuzul.base.BaseActivity
 
 
-class OrderDetailActivity : AppCompatActivity() {
+class OrderDetailActivity : BaseActivity() {
     lateinit var viewModel: M5ViewModal
     var adapter: OrderDeatilAdapter? = null
     lateinit var binding: OrderDetailActivityBinding
     var dialog: BottomSheetDialog? = null
-    lateinit var bindingBottomDate: CancelOrderBottomBinding
     private var orderID: String = ""
     private var status: Boolean = false
 
@@ -55,8 +57,8 @@ class OrderDetailActivity : AppCompatActivity() {
         binding = OrderDetailActivityBinding.inflate(layoutInflater)
         setContentView(binding.root)
         statusBarTransparent()
-        initViews()
-        initControll()
+        initView()
+        initControl()
         observer()
     }
 
@@ -146,7 +148,8 @@ class OrderDetailActivity : AppCompatActivity() {
                 }
             }
             if ((data.status == 0 || data.status == 1)) {
-                btnCancelOrder.isVisible = true
+//                btnCancelOrder.isVisible = true
+
             }
 
             orderId.text = getString(R.string.orderID_, data.orderId)
@@ -189,7 +192,7 @@ class OrderDetailActivity : AppCompatActivity() {
     }
 
 
-    private fun initControll() {
+    override fun initControl() {
         binding.apply {
             ivBack.setOnClickListener { onBackPressedDispatcher.onBackPressed() }
             btnCancelOrder.setOnClickListener {
@@ -202,7 +205,7 @@ class OrderDetailActivity : AppCompatActivity() {
         }
     }
 
-    private fun initViews() {
+    override fun initView() {
         orderID = intent.getStringExtra("ORDER_ID") ?: ""
 
         val initialList = emptyList<OrderDetailCartItem>()
@@ -384,7 +387,7 @@ class OrderDetailActivity : AppCompatActivity() {
 
         bindings.ratingBar.setOnRatingBarChangeListener { _, rating, _ ->
             ratings = rating
-            bindings.ratingTxt.text = getString(R.string.rating_5, rating)
+            bindings.ratingTxt.text = getString(R.string.rating_5, rating.toString())
         }
         bindings.btnContinue.setOnClickListener {
             when {

@@ -20,12 +20,12 @@ data class AllOrderOrderData(
     val deliveredOn: String,
     val deliveryBoyAssignedOn: String,
     val deliveryDate: String,
-    val deliveryFee: Int,
+    val deliveryFee: Double,
     val deliveryPartnerId: String,
     val isRated: Boolean,
     val isRefunded: Boolean,
-    val loyaltyPoints: Int,
-    val loyaltyPointsEarned: Int,
+    val loyaltyPoints: Double,
+    val loyaltyPointsEarned: Double,
     val orderId: String,
     val paymentOption: String,
     val paymentResponse: List<Any>,
@@ -76,8 +76,8 @@ data class AllOrderCartItem(
     val quantity: Int,
     val shape: AllOrderShape,
     val toppings: List<AllOrderTopping>,
-    val totalPrice: Int,
-    val unitPrice: Int,
+    val totalPrice: Double,
+    val unitPrice: Double,
     val updatedAt: String,
     val user: String,
     val writeOnCake: String
@@ -98,7 +98,7 @@ data class AllOrderFlavour(
     val image: String,
     val nameAr: String,
     val nameEn: String,
-    val price: Int
+    val price: Double
 )
 
 data class AllOrderProduct(

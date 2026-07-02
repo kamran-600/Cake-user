@@ -78,6 +78,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:padding="@dimen/_5sdp"
+                android:layout_marginEnd="10dp"
                 android:src="@drawable/notification"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintTop_toTopOf="@+id/ivAddToWishList" />
@@ -156,7 +157,7 @@
             android:visibility="invisible"
             android:src="@drawable/birthday_cake"
             app:layout_constraintEnd_toStartOf="@id/ivFlower"
-            app:layout_constraintStart_toStartOf="@+id/viewPager"
+            app:layout_constraintStart_toStartOf="@id/etvSearch"
             app:layout_constraintTop_toBottomOf="@id/dotIndicator"
             app:riv_corner_radius="10dp" />
 
@@ -196,7 +197,7 @@
             android:foreground="@drawable/bg_selector"
             android:scaleType="centerCrop"
             android:src="@drawable/image_two"
-            app:layout_constraintEnd_toEndOf="@+id/viewPager"
+            app:layout_constraintEnd_toEndOf="@id/etvSearch"
             app:layout_constraintStart_toEndOf="@id/ivCake"
             app:layout_constraintTop_toBottomOf="@id/dotIndicator"
             app:riv_corner_radius="10dp" />

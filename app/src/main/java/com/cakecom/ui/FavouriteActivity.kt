@@ -60,6 +60,7 @@ class FavouriteActivity : BaseActivity(), View.OnClickListener {
                                     ).apply {
                                         putExtra("productId", productID)
                                     })
+
                             } else {
                                 startActivity(
                                     Intent(

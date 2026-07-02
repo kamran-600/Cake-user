@@ -1,5 +1,6 @@
 package com.cakecom.viewModels
 
+import android.util.Log
 import androidx.lifecycle.MutableLiveData
 import com.cakecom.response.AddToCartRequest
 import com.cakecom.response.AddToCartResponse
@@ -8,23 +9,21 @@ import com.cakecom.response.CombinationImageResponse
 import com.cakecom.response.FavouriteResponse
 import com.cakecom.response.FlavoursResponse
 import com.cakecom.response.GetProductByIdResponse
-import com.cakecom.response.ProductByIDResponse
 import com.cakecom.response.ShapesResponse
 import com.cakecom.response.ToppingsCategoryResponse
 import com.cakecom.response.ToppingsResponse
 import com.cakecom.response.UpdateToCartRequest
 import com.cakecom.response.UploadFileResponse
-import com.cakecom.utils.convertFormFileToMultipartBody
 import com.user.chor.base.BaseViewModel
 import io.reactivex.android.schedulers.AndroidSchedulers
 import io.reactivex.disposables.Disposable
 import io.reactivex.schedulers.Schedulers
 import okhttp3.MultipartBody
-import java.io.File
 
 class ProductViewModel : BaseViewModel() {
     private lateinit var disposable: Disposable
     var error = MutableLiveData<Throwable>()
+    var errorCombinationImage = MutableLiveData<Throwable>()
     var progress = MutableLiveData<Boolean>()
 
     val getToppingCategories = MutableLiveData<ToppingsCategoryResponse>()
@@ -154,6 +153,7 @@ class ProductViewModel : BaseViewModel() {
 
     fun combinationImage(
         accessToken: String,
+        id: String,
         shape: String,
         flavour: String,
         colour: String,
@@ -161,6 +161,7 @@ class ProductViewModel : BaseViewModel() {
     ) {
         disposable = api.combinationImage(
             accessToken = accessToken,
+            id = id,
             shape = shape,
             flavour = flavour,
             colour = colour,
@@ -177,7 +178,7 @@ class ProductViewModel : BaseViewModel() {
                 combinationImage.value = it
             },
                 {
-                    error.value = it
+                    errorCombinationImage.value = it
                 })
     }
 

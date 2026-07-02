@@ -2,10 +2,13 @@ package com.cakecom
 
 import BundleUtils.TAG
 import CustomDialogFragment
+import android.Manifest
 import android.content.Intent
 import android.content.IntentSender.SendIntentException
 import android.content.pm.PackageManager
+import android.graphics.Color
 import android.os.Build
+import android.os.Build.VERSION
 import android.os.Bundle
 import android.util.Log
 import android.widget.Toast
@@ -13,12 +16,18 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
 import androidx.viewpager2.widget.ViewPager2
 import com.cakecom.databinding.ActivityMainBinding
 import com.cakecom.ui.LoginActivity
 import com.cakecom.ui.fragment.OnboardingFragment
 import com.cakecom.ui.fragment.ViewPagerAdapter
 import com.cakecom.utils.SharedPreference
+import com.cakecom.utils.isPermissionGranted
+import com.cakecom.utils.openAppInfo
+import com.cakecom.utils.setStatusBarColor
+import com.cakecom.utils.showToast
 import com.cakecom.utils.statusBarTransparent
 import com.google.android.gms.common.api.ResolvableApiException
 import com.google.android.gms.location.LocationRequest
@@ -28,18 +37,23 @@ import com.google.android.gms.location.LocationSettingsResponse
 import com.google.android.gms.tasks.OnFailureListener
 import com.google.android.gms.tasks.OnSuccessListener
 import com.google.android.gms.tasks.Task
+import com.user.nuzul.base.BaseActivity
 
 
-class MainActivity : AppCompatActivity() {
+class MainActivity : BaseActivity() {
     lateinit var binding: ActivityMainBinding
     private val CONTACT_PERMISSION_REQUEST_CODE = 100
+
+    private var continueBtnClicked = false
 
     var dialog: CustomDialogFragment? = null
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         binding = ActivityMainBinding.inflate(layoutInflater)
         setContentView(binding.root)
-        statusBarTransparent()
+        setStatusBarColor(android.R.color.transparent, true)
+        initView()
+        initControl()
 
         // Create a list of fragments for each page
         val pages = listOf(
@@ -70,27 +84,117 @@ class MainActivity : AppCompatActivity() {
 //Location permission dialgoue
 
 
-                dialog = CustomDialogFragment(
-                    R.drawable.location_access,
-                    "Location Permission Required",
-                    "We will need your location to give you better experience",
-                    object : CustomDialogFragment.OnPermissionCheck {
-                        override fun notAllowPermission(isPermissonAllow: String) {
-                           // showToast(isPermissonAllow)
-                        }
+                if (isPermissionGranted(Manifest.permission.ACCESS_FINE_LOCATION).not()) {
 
-                        override fun tAllowPermission(isPermissonAllow: String) {
-                          //  showToast(isPermissonAllow)
+                    dialog = CustomDialogFragment(
+                        R.drawable.location_access,
+                        "Location Permission Required",
+                        "We will need your location to give you better experience",
+                        object : CustomDialogFragment.OnPermissionCheck {
+                            override fun notAllowPermission(isPermissonAllow: String) {
+                                // showToast(isPermissonAllow)
+                            }
 
-                            checkWhetherLocationSettingsAreSatisfied()
+                            override fun tAllowPermission(isPermissonAllow: String) {
+                                //  showToast(isPermissonAllow)
 
-                           checkLocationPermission()
+                                checkWhetherLocationSettingsAreSatisfied()
+
+                                checkLocationPermission()
+
+                            }
+
+                        })
+                    dialog?.show(supportFragmentManager, "CustomDialogFragment")
+                } else if (isPermissionGranted(Manifest.permission.READ_CONTACTS).not()) {
+
+                    dialog = CustomDialogFragment(
+                        R.drawable.contact_access,
+                        "Contact Permission Required",
+                        "We will need your contact to give you better experience",
+                        object : CustomDialogFragment.OnPermissionCheck {
+                            override fun notAllowPermission(isPermissonAllow: String) {
+                                // showToast(isPermissonAllow)
+                            }
+
+                            override fun tAllowPermission(isPermissonAllow: String) {
+                                //   showToast(isPermissonAllow)
+
+                                checkContactPermission()
 
 
-                        }
+                            }
 
-                    })
-                dialog?.show(supportFragmentManager, "CustomDialogFragment")
+                        })
+                    dialog?.show(supportFragmentManager, "CustomDialogFragment")
+
+
+                } else if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU && isPermissionGranted(
+                        Manifest.permission.POST_NOTIFICATIONS
+                    ).not()
+                ) {
+                    dialog = CustomDialogFragment(
+                        R.drawable.notification_access,
+                        "Notification Permission Required",
+                        "We will need your Notification access to give you better experience",
+                        object : CustomDialogFragment.OnPermissionCheck {
+                            override fun notAllowPermission(isPermissonAllow: String) {
+                                //  showToast(isPermissonAllow)
+                            }
+
+                            override fun tAllowPermission(isPermissonAllow: String) {
+                                //  showToast(isPermissonAllow)
+
+                                //notification permission
+                                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+                                    if (ContextCompat.checkSelfPermission(
+                                            this@MainActivity,
+                                            android.Manifest.permission.POST_NOTIFICATIONS
+                                        ) == PackageManager.PERMISSION_GRANTED
+                                    ) {
+                                        // Permission is granted
+                                        //   Toast.makeText(this@MainActivity, "Notification Permission Granted", Toast.LENGTH_SHORT).show()
+                                        SharedPreference.get(this@MainActivity).introScreen = "true"
+                                        startActivity(
+                                            Intent(
+                                                this@MainActivity,
+                                                LoginActivity::class.java
+                                            )
+                                        )
+                                        finishAffinity()
+
+                                    } else {
+                                        // Permission is not granted, request it
+                                        requestPermissionLauncher.launch(android.Manifest.permission.POST_NOTIFICATIONS)
+                                    }
+                                } else {
+                                    // For devices below Android 13, permissions are automatically granted
+                                    //  Toast.makeText(this@MainActivity, "Notification Permission Automatically Granted", Toast.LENGTH_SHORT).show()
+                                    SharedPreference.get(this@MainActivity).introScreen = "true"
+                                    startActivity(
+                                        Intent(
+                                            this@MainActivity,
+                                            LoginActivity::class.java
+                                        )
+                                    )
+                                    finishAffinity()
+                                }
+
+
+                            }
+
+                        })
+                    dialog?.show(supportFragmentManager, "CustomDialogFragment")
+                } else {
+                    SharedPreference.get(this@MainActivity).introScreen = "true"
+                    startActivity(
+                        Intent(
+                            this@MainActivity,
+                            LoginActivity::class.java
+                        )
+                    )
+                    finishAffinity()
+                }
             }
         }
 
@@ -104,9 +208,113 @@ class MainActivity : AppCompatActivity() {
         // Skip Button Click
         binding.btnSkip.setOnClickListener {
             // Handle Skip action, maybe launch a new activity
-            SharedPreference.get(this).introScreen="true"
-            startActivity(Intent(this@MainActivity, LoginActivity::class.java))
-            finishAffinity()
+
+            if (isPermissionGranted(Manifest.permission.ACCESS_FINE_LOCATION).not()) {
+
+                dialog = CustomDialogFragment(
+                    R.drawable.location_access,
+                    "Location Permission Required",
+                    "We will need your location to give you better experience",
+                    object : CustomDialogFragment.OnPermissionCheck {
+                        override fun notAllowPermission(isPermissonAllow: String) {
+                            // showToast(isPermissonAllow)
+                        }
+
+                        override fun tAllowPermission(isPermissonAllow: String) {
+                            //  showToast(isPermissonAllow)
+
+                            checkWhetherLocationSettingsAreSatisfied()
+
+                            checkLocationPermission()
+
+                        }
+
+                    })
+                dialog?.show(supportFragmentManager, "CustomDialogFragment")
+            } else if (isPermissionGranted(Manifest.permission.READ_CONTACTS).not()) {
+
+                dialog = CustomDialogFragment(
+                    R.drawable.contact_access,
+                    "Contact Permission Required",
+                    "We will need your contact to give you better experience",
+                    object : CustomDialogFragment.OnPermissionCheck {
+                        override fun notAllowPermission(isPermissonAllow: String) {
+                            // showToast(isPermissonAllow)
+                        }
+
+                        override fun tAllowPermission(isPermissonAllow: String) {
+                            //   showToast(isPermissonAllow)
+
+                            checkContactPermission()
+
+
+                        }
+
+                    })
+                dialog?.show(supportFragmentManager, "CustomDialogFragment")
+
+
+            } else if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU && isPermissionGranted(
+                    Manifest.permission.POST_NOTIFICATIONS
+                ).not()
+            ) {
+                dialog = CustomDialogFragment(
+                    R.drawable.notification_access,
+                    "Notification Permission Required",
+                    "We will need your Notification access to give you better experience",
+                    object : CustomDialogFragment.OnPermissionCheck {
+                        override fun notAllowPermission(isPermissonAllow: String) {
+                            //  showToast(isPermissonAllow)
+                        }
+
+                        override fun tAllowPermission(isPermissonAllow: String) {
+                            //  showToast(isPermissonAllow)
+
+                            //notification permission
+                            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+                                if (ContextCompat.checkSelfPermission(
+                                        this@MainActivity,
+                                        android.Manifest.permission.POST_NOTIFICATIONS
+                                    ) == PackageManager.PERMISSION_GRANTED
+                                ) {
+                                    // Permission is granted
+                                    //   Toast.makeText(this@MainActivity, "Notification Permission Granted", Toast.LENGTH_SHORT).show()
+                                    SharedPreference.get(this@MainActivity).introScreen = "true"
+                                    startActivity(
+                                        Intent(
+                                            this@MainActivity,
+                                            LoginActivity::class.java
+                                        )
+                                    )
+                                    finishAffinity()
+
+                                } else {
+                                    // Permission is not granted, request it
+                                    requestPermissionLauncher.launch(android.Manifest.permission.POST_NOTIFICATIONS)
+                                }
+                            } else {
+                                // For devices below Android 13, permissions are automatically granted
+                                //  Toast.makeText(this@MainActivity, "Notification Permission Automatically Granted", Toast.LENGTH_SHORT).show()
+                                SharedPreference.get(this@MainActivity).introScreen = "true"
+                                startActivity(Intent(this@MainActivity, LoginActivity::class.java))
+                                finishAffinity()
+                            }
+
+
+                        }
+
+                    })
+                dialog?.show(supportFragmentManager, "CustomDialogFragment")
+            } else {
+                SharedPreference.get(this@MainActivity).introScreen = "true"
+                startActivity(
+                    Intent(
+                        this@MainActivity,
+                        LoginActivity::class.java
+                    )
+                )
+                finishAffinity()
+            }
 
         }
 
@@ -132,28 +340,38 @@ class MainActivity : AppCompatActivity() {
         })
     }
 
+    override fun initView() {
+
+    }
+
+    override fun initControl() {
+
+    }
+
 
     private fun checkLocationPermission() {
         when {
 
-            ContextCompat.checkSelfPermission(this,android. Manifest.permission.ACCESS_FINE_LOCATION) == PackageManager.PERMISSION_GRANTED -> {
+            ContextCompat.checkSelfPermission(
+                this,
+                android.Manifest.permission.ACCESS_FINE_LOCATION
+            ) == PackageManager.PERMISSION_GRANTED -> {
                 // Permission granted, show granted toast
-              //  Toast.makeText(this, "Location Permission granted", Toast.LENGTH_SHORT).show()
+                //  Toast.makeText(this, "Location Permission granted", Toast.LENGTH_SHORT).show()
                 //custom dialgoue for contacts
 
 
-
                 dialog = CustomDialogFragment(
                     R.drawable.contact_access,
                     "Contact Permission Required",
                     "We will need your contact to give you better experience",
                     object : CustomDialogFragment.OnPermissionCheck {
                         override fun notAllowPermission(isPermissonAllow: String) {
-                           // showToast(isPermissonAllow)
+                            // showToast(isPermissonAllow)
                         }
 
                         override fun tAllowPermission(isPermissonAllow: String) {
-                         //   showToast(isPermissonAllow)
+                            //   showToast(isPermissonAllow)
 
                             checkContactPermission()
 
@@ -165,9 +383,13 @@ class MainActivity : AppCompatActivity() {
 
 
             }
-            ContextCompat.checkSelfPermission(this, android. Manifest.permission.ACCESS_COARSE_LOCATION) == PackageManager.PERMISSION_GRANTED -> {
+
+            ContextCompat.checkSelfPermission(
+                this,
+                android.Manifest.permission.ACCESS_COARSE_LOCATION
+            ) == PackageManager.PERMISSION_GRANTED -> {
                 // Coarse location permission granted
-             //   Toast.makeText(this, "Location Permission granted (coarse)", Toast.LENGTH_SHORT).show()
+                //   Toast.makeText(this, "Location Permission granted (coarse)", Toast.LENGTH_SHORT).show()
 
                 dialog = CustomDialogFragment(
                     R.drawable.contact_access,
@@ -175,11 +397,11 @@ class MainActivity : AppCompatActivity() {
                     "We will need your contact to give you better experience",
                     object : CustomDialogFragment.OnPermissionCheck {
                         override fun notAllowPermission(isPermissonAllow: String) {
-                      //      showToast(isPermissonAllow)
+                            //      showToast(isPermissonAllow)
                         }
 
                         override fun tAllowPermission(isPermissonAllow: String) {
-                           // showToast(isPermissonAllow)
+                            // showToast(isPermissonAllow)
 
                             checkContactPermission()
 
@@ -189,12 +411,13 @@ class MainActivity : AppCompatActivity() {
                     })
                 dialog?.show(supportFragmentManager, "CustomDialogFragment")
             }
+
             else -> {
                 // Request permission if not granted
                 locationPermissionRequest.launch(
                     arrayOf(
                         android.Manifest.permission.ACCESS_FINE_LOCATION,
-                       android. Manifest.permission.ACCESS_COARSE_LOCATION
+                        android.Manifest.permission.ACCESS_COARSE_LOCATION
                     )
                 )
             }
@@ -208,14 +431,14 @@ class MainActivity : AppCompatActivity() {
         when {
             permissions[android.Manifest.permission.ACCESS_FINE_LOCATION] == true -> {
                 // Permission is granted, show granted toast
-              //  Toast.makeText(this, "Permission granted", Toast.LENGTH_SHORT).show()
+                //  Toast.makeText(this, "Permission granted", Toast.LENGTH_SHORT).show()
                 dialog = CustomDialogFragment(
                     R.drawable.contact_access,
                     "Contact Permission Required",
                     "We will need your contact to give you better experience",
                     object : CustomDialogFragment.OnPermissionCheck {
                         override fun notAllowPermission(isPermissonAllow: String) {
-                           // showToast(isPermissonAllow)
+                            // showToast(isPermissonAllow)
                         }
 
                         override fun tAllowPermission(isPermissonAllow: String) {
@@ -229,20 +452,21 @@ class MainActivity : AppCompatActivity() {
                     })
                 dialog?.show(supportFragmentManager, "CustomDialogFragment")
             }
+
             permissions[android.Manifest.permission.ACCESS_COARSE_LOCATION] == true -> {
                 // Coarse permission is granted
-              //  Toast.makeText(this, "Permission granted (coarse)", Toast.LENGTH_SHORT).show()
+                //  Toast.makeText(this, "Permission granted (coarse)", Toast.LENGTH_SHORT).show()
                 dialog = CustomDialogFragment(
                     R.drawable.contact_access,
                     "Contact Permission Required",
                     "We will need your contact to give you better experience",
                     object : CustomDialogFragment.OnPermissionCheck {
                         override fun notAllowPermission(isPermissonAllow: String) {
-                           // showToast(isPermissonAllow)
+                            // showToast(isPermissonAllow)
                         }
 
                         override fun tAllowPermission(isPermissonAllow: String) {
-                          //  showToast(isPermissonAllow)
+                            //  showToast(isPermissonAllow)
 
                             checkContactPermission()
 
@@ -252,18 +476,45 @@ class MainActivity : AppCompatActivity() {
                     })
                 dialog?.show(supportFragmentManager, "CustomDialogFragment")
             }
+
             else -> {
                 // Permission is not granted
-                Toast.makeText(this, "Permission not granted", Toast.LENGTH_SHORT).show()
+                if (shouldShowRequestPermissionRationale(Manifest.permission.ACCESS_FINE_LOCATION)) {
+                    dialog = CustomDialogFragment(
+                        R.drawable.location_access,
+                        "Location Permission Required",
+                        "We will need your location to give you better experience",
+                        object : CustomDialogFragment.OnPermissionCheck {
+                            override fun notAllowPermission(isPermissonAllow: String) {
+                                // showToast(isPermissonAllow)
+                            }
+
+                            override fun tAllowPermission(isPermissonAllow: String) {
+                                //  showToast(isPermissonAllow)
+
+                                checkWhetherLocationSettingsAreSatisfied()
+
+                                checkLocationPermission()
+
+                            }
+
+                        })
+                    dialog?.show(supportFragmentManager, "CustomDialogFragment")
+                } else {
+                    openAppInfo()
+                    Toast.makeText(this, "Location Permission is Required", Toast.LENGTH_SHORT)
+                        .show()
+                }
             }
         }
     }
 
     private fun checkContactPermission() {
         if (ContextCompat.checkSelfPermission(this, android.Manifest.permission.READ_CONTACTS)
-            == PackageManager.PERMISSION_GRANTED) {
+            == PackageManager.PERMISSION_GRANTED
+        ) {
             // Permission is already granted
-          //  Toast.makeText(this, "Permission Granted", Toast.LENGTH_SHORT).show()
+            //  Toast.makeText(this, "Permission Granted", Toast.LENGTH_SHORT).show()
         } else {
             // Permission not granted, request it
             ActivityCompat.requestPermissions(
@@ -284,7 +535,7 @@ class MainActivity : AppCompatActivity() {
         if (requestCode == CONTACT_PERMISSION_REQUEST_CODE) {
             if ((grantResults.isNotEmpty() && grantResults[0] == PackageManager.PERMISSION_GRANTED)) {
                 // Permission granted
-              //  Toast.makeText(this, "Contact Permission Granted", Toast.LENGTH_SHORT).show()
+                //  Toast.makeText(this, "Contact Permission Granted", Toast.LENGTH_SHORT).show()
                 //Notification Dialogue
 
                 dialog = CustomDialogFragment(
@@ -293,22 +544,28 @@ class MainActivity : AppCompatActivity() {
                     "We will need your Notification access to give you better experience",
                     object : CustomDialogFragment.OnPermissionCheck {
                         override fun notAllowPermission(isPermissonAllow: String) {
-                          //  showToast(isPermissonAllow)
+                            //  showToast(isPermissonAllow)
                         }
 
                         override fun tAllowPermission(isPermissonAllow: String) {
-                          //  showToast(isPermissonAllow)
+                            //  showToast(isPermissonAllow)
 
-                          //notification permission
+                            //notification permission
                             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
                                 if (ContextCompat.checkSelfPermission(
-                                        this@MainActivity, android.Manifest.permission.POST_NOTIFICATIONS
+                                        this@MainActivity,
+                                        android.Manifest.permission.POST_NOTIFICATIONS
                                     ) == PackageManager.PERMISSION_GRANTED
                                 ) {
                                     // Permission is granted
-                                 //   Toast.makeText(this@MainActivity, "Notification Permission Granted", Toast.LENGTH_SHORT).show()
-                                    SharedPreference.get(this@MainActivity).introScreen="true"
-                                startActivity(Intent(this@MainActivity, LoginActivity::class.java))
+                                    //   Toast.makeText(this@MainActivity, "Notification Permission Granted", Toast.LENGTH_SHORT).show()
+                                    SharedPreference.get(this@MainActivity).introScreen = "true"
+                                    startActivity(
+                                        Intent(
+                                            this@MainActivity,
+                                            LoginActivity::class.java
+                                        )
+                                    )
                                     finishAffinity()
 
                                 } else {
@@ -317,12 +574,11 @@ class MainActivity : AppCompatActivity() {
                                 }
                             } else {
                                 // For devices below Android 13, permissions are automatically granted
-                              //  Toast.makeText(this@MainActivity, "Notification Permission Automatically Granted", Toast.LENGTH_SHORT).show()
-                                SharedPreference.get(this@MainActivity).introScreen="true"
+                                //  Toast.makeText(this@MainActivity, "Notification Permission Automatically Granted", Toast.LENGTH_SHORT).show()
+                                SharedPreference.get(this@MainActivity).introScreen = "true"
                                 startActivity(Intent(this@MainActivity, LoginActivity::class.java))
                                 finishAffinity()
                             }
-
 
 
                         }
@@ -331,8 +587,42 @@ class MainActivity : AppCompatActivity() {
                 dialog?.show(supportFragmentManager, "CustomDialogFragment")
 
             } else {
+
+                if (shouldShowRequestPermissionRationale(Manifest.permission.READ_CONTACTS)) {
+                    dialog = CustomDialogFragment(
+                        R.drawable.contact_access,
+                        "Contact Permission Required",
+                        "We will need your contact to give you better experience",
+                        object : CustomDialogFragment.OnPermissionCheck {
+                            override fun notAllowPermission(isPermissonAllow: String) {
+                                // showToast(isPermissonAllow)
+                            }
+
+                            override fun tAllowPermission(isPermissonAllow: String) {
+                                //  showToast(isPermissonAllow)
+
+                                checkContactPermission()
+
+
+                            }
+
+                        })
+                    dialog?.show(supportFragmentManager, "CustomDialogFragment")
+                }
+
                 // Permission denied
-                Toast.makeText(this, " Contact  Permission Not Granted", Toast.LENGTH_SHORT).show()
+                else {
+                    openAppInfo()
+                    Toast.makeText(this, "Contact Permission is Required", Toast.LENGTH_SHORT)
+                        .show()
+                }
+            }
+        }
+        if (requestCode == 123) { // for notification
+            if ((grantResults.isNotEmpty() && grantResults[0] == PackageManager.PERMISSION_GRANTED)) {
+                SharedPreference.get(this@MainActivity).introScreen = "true"
+                startActivity(Intent(this@MainActivity, LoginActivity::class.java))
+                finishAffinity()
             }
         }
     }
@@ -341,12 +631,74 @@ class MainActivity : AppCompatActivity() {
         ActivityResultContracts.RequestPermission()
     ) { isGranted: Boolean ->
         if (isGranted) {
-           // Toast.makeText(this, "Notification Permission Granted", Toast.LENGTH_SHORT).show()
-            SharedPreference.get(this).introScreen="true"
+            // Toast.makeText(this, "Notification Permission Granted", Toast.LENGTH_SHORT).show()
+            SharedPreference.get(this).introScreen = "true"
             startActivity(Intent(this@MainActivity, LoginActivity::class.java))
             finishAffinity()
         } else {
-            Toast.makeText(this, "Notification Permission Not Granted", Toast.LENGTH_SHORT).show()
+            if (shouldShowRequestPermissionRationale(Manifest.permission.POST_NOTIFICATIONS)) {
+                dialog = CustomDialogFragment(
+                    R.drawable.notification_access,
+                    "Notification Permission Required",
+                    "We will need your Notification access to give you better experience",
+                    object : CustomDialogFragment.OnPermissionCheck {
+                        override fun notAllowPermission(isPermissonAllow: String) {
+                            //  showToast(isPermissonAllow)
+                        }
+
+                        override fun tAllowPermission(isPermissonAllow: String) {
+                            //  showToast(isPermissonAllow)
+
+                            //notification permission
+                            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+                                if (ContextCompat.checkSelfPermission(
+                                        this@MainActivity,
+                                        android.Manifest.permission.POST_NOTIFICATIONS
+                                    ) == PackageManager.PERMISSION_GRANTED
+                                ) {
+                                    // Permission is granted
+                                    //   Toast.makeText(this@MainActivity, "Notification Permission Granted", Toast.LENGTH_SHORT).show()
+                                    SharedPreference.get(this@MainActivity).introScreen = "true"
+                                    startActivity(
+                                        Intent(
+                                            this@MainActivity,
+                                            LoginActivity::class.java
+                                        )
+                                    )
+                                    finishAffinity()
+
+                                } else {
+
+                                    if (shouldShowRequestPermissionRationale(Manifest.permission.POST_NOTIFICATIONS)) {
+                                        ActivityCompat.requestPermissions(
+                                            this@MainActivity,
+                                            arrayOf(android.Manifest.permission.POST_NOTIFICATIONS),
+                                            123
+                                        )
+                                    } else {
+                                        openAppInfo()
+                                        showToast("Notification Permission is required")
+                                    }
+                                    // Permission is not granted, request it
+                                }
+                            } else {
+                                // For devices below Android 13, permissions are automatically granted
+                                //  Toast.makeText(this@MainActivity, "Notification Permission Automatically Granted", Toast.LENGTH_SHORT).show()
+                                SharedPreference.get(this@MainActivity).introScreen = "true"
+                                startActivity(Intent(this@MainActivity, LoginActivity::class.java))
+                                finishAffinity()
+                            }
+
+
+                        }
+
+                    })
+                dialog?.show(supportFragmentManager, "CustomDialogFragment")
+
+            } else {
+                openAppInfo()
+                showToast("Notification Permission is required")
+            }
         }
     }
 
@@ -393,7 +745,7 @@ class MainActivity : AppCompatActivity() {
 
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         super.onActivityResult(requestCode, resultCode, data)
-        if (requestCode ==1111) {
+        if (requestCode == 1111) {
 
             // Make sure the request was successful
             if (resultCode == RESULT_OK) {
@@ -405,5 +757,6 @@ class MainActivity : AppCompatActivity() {
             }
         }
     }
+
 
 }

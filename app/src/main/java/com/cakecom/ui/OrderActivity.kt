@@ -10,6 +10,9 @@ import android.view.LayoutInflater
 import android.widget.Toast
 import androidx.annotation.RequiresApi
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
+import androidx.core.view.isVisible
 import androidx.lifecycle.ViewModelProvider
 import com.cakecom.R
 import com.cakecom.databinding.FilterBottomBinding
@@ -18,6 +21,7 @@ import com.cakecom.response.AllOrderOrderData
 import com.cakecom.ui.adapters.OrderAdapter
 import com.cakecom.utils.SharedPreference
 import com.cakecom.utils.checkInternet
+import com.cakecom.utils.showToast
 import com.cakecom.utils.statusBarTransparent
 import com.cakecom.viewModels.M5ViewModal
 import com.google.android.material.bottomsheet.BottomSheetBehavior
@@ -25,8 +29,9 @@ import com.google.android.material.bottomsheet.BottomSheetDialog
 import com.user.busbooking.utils.ErrorUtil
 import com.user.chor.utils.NetworkUtil
 import com.user.chor.utils.ProgressDialogUtils
+import com.user.nuzul.base.BaseActivity
 
-class OrderActivity : AppCompatActivity() {
+class OrderActivity : BaseActivity() {
     lateinit var viewModel: M5ViewModal
     private var lastSelectedReasonForFilter: Int? = null
     lateinit var binding: OrderActivityBinding
@@ -39,19 +44,20 @@ class OrderActivity : AppCompatActivity() {
         binding = OrderActivityBinding.inflate(layoutInflater)
         setContentView(binding.root)
         statusBarTransparent()
-        initViews()
-        initControll()
+        initView()
+        initControl()
         observer()
     }
 
     private fun observer() {
         viewModel.allUserOrders.observe(this) {
-            if (it.success) {
+            if (it.data.isNullOrEmpty().not()) {
                 allOrders = it.data
                 adapter?.updateOrders(allOrders, false)
             } else {
-                Toast.makeText(this@OrderActivity, "Error", Toast.LENGTH_SHORT).show()
+                binding.noData.isVisible = true
             }
+
         }
 
         viewModel.progress.observe(this) {
@@ -69,7 +75,7 @@ class OrderActivity : AppCompatActivity() {
     }
 
 
-    private fun initControll() {
+    override fun initControl() {
         binding.apply {
             ivBack.setOnClickListener { onBackPressedDispatcher.onBackPressed() }
             ivFilter.setOnClickListener {
@@ -78,7 +84,7 @@ class OrderActivity : AppCompatActivity() {
         }
     }
 
-    private fun initViews() {
+    override fun initView() {
         val initialList = emptyList<AllOrderOrderData>()
         viewModel = ViewModelProvider(this)[M5ViewModal::class.java]
 //        getAllOrder(null)
@@ -95,7 +101,6 @@ class OrderActivity : AppCompatActivity() {
         intent.putExtra("ORDER_ID", orderID)  // Pass orderID to the next activity
         startActivity(intent)
     }
-
 
 
     fun showBottomSheet() {
@@ -121,11 +126,7 @@ class OrderActivity : AppCompatActivity() {
                 when (selectedReason) {
                     null -> {
                         // Show an error message if no reason is selected
-                        Toast.makeText(
-                            this@OrderActivity,
-                            getString(R.string.please_select_a_reason),
-                            Toast.LENGTH_SHORT
-                        ).show()
+                        showToast("Please select any")
                     }
 
                     2 -> {
@@ -141,12 +142,12 @@ class OrderActivity : AppCompatActivity() {
                         getAllOrder(null)
                         bottomSheetDialog.dismiss()
                     }
-                       //delivered
+                    //delivered
                     7 -> {
                         filterData(3)
                         bottomSheetDialog.dismiss()
                     }
-                       //cancelled
+                    //cancelled
                     8 -> {
                         filterData(4)
                         bottomSheetDialog.dismiss()
@@ -161,23 +162,23 @@ class OrderActivity : AppCompatActivity() {
 
             reason1.setOnClickListener {
                 selectedReason = 25
-                lastSelectedReasonForFilter=1
+                lastSelectedReasonForFilter = 1
             }
             reason2.setOnClickListener {
                 selectedReason = 2
-                lastSelectedReasonForFilter=2
+                lastSelectedReasonForFilter = 2
             }
             reason3.setOnClickListener {
                 selectedReason = 7
-                lastSelectedReasonForFilter=3
+                lastSelectedReasonForFilter = 3
             }
             reason4.setOnClickListener {
                 selectedReason = 8
-                lastSelectedReasonForFilter=4
+                lastSelectedReasonForFilter = 4
             }
             reson7.setOnClickListener {
                 selectedReason = 9
-                lastSelectedReasonForFilter=5
+                lastSelectedReasonForFilter = 5
             }
         }
     }
@@ -189,32 +190,66 @@ class OrderActivity : AppCompatActivity() {
                 // Type 0: Return all orders
                 allOrders
             }
+
             2 -> {
                 // Type 2: Filter orders with statuses 0-6
                 val validStatuses = listOf(0, 1, 2, 3, 4, 5, 6)
                 allOrders.filter { order -> validStatuses.contains(order.status) }
             }
+
             3 -> {
                 // Type 3: Filter orders with status 7
                 allOrders.filter { order -> order.status == 7 }
             }
+
             4 -> {
                 // Type 4: Filter orders with status 8
                 allOrders.filter { order -> order.status == 8 }
             }
+
             5 -> {
                 // Type 5: Filter orders with status 9
                 allOrders.filter { order -> order.status == 9 }
             }
+
             else -> {
                 // Default case: Return an empty list
                 emptyList()
             }
         }
+        adapter?.updateOrders(filteredOrders, isTypeTwoSelected)
+        updateNoDataFoundTxt()
+        binding.noData.isVisible = filteredOrders.isEmpty()
 
-        adapter?.updateOrders(filteredOrders,isTypeTwoSelected)
     }
 
+    private fun updateNoDataFoundTxt() {
+        binding.noData.text = when (lastSelectedReasonForFilter) {
+            1 -> {
+                getString(R.string.no_order_found)
+            }
+
+            2 -> {
+                getString(R.string.no_ongoing_order_found)
+            }
+
+            3 -> {
+                getString(R.string.no_delivered_order_found)
+            }
+
+            4 -> {
+                getString(R.string.no_cancelled_order_found)
+            }
+
+            5 -> {
+                getString(R.string.no_rejected_order_found)
+            }
+
+            else -> {
+                getString(R.string.no_order_found)
+            }
+        }
+    }
 
 
     private fun getAllOrder(status: Int?) {

@@ -1,29 +1,33 @@
 package com.cakecom.ui.fragment
 
 import ConstantsUtil
+import android.content.DialogInterface
 import android.content.Intent
 import android.content.res.ColorStateList
 import android.graphics.Color
 import android.graphics.drawable.ColorDrawable
 import android.os.Build
 import android.os.Bundle
-import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.Button
 import android.widget.LinearLayout
 import android.widget.TextView
 import androidx.activity.result.contract.ActivityResultContracts
-import androidx.annotation.RequiresApi
 import androidx.core.content.ContextCompat
+import androidx.core.content.res.ResourcesCompat
 import androidx.core.view.children
 import androidx.core.view.isVisible
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.ViewModelProvider
+import com.bumptech.glide.Glide
 import com.cakecom.R
 import com.cakecom.databinding.BottomCalenderBinding
 import com.cakecom.databinding.Example1CalendarDayBinding
 import com.cakecom.databinding.FragmentCartBinding
+import com.cakecom.databinding.ShowImageBottomSheetBinding
+import com.cakecom.request.DeleteMultipleCartItemsRequest
 import com.cakecom.response.AddToCartRequest
 import com.cakecom.response.GetAllCartAItemResponse
 import com.cakecom.response.RequestCalculateCharge
@@ -53,6 +57,7 @@ import com.cakecom.viewModels.CartViewModel
 import com.google.android.gms.maps.model.LatLng
 import com.google.android.material.bottomsheet.BottomSheetBehavior
 import com.google.android.material.bottomsheet.BottomSheetDialog
+import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.kizitonwose.calendar.core.CalendarDay
 import com.kizitonwose.calendar.core.DayPosition
 import com.kizitonwose.calendar.core.daysOfWeek
@@ -105,10 +110,9 @@ class CartFragment : Fragment() {
     private var cartId = ""
     private var totalAmout = ""
     var quantity = 0
-    override fun onCreate(savedInstanceState: Bundle?) {
-        super.onCreate(savedInstanceState)
 
-    }
+    private lateinit var cartAdapter: AddToCartAdapter
+
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?
@@ -143,8 +147,10 @@ class CartFragment : Fragment() {
                             printOnCake = null,
                             productId = categoryGroupList[position]._id.toString(),
                             shape = null,
-                            toppings = arrayListOf(),
+//                            toppings = arrayListOf(),
+                            toppings = null,
                             writeOnCake = null,
+                            combinationImage = null
                         )
                     )
 
@@ -168,10 +174,6 @@ class CartFragment : Fragment() {
             .commit()
 
 
-    }
-
-    override fun onResume() {
-        super.onResume()
     }
 
 
@@ -236,8 +238,54 @@ class CartFragment : Fragment() {
            }*/
 
         binding.btnContinue.setOnClickListener {
+
+
+            if (::cartAdapter.isInitialized && cartAdapter?.list?.any { it?.product?.titleEn.isNullOrEmpty() || it?.product?.isDeleted == true || it?.product?.inStock == false } == true) {
+
+                val unavailableCartItems = cartAdapter?.list?.filter {
+                    it?.product?.titleEn.isNullOrEmpty() ||
+                            it?.product?.isDeleted == true ||
+                            it?.product?.inStock == false
+                }?.map { it?._id }
+
+
+                val dialogBuilder = MaterialAlertDialogBuilder(requireContext())
+                dialogBuilder.setMessage(getString(R.string.unable_to_place_order_because_some_items_are_unavailable))
+                dialogBuilder.setPositiveButton(
+                    getString(R.string.remove_unavailable_items)
+                ) { dialog, _ ->
+                    dialog.dismiss()
+                    viewModel.deleteMultipleCartItemsApi(
+                        accessToken = SharedPreference.get(requireContext()).accessToken,
+                        request = DeleteMultipleCartItemsRequest(items = unavailableCartItems)
+                    )
+                }
+
+
+                val dialog = dialogBuilder.create()
+
+//                 After the dialog is created, you can access the message TextView and change the font
+                dialog.setOnShowListener {
+                    // Change the font of the message TextView
+                    val messageTextView = dialog.findViewById<TextView>(android.R.id.message)
+                    messageTextView?.typeface =
+                        ResourcesCompat.getFont(requireContext(), R.font.nunitosansbold)
+
+                    // Change the font of the positive button
+                    val positiveButton = dialog.getButton(DialogInterface.BUTTON_POSITIVE)
+                    positiveButton?.setTextColorRes(R.color.red)
+                    positiveButton?.typeface =
+                        ResourcesCompat.getFont(requireContext(), R.font.nunitosanssemibold)
+                }
+
+                dialog.show()
+
+//                    showToast(getString(R.string.unable_to_place_order_because_some_items_are_unavailable))
+                return@setOnClickListener
+            }
+
             if (validation()) {
-                var model = RequestPlaceOrder(
+                val model = RequestPlaceOrder(
                     addressId,
                     RequestPlaceOrder.CardMessage(
                         binding.tvMessage.text.toString(),
@@ -342,7 +390,12 @@ class CartFragment : Fragment() {
                 binding.ivAvailablePoints.isEnabled = false
             }
             binding.tvAvailablePoints.text =
-                getString(R.string.available_points_, it.data?.availableLoyaltyPoints.toString())
+                getString(
+                    R.string.available_points_,
+                    it.data?.availableLoyaltyPoints?.toDouble()?.toInt()
+                        ?.minus(it.data?.loyaltyPointsUsedValue?.toDouble()?.toInt() ?: 0)
+                        .toString()
+                )
             binding.Discount.text = "- KWD " + it.data?.promoDiscount.toString()
             if ((it.data?.promoDiscount?.toDouble() ?: 0.0) > 0) {
                 binding.Discount.isVisible = true
@@ -364,7 +417,7 @@ class CartFragment : Fragment() {
             viewModel.httpAddon(SharedPreference.get(requireContext()).accessToken)
             viewModel.httpCalculateDeliveryCharge(
                 SharedPreference.get(requireContext()).accessToken,
-                RequestCalculateCharge(addressId, true, promocode)
+                RequestCalculateCharge(addressId, binding.ivAvailablePoints.isChecked, promocode)
             )
             if (it.data.isNullOrEmpty()) {
                 binding.clMain.isVisible = false
@@ -385,8 +438,9 @@ class CartFragment : Fragment() {
                     "KWD " + (it.data?.map { it?.totalPrice?.toDouble() ?: 0.0 }?.sum()).toString()
                 viewModel.httpGetLoyaltyPoints(SharedPreference.get(requireContext()).accessToken)
 
-                binding.rvAddItem.adapter =
-                    AddToCartAdapter(requireContext(), it.data, object : OnClickListener {
+
+                cartAdapter = AddToCartAdapter(requireContext(), it.data,
+                    object : OnClickListener {
                         override fun onClick(position: Int, where: String, item: Int) {
 
                         }
@@ -409,10 +463,13 @@ class CartFragment : Fragment() {
                                             flavour = null,
                                             message = null,
                                             printOnCake = null,
-                                            productId = data?.product?._id.toString(),
+//                                            productId = data?.product?._id.toString(),
+                                            productId = null,
                                             shape = null,
-                                            toppings = arrayListOf(),
-                                            writeOnCake = null, quantity = item
+                                            toppings = null,
+                                            writeOnCake = null,
+                                            quantity = item,
+                                            combinationImage = null
                                         ), id = cartId
                                     )
                                 }
@@ -433,10 +490,12 @@ class CartFragment : Fragment() {
                                                 flavour = null,
                                                 message = null,
                                                 printOnCake = null,
-                                                productId = data?.product?._id.toString(),
+//                                                productId = data?.product?._id.toString(),
+                                                productId = null,
                                                 shape = null,
-                                                toppings = arrayListOf(),
-                                                writeOnCake = null, quantity = item
+                                                toppings = null,
+                                                writeOnCake = null, quantity = item,
+                                                combinationImage = null
                                             ), id = cartId
                                         )
 
@@ -489,7 +548,13 @@ class CartFragment : Fragment() {
                             }
                         }
 
+                    },
+                    onPrintPhotoClick = { printImageUrl ->
+                        showPrintImage(printImageUrl)
                     })
+
+
+                binding.rvAddItem.adapter = cartAdapter
 
 
             }
@@ -511,7 +576,7 @@ class CartFragment : Fragment() {
 
         }
         viewModel.responseDeleteToCartID.observe(viewLifecycleOwner) {
-            showToast(it.message.toString())
+            showToast(getString(R.string.product_removed))
             viewModel.getAllCartItems(SharedPreference.get(requireContext()).accessToken)
         }
         viewModel.responseLoyalty.observe(viewLifecycleOwner) {
@@ -519,9 +584,14 @@ class CartFragment : Fragment() {
             binding.tvAvailablePointsWeUse.text =
                 getString(
                     R.string.user_can_use_points_as_kwd,
-                    it.data?.maxRedeem,
-                    it.data?.pointValue
+                    it.data?.maxRedeem.toString(),
+                    it.data?.pointValue.toString()
                 )
+        }
+
+        viewModel.deleteMultipleCartItemsResponse.observe(viewLifecycleOwner) {
+            showToast(getString(R.string.unavailable_items_are_removed_from_cart))
+            viewModel.getAllCartItems(SharedPreference.get(requireContext()).accessToken)
         }
 
         viewModel.error.observe(viewLifecycleOwner) {
@@ -557,7 +627,8 @@ class CartFragment : Fragment() {
             if (!data?.getStringExtra("data").isNullOrEmpty()) {
                 binding.tvMessage.isVisible = true
                 binding.tvFromName.isVisible = true
-                binding.tvMessage.text = getString(R.string.message_) + data?.getStringExtra("message")
+                binding.tvMessage.text =
+                    getString(R.string.message_) + data?.getStringExtra("message")
                 if (binding.tvMessage.text.isNotEmpty() || binding.tvFromName.text.isNotEmpty() || binding.tvToName.text.isNotEmpty()) {
                     binding.btnAddCardMsg.text = getString(R.string.change_)
                 }
@@ -841,6 +912,22 @@ class CartFragment : Fragment() {
             return false
         } else {
             return true
+        }
+    }
+
+
+    private fun showPrintImage(url: String) {
+        val dialogBuilder = BottomSheetDialog(requireContext())
+        val sheetBinding =
+            ShowImageBottomSheetBinding.inflate(LayoutInflater.from(requireContext()))
+        Glide.with(requireContext()).load(url).placeholder(R.drawable.logo_language)
+            .into(sheetBinding.image)
+        dialogBuilder.setContentView(sheetBinding.root)
+        dialogBuilder.setCanceledOnTouchOutside(true)
+        dialogBuilder.window?.setBackgroundDrawable(ColorDrawable(Color.TRANSPARENT))
+        dialogBuilder.apply {
+            create()
+            show()
         }
     }
 

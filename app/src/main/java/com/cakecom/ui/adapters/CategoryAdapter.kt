@@ -4,12 +4,13 @@ import android.content.Context
 import android.view.LayoutInflater
 import android.view.ViewGroup
 import androidx.recyclerview.widget.RecyclerView
+import com.cakecom.R
 import com.cakecom.databinding.ItemCategoryBinding
 import com.cakecom.response.ResponseGroupByCategory
 
 class CategoryAdapter(
     private val context: Context,
-    private val categoryList: ArrayList<ResponseGroupByCategory.Data?>,
+    private val categoryList: List<ResponseGroupByCategory.Data?>,
     private var onClick: OnClick
 ) :
     RecyclerView.Adapter<CategoryAdapter.ViewHolder>() {
@@ -34,7 +35,7 @@ class CategoryAdapter(
     override fun onBindViewHolder(holder: ViewHolder, position: Int) {
         val categoryItem = categoryList[position]
         holder.binding.apply {
-            tvValentineCollection.text = categoryItem?.categoryName ?: "Unknown Category"
+            tvValentineCollection.text = categoryItem?.categoryName ?: context.getString(R.string.unknown_category)
             rvProduct.adapter =
                 ProductAdapter(context, categoryItem?.products?: arrayListOf(), object :click {
                     override fun onClick(position: Int) {

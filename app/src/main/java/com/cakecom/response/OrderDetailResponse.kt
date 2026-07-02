@@ -15,8 +15,8 @@ data class OrderDetaiOrderData(
     val userId: String,
     val address: OrderDetailAddress,
     val cartItems: List<OrderDetailCartItem>,
-    val loyaltyPoints: Int,
-    val loyaltyPointsEarned: Int,
+    val loyaltyPoints: Double,
+    val loyaltyPointsEarned: Double,
     val deliveryDate: String,
     val timeSlot: String,
     val promoCode: String?,
@@ -114,8 +114,8 @@ data class OrderDetailCartItem(
     val printOnCake: String,
     val quantity: Int,
     val orderPlaced: Boolean,
-    val unitPrice: Int,
-    val totalPrice: Int,
+    val unitPrice: Double,
+    val totalPrice: Double,
     val createdAt: String,
     val updatedAt: String
 )
@@ -127,8 +127,8 @@ data class OrderDetailProduct(
     val titleAr: String,
     val descriptionEn: String,
     val descriptionAr: String,
-    val price: Int,
-    val discount: Int,
+    val price: Double,
+    val discount: Double,
     val images: List<String>,
     val category: String,
     val subcategories: List<String>,
@@ -158,7 +158,7 @@ data class OrderDetailShape(
     val image: String,
     val nameEn: String,
     val nameAr: String,
-    val price: Int
+    val price: Double
 )
 
 data class OrderDetailDimensions(
@@ -172,7 +172,7 @@ data class OrderDetailFlavour(
     val image: String,
     val nameEn: String,
     val nameAr: String,
-    val price: Int
+    val price: Double
 )
 
 data class OrderDetailColour(
@@ -186,6 +186,6 @@ data class OrderDetailTopping(
     val nameEn: String,
     val nameAr: String,
     val category: String,
-    val price: Int
+    val price: Double
 )
 

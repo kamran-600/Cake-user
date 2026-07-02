@@ -4,8 +4,9 @@ import android.content.Intent
 import android.os.Build
 import android.os.Bundle
 import android.util.Log
-import androidx.annotation.RequiresApi
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
 import androidx.lifecycle.ViewModelProvider
 import com.bumptech.glide.Glide
 import com.cakecom.R
@@ -13,13 +14,14 @@ import com.cakecom.databinding.ActivityFlowerDetailBinding
 import com.cakecom.response.AddToCartRequest
 import com.cakecom.ui.HomeActivity
 import com.cakecom.utils.SharedPreference
-import com.cakecom.utils.setStatusBarTextColor
+import com.cakecom.utils.setStatusBarColor
 import com.cakecom.utils.showToast
 import com.cakecom.viewModels.ProductViewModel
 import com.user.busbooking.utils.ErrorUtil
 import com.user.chor.utils.ProgressDialogUtils
+import com.user.nuzul.base.BaseActivity
 
-class FlowerDetailActivity : AppCompatActivity() {
+class FlowerDetailActivity : BaseActivity() {
     lateinit var binding: ActivityFlowerDetailBinding
     lateinit var model: ProductViewModel
 
@@ -27,16 +29,19 @@ class FlowerDetailActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         binding = ActivityFlowerDetailBinding.inflate(layoutInflater)
         setContentView(binding.root)
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
-            setStatusBarTextColor(false, R.color.status_bar_color, window.insetsController)
+        ViewCompat.setOnApplyWindowInsetsListener(binding.root) { v, insets ->
+            val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
+            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
+            insets
         }
+        setStatusBarColor(R.color.status_bar_color)
         initView()
         initControl()
         observer()
 
     }
 
-    private fun initControl() {
+    override fun initControl() {
         binding.btnBack.setOnClickListener {
             finish()
         }
@@ -62,12 +67,13 @@ class FlowerDetailActivity : AppCompatActivity() {
                     shape = null,
                     toppings = arrayListOf(),
                     writeOnCake = null,
+                    combinationImage = null
                 )
             )
         }
     }
 
-    private fun initView() {
+    override fun initView() {
         model = ViewModelProvider(this)[ProductViewModel::class.java]
 
     }
@@ -83,7 +89,7 @@ class FlowerDetailActivity : AppCompatActivity() {
                 binding.fav.setImageResource(R.drawable.un_fav)
             } else {
                 binding.fav.tag = "unchecked"
-                binding.fav.setImageResource(R.drawable.heart)
+                binding.fav.setImageResource(R.drawable.fav)
             }
             binding.rvFlower.adapter =
                 FlowerImagesAdapter(it.data?.product?.images ?: arrayListOf(), this)
@@ -115,6 +121,7 @@ class FlowerDetailActivity : AppCompatActivity() {
                                 shape = null,
                                 toppings = arrayListOf(),
                                 writeOnCake = null,
+                                combinationImage = null
                             )
                         )
 
@@ -131,6 +138,7 @@ class FlowerDetailActivity : AppCompatActivity() {
             binding.desContent.text = it.data?.product?.descriptionEn.toString()
 
         }
+
         model.makeFavouriteResponse.observe(this) {
             model.getById(
                 SharedPreference.get(this@FlowerDetailActivity).accessToken,
@@ -144,6 +152,7 @@ class FlowerDetailActivity : AppCompatActivity() {
             }
 
         }
+
         model.addToCartResponse.observe(this) {
             showToast(getString(R.string.item_added))
             startActivity(Intent(this, HomeActivity::class.java).putExtra("come", "cart"))

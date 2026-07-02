@@ -41,7 +41,7 @@ class ColorAdapter(
         holder.binding.apply {
             cvColorCard.setCardBackgroundColor(Color.parseColor(colorList?.get(position)?.colourCode))
 
-            if (selectedPosition == holder.bindingAdapterPosition) {
+            if (selectedPosition == holder.absoluteAdapterPosition) {
                 ivColorSelected.isVisible = true
             } else {
                 ivColorSelected.isVisible = false
@@ -49,7 +49,7 @@ class ColorAdapter(
 
             root.setOnClickListener {
                 onItemClick(position)
-                selectedPosition = holder.bindingAdapterPosition
+                selectedPosition = holder.absoluteAdapterPosition
                 notifyDataSetChanged()
             }
         }

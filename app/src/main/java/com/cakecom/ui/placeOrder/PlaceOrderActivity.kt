@@ -6,8 +6,9 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import com.cakecom.R
+import com.user.nuzul.base.BaseActivity
 
-class PlaceOrderActivity : AppCompatActivity() {
+class PlaceOrderActivity : BaseActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
@@ -17,5 +18,15 @@ class PlaceOrderActivity : AppCompatActivity() {
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
             insets
         }
+        initView()
+        initControl()
+    }
+
+    override fun initView() {
+
+    }
+
+    override fun initControl() {
+
     }
 }

@@ -13,6 +13,7 @@ import androidx.paging.cachedIn
 import androidx.paging.liveData
 import com.cakecom.request.AddMoneyToWalletRequest
 import com.cakecom.request.ChangeLocationRequest
+import com.cakecom.request.DeleteMultipleCartItemsRequest
 import com.cakecom.request.DeleteOrderRequest
 import com.cakecom.request.EventRequest
 import com.cakecom.request.LoginRequest
@@ -509,6 +510,10 @@ class M5ViewModal : BaseViewModel() {
             error.value = it
         })
     }
+
+
+
+
 
 
 }

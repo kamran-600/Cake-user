@@ -119,8 +119,7 @@
                     app:ccp_showFlag="false"
                     app:ccp_showNameCode="false"
                     app:ccp_showPhoneCode="true"
-
-                    app:ccp_textSize="16sp"
+                    app:ccp_textSize="14sp"
                     app:layout_constraintBottom_toBottomOf="parent"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toTopOf="parent"

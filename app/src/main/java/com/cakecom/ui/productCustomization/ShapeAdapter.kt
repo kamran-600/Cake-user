@@ -2,6 +2,7 @@ package com.cakecom.ui.productCustomization
 
 import android.annotation.SuppressLint
 import android.content.Context
+import android.util.Log
 import android.view.LayoutInflater
 import android.view.ViewGroup
 import androidx.core.content.ContextCompat
@@ -63,11 +64,12 @@ class ShapeAdapter(
                     shapeList?.get(position)?.dimensions?.height
                 }"
 
-            price.text = "${shapeList?.get(position)?.price.toString()} KWD"
+            price.text = "+${shapeList?.get(position)?.price.toString()} KWD"
 
             root.setOnClickListener {
                 onItemClick(position)
                 selectedPosition = holder.bindingAdapterPosition
+                Log.d("TAG", selectedPosition.toString())
                 notifyDataSetChanged()
             }
         }

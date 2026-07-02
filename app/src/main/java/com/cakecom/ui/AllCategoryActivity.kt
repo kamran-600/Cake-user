@@ -4,7 +4,6 @@ import android.content.Intent
 import android.os.Build
 import android.os.Bundle
 import android.view.View
-import androidx.annotation.RequiresApi
 import androidx.core.view.isVisible
 import androidx.lifecycle.ViewModelProvider
 import com.cakecom.R
@@ -15,7 +14,7 @@ import com.cakecom.ui.productCustomization.FlowerDetailActivity
 import com.cakecom.ui.productCustomization.ProductCustomizationActivity
 import com.cakecom.utils.SharedPreference
 import com.cakecom.utils.checkInternet
-import com.cakecom.utils.setStatusBarTextColor
+import com.cakecom.utils.setStatusBarColor
 import com.cakecom.utils.showToast
 import com.cakecom.viewModels.CategoryViewModel
 import com.user.busbooking.utils.ErrorUtil
@@ -36,9 +35,7 @@ class AllCategoryActivity : BaseActivity(), View.OnClickListener {
         super.onCreate(savedInstanceState)
         binding = ActivityAllCatgoryBinding.inflate(layoutInflater)
         setContentView(binding.root)
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
-            setStatusBarTextColor(false, R.color.status_bar_color, window.insetsController)
-        }
+        setStatusBarColor(R.color.status_bar_color)
         initView()
         initControl()
         observer()
@@ -89,6 +86,7 @@ class AllCategoryActivity : BaseActivity(), View.OnClickListener {
                                                 ProductCustomizationActivity::class.java
                                             ).putExtra("productId", productId)
                                         )
+
 
                                     }
                                     else{

@@ -12,7 +12,7 @@ import com.cakecom.response.ToppingsCategoryResponse
 
 class ToppingCategoryAdapter(
     val context: Context,
-    private val toppingCategoryList: ArrayList<ToppingsCategoryResponse.Data?>?,
+    var toppingCategoryList: ArrayList<ToppingsCategoryResponse.Data?>?,
     private val onItemClick: (position: Int) -> Unit
 ) : RecyclerView.Adapter<ToppingCategoryAdapter.ViewHolder>() {
 

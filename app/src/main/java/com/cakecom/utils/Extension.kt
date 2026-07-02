@@ -13,22 +13,30 @@ import android.os.Build
 import android.provider.OpenableColumns
 import android.provider.Settings
 import android.text.InputFilter
+import android.text.SpannableStringBuilder
+import android.text.Spanned
+import android.text.TextPaint
+import android.text.style.ClickableSpan
 import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.Window
-import android.view.WindowInsetsController
 import android.view.WindowManager
 import android.view.inputmethod.InputMethodManager
 import android.webkit.MimeTypeMap
 import android.widget.TextView
 import android.widget.Toast
+import androidx.activity.SystemBarStyle
 import androidx.annotation.ColorRes
+import androidx.annotation.DrawableRes
+import androidx.annotation.StringRes
 import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.content.res.AppCompatResources
 import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
 import androidx.core.content.FileProvider
+import androidx.core.view.WindowCompat
+import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.isVisible
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.lifecycleScope
@@ -36,11 +44,14 @@ import com.cakecom.R
 import com.cakecom.databinding.CustomDialogBinding
 import com.cakecom.databinding.PopupLayoutBinding
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
+import com.user.chor.utils.ProgressDialogUtils
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import okhttp3.MediaType.Companion.toMediaTypeOrNull
 import okhttp3.MultipartBody
 import okhttp3.RequestBody.Companion.asRequestBody
+import org.json.JSONObject
+import retrofit2.HttpException
 import java.io.File
 import java.text.SimpleDateFormat
 import java.time.OffsetDateTime
@@ -48,16 +59,6 @@ import java.time.ZoneId
 import java.time.format.DateTimeFormatter
 import java.util.Locale
 
-/*fun AppCompatActivity.statusBarTransparent() {
-    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
-        window.apply {
-            clearFlags(WindowManager.LayoutParams.FLAG_TRANSLUCENT_STATUS)
-            addFlags(WindowManager.LayoutParams.FLAG_DRAWS_SYSTEM_BAR_BACKGROUNDS)
-            decorView.systemUiVisibility = View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN
-            statusBarColor = Color.TRANSPARENT
-        }
-    }
-}*/
 
 fun AppCompatActivity.statusBarTransparent() {
     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
@@ -80,11 +81,16 @@ fun convertFormFileToMultipartBody(key: String, file: File?): MultipartBody.Part
     )
 }
 
-fun AppCompatActivity.setStatusBarTextColor(
+fun AppCompatActivity.setStatusBarColor(@ColorRes color: Int, textWillBeWhite: Boolean = false) {
+
+
+    /*
+
     isDark: Boolean,
     color: Int,
     insetsController: WindowInsetsController?
-) {
+
+
     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
         if (insetsController != null) {
             if (isDark) {
@@ -101,7 +107,11 @@ fun AppCompatActivity.setStatusBarTextColor(
         }
         window.statusBarColor =
             ContextCompat.getColor(this, if (isDark) color else color)
-    }
+    }*/
+
+    val insetsController = WindowCompat.getInsetsController(window, window.decorView)
+    insetsController.isAppearanceLightStatusBars = textWillBeWhite.not()
+    window.statusBarColor = ContextCompat.getColor(this, color)
 }
 
 fun isGPSEnabled(context: Context): Boolean {
@@ -120,6 +130,24 @@ fun AppCompatActivity.setStatusBarBlack() {
     }
 }
 
+fun TextView.makeStrikeThrough() {
+    this.text = SpannableStringBuilder(this@makeStrikeThrough.text).apply {
+        setSpan(object :
+            ClickableSpan() {
+            override fun onClick(widget: View) {
+            }
+
+            override fun updateDrawState(ds: TextPaint) {
+                super.updateDrawState(ds)
+                ds.isUnderlineText = false
+                ds.color = Color.BLACK
+                ds.isStrikeThruText = true
+            }
+
+        }, 0, this@makeStrikeThrough.text.length, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
+    }
+}
+
 fun AppCompatActivity.showToast(msg: String) {
     Toast.makeText(this, msg, Toast.LENGTH_SHORT).show()
 }
@@ -129,11 +157,11 @@ fun Fragment.showToast(msg: String) {
 }
 
 fun AppCompatActivity.checkInternet() {
-    Toast.makeText(this, "Check Internet Connection", Toast.LENGTH_SHORT).show()
+    Toast.makeText(this, getString(R.string.check_internet_connection), Toast.LENGTH_SHORT).show()
 }
 
 fun Fragment.checkInternet() {
-    Toast.makeText(context, "Check Internet Connection", Toast.LENGTH_SHORT).show()
+    Toast.makeText(context, getString(R.string.check_internet_connection), Toast.LENGTH_SHORT).show()
 }
 
 
@@ -142,7 +170,6 @@ fun Context.isPermissionGranted(permission: String): Boolean {
 }
 
 fun Context.hasPermissionInManifest(permissionName: String): Boolean {
-    val packageName = packageName
     try {
         val packageInfo = packageManager
             .getPackageInfo(packageName, PackageManager.GET_PERMISSIONS)
@@ -166,10 +193,9 @@ fun Context.openAppInfo() {
 
 suspend fun Context.compressQualityIfNeedAndHitUploadFileApi(
     fileUri: Uri,
-    key: String = "upload_provider_file",
+    key: String,
     onSuccess: (filePart: MultipartBody.Part?) -> Unit,
 ) {
-
 
     Log.d("TAG", fileUri.toString())
 
@@ -180,6 +206,8 @@ suspend fun Context.compressQualityIfNeedAndHitUploadFileApi(
         Toast.makeText(this, "pdf file size will be less than 5 MB", Toast.LENGTH_SHORT).show()
         return
     }
+
+    ProgressDialogUtils.getInstance().showProgress(this, false)
 
     val filePart = getFileMultiPart(contentResolver, fileUri, key)
 
@@ -254,6 +282,7 @@ suspend fun Context.createLocalFileFromUri(
         }
 
     } catch (e: Exception) {
+        ProgressDialogUtils.getInstance().hideProgress()
         e.printStackTrace()
         return null
     }
@@ -291,8 +320,6 @@ fun Context.createImageUri(): Uri {
 }
 
 
-
-
 fun showCustomDialog(context: Context, message: String) {
     // Create a Dialog instance
     val dialog = Dialog(context)
@@ -324,9 +351,44 @@ internal fun TextView.setTextColorRes(@ColorRes color: Int) =
     setTextColor(context.getColorCompat(color))
 
 
+fun AppCompatActivity.showApiErrorToast(throwable: Throwable, showToast: Boolean = true): String {
+    if (throwable is HttpException) {
+
+        val errorBody = throwable.response()?.errorBody()  // Get error body
+        try {
+            val jsonError = errorBody?.charStream()?.readText()?.let { JSONObject(it) }
+            val errorMessage = jsonError?.getString("message").toString()
+
+            if (showToast) showToast(errorMessage)
+
+            return errorMessage
+
+        } catch (e: Exception) {
+            val errorMessage = errorBody?.string().toString()
+            if (showToast) showToast(errorMessage)
+            return errorMessage
+
+        }
+
+
+    } else {
+        if (showToast) showToast(throwable.message.toString())
+        return throwable.message.toString()
+
+    }
+}
+
+
 fun String.toFormattedDate(): String {//
     val outputFormat = SimpleDateFormat("MMM dd, yyyy", Locale.ENGLISH)
     val inputFormat = SimpleDateFormat("yyyy-MM-dd", Locale.ENGLISH)
+    val date = inputFormat.parse(this)
+    return outputFormat.format(date)
+}
+
+fun String.toFormattedDate2(): String {//
+    val outputFormat = SimpleDateFormat("MMM dd, yyyy", Locale.ENGLISH)
+    val inputFormat = SimpleDateFormat("dd/MM/yyyy", Locale.ENGLISH)
     val date = inputFormat.parse(this)
     return outputFormat.format(date)
 }
@@ -365,14 +427,15 @@ fun String?.formatDateWithMinute(): String {
 }
 
 
-fun View?.openKeyboard(){
+fun View?.openKeyboard() {
     if (this != null) {
         val imm = this.context.getSystemService(Context.INPUT_METHOD_SERVICE) as InputMethodManager
         this.requestFocus()
         imm.showSoftInput(this, InputMethodManager.SHOW_IMPLICIT)
     }
 }
-fun AppCompatActivity.hideKeyboard(){
+
+fun AppCompatActivity.hideKeyboard() {
     val imm = getSystemService(Context.INPUT_METHOD_SERVICE) as InputMethodManager
     val view = window?.currentFocus
     if (view != null) {
@@ -416,7 +479,7 @@ val nameInputFilter = InputFilter { source, start, _, dest, dStart, dEnd ->
 
 fun AppCompatActivity.showSuccessDialog(
     title: String,
-    onDismiss: () -> Unit = {  }
+    onDismiss: () -> Unit = { }
 ) {
     val dialogBuilder = MaterialAlertDialogBuilder(this)
     val popBinding: PopupLayoutBinding = PopupLayoutBinding.inflate(layoutInflater)

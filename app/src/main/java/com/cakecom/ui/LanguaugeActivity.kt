@@ -4,6 +4,8 @@ import android.content.Intent
 import android.graphics.Color
 import android.os.Bundle
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.isVisible
 import com.bumptech.glide.Glide
 import com.bumptech.glide.load.resource.gif.GifDrawable
@@ -12,12 +14,13 @@ import com.cakecom.R
 import com.cakecom.databinding.ActivityLanguaugeBinding
 import com.cakecom.utils.SharedPreference
 import com.cakecom.utils.statusBarTransparent
+import com.user.nuzul.base.BaseActivity
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
-class LanguaugeActivity : AppCompatActivity() {
+class LanguaugeActivity : BaseActivity() {
 
     lateinit var binding: ActivityLanguaugeBinding
     var languageType = 1
@@ -25,14 +28,15 @@ class LanguaugeActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         binding = ActivityLanguaugeBinding.inflate(layoutInflater)
         setContentView(binding.root)
+
         statusBarTransparent()
-        initViews()
-        initControll()
+        initView()
+        initControl()
 
 
     }
 
-    private fun initViews() {
+    override fun initView() {
 
 
         if (intent.hasExtra("forChangeLanguage")) {
@@ -71,7 +75,7 @@ class LanguaugeActivity : AppCompatActivity() {
 
     }
 
-    private fun initControll() {
+    override fun initControl() {
         binding.constLanguageArabic.setOnClickListener {
             languageType = 2
             binding.constLanguageArabic.setBackgroundResource(R.drawable.bg_outline_red)

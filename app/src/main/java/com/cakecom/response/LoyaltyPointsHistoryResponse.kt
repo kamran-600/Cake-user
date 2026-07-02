@@ -12,7 +12,7 @@ data class LoyaltyPointsHistoryResponse(
 ) {
     data class Data(
         @SerializedName("availablePoints")
-        val availablePoints: Int?, // 0
+        val availablePoints: Double?, // 0
         @SerializedName("transactions")
         val transactions: List<Transaction?>?
     ) {
@@ -24,7 +24,7 @@ data class LoyaltyPointsHistoryResponse(
             @SerializedName("orderId")
             val orderId: String?, // 679b1e2d1a01a10c275357f2
             @SerializedName("points")
-            val points: Int?, // 0
+            val points: Double?, // 0
             @SerializedName("transactionType")
             val transactionType: Int?, // 1
             @SerializedName("updatedAt")

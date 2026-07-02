@@ -185,6 +185,8 @@
             android:gravity="center"
             android:paddingVertical="16dp"
             android:text="@string/checkout"
+            android:includeFontPadding="false"
+            app:fontFamily="@font/nunitosanssemibold"
             android:textColor="@color/white"
             android:textSize="14sp"
             app:layout_constraintBottom_toBottomOf="parent"

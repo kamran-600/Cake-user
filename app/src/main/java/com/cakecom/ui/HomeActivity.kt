@@ -1,19 +1,20 @@
 package com.cakecom.ui
 import android.content.Context
 import android.location.LocationManager
-import android.os.Build
 import android.os.Bundle
-import androidx.annotation.RequiresApi
-import androidx.appcompat.app.AppCompatActivity
+import androidx.activity.OnBackPressedCallback
+import androidx.activity.OnBackPressedDispatcher
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
 import androidx.navigation.NavController
 import androidx.navigation.fragment.NavHostFragment
 import com.cakecom.R
 import com.cakecom.databinding.ActivityHomeBinding
 import com.cakecom.utils.SharedPreference
-import com.cakecom.utils.setStatusBarTextColor
-import com.cakecom.utils.showToast
+import com.cakecom.utils.setStatusBarColor
+import com.user.nuzul.base.BaseActivity
 
-class HomeActivity : AppCompatActivity() {
+class HomeActivity : BaseActivity() {
     private lateinit var binding: ActivityHomeBinding
     private lateinit var locationManager: LocationManager
     private lateinit var navController: NavController
@@ -23,23 +24,60 @@ class HomeActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         binding = ActivityHomeBinding.inflate(layoutInflater)
         setContentView(binding.root)
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
-            setStatusBarTextColor(false, R.color.status_bar_color, window.insetsController)
+        ViewCompat.setOnApplyWindowInsetsListener(binding.root) { v, insets ->
+            val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
+            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
+            insets
         }
+        if (sharedPreference.laguageSelected == "") sharedPreference.laguageSelected = "en"
+
+        setStatusBarColor(R.color.status_bar_color, textWillBeWhite = false)
         SharedPreference.get(this).loggedIn = "true"
         initView()
         getFragment()
         initControl()
+
     }
 
 
-    private fun initView() {
+
+
+    override fun initView() {
         val navHostFragment =
             supportFragmentManager.findFragmentById(R.id.fragmentFontainer) as NavHostFragment
         navController = navHostFragment.navController
     }
 
-    private fun initControl() {
+    override fun onSaveInstanceState(outState: Bundle) {
+        super.onSaveInstanceState(outState)
+        outState.putString("fragmentOpened", fragmentOpened)
+    }
+
+    override fun onRestoreInstanceState(savedInstanceState: Bundle) {
+        super.onRestoreInstanceState(savedInstanceState)
+        fragmentOpened = savedInstanceState.getString("fragmentOpened") ?: "home"
+
+        getFragment()
+    }
+
+
+    override fun initControl() {
+
+
+        onBackPressedDispatcher.addCallback(this, object : OnBackPressedCallback(true) {
+            override fun handleOnBackPressed() {
+                if (fragmentOpened == "home"){
+                    isEnabled = false
+                    onBackPressedDispatcher.onBackPressed()
+                }else{
+                    fragmentOpened = "home"
+                    binding.bottomNavigationView.selectedItemId = R.id.home
+                }
+            }
+
+        })
+
+
 
         binding.bottomNavigationView.setOnItemSelectedListener {
             when (it.itemId) {
@@ -76,7 +114,7 @@ class HomeActivity : AppCompatActivity() {
     }
 
     fun getFragment() {
-        fragmentOpened = intent.getStringExtra("come").toString()
+        fragmentOpened = intent.getStringExtra("come") ?: fragmentOpened
         when (fragmentOpened) {
             "home" -> {
                 replaceFragment(R.id.homeFragment)
@@ -86,6 +124,10 @@ class HomeActivity : AppCompatActivity() {
             "cart" -> {
                 binding.bottomNavigationView.selectedItemId = R.id.cart
                 replaceFragment(R.id.cartFragment)
+            }
+            "event" -> {
+                binding.bottomNavigationView.selectedItemId = R.id.event
+                replaceFragment(R.id.eventFragment)
             }
             "Profile" -> {
                 binding.bottomNavigationView.selectedItemId = R.id.profile

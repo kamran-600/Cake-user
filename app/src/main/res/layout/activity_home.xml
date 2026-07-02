@@ -27,6 +27,8 @@
         android:layout_height="wrap_content"
         android:background="@color/btm_nav_item_color"
         app:itemBackground="@color/white"
+        app:itemTextAppearanceActive="@style/CustomBottomNavTitle"
+        app:itemTextAppearanceInactive="@style/CustomBottomNavTitle"
         app:itemIconTint="@color/btm_nav_item_color"
         app:itemRippleColor="@android:color/transparent"
         app:itemTextColor="@color/btm_nav_item_color"

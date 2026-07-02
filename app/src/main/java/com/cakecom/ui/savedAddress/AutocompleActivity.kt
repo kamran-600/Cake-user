@@ -4,6 +4,8 @@ import android.content.Intent
 import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
 import android.util.Log
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
 import com.cakecom.R
 import com.cakecom.databinding.ActivityAutocompleBinding
 import com.cakecom.databinding.ActivitySavedAddressBinding
@@ -11,22 +13,28 @@ import com.google.android.libraries.places.api.Places
 import com.google.android.libraries.places.api.model.Place
 import com.google.android.libraries.places.widget.AutocompleteSupportFragment
 import com.google.android.libraries.places.widget.listener.PlaceSelectionListener
+import com.user.nuzul.base.BaseActivity
 
-class AutocompleActivity : AppCompatActivity() {
+class AutocompleActivity : BaseActivity() {
     lateinit var binding: ActivityAutocompleBinding
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         binding = ActivityAutocompleBinding.inflate(layoutInflater)
         setContentView(binding.root)
+        ViewCompat.setOnApplyWindowInsetsListener(binding.root) { v, insets ->
+            val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
+            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
+            insets
+        }
         initView()
         initControl()
     }
 
-    private fun initControl() {
+    override fun initControl() {
 
     }
 
-    private fun initView() {
+    override fun initView() {
         if (!Places.isInitialized()) {
             Places.initialize(applicationContext, "AIzaSyA4L_dBeJDWuqtBT9ZOOUhjigbh6Lxi43s")
         }

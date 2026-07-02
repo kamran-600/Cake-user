@@ -56,8 +56,6 @@ class OtpActivity : BaseActivity() {
         initControl()
         startTimer()
         observer()
-
-
     }
 
     private fun observer() {
@@ -84,8 +82,6 @@ class OtpActivity : BaseActivity() {
         viewModel.otpResponse.observe(this) {
 
             // SharedPreference.get(this).profileComplete =   it.data?.isProfileCompleted.toString()
-
-
 
 
             if (it.data?.isProfileCompleted == false) {
@@ -303,7 +299,7 @@ class OtpActivity : BaseActivity() {
                 try {
                     FirebaseMessaging.getInstance().token
                         .addOnCompleteListener(OnCompleteListener { firebaseToken ->
-                            if (firebaseToken == null) {
+                            if (firebaseToken.result == null) {
                                 return@OnCompleteListener
                             }
 

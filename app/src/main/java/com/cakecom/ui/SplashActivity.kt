@@ -13,37 +13,38 @@ import com.cakecom.MainActivity
 import com.cakecom.R
 import com.cakecom.databinding.ActivitySplashBinding
 import com.cakecom.utils.SharedPreference
+import com.cakecom.utils.setStatusBarColor
 import com.cakecom.utils.statusBarTransparent
+import com.user.nuzul.base.BaseActivity
 
-class SplashActivity : AppCompatActivity() {
+class SplashActivity : BaseActivity() {
     lateinit var binding:ActivitySplashBinding
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         binding=ActivitySplashBinding.inflate(layoutInflater)
         setContentView(binding.root)
-        initViews()
+        setStatusBarColor(android.R.color.transparent, true)
+        initView()
+        initControl()
         statusBarTransparent()
 
     }
 
-    private fun initViews() {
+    override fun initView() {
 
-        if (SharedPreference.get(this).laguageSelected==""){
+        if (sharedPreference.loginIN == "true"){
+            triggerAfter3000MiliSeconds(HomeActivity())
+        }else if (SharedPreference.get(this).laguageSelected==""){
             triggerAfter3000MiliSeconds(LanguaugeActivity())
         }else if (SharedPreference.get(this).introScreen==""){
             triggerAfter3000MiliSeconds(MainActivity())
         }else if (SharedPreference.get(this).profileComplete==""){
             triggerAfter3000MiliSeconds(LoginActivity())
         }
-        else if (SharedPreference.get(this).loginIN=="true"){
-            triggerAfter3000MiliSeconds(HomeActivity())
-        }
-        else if (SharedPreference.get(this).loggedIn=="true"){
-            triggerAfter3000MiliSeconds(HomeActivity())
-        }
-        else{
-            triggerAfter3000MiliSeconds(HomeActivity())
-        }
+
+    }
+
+    override fun initControl() {
 
     }
 

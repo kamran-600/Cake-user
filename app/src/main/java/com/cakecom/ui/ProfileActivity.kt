@@ -89,7 +89,6 @@ class ProfileActivity : BaseActivity(), View.OnClickListener {
             R.id.tvSubmit -> {
                 if (validateForm()) {
                     hitProfileApi()
-
                 }
             }
         }

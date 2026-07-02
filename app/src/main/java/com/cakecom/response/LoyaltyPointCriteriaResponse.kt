@@ -12,14 +12,14 @@ data class  LoyaltyPointCriteriaResponse(
 ) {
     data class Data(
         @SerializedName("earnPercent")
-        val earnPercent: Int?, // 10
+        val earnPercent: Double?, // 10
         @SerializedName("maxEarn")
-        val maxEarn: Int?, // 3
+        val maxEarn: Double?, // 3
         @SerializedName("maxRedeem")
-        val maxRedeem: Int?, // 10
+        val maxRedeem: Double?, // 10
         @SerializedName("minRedeem")
-        val minRedeem: Int?, // 5
+        val minRedeem: Double?, // 5
         @SerializedName("pointValue")
-        val pointValue: Int? // 10
+        val pointValue: Double? // 10
     )
 }

@@ -7,10 +7,13 @@ import android.content.Context
 import android.content.Intent
 import android.media.RingtoneManager
 import android.os.Build
-import androidx.annotation.RequiresApi
+import android.util.Log
 import androidx.core.app.NotificationCompat
+import androidx.core.app.TaskStackBuilder
 import com.cakecom.R
+import com.cakecom.ui.notification.NotificationActivity
 import com.cakecom.utils.SharedPreference
+import com.google.android.datatransport.runtime.firebase.transport.LogEventDropped
 import com.google.firebase.messaging.FirebaseMessagingService
 import com.google.firebase.messaging.RemoteMessage
 
@@ -28,53 +31,33 @@ class MyFirebaseMessagingService : FirebaseMessagingService() {
         if (p0.notification != null) {
             val title = p0.notification?.title
             val body = p0.notification?.body
-            val type = p0.data["notificationType"]
-            val bookingID = p0.data["bookingId"]
 
-//            val intent = Intent("custom-event-name")
-            // if (!LocalBroadcastManager.getInstance(this).sendBroadcast(intent))
-            if (bookingID != null) {
-                sendNotificationData(contextRef.get(), body, title, type, bookingID, p0)
-            }
-            // LocalBroadcastManager.getInstance(this).sendBroadcast(intent)
-
+            sendNotificationData(contextRef.get(), body, title)
         } else {
             sendNotificationData(
                 contextRef.get(),
                 "hello",
-                resources.getString(R.string.app_name),
-                "0",
-                "0",
-                null
-            )
-        }
+                resources.getString(R.string.app_name)
+            )        }
     }
 
     private fun sendNotificationData(
         context: Context?,
         body: String?,
-        title: String?,
-        type: String?,
-        bookingId: String,
-        p0Value: RemoteMessage?,
+        title: String?
     ) {
-        var pendingIntent: PendingIntent? = null
-        var intent: Intent? = null
-       /* intent = Intent(context, BookingDetailActivity::class.java).putExtra("bookingId", bookingId)
+        val intent = Intent(this, NotificationActivity::class.java)
+        intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP)
 
-        intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP)*/
-
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-            pendingIntent = PendingIntent.getActivity(
-                this,
+        // I am this because I want home Activity as the parent of Notification Activity
+        // I have also declared android:parentActivityName=".ui.home.HomeActivity"
+        val pendingIntent = TaskStackBuilder.create(this).run {
+            // Add the intent, which inflates the back stack.
+            addNextIntentWithParentStack(intent)
+            // Get the PendingIntent containing the entire back stack.
+            getPendingIntent(
                 0,
-                intent,
-                PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_MUTABLE
-            )
-        } else {
-            pendingIntent = PendingIntent.getActivity(
-                this,
-                0, intent, PendingIntent.FLAG_UPDATE_CURRENT
+                PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
             )
         }
 
